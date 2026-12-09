@@ -1,0 +1,201 @@
+/* Stateart site behaviour. Widehue-style motion, written from scratch, no libraries. */
+{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.documentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ---------- content ---------- */
+const logoNames=['Microsoft','Intel','Savour Foods','HTC','i-mate','Client crest','OZ Developers','Lahore Sky','Bahria Sky','Wise Wheels','Simba Dickie Group','Wasl','Al-Futtaim Group','Al Masraf','Mubadala','Emirates Global Aluminium','RTA Dubai','Leo Burnett','Doyle Dane Bernbach','Department of Economic Development','Client crest','AquaSafe','Emax','Nedaa','Department of Municipal Affairs','TDIC','Tech Work','Onic','Time Machine','Stoon','Aries Filmworks','MRM','Wise Market','Government of Punjab','GetGroup','Aesthetica Clinic','Landmark Retail','IDC','Flippin Pizza','Technoor','Team 9','Kingdom Group','Dubai Electricity & Water Authority','Studio 5D','PROW','Ginza','Cover Me','CompuMSTR','Pearl-Continental','Munafiz City','School crest','Socioon','Victoria’s','Al Asal Developers','Master Plastic Pack','Wise Pakistan','Lahore crest','GBA Group','GlobBiz Avenue Gwadar','The Grand City','Gwadar CPEC Holding','Smart Green Farms'];
+const logo=i=>`img/logos/${String(i).padStart(2,'0')}.webp`;
+// name, type, location, hover image
+const index=[
+ ['Wasl','Brand / Real estate','Dubai, UAE','img/case-wasl.jpg'],
+ ['Al Masraf','Brand / Banking','UAE','img/case-almasraf.jpg'],
+ ['RTA','Campaign / Government','Dubai, UAE',logo(16)],
+ ['PROW','Exhibition / Cybersecurity','UAE','img/case-prow.jpg'],
+ ['Mubadala','Brand','Abu Dhabi, UAE',logo(14)],
+ ['EGA','Brand / Metals','UAE',logo(15)],
+ ['DEWA','Campaign / Utilities','Dubai, UAE',logo(42)],
+ ['Al-Futtaim','Brand / Retail','Dubai, UAE',logo(12)],
+ ['TDIC','Brand / Tourism','Abu Dhabi, UAE',logo(25)],
+ ['Emax','Campaign / Retail','UAE',logo(22)],
+ ['Pearl-Continental','Campaign / Hospitality','Pakistan',logo(48)],
+ ['Savour Foods','Campaign / F&B','Pakistan',logo(2)],
+ ['Gwadar CPEC Holding','Brand / Real estate','Gwadar, Pakistan',logo(60)],
+ ['Smart Green Farms','Brand / Real estate','Lahore, Pakistan',logo(61)]
+];
+const industries=['Automotive','Bakeries','Catering','Clinics','Consultancy','Dental services','Energy','Engineering','Events','Exhibitions','Fashion','Food & beverage','Finance','Free zones','Government','Healthcare','Homeland security','Hospitality','Information tech','Leisure & entertainment','Legal','Logistics','Lubricants','Media','Metals','Oil & gas','Real estate','Retail','Schools','Special needs','Supply chain','Sustainable living','Telecom','Training','Travel','Universities','Urban development','Tobacco'];
+const brandSteps=['Detailed project briefing','Ideation and concepts','Presentation with written rationale','Up to three rounds of feedback','Finalisation and sign-off','Supply of digital brand assets'];
+const campSteps=['Client briefing session','Strategic planning','Studio brainstorming','Creative director approval','Milestone updates','Weekly status report'];
+const prodSteps=['Concept development','Filming with a professional crew','Uncompressed editing','Graphics and animation','Quality assurance','Timely delivery'];
+const ico={
+ a:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="9"/><path d="M22 4v36M4 22h36"/></svg>',
+ b:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 4l16 9v18l-16 9-16-9V13z"/><path d="M6 13l16 9 16-9M22 22v18"/></svg>',
+ c:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="32" height="32" rx="16"/><rect x="14" y="14" width="16" height="16"/></svg>'
+};
+const packs={
+ brand:[
+  {i:'a',t:'Brand experience',s:'strategy-first',d:'Define who you are, what you stand for and how you show up.',box:['Brand strategy','Research and customer insights','Brand portfolio architecture','Messaging and storytelling','Brand naming','Visual and verbal identity','Brand management and governance','Brand activation'],p:brandSteps},
+  {i:'b',t:'Customer experience',s:'trust at every touchpoint',d:'Strengthen relationships by designing every moment a customer has with you.',box:['Customer profiles','Customer strategy','Customer journey mapping','Experience blueprint','Service design','Experience activation'],p:brandSteps},
+  {i:'c',t:'Employee experience',s:'culture from within',d:'Bring your purpose to life for the people who deliver it.',box:['Purpose, values and ways of working','Research and talent insights','Employee journey mapping','EVP framework and messaging','Employee communications','Culture activation campaigns','Experience management','Employee believer profile'],p:brandSteps}],
+ campaigns:[
+  {i:'b',t:'Campaigns',s:'ideas with reach',d:'From the first concept to assets across video, print and digital.',box:['Campaign strategy and planning','Concept and creative copy','Creative prototyping and testing','Asset production: video, print, digital','Buyer journey mapping','Content strategy','Owned content development'],p:campSteps},
+  {i:'a',t:'Media planning',s:'the art of placement',d:'Media planned with monitoring data, professional judgement and your brand’s needs.',box:['Media strategy','Planning with industry statistics','Media buying','Print, TV, digital and outdoor','Budget and reach planning'],p:campSteps},
+  {i:'c',t:'Digital media marketing',s:'the right screen',d:'Customised plans and flexible packages to make your brand prominent online.',box:['Facebook and Instagram ads','Google ads','YouTube ads and monetisation','LinkedIn','Targeted ads','SEO and social media growth'],p:campSteps}],
+ production:[
+  {i:'c',t:'Creative & design',s:'made to stand out',d:'Excellent, cost-effective advertising material at any scale.',box:['Brochures','Giveaways','Stationery','Packaging','Outdoor displays and hoardings'],p:campSteps},
+  {i:'a',t:'TV production',s:'broadcast quality',d:'A fully equipped department for commercials, infomercials and documentaries.',box:['TV commercials','Infomercials','Documentaries','Cameras, lighting, cranes and track trolleys','Graphics and animation','Set design'],p:prodSteps},
+  {i:'b',t:'PR services',s:'get people talking',d:'Healthy contacts with print and electronic media, and promotions that travel.',box:['Press conferences','Press releases','Newspaper and TV interviews','Cross-brand promotional campaigns'],p:campSteps}]
+};
+const projects={
+ wasl:['Branding · Real estate','Wasl Properties','Branding for a leading real estate entity in Dubai, built in partnership with the Dubai Real Estate Corporation. A testament to effective branding and strategic partnership.'],
+ almasraf:['Brand, customer and employee experience · Banking','Al Masraf','Brand strategy, portfolio architecture, messaging, visual identity and guidelines, verbal branding, signage, customer journey mapping, service design, EVP and culture activation, and campaign production for a bank modernizing joint economic ventures among the UAE, Libya and Algeria.'],
+ rta:['Customer experience and campaign · Government','RTA Dubai','Customer and employee experience activation, internal and external branding, and campaign assets across print ads, OOH, lamp posts and wayfinders for Dubai’s Roads and Transport Authority.'],
+ prow:['Brand experience and campaign · Cybersecurity','PROW Information Technology','Brand activation plan, exhibition experience design and branding, concept and creative copy and graphic design for a regional leader in cybersecurity, information security and data management.'],
+ media:['Service','Media planning','Our media team plans with statistics from monitoring companies and professional knowledge, using every major planning tool to make your spend effective.'],
+ digital:['Service','Digital media marketing','Customised marketing plans and flexible packages for SEO, social media, Google and YouTube. We make your brand prominent at the right time, on the right screen.'],
+ tv:['Service','TV production','Broadcast-quality TV commercials, infomercials and documentaries, with advanced cameras, lighting, cranes, a professional crew, uncompressed editing, graphics and animation.'],
+ design:['Service','Creative & design','Big ideas at a bigger scale, with high efficiency. Brochures, giveaways, stationery, packaging and outdoor displays like hoardings.'],
+ pr:['Service','PR services','Press conferences, press releases, interviews in newspapers and on TV channels, and promotional campaigns through cross-promotion with other brands.']
+};
+
+/* ---------- render ---------- */
+$('#names').innerHTML=index.map(([n,t,l,img])=>`<li data-img="${esc(img)}"><span class="t">${esc(t)}</span><span class="n"><span>${esc(n)}</span></span><span class="l">${esc(l)}</span></li>`).join('');
+$('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
+{const all=logoNames.map((n,i)=>i),per=Math.ceil(all.length/3);
+ $('#logo-rows').innerHTML=[0,1,2].map(r=>{const ids=all.slice(r*per,r*per+per);const tile=(i,dup)=>`<div class="logo-tile"${dup?' aria-hidden="true"':''}><img src="${logo(i)}" alt="${dup?'':esc(logoNames[i])}" loading="lazy"></div>`;return `<div class="logo-row${r%2?' rev':''}">${ids.map(i=>tile(i)).join('')}${ids.map(i=>tile(i,1)).join('')}</div>`}).join('')}
+function renderPacks(key,animate){
+ const box=$('#packs');
+ box.innerHTML=packs[key].map((p,k)=>`<article class="pack${k===0?' open':''}"><button class="pack-head" aria-expanded="${k===0}"><div class="pack-ico">${ico[p.i]}</div><h3>${esc(p.t)}: <span>${esc(p.s)}</span></h3><p>${esc(p.d)}</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>WHAT’S IN THE BOX</h4><ul>${p.box.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>HOW WE WORK</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pack-ready"><b>Ready to get started?</b><p>We’ll answer all your questions. Fire away.</p><div class="btns"><button class="btn" data-brief>Get started</button><a class="u" href="mailto:info@adsquad.us">Email us</a></div></div></div></div></article>`).join('');
+ if(animate){box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap')}
+}
+renderPacks('brand');
+$$('[role=tab]').forEach(t=>t.addEventListener('click',()=>{$$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));renderPacks(t.dataset.tab,true)}));
+$('#packs').addEventListener('click',e=>{const h=e.target.closest('.pack-head');if(!h)return;const p=h.parentElement,open=!p.classList.contains('open');$$('.pack',$('#packs')).forEach(x=>{x.classList.remove('open');$('.pack-head',x).setAttribute('aria-expanded','false')});if(open){p.classList.add('open');h.setAttribute('aria-expanded','true')}});
+
+/* ---------- dialogs and form ---------- */
+const brief=$('#brief-dialog'),proj=$('#project-dialog');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-brief]');if(b){e.preventDefault();brief.showModal()}});
+$$('.close-dialog').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+$$('[data-project]').forEach(c=>{c.dataset.cursor='View';c.addEventListener('click',e=>{e.preventDefault();const [k,t,d]=projects[c.dataset.project];$('#project-kind').textContent=k;$('#project-title').textContent=t;$('#project-description').textContent=d;proj.showModal()})});
+$('#project-brief').addEventListener('click',()=>{proj.close();brief.showModal()});
+const form=$('#brief-form'),status=$('#form-status'),fallback='info@adsquad.us';
+const setStatus=(t,k)=>{status.textContent=t;status.className=k||''};
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const data=new FormData(form);if(data.get('_gotcha'))return;
+ const services=data.getAll('service');data.delete('service');data.set('services',services.join(', ')||'Not specified');
+ if(form.action.includes('YOUR_FORM_ID')){const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nServices: ${data.get('services')}\n\n${data.get('message')}`;const a=document.createElement('a');a.href=`mailto:${fallback}?subject=${encodeURIComponent('Stateart project brief — '+data.get('name'))}&body=${encodeURIComponent(body)}`;a.click();setStatus(`Your email app should open with the brief. If it didn’t, email ${fallback}.`);return}
+ const btn=$('.submit',form);btn.disabled=true;setStatus('Sending your brief…');
+ try{const r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();setStatus('Thank you. Your brief is with us and we’ll reply by email.','ok')}
+ catch{setStatus(`Sorry, the brief didn’t send. Please try again, or email ${fallback}.`,'error')}
+ finally{btn.disabled=false}
+});
+$('#year').textContent=new Date().getFullYear();
+
+/* ---------- hero slideshow ---------- */
+const slidesImg=$$('#hero-media img');let si=0,heroTimer=null;
+slidesImg[0].classList.add('on');
+const nextSlide=()=>{slidesImg[si].classList.remove('on');si=(si+1)%slidesImg.length;slidesImg[si].classList.add('on')};
+const pauseBtn=$('#hero-pause');
+function play(on){clearInterval(heroTimer);if(on)heroTimer=setInterval(nextSlide,2600);pauseBtn.setAttribute('aria-pressed',String(!on));pauseBtn.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow');pauseBtn.textContent=on?'Ⅱ':'▷'}
+pauseBtn.addEventListener('click',()=>play(pauseBtn.getAttribute('aria-pressed')==='true'));
+if(!reduced)play(true);else play(false);
+
+/* ---------- statement slider ---------- */
+const sl=$$('.slide'),dots=$('#dots');let cur=0,slTimer;
+dots.innerHTML=sl.map((_,i)=>`<button aria-label="Statement ${i+1}"></button>`).join('');
+function go(i){cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));$$('button',dots).forEach((d,k)=>d.setAttribute('aria-current',String(k===cur)));if(!reduced){clearInterval(slTimer);slTimer=setInterval(()=>go(cur+1),6500)}}
+$$('button',dots).forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+go(0);
+
+/* ---------- text splitting ---------- */
+function splitChars(el){const t=el.textContent;el.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.transitionDelay=(i*.05)+'s';el.append(s)})}
+$$('.hero-word,.foot-word').forEach(splitChars);
+function splitLines(el){const parts=el.innerHTML.split(/<br\s*\/?>/i);el.innerHTML=parts.map((p,i)=>`<span class="ln"><span style="transition-delay:${i*.1}s">${p}</span></span>`).join('')}
+$$('.lines').forEach(splitLines);
+function splitWords(el){const words=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement('span');s.className='w';s.textContent=p;words.push(s);f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el);return words}
+const fills=$$('.fill').map(el=>({el,words:splitWords(el)}));
+
+if(reduced){
+ $('#loader').remove();root.classList.add('ready');
+ $$('.w').forEach(w=>w.classList.add('lit'));
+}else{
+
+/* ---------- 1. loader ---------- */
+const loader=$('#loader');document.body.classList.add('locked');
+requestAnimationFrame(()=>loader.classList.add('lit'));
+let left=false;const t0=performance.now();
+function leave(){if(left)return;const wait=Math.max(0,1400-(performance.now()-t0));left=true;setTimeout(()=>{loader.classList.add('out');document.body.classList.remove('locked');root.classList.add('ready');setTimeout(()=>loader.remove(),1300)},wait)}
+['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,leave,{once:true,passive:true}));
+setTimeout(leave,3400);
+
+/* ---------- smooth scroll ---------- */
+let target=scrollY,curY=scrollY,anim=false;
+const maxY=()=>root.scrollHeight-innerHeight;
+function frame(){curY+=(target-curY)*.1;if(Math.abs(target-curY)<.5){curY=target;anim=false}scrollTo(0,curY);if(anim)requestAnimationFrame(frame)}
+if(fine){
+ root.classList.add('smooth');
+ addEventListener('wheel',e=>{
+  if(e.ctrlKey||$('dialog[open]')||document.body.classList.contains('locked'))return;
+  e.preventDefault();
+  const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+  if(!anim){curY=scrollY;target=scrollY}
+  target=clamp(target+d,0,maxY());
+  if(!anim){anim=true;requestAnimationFrame(frame)}
+ },{passive:false});
+ addEventListener('scroll',()=>{if(!anim)target=curY=scrollY},{passive:true});
+}
+const jump=y=>{anim=false;target=curY=y;scrollTo(0,y)};
+
+/* ---------- wipe on in-page links ---------- */
+const wipe=document.createElement('div');wipe.className='wipe';wipe.setAttribute('aria-hidden','true');wipe.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.body.append(wipe);
+let wiping=false;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const el=$(id);if(!el)return;
+ e.preventDefault();if(wiping)return;wiping=true;wipe.className='wipe cover';
+ setTimeout(()=>{jump(id==='#home'?0:el.getBoundingClientRect().top+scrollY-(id==='#intro'?0:80));history.replaceState(null,'',id);if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true});wipe.className='wipe cover uncover';setTimeout(()=>{wipe.className='wipe';wiping=false},760)},720);
+});
+
+/* ---------- cursor, hover stacks, index peek ---------- */
+if(fine){
+ const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="cursor-ball"><span></span></div>';document.body.append(c);
+ const lab=$('span',c),stack=$('.svc-stack'),stackImgs=$$('img',stack),peek=$('.index-peek'),peekImg=$('img',peek);
+ let mx=0,my=0,cx=0,cy=0,sx=0,sy=0,px=0,py=0,lastSvc=null,lastName=null;
+ addEventListener('pointermove',e=>{
+  mx=e.clientX;my=e.clientY;const t=e.target.closest?e.target:document.body;
+  const cu=t.closest('[data-cursor]');if(cu){lab.textContent=cu.dataset.cursor;c.classList.add('on')}else c.classList.remove('on');
+  const s=t.closest('.svc a');
+  if(s!==lastSvc){lastSvc=s;if(s){s.dataset.imgs.split(',').forEach((src,i)=>stackImgs[i].src=src);stack.classList.add('on')}else stack.classList.remove('on')}
+  const n=t.closest('.names li');
+  if(n!==lastName){lastName=n;if(n){peekImg.src=n.dataset.img;peek.classList.toggle('logo',n.dataset.img.includes('/logos/'));peek.classList.add('on')}else peek.classList.remove('on')}
+ },{passive:true});
+ (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;px+=(mx-px)*.14;py+=(my-py)*.14;
+  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;stack.style.transform=`translate3d(${sx+40}px,${sy-100}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;requestAnimationFrame(loop)})();
+}
+
+/* ---------- reveal on enter ---------- */
+$$('.intro-foot, .row h3, .row ul, .dark-kicker, .clients-kicker, .score, .slider, .tabs, .packs, .cta-btn, .foot-top>*, .foot-bar').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%3*.08)+'s'});
+$$('.tiles li').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%6*.05)+'s'});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');io.unobserve(el);$$('[data-count]',el).forEach(count);if(el.dataset.count)count(el)}),{rootMargin:'0px 0px -12% 0px'});
+$$('.rv,.lines,.svc,.card,.names,.row,.foot-word,.score').forEach(e=>io.observe(e));
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,suf=el.dataset.suffix||'',t=performance.now();(function st(n){const p=clamp((n-t)/1500,0,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)))+suf;if(p<1)requestAnimationFrame(st)})(t)}
+
+/* ---------- scroll-linked ---------- */
+const nav=$('#nav'),hero=$('.hero'),heroWord=$('.hero-word'),heroFoot=$('.hero-foot'),heroMedia=$('#hero-media');let lastY=scrollY;
+function onScroll(){
+ const vh=innerHeight,y=scrollY;
+ fills.forEach(({el,words})=>{const r=el.getBoundingClientRect();const p=clamp((vh*.9-r.top)/(vh*.55+r.height*.3),0,1);const lit=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<lit))});
+ if(y<vh*1.1){const p=clamp(y/vh,0,1);heroWord.style.transform=`translate3d(0,${p*vh*.3}px,0)`;heroFoot.style.transform=`translate3d(0,${-p*80}px,0)`;heroFoot.style.opacity=1-p*1.3;heroMedia.style.transform=`scale(${1+p*.15})`}
+ nav.classList.toggle('show-logo',y>vh*.8);
+ if(y>vh&&y>lastY+4)nav.classList.add('hide');else if(y<lastY-4||y<vh)nav.classList.remove('hide');
+ lastY=y;
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+}
+}
