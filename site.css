@@ -302,3 +302,4 @@ dialog legend{font-size:13px;color:#666}
  .hero-foot>a{opacity:1}
  .logo-row,.ticker-track{flex-wrap:wrap;width:auto}
 }
+@media (min-width:901px) and (max-width:1180px){.hero-word{top:58px}}
