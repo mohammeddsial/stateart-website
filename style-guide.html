@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stateart style guide</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1a36">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Style-guide page only. Every component below uses the real classes from site.css. */
+body{background:var(--paper)}
+.sg-top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad)}
+.sg-top b{font-size:24px;font-weight:500;letter-spacing:-.05em}
+.sg-top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.sg-hero{background:var(--ink);color:#fff;padding:120px var(--pad) 80px;position:relative}
+.sg-hero h1{font-size:clamp(56px,9vw,140px);line-height:.9;letter-spacing:-.06em;font-weight:500;margin:0 0 28px;color:var(--yellow)}
+.sg-hero p{max-width:620px;font-size:20px;line-height:1.35;color:#cfd5e6;margin:0}
+.sg-hero .brand-bar{margin-bottom:40px}
+.sg-sec{padding:110px var(--pad) 0}
+.sg-head{display:grid;grid-template-columns:2fr 5fr;gap:var(--pad);border-top:1px solid var(--line);padding-top:24px;margin-bottom:56px}
+.sg-head span{font-size:13px;color:#777}
+.sg-head h2{font-size:clamp(36px,4vw,56px)}
+.sg-head p{grid-column:2;max-width:640px;color:#555;line-height:1.5;margin:14px 0 0}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.sw{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sw-c{height:150px;display:flex;align-items:flex-end;padding:14px;font-size:13px}
+.sw-t{padding:16px;font-size:13px;line-height:1.6}
+.sw-t b{display:block;font-size:17px;font-weight:500;margin-bottom:4px}
+.sw-t code{font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#555}
+.sg-note{font-size:14px;color:#555;line-height:1.5;max-width:760px;margin:28px 0 0}
+.sg-row{display:grid;grid-template-columns:200px 1fr;gap:var(--pad);align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.sg-row>span{font-size:13px;color:#777;line-height:1.5}
+.sg-row>span code{font:12px ui-monospace,Menlo,Consolas,monospace}
+.sg-demo{display:flex;flex-wrap:wrap;gap:28px;align-items:center;padding:36px;border:1px solid var(--line);border-radius:6px;margin-bottom:16px}
+.sg-demo.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sg-label{font-size:12px;color:#777;margin:0 0 10px;letter-spacing:.04em;text-transform:uppercase}
+.sg-cards{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1100px}
+.sg-ease{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sg-ease div{border:1px solid var(--line);border-radius:6px;padding:20px}
+.sg-ease i{display:block;height:10px;width:10px;border-radius:50%;background:var(--magenta);margin-top:18px;transition:transform 1.2s}
+.sg-ease:hover i{transform:translateX(200px)}
+.sg-space{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.sg-space div{background:var(--cyan);opacity:.85}
+.sg-space span{display:block;font-size:12px;color:#555;margin-top:6px}
+.sg-doc{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:820px}
+.sg-doc li{display:flex;gap:14px;line-height:1.5;color:#333}
+.sg-doc li::before{content:"";flex:0 0 10px;height:10px;margin-top:7px;background:var(--magenta)}
+.sg-doc li.no::before{background:#b3261e;clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)}
+.sg-foot{margin-top:140px}
+.sg-demo .tabs{position:static}
+.sg-demo .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;list-style:none;margin:0;padding:0;width:100%}
+@media (max-width:760px){
+ .sg-head,.sg-row{grid-template-columns:1fr}.sg-head p{grid-column:1}
+ .sg-cards{grid-template-columns:1fr}.sg-top nav{display:none}
+ .sg-demo .tiles{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="sg-top">
+  <b>stateart <span style="color:#777;font-weight:400">/ style guide</span></b>
+  <nav aria-label="Style guide sections">
+    <a class="u" href="#colour">Colour</a><a class="u" href="#type">Type</a><a class="u" href="#buttons">Buttons</a><a class="u" href="#cards">Cards</a><a class="u" href="#blocks">Blocks</a><a class="u" href="#motion">Motion</a><a class="u" href="#rules">Rules</a>
+  </nav>
+</header>
+
+<section class="sg-hero">
+  <div class="brand-bar"><i></i><i></i><i></i></div>
+  <h1>Stateart<br>style guide</h1>
+  <p>Every colour, type size, component and motion rule used on stateart.pk, in one place. Use this page when you add a new section, so new work looks and moves like the rest of the site. All examples below use the real classes from <code>site.css</code>.</p>
+</section>
+
+<!-- 1. Colour -->
+<section class="sg-sec" id="colour">
+  <div class="sg-head"><span>01</span><div><h2>Colour</h2></div><p>Taken from the Stateart print identity: deep navy for type and dark sections, and the three process colours (cyan, magenta, yellow) as accents. White is the main background.</p></div>
+  <p class="sg-label">Brand</p>
+  <div class="sg-grid">
+    <div class="sw"><div class="sw-c" style="background:var(--navy);color:#fff">Primary</div><div class="sw-t"><b>Navy</b><code>--navy #1A2A5E<br>RGB 26 42 94<br>CMYK 100 85 25 25</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--ink);color:#fff">Text &amp; dark sections</div><div class="sw-t"><b>Ink</b><code>--ink #0F1A36<br>RGB 15 26 54<br>CMYK 90 80 40 60</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--cyan);color:var(--ink)">Accent</div><div class="sw-t"><b>Process cyan</b><code>--cyan #00AEEF<br>RGB 0 174 239<br>CMYK 100 0 0 0</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--magenta);color:#fff">Accent / action</div><div class="sw-t"><b>Process magenta</b><code>--magenta #EC008C<br>RGB 236 0 140<br>CMYK 0 100 0 0</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--yellow);color:var(--ink)">Accent / highlight</div><div class="sw-t"><b>Process yellow</b><code>--yellow #FFE600<br>RGB 255 230 0<br>CMYK 0 0 100 0</code></div></div>
+  </div>
+  <p class="sg-label" style="margin-top:40px">Neutrals</p>
+  <div class="sg-grid">
+    <div class="sw"><div class="sw-c" style="background:var(--paper);border-bottom:1px solid var(--line)">Background</div><div class="sw-t"><b>Paper</b><code>--paper #FFFFFF</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--soft)">Soft panels</div><div class="sw-t"><b>Soft</b><code>--soft #F6F6F6</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--line)">Rules &amp; borders</div><div class="sw-t"><b>Line</b><code>--line #E6E6E6</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--mute)">Muted text</div><div class="sw-t"><b>Mute</b><code>--mute #B3B3B3</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--ink-2);color:#fff">Tiles on dark</div><div class="sw-t"><b>Ink 2</b><code>--ink-2 #18244A</code></div></div>
+    <div class="sw"><div class="sw-c" style="background:var(--ink-3);color:#fff">Rules on dark</div><div class="sw-t"><b>Ink 3</b><code>--ink-3 #26335E</code></div></div>
+  </div>
+  <p class="sg-label" style="margin-top:40px">Brand bar</p>
+  <div class="sg-demo"><div class="brand-bar"><i></i><i></i><i></i></div><div class="brand-bar" style="width:240px;height:6px"><i></i><i></i><i></i></div><span style="font-size:14px;color:#555"><code>&lt;div class="brand-bar"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;</code>. Add <code>.full</code> for full width. Always cyan, magenta, yellow, in that order, equal widths.</span></div>
+  <p class="sg-note"><b>Contrast.</b> Navy and ink pass on white for any text size. White on magenta passes for buttons and large text. Cyan and yellow are too light for text on white: use them for fills, bars, highlights and for text on navy only.</p>
+</section>
+
+<!-- 2. Type -->
+<section class="sg-sec" id="type">
+  <div class="sg-head"><span>02</span><div><h2>Typography</h2></div><p>One family: Inter Tight, weights 400 and 500, loaded from Google Fonts. Large type is set tight (negative letter-spacing). Never use bold 700.</p></div>
+  <div class="sg-row"><span>Hero wordmark<br><code>.hero-word</code> 90–240px / 500 / -0.065em</span><div style="font-size:clamp(70px,12vw,180px);line-height:1;letter-spacing:-.065em;font-weight:500;color:var(--navy)">stateart</div></div>
+  <div class="sg-row"><span>Section heading<br><code>h2</code> 44–80px / 400 / line 1</span><h2>Unlock the potential of your brand.</h2></div>
+  <div class="sg-row"><span>Service title<br><code>.svc a</code> 46–100px / 400 / uppercase</span><div style="font-size:clamp(40px,6vw,100px);line-height:1;text-transform:uppercase;letter-spacing:-.02em">Branding</div></div>
+  <div class="sg-row"><span>Card title<br><code>.cap h3</code> 22–32px / 500</span><div class="cap" style="padding:0;display:block"><h3>Branding a leading real estate name in Dubai.</h3></div></div>
+  <div class="sg-row"><span>Body large<br>20px / 400 / line 1.35</span><p style="font-size:20px;line-height:1.35;margin:0;max-width:640px">We help ambitious brands find their voice and show up with confidence, in print, on screen and in the street.</p></div>
+  <div class="sg-row"><span>Body<br>16px / 400 / line 1.5</span><p style="margin:0;line-height:1.5;max-width:640px">Customised plans and flexible packages to make your brand prominent online, at the right time and on the right screen.</p></div>
+  <div class="sg-row"><span>Small / meta<br>13px / 400 / #777</span><p style="font-size:13px;margin:0;color:#777">Branding: Wasl Properties</p></div>
+  <div class="sg-row"><span>Kicker<br>12px / 500 / uppercase / 0.06em</span><p class="dlg-kicker" style="margin:0">Brand experience · Banking</p></div>
+  <div class="sg-row"><span>Scroll-fill text<br><code>h2.fill</code> words go grey to ink as you scroll</span><h2><span class="w lit">Unlock</span> <span class="w lit">the</span> <span class="w lit">potential</span> <span class="w">of</span> <span class="w">your</span> <span class="w">brand.</span></h2></div>
+</section>
+
+<!-- 3. Buttons and links -->
+<section class="sg-sec" id="buttons">
+  <div class="sg-head"><span>03</span><div><h2>Buttons &amp; links</h2></div><p>Hover each one. Primary actions are navy and turn magenta on hover. Underlined links shrink their line on hover.</p></div>
+  <div class="sg-demo">
+    <div><p class="sg-label">Primary <code>.btn</code></p><button class="btn">Get started</button></div>
+    <div><p class="sg-label">Form <code>.submit</code></p><button class="submit" style="margin:0">Send brief</button></div>
+    <div><p class="sg-label">Link <code>.u</code></p><a class="u" href="#buttons">Email us</a></div>
+    <div><p class="sg-label">Nav action</p><button class="nav-brief" style="display:inline-flex;gap:10px;align-items:center;color:var(--ink)"><span class="u">Brief us</span><span class="arrow-circle" aria-hidden="true">→</span></button></div>
+    <div><p class="sg-label">Round <code>.circle-btn</code></p><button class="circle-btn" aria-label="Previous">←</button> <button class="circle-btn" aria-label="Next">→</button></div>
+    <div><p class="sg-label">Card plus <code>.circle</code></p><span class="cap" style="padding:0;display:block"><span class="circle" style="opacity:1;translate:none;display:grid">+</span></span></div>
+  </div>
+  <div class="sg-demo">
+    <div><p class="sg-label">Big call to action <code>.cta-btn</code></p><button class="cta-btn"><span class="cta-dot" aria-hidden="true">✎</span>Brief us</button></div>
+  </div>
+  <div class="sg-demo dark">
+    <div><p class="sg-label" style="color:#aab">On dark: link</p><a class="u" href="#buttons" style="color:#fff">View all work</a></div>
+    <div><p class="sg-label" style="color:#aab">On dark: highlight</p><span style="background:var(--yellow);color:var(--ink);padding:10px 18px;display:inline-block">Industries</span></div>
+    <div><p class="sg-label" style="color:#aab">Cursor label</p><div style="width:110px;height:110px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:14px">View</div></div>
+  </div>
+</section>
+
+<!-- 4. Cards -->
+<section class="sg-sec" id="cards">
+  <div class="sg-head"><span>04</span><div><h2>Portfolio cards</h2></div><p>A white cover slides away to the right while the image settles from 112% to 100%. Title lines rise one by one, then the label and the plus circle fade up. Cards in the right column start 100ms later. On hover the corners round to 70px.</p></div>
+  <button class="btn" id="replay" style="margin-bottom:28px">Replay entry</button>
+  <div class="sg-cards">
+    <a class="card short" href="#cards"><div class="media"><img src="img/case-wasl.jpg" alt="Wasl Properties stationery"></div><div class="cap"><h3 class="lines"><span class="ln"><span>Branding a leading real estate</span></span><span class="ln"><span>name in Dubai.</span></span></h3><p><span>Branding:</span> <span class="u">Wasl Properties</span></p></div></a>
+    <a class="card short" href="#cards"><div class="media type-card"><span>Government / Roads &amp; transport</span><strong>Elevating<br>the journey<br>of Dubai.</strong><span>Print · OOH · Wayfinding</span></div><div class="cap"><h3 class="lines"><span class="ln"><span>Type card, for work</span></span><span class="ln"><span>without a photo.</span></span></h3><p><span>Campaign:</span> <span class="u">RTA</span></p></div></a>
+  </div>
+  <p class="sg-note">Sizes: <code>.card.short</code> (712 × 534), <code>.card.tall</code> (712 × 734), <code>.card.wide</code> (full row, 73.5% wide). Use 2–3 lines in the title and break lines with <code>&lt;br&gt;</code>; each line animates on its own.</p>
+</section>
+
+<!-- 5. Blocks -->
+<section class="sg-sec" id="blocks">
+  <div class="sg-head"><span>05</span><div><h2>Section blocks</h2></div><p>Reusable pieces for new sections.</p></div>
+
+  <p class="sg-label">Tabs <code>.tabs</code> + package card <code>.pack</code> (click the card)</p>
+  <div class="sg-demo" style="align-items:flex-start;gap:60px">
+    <div class="tabs" role="tablist" aria-label="Demo tabs"><button role="tab" aria-selected="true">Brand</button><button role="tab" aria-selected="false">Campaigns</button><button role="tab" aria-selected="false">Production</button></div>
+    <div class="packs" style="flex:1;min-width:280px">
+      <article class="pack open"><button class="pack-head" aria-expanded="true"><div class="pack-ico"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="32" height="32" rx="4"/><path d="M14 22h16M22 14v16"/></svg></div><h3>Brand identity: <span>a clear start</span></h3><p>Strategy, naming and a visual identity that works everywhere.</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>WHAT’S IN THE BOX</h4><ul><li>Logo and identity</li><li>Brand guidelines</li></ul></div><div><h4>HOW WE WORK</h4><ul><li>Discovery</li><li>Concepts</li></ul></div></div><div class="pack-ready"><b>Ready to get started?</b><p>We’ll answer all your questions.</p><div class="btns"><button class="btn">Get started</button></div></div></div></div></article>
+    </div>
+  </div>
+
+  <p class="sg-label">Dark section tiles <code>.tiles</code> (hover)</p>
+  <div class="sg-demo dark"><ul class="tiles"><li>Real estate</li><li>Hospitality</li><li>Healthcare</li><li>Government</li></ul></div>
+
+  <p class="sg-label">Number and statement</p>
+  <div class="sg-demo" style="background:#ededed;border-color:#ededed">
+    <div class="score"><b>100+</b><span>brands trust Stateart</span></div>
+  </div>
+
+  <p class="sg-label">Form fields</p>
+  <div class="sg-demo"><form style="width:100%;max-width:520px" onsubmit="return false">
+    <dialog open style="position:static;display:block;padding:0;border:0;max-width:none;width:100%;box-shadow:none;background:none">
+      <label for="sg-name">Your name</label><input id="sg-name" placeholder="Ayesha Khan">
+      <fieldset style="border:0;padding:0;margin:20px 0 0"><legend>What can we help with?</legend><div class="checks"><label><input type="checkbox" checked> Branding</label><label><input type="checkbox"> Digital</label><label><input type="checkbox"> Print</label></div></fieldset>
+      <button class="submit">Send brief</button>
+    </dialog>
+  </form></div>
+</section>
+
+<!-- 6. Motion -->
+<section class="sg-sec" id="motion">
+  <div class="sg-head"><span>06</span><div><h2>Motion</h2></div><p>Motion is smooth and calm: things rise from masks, covers wipe away, images settle. Nothing bounces. Hover the boxes to see each curve.</p></div>
+  <div class="sg-ease">
+    <div><b>Out</b> <code>--out</code><br><small>cubic-bezier(.22,1,.36,1). Text rising, images settling, hovers.</small><i style="transition-timing-function:var(--out)"></i></div>
+    <div><b>In-out</b> <code>--io</code><br><small>cubic-bezier(.65,0,.35,1). Loader exit, page wipes, panels.</small><i style="transition-timing-function:var(--io)"></i></div>
+    <div><b>Card cover</b><br><small>cubic-bezier(.76,0,.24,1), 1.15s. Card wipe only.</small><i style="transition-timing-function:cubic-bezier(.76,0,.24,1)"></i></div>
+    <div><b>Card image</b><br><small>cubic-bezier(.16,1,.3,1), 1.45s. Image scale 1.12 to 1.</small><i style="transition-timing-function:cubic-bezier(.16,1,.3,1)"></i></div>
+  </div>
+  <div class="sg-row" style="margin-top:30px"><span>Durations</span><p style="margin:0;line-height:1.7">Hover 0.3–0.5s · Text line rise 0.85–1s · Image wipe 1.15–1.3s · Image settle 1.45–1.8s · Loader exit 1.2s</p></div>
+  <div class="sg-row"><span>Stagger</span><p style="margin:0;line-height:1.7">Lines of a heading 95–100ms apart · Cards in the second column +100ms · Tiles 50ms · Label and button after the title (+550ms)</p></div>
+  <div class="sg-row"><span>Trigger</span><p style="margin:0;line-height:1.7">Elements animate once, when about 10% is on screen (IntersectionObserver). Add class <code>.rv</code> for a simple fade-up, <code>.lines</code> for line masks, <code>.fill</code> for scroll-filled words.</p></div>
+  <div class="sg-row"><span>Reduced motion</span><p style="margin:0;line-height:1.7">If the visitor's device asks for less motion, everything shows straight away with no animation. Keep this for any new effect.</p></div>
+
+  <p class="sg-label" style="margin-top:50px">Spacing</p>
+  <div class="sg-space">
+    <div><div style="width:40px;height:40px"></div><span>--pad 40px<br>(20px phone)</span></div>
+    <div><div style="width:120px;height:20px"></div><span>Card gap 120px</span></div>
+    <div><div style="width:180px;height:20px"></div><span>Section top 110–180px</span></div>
+  </div>
+</section>
+
+<!-- 7. Rules -->
+<section class="sg-sec" id="rules">
+  <div class="sg-head"><span>07</span><div><h2>Do &amp; don’t</h2></div><p>Short rules for anyone adding to the site or the WordPress theme.</p></div>
+  <ul class="sg-doc">
+    <li>Use the colour variables (<code>var(--navy)</code>, <code>var(--magenta)</code>…), never new hex codes.</li>
+    <li>Keep backgrounds white or ink. Use cyan, magenta and yellow as small accents, bars and highlights.</li>
+    <li>Use the brand bar once per view at most: loader, footer, a document header.</li>
+    <li>Write headings in sentence case, short, and break long ones with <code>&lt;br&gt;</code>.</li>
+    <li>Use real project photos at least 1400px wide, compressed to WebP or JPG.</li>
+    <li class="no">Don’t put yellow or cyan text on white; it can’t be read.</li>
+    <li class="no">Don’t mix all three accent colours inside one small element, except the brand bar.</li>
+    <li class="no">Don’t add bouncy, spinning or flashing animation.</li>
+  </ul>
+</section>
+
+<footer class="foot sg-foot" data-nav="dark">
+  <div class="brand-bar full" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div style="padding:30px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>Stateart style guide · v1.0 · December 2026</span><a class="u" href="./">Back to the website</a></div>
+</footer>
+
+<script>
+// Style-guide demos only: card entry replay, tabs and package toggle.
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.sg-cards .card'));
+  cards.forEach(function(c,i){
+    c.style.setProperty('--d',(i%2*100)+'ms');
+    [].slice.call(c.querySelectorAll('.ln>span')).forEach(function(s,k){s.style.transitionDelay='calc(var(--d) + '+(260+k*95)+'ms)'});
+    var cap=c.querySelector('.cap');var o=document.createElement('span');o.className='circle';o.setAttribute('aria-hidden','true');o.textContent='+';cap.appendChild(o);
+  });
+  function enter(){cards.forEach(function(c){c.classList.remove('in')});void document.body.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){cards.forEach(function(c){c.classList.add('in')})})})}
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){enter();io.disconnect()}},{threshold:.2});io.observe(document.querySelector('.sg-cards'));
+  document.getElementById('replay').addEventListener('click',enter);
+  document.querySelectorAll('.card').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+  document.querySelectorAll('.tabs [role=tab]').forEach(function(t,_,all){t.addEventListener('click',function(){[].forEach.call(t.parentNode.children,function(x){x.setAttribute('aria-selected',String(x===t))})})});
+  document.querySelectorAll('.pack-head').forEach(function(h){h.addEventListener('click',function(){var p=h.parentNode;var open=!p.classList.contains('open');p.classList.toggle('open',open);h.setAttribute('aria-expanded',String(open))})});
+})();
+</script>
+</body>
+</html>
