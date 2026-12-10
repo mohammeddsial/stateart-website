@@ -117,7 +117,7 @@ go(0);
 
 /* ---------- text splitting ---------- */
 function splitChars(el){const t=el.textContent;el.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.transitionDelay=(i*.05)+'s';el.append(s)})}
-$$('.hero-word,.foot-word').forEach(splitChars);
+$$('.hero-word,.foot-word').filter(e=>!e.querySelector('svg')).forEach(splitChars);
 function splitLines(el){const parts=el.innerHTML.split(/<br\s*\/?>/i);el.innerHTML=parts.map((p,i)=>`<span class="ln"><span style="transition-delay:${i*.1}s">${p}</span></span>`).join('')}
 $$('.lines').forEach(splitLines);
 function splitWords(el){const words=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement('span');s.className='w';s.textContent=p;words.push(s);f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el);return words}

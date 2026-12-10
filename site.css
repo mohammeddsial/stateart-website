@@ -324,7 +324,19 @@ dialog legend{font-size:13px;color:#666}
 .brand-bar i:nth-child(3){background:var(--yellow)}
 .brand-bar.full{width:100%}
 .wipe i:nth-child(2){background:var(--cyan)}.wipe i:nth-child(3){background:var(--magenta)}.wipe i:nth-child(4){background:var(--yellow)}
-.loader-bar{position:absolute;left:50%;top:calc(50% + clamp(36px,4vw,56px));translate:-50% 0;opacity:0;transform:scaleX(0);transition:opacity .4s .3s,transform 1s var(--out) .3s}
-.loader.lit .loader-bar{opacity:1;transform:none}
 .foot>.brand-bar.full{position:absolute;top:0;left:0;height:5px}
 .btn:hover,.submit:hover{background:var(--magenta)}
+
+/* ---------- Stateart logo (wordmark + CMY bar, inline SVG) ---------- */
+.logo-svg{display:block;height:auto;overflow:visible}
+.loader-word .logo-svg{width:clamp(220px,24vw,340px)}
+.nav-logo .logo-svg{width:132px}
+.nav-logo .lg-bar{display:none}
+.hero-word{color:#fff;font-size:0;letter-spacing:0;padding-bottom:0;top:36px}
+@media (max-width:900px){.hero-word{top:84px}}
+.hero-word .logo-svg{filter:drop-shadow(0 2px 14px rgba(0,0,0,.35));width:clamp(260px,44vw,720px);transform:translateY(110%);transition:transform 1.3s var(--out) .15s}
+.ready .hero-word .logo-svg{transform:none}
+.foot-word{font-size:0;letter-spacing:0;margin:70px 0 0;padding-top:0}
+.foot-word .logo-svg{width:100%;transform:translateY(105%);transition:transform 1.3s var(--out)}
+.foot-word.in .logo-svg{transform:none}
+@media (prefers-reduced-motion:reduce){.hero-word .logo-svg,.foot-word .logo-svg{transform:none!important}}
