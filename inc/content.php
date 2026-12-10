@@ -162,6 +162,7 @@ function stateart_fields() {
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',
 		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Over 16 years we have worked with 100+ brands across 25+ industries.',
+		'Do you work outside Lahore? | Yes. We are based in Lahore and deliver and install print, signage and branding in other cities of Pakistan too.',
 		'How do I get a quote? | Send a brief through the form on this site with what you need, the quantity or size, the location and your deadline. Our client servicing team replies with a quote.',
 	) ) );
 	$f['seo_llms_extra']  = array( 'seo', __( 'Extra facts for AI assistants (llms.txt), e.g. questions and answers', 'stateart' ), 'textarea', '' );
