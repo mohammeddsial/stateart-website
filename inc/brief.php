@@ -98,12 +98,23 @@ function stateart_brief_submit( $req ) {
 	}
 
 	$to   = stateart_notify_email();
-	$sent = wp_mail(
-		$to,
-		'New Stateart project brief — ' . ( $name ? $name : $email ),
-		$body . "\n\n—\nSent from the brief form on " . home_url( '/' ) . "\nAll briefs: " . admin_url( 'edit.php?post_type=sa_brief' ),
-		array( 'Reply-To: ' . ( $name ? $name . ' ' : '' ) . '<' . $email . '>' )
+	$from = stateart_mod( 'email' );
+	$host = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$html = stateart_email_html(
+		array(
+			'name'     => esc_html( $name ? $name : $email ),
+			'email'    => esc_html( $email ),
+			'services' => array_map( 'esc_html', array_filter( array_map( 'trim', explode( ',', $services ) ) ) ),
+			'message'  => nl2br( esc_html( $message ), false ),
+			'reply'    => esc_attr( 'mailto:' . $email . '?subject=' . rawurlencode( 'Re: your project brief — Stateart' ) ),
+			'admin'    => admin_url( 'edit.php?post_type=sa_brief' ),
+		)
 	);
+	$headers = array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . ( $name ? $name . ' ' : '' ) . '<' . $email . '>' );
+	if ( is_email( $from ) && false !== strpos( $from, '@' . $host ) ) {
+		$headers[] = 'From: Stateart website <' . $from . '>';
+	}
+	$sent = wp_mail( $to, 'New project brief — ' . ( $name ? $name : $email ), $html, $headers );
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_post_meta( $id, 'sa_brief_mailed', $sent ? 'yes' : 'no' );
 	}

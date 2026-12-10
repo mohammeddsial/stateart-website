@@ -38,13 +38,13 @@ function stateart_cf7_create() {
 			'form' => "<label>Full name [text* your-name]</label>\n<label>E-mail [email* your-email]</label>\n<label>Services [text your-services]</label>\n<label>Goal, budget and timeline [textarea* your-message]</label>\n[submit \"Send request\"]",
 			'mail' => array(
 				'active'             => true,
-				'subject'            => 'New Stateart project brief — [your-name]',
+				'subject'            => 'New project brief — [your-name]',
 				'sender'             => 'Stateart website <' . ( false !== strpos( (string) $from, '@' . $host ) ? $from : 'wordpress@' . $host ) . '>',
 				'recipient'          => $to,
-				'body'               => "Name: [your-name]\nEmail: [your-email]\nServices: [your-services]\n\n[your-message]\n\n--\nSent from the brief form on [_site_url]",
+				'body'               => stateart_email_cf7_body(),
 				'additional_headers' => 'Reply-To: [your-email]',
 				'attachments'        => '',
-				'use_html'           => false,
+				'use_html'           => true,
 				'exclude_blank'      => false,
 			),
 		)
@@ -53,6 +53,7 @@ function stateart_cf7_create() {
 	if ( $form->id() ) {
 		update_option( 'stateart_cf7_form', (int) $form->id() );
 		update_option( 'stateart_cf7_to', $to );
+		update_option( 'stateart_cf7_tpl', STATEART_EMAIL_TPL );
 	}
 }
 
@@ -72,16 +73,22 @@ function stateart_cf7_sync_recipient() {
 		return;
 	}
 	$to = stateart_notify_email();
-	if ( get_option( 'stateart_cf7_to' ) === $to ) {
+	if ( get_option( 'stateart_cf7_to' ) === $to && STATEART_EMAIL_TPL === get_option( 'stateart_cf7_tpl' ) ) {
 		return;
 	}
 	$form = WPCF7_ContactForm::get_instance( $id );
 	if ( $form ) {
 		$mail              = $form->prop( 'mail' );
 		$mail['recipient'] = $to;
+		if ( STATEART_EMAIL_TPL !== get_option( 'stateart_cf7_tpl' ) ) {
+			$mail['subject']  = 'New project brief — [your-name]';
+			$mail['body']     = stateart_email_cf7_body();
+			$mail['use_html'] = true;
+		}
 		$form->set_properties( array( 'mail' => $mail ) );
 		$form->save();
 		update_option( 'stateart_cf7_to', $to );
+		update_option( 'stateart_cf7_tpl', STATEART_EMAIL_TPL );
 	}
 }
 add_action( 'admin_init', 'stateart_cf7_sync_recipient', 20 );
