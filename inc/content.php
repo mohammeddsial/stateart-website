@@ -58,6 +58,10 @@ function stateart_fields() {
 
 	$f['ticker_1']    = array( 'intro', __( 'Ticker text 1', 'stateart' ), 'text', $d['ticker'][0] );
 	$f['ticker_2']    = array( 'intro', __( 'Ticker text 2', 'stateart' ), 'text', $d['ticker'][1] );
+	$f['ticker_feeds'] = array( 'intro', __( 'Live events in the ticker: feed links, one per line (iCal .ics, RSS, or a Google Sheet with columns Title, Date, Link, Place shared as "Anyone with the link"). Read every hour. Empty = only the two texts above.', 'stateart' ), 'textarea', '' );
+	$f['ticker_label'] = array( 'intro', __( 'Label before the live events', 'stateart' ), 'text', 'Happening in Lahore' );
+	$f['ticker_max']   = array( 'intro', __( 'How many events to show (1–20)', 'stateart' ), 'text', '10' );
+	$f['ticker_date_format'] = array( 'intro', __( 'Event date format (PHP, e.g. j M)', 'stateart' ), 'text', 'j M' );
 	$f['intro_title'] = array( 'intro', __( 'Intro headline', 'stateart' ), 'textarea', $d['intro']['title'] );
 	$f['intro_text']  = array( 'intro', __( 'Intro text (new line = line break)', 'stateart' ), 'textarea', $d['intro']['text'] );
 
@@ -121,7 +125,7 @@ function stateart_fields() {
 	$f['email']       = array( 'footer', __( 'Contact email (empty = info@ your domain)', 'stateart' ), 'email', stateart_domain_email() );
 	$f['office']      = array( 'footer', __( 'Office address', 'stateart' ), 'textarea', $d['contact']['office'] );
 	$f['production']  = array( 'footer', __( 'Production address', 'stateart' ), 'textarea', $d['contact']['production'] );
-	$f['form_id']     = array( 'footer', __( 'Formspree form ID (empty = form opens the email app)', 'stateart' ), 'text', $d['contact']['form_id'] );
+	$f['form_id']     = array( 'footer', __( 'Formspree form ID (leave empty: the form uses Contact Form 7, or the built-in sender)', 'stateart' ), 'text', $d['contact']['form_id'] );
 	$f['person_name']  = array( 'footer', __( 'Brief form: contact person name', 'stateart' ), 'text', $d['contact']['person_name'] );
 	$f['person_role']  = array( 'footer', __( 'Brief form: contact person role', 'stateart' ), 'text', $d['contact']['person_role'] );
 	$f['person_photo'] = array( 'footer', __( 'Brief form: contact person photo (square)', 'stateart' ), 'image', '' );
@@ -180,7 +184,14 @@ function stateart_home() {
 /** Formspree endpoint, or a placeholder that makes the form open the email app. */
 function stateart_form_action() {
 	$id = trim( (string) stateart_mod( 'form_id' ) );
-	return $id ? 'https://formspree.io/f/' . rawurlencode( $id ) : 'https://formspree.io/f/YOUR_FORM_ID';
+	if ( $id ) {
+		return 'https://formspree.io/f/' . rawurlencode( $id );
+	}
+	$cf7 = function_exists( 'stateart_cf7_id' ) ? stateart_cf7_id() : 0;
+	if ( $cf7 ) {
+		return rest_url( 'contact-form-7/v1/contact-forms/' . $cf7 . '/feedback' );
+	}
+	return stateart_brief_endpoint();
 }
 
 /** Published posts of a type, in menu order. */

@@ -513,3 +513,15 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 /* keep white logo + tagline readable on light hero images */
 .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,26,54,.55) 0%,rgba(15,26,54,.12) 38%,rgba(15,26,54,.12) 62%,rgba(15,26,54,.6) 100%)}
 .hero-word,.hero h1{filter:drop-shadow(0 2px 14px rgba(15,26,54,.35))}
+
+/* ticker: live events */
+.tk-pass{display:flex;flex:none}
+.ticker-track .tk-pass>span{padding:0 28px;white-space:nowrap}
+.ticker-track .tk-pass>span:nth-child(even){color:inherit}
+.ticker .tk-own{color:var(--lime)}
+.ticker .tk-label{color:var(--yellow);text-transform:uppercase;letter-spacing:.12em;font-size:12px;align-self:center}
+.ticker .tk-date{font-weight:500;color:var(--cyan);margin-right:4px}
+.ticker .tk-place{opacity:.6;font-size:12px;margin-left:4px}
+.ticker a{color:#fff;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--out)}
+.ticker a:hover{background-size:100% 1px}
+.ticker:hover .ticker-track{animation-play-state:paused}

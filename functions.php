@@ -9,13 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.7.1' );
+define( 'STATEART_VERSION', '1.8.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/post-types.php';
 require get_template_directory() . '/inc/import.php';
 require get_template_directory() . '/inc/cases.php';
+require get_template_directory() . '/inc/brief.php';
+require get_template_directory() . '/inc/cf7.php';
+require get_template_directory() . '/inc/ticker.php';
 
 add_action(
 	'after_setup_theme',

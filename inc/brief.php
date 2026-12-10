@@ -1,0 +1,142 @@
+<?php
+/**
+ * Brief form backend: saves every brief in the dashboard (Briefs) and emails it.
+ * Free, no outside service. Formspree is used only if a Formspree ID is set.
+ *
+ * @package Stateart
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_action(
+	'init',
+	function () {
+		register_post_type(
+			'sa_brief',
+			array(
+				'labels'          => array(
+					'name'          => __( 'Briefs', 'stateart' ),
+					'singular_name' => __( 'Brief', 'stateart' ),
+					'all_items'     => __( 'All briefs', 'stateart' ),
+					'edit_item'     => __( 'Brief', 'stateart' ),
+				),
+				'public'          => false,
+				'show_ui'         => true,
+				'show_in_menu'    => true,
+				'menu_icon'       => 'dashicons-email-alt',
+				'menu_position'   => 26,
+				'supports'        => array( 'title', 'editor' ),
+				'capability_type' => 'post',
+				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				'map_meta_cap'    => true,
+			)
+		);
+	}
+);
+
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'stateart/v1',
+			'/brief',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => '__return_true',
+				'callback'            => 'stateart_brief_submit',
+			)
+		);
+	}
+);
+
+/** Where the brief form posts. */
+function stateart_brief_endpoint() {
+	return rest_url( 'stateart/v1/brief' );
+}
+
+/**
+ * Handle one brief.
+ *
+ * @param WP_REST_Request $req Request.
+ */
+function stateart_brief_submit( $req ) {
+	if ( '' !== trim( (string) $req->get_param( '_gotcha' ) ) ) {
+		return new WP_REST_Response( array( 'ok' => true ), 200 ); // Bot: pretend success.
+	}
+	$name     = sanitize_text_field( (string) $req->get_param( 'name' ) );
+	$email    = sanitize_email( (string) $req->get_param( 'email' ) );
+	$message  = sanitize_textarea_field( (string) $req->get_param( 'message' ) );
+	$services = sanitize_text_field( (string) $req->get_param( 'services' ) );
+	if ( ! is_email( $email ) || '' === $message ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Please add a valid email and a message.' ), 400 );
+	}
+
+	// At most 5 briefs per visitor every 10 minutes.
+	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key = 'sa_brief_' . md5( $ip );
+	$n   = (int) get_transient( $key );
+	if ( $n >= 5 ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Too many briefs. Please try again later.' ), 429 );
+	}
+	set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
+
+	$services = $services ? $services : 'Not specified';
+	$body     = "Name: {$name}\nEmail: {$email}\nServices: {$services}\n\n{$message}";
+	$id       = wp_insert_post(
+		array(
+			'post_type'    => 'sa_brief',
+			'post_status'  => 'private',
+			'post_title'   => ( $name ? $name : $email ) . ' — ' . $services,
+			'post_content' => $body,
+		)
+	);
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_post_meta( $id, 'sa_brief_email', $email );
+		update_post_meta( $id, 'sa_brief_services', $services );
+	}
+
+	$to   = stateart_mod( 'email' );
+	$to   = is_email( $to ) ? $to : get_option( 'admin_email' );
+	$sent = wp_mail(
+		$to,
+		'New Stateart project brief — ' . ( $name ? $name : $email ),
+		$body . "\n\n—\nSent from the brief form on " . home_url( '/' ) . "\nAll briefs: " . admin_url( 'edit.php?post_type=sa_brief' ),
+		array( 'Reply-To: ' . ( $name ? $name . ' ' : '' ) . '<' . $email . '>' )
+	);
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_post_meta( $id, 'sa_brief_mailed', $sent ? 'yes' : 'no' );
+	}
+	if ( ! $id && ! $sent ) {
+		return new WP_REST_Response( array( 'ok' => false ), 500 );
+	}
+	return new WP_REST_Response( array( 'ok' => true ), 200 );
+}
+
+/* Columns in Briefs list. */
+add_filter(
+	'manage_sa_brief_posts_columns',
+	function ( $c ) {
+		return array(
+			'cb'       => $c['cb'],
+			'title'    => __( 'Brief', 'stateart' ),
+			'sa_email' => __( 'Email', 'stateart' ),
+			'sa_mail'  => __( 'Emailed', 'stateart' ),
+			'date'     => $c['date'],
+		);
+	}
+);
+add_action(
+	'manage_sa_brief_posts_custom_column',
+	function ( $col, $id ) {
+		if ( 'sa_email' === $col ) {
+			$e = get_post_meta( $id, 'sa_brief_email', true );
+			echo '<a href="mailto:' . esc_attr( $e ) . '">' . esc_html( $e ) . '</a>';
+		} elseif ( 'sa_mail' === $col ) {
+			echo 'yes' === get_post_meta( $id, 'sa_brief_mailed', true ) ? '✓' : esc_html__( 'not sent', 'stateart' );
+		}
+	},
+	10,
+	2
+);

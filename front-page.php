@@ -29,8 +29,9 @@ $stateart_cases = stateart_cases();
 </section>
 
 <div class="over">
-<div class="ticker" aria-hidden="true"><div class="ticker-track">
-<?php for ( $r = 0; $r < 3; $r++ ) : ?><span><?php echo esc_html( stateart_mod( 'ticker_1' ) ); ?></span><span><?php echo esc_html( stateart_mod( 'ticker_2' ) ); ?></span><?php endfor; ?>
+<?php $sa_tk = count( stateart_ticker_items() ); ?>
+<div class="ticker"><div class="ticker-track" style="animation-duration:<?php echo (int) max( 30, $sa_tk * 7 ); ?>s">
+<?php for ( $r = 0; $r < 4; $r++ ) : ?><div class="tk-pass"<?php echo $r ? ' aria-hidden="true"' : ''; ?>><?php stateart_ticker_render( $r ); ?></div><?php endfor; ?>
 </div></div>
 
 <!-- 4. Introduction -->

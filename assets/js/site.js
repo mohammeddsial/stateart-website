@@ -47,7 +47,7 @@ form.addEventListener('submit',async e=>{
  const services=data.getAll('service');data.delete('service');data.set('services',services.join(', ')||'Not specified');
  if(form.action.includes('YOUR_FORM_ID')){const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nServices: ${data.get('services')}\n\n${data.get('message')}`;const a=document.createElement('a');a.href=`mailto:${fallback}?subject=${encodeURIComponent('Stateart project brief — '+data.get('name'))}&body=${encodeURIComponent(body)}`;a.click();setStatus(`Your email app should open with the brief. If it didn’t, email ${fallback}.`);return}
  const btn=$('.submit',form);btn.disabled=true;setStatus('Sending your brief…');
- try{const r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();setStatus('Thank you. Your brief is with us and we’ll reply by email.','ok')}
+ try{const cf=form.action.match(/contact-forms\/(\d+)\/feedback/);let body=data;if(cf){body=new FormData();[['your-name','name'],['your-email','email'],['your-services','services'],['your-message','message']].forEach(([k,f])=>body.set(k,data.get(f)||''));body.set('_wpcf7',cf[1]);body.set('_wpcf7_unit_tag','wpcf7-f'+cf[1]+'-o1');body.set('_wpcf7_container_post','0');body.set('_wpcf7_locale','en_US')}const r=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});if(!r.ok)throw 0;if(cf){const j=await r.json();if(j.status!=='mail_sent')throw 0}form.reset();setStatus('Thank you. Your brief is with us and we’ll reply by email.','ok')}
  catch{setStatus(`Sorry, the brief didn’t send. Please try again, or email ${fallback}.`,'error')}
  finally{btn.disabled=false}
 });
