@@ -186,13 +186,13 @@ function stateart_turnstile_ok( $token ) {
 		return true;
 	}
 	$token = trim( (string) $token );
-	if ( '' === $token ) {
+	if ( '' === $token || strlen( $token ) > 2048 ) {
 		return false;
 	}
 	$res = wp_remote_post(
 		'https://challenges.cloudflare.com/turnstile/v0/siteverify',
 		array(
-			'timeout' => 8,
+			'timeout' => 10,
 			'body'    => array(
 				'secret'   => $secret,
 				'response' => $token,
@@ -200,9 +200,22 @@ function stateart_turnstile_ok( $token ) {
 			),
 		)
 	);
-	if ( is_wp_error( $res ) ) {
+	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 		return false;
 	}
 	$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
-	return ! empty( $body['success'] );
+	if ( empty( $body['success'] ) ) {
+		return false;
+	}
+	if ( isset( $body['action'] ) && 'brief' !== $body['action'] ) {
+		return false;
+	}
+	return in_array( strtolower( (string) ( $body['hostname'] ?? '' ) ), stateart_turnstile_hosts(), true );
+}
+
+/** Hostnames allowed to send briefs (the site itself and the Vercel copy). */
+function stateart_turnstile_hosts() {
+	$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$bare = preg_replace( '/^www\./', '', $host );
+	return array_values( array_unique( array( $host, $bare, 'www.' . $bare, 'stateart-website.vercel.app' ) ) );
 }

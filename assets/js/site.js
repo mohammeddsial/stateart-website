@@ -49,7 +49,7 @@ form.addEventListener('submit',async e=>{
  const btn=$('.submit',form);btn.disabled=true;setStatus('Sending your brief…');
  try{const cf=form.action.match(/contact-forms\/(\d+)\/feedback/);let body=data;if(cf){body=new FormData();[['your-name','name'],['your-email','email'],['your-services','services'],['your-message','message']].forEach(([k,f])=>body.set(k,data.get(f)||''));body.set('_wpcf7',cf[1]);body.set('_wpcf7_unit_tag','wpcf7-f'+cf[1]+'-o1');body.set('_wpcf7_container_post','0');body.set('_wpcf7_locale','en_US');body.set('cf-turnstile-response',data.get('cf-turnstile-response')||'')}const r=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});if(r.status===403)throw 'captcha';if(!r.ok)throw 0;if(cf){const j=await r.json();if(j.status==='spam')throw 'captcha';if(j.status!=='mail_sent')throw 0}briefDone(data.get('name'));form.reset();setStatus('','')}
  catch(err){if(err==='captcha'){setStatus('Please complete the “I’m human” check and try again.','error');return}setStatus(`Sorry, the brief didn’t send. Please try again, or email ${fallback}.`,'error')}
- finally{btn.disabled=false;const tb=form.querySelector('.ts-box');if(tb&&window.turnstile)try{window.turnstile.reset(tb)}catch(x){}}
+ finally{btn.disabled=false;if(window.turnstile&&window.saTsId!==undefined)try{window.turnstile.reset(window.saTsId)}catch(x){}}
 });
 $('#year').textContent=new Date().getFullYear();
 
@@ -234,6 +234,6 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  ['email','name','message'].forEach(n=>{const el=field(n);el.addEventListener('blur',()=>{if(el.value.trim()){touched.add(n);setErr(n,!checks[n]())}});el.addEventListener('input',()=>{if(touched.has(n))setErr(n,!checks[n]())})});
  f.addEventListener('change',e=>{if(e.target.name==='service'&&touched.has('service'))setErr('service',!checks.service())});
  const key=f.dataset.turnstile;if(key){const box=document.createElement('div');box.className='ts-box';f.querySelector('.submit').before(box);
-  window.saTurnstile=()=>{window.turnstile.render(box,{sitekey:key,theme:'light',callback:()=>setErr('captcha',false)})};
+  window.saTurnstile=()=>{window.saTsId=window.turnstile.render(box,{sitekey:key,action:'brief',theme:'light',callback:()=>setErr('captcha',false)})};
   const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=saTurnstile&render=explicit';s.async=true;s.defer=true;document.head.appendChild(s)}
 })();

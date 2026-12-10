@@ -124,7 +124,7 @@ function stateart_fields() {
 	$f['footer_copy'] = array( 'footer', __( 'Copyright line', 'stateart' ), 'text', $d['footer']['copy'] );
 	$f['email']       = array( 'footer', __( 'Contact email (empty = info@ your domain)', 'stateart' ), 'email', stateart_domain_email() );
 	$f['brief_thanks'] = array( 'footer', __( 'Message after a brief is sent', 'stateart' ), 'text', 'Our Client Servicing team will contact you within the next 120 minutes.' );
-	$f['turnstile_site']   = array( 'footer', __( 'CAPTCHA: Cloudflare Turnstile site key (empty = CAPTCHA off)', 'stateart' ), 'text', '' );
+	$f['turnstile_site']   = array( 'footer', __( 'CAPTCHA: Cloudflare Turnstile site key (empty = CAPTCHA off)', 'stateart' ), 'text', '0x4AAAAAAGpvVSvS0DRh8kFt' );
 	$f['turnstile_secret'] = array( 'footer', __( 'CAPTCHA: Cloudflare Turnstile secret key', 'stateart' ), 'text', '' );
 	$f['notify_email'] = array( 'footer', __( 'Send brief form emails to (not shown on the site)', 'stateart' ), 'email', 'stateartpakistan@gmail.com' );
 	$f['office']      = array( 'footer', __( 'Office address', 'stateart' ), 'textarea', $d['contact']['office'] );
