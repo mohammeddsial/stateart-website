@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when the template changes so the Contact Form 7 form is updated. */
-define( 'STATEART_EMAIL_TPL', '3' );
+define( 'STATEART_EMAIL_TPL', '4' );
 
 /**
  * Build the email. Values must already be safe HTML (escaped, or CF7 mail-tags).
@@ -49,6 +49,8 @@ function stateart_email_html( $v ) {
 	. '<tr><td style="padding:24px 40px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
 	. $row( 'Name', $v['name'] )
 	. $row( 'Email', '<a href="' . $v['reply'] . '" style="color:' . $navy . '">' . $v['email'] . '</a>' )
+	. ( isset( $v['phone'] ) && '' !== $v['phone'] ? $row( 'Phone', '<a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $v['phone'] ) ? preg_replace( '/[^\d+]/', '', $v['phone'] ) : $v['phone'] ) . '" style="color:' . $navy . '">' . $v['phone'] . '</a>' ) : '' )
+	. ( isset( $v['city'] ) && '' !== $v['city'] ? $row( 'City', $v['city'] ) : '' )
 	. $row( 'Services', $chips )
 	. '</table></td></tr>'
 	// Message.
@@ -67,6 +69,8 @@ function stateart_email_cf7_body() {
 		array(
 			'name'     => '[your-name]',
 			'email'    => '[your-email]',
+			'phone'    => '[your-phone]',
+			'city'     => '[your-city]',
 			'services' => '[your-services]',
 			'message'  => '[your-message]',
 			'reply'    => 'mailto:[your-email]',

@@ -69,8 +69,10 @@ function stateart_brief_submit( $req ) {
 	$email    = sanitize_email( (string) $req->get_param( 'email' ) );
 	$message  = sanitize_textarea_field( (string) $req->get_param( 'message' ) );
 	$services = sanitize_text_field( (string) $req->get_param( 'services' ) );
-	if ( ! is_email( $email ) || mb_strlen( $name ) < 2 || mb_strlen( $message ) < 10 ) {
-		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Please add your name, a valid email and a short message.' ), 400 );
+	$phone    = sanitize_text_field( (string) $req->get_param( 'phone' ) );
+	$city     = sanitize_text_field( (string) $req->get_param( 'city' ) );
+	if ( ! is_email( $email ) || mb_strlen( $name ) < 2 || mb_strlen( $message ) < 10 || strlen( preg_replace( '/\D/', '', $phone ) ) < 7 ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Please add your name, a valid email, a phone number and a short message.' ), 400 );
 	}
 	if ( ! stateart_turnstile_ok( (string) $req->get_param( 'cf-turnstile-response' ) ) ) {
 		return new WP_REST_Response( array( 'ok' => false, 'error' => 'captcha' ), 403 );
@@ -86,7 +88,7 @@ function stateart_brief_submit( $req ) {
 	set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
 
 	$services = $services ? $services : 'Not specified';
-	$body     = "Name: {$name}\nEmail: {$email}\nServices: {$services}\n\n{$message}";
+	$body     = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nProject city: {$city}\nServices: {$services}\n\n{$message}";
 	$id       = wp_insert_post(
 		array(
 			'post_type'    => 'sa_brief',
@@ -98,6 +100,8 @@ function stateart_brief_submit( $req ) {
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_post_meta( $id, 'sa_brief_email', $email );
 		update_post_meta( $id, 'sa_brief_services', $services );
+		update_post_meta( $id, 'sa_brief_phone', $phone );
+		update_post_meta( $id, 'sa_brief_city', $city );
 	}
 
 	$to   = stateart_notify_email();
@@ -107,6 +111,8 @@ function stateart_brief_submit( $req ) {
 		array(
 			'name'     => esc_html( $name ? $name : $email ),
 			'email'    => esc_html( $email ),
+			'phone'    => esc_html( $phone ),
+			'city'     => esc_html( $city ),
 			'services' => array_map( 'esc_html', array_filter( array_map( 'trim', explode( ',', $services ) ) ) ),
 			'message'  => nl2br( esc_html( $message ), false ),
 			'reply'    => esc_attr( 'mailto:' . $email . '?subject=' . rawurlencode( 'Re: your project brief — Stateart' ) ),

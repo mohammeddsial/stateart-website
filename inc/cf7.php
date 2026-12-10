@@ -35,7 +35,7 @@ function stateart_cf7_create() {
 	$form = WPCF7_ContactForm::get_template( array( 'title' => 'Stateart brief (used by the theme drawer)' ) );
 	$form->set_properties(
 		array(
-			'form' => "<label>Full name [text* your-name]</label>\n<label>E-mail [email* your-email]</label>\n<label>Services [text your-services]</label>\n<label>Goal, budget and timeline [textarea* your-message]</label>\n[submit \"Send request\"]",
+			'form' => stateart_cf7_form_markup(),
 			'mail' => array(
 				'active'             => true,
 				'subject'            => 'New project brief — [your-name]',
@@ -90,6 +90,7 @@ function stateart_cf7_sync_recipient() {
 		if ( STATEART_EMAIL_TPL !== get_option( 'stateart_cf7_tpl' ) ) {
 			$host            = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 			$props['mail_2'] = stateart_cf7_mail2( $host, stateart_mod( 'email' ) );
+			$props['form']   = stateart_cf7_form_markup();
 		}
 		$form->set_properties( $props );
 		$form->save();
@@ -118,19 +119,23 @@ add_action(
 		$email    = sanitize_email( (string) ( $d['your-email'] ?? '' ) );
 		$services = sanitize_text_field( (string) ( $d['your-services'] ?? '' ) );
 		$message  = sanitize_textarea_field( (string) ( $d['your-message'] ?? '' ) );
+		$phone    = sanitize_text_field( (string) ( $d['your-phone'] ?? '' ) );
+		$city     = sanitize_text_field( (string) ( $d['your-city'] ?? '' ) );
 		$services = $services ? $services : 'Not specified';
 		$id       = wp_insert_post(
 			array(
 				'post_type'    => 'sa_brief',
 				'post_status'  => 'private',
 				'post_title'   => ( $name ? $name : $email ) . ' — ' . $services,
-				'post_content' => "Name: {$name}\nEmail: {$email}\nServices: {$services}\n\n{$message}",
+				'post_content' => "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nProject city: {$city}\nServices: {$services}\n\n{$message}",
 			)
 		);
 		if ( $id && ! is_wp_error( $id ) ) {
 			update_post_meta( $id, 'sa_brief_email', $email );
 			update_post_meta( $id, 'sa_brief_services', $services );
 			update_post_meta( $id, 'sa_brief_mailed', 'yes' );
+			update_post_meta( $id, 'sa_brief_phone', $phone );
+			update_post_meta( $id, 'sa_brief_city', $city );
 		}
 	}
 );
@@ -170,3 +175,8 @@ add_filter(
 	10,
 	2
 );
+
+/** Fields of the CF7 form (must match the drawer's remapped names). */
+function stateart_cf7_form_markup() {
+	return "<label>Full name [text* your-name]</label>\n<label>E-mail [email* your-email]</label>\n<label>Phone [tel* your-phone]</label>\n<label>Project city [text your-city]</label>\n<label>Services [text your-services]</label>\n<label>Goal, budget and timeline [textarea* your-message]</label>\n[submit \"Send request\"]";
+}
