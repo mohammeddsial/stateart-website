@@ -550,3 +550,7 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 /* intro = About us label */
 .intro-kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 28px;color:var(--ink)}
 .intro-kicker::before{content:'';display:inline-block;width:34px;height:3px;margin:0 12px 3px 0;vertical-align:middle;background:linear-gradient(90deg,#00aeef 0 33%,#ec008c 33% 66%,#ffe600 66%)}
+
+/* Book a call */
+.cta-call{margin:28px 0 0;font-size:17px}
+.cta-call .u{font-weight:500}

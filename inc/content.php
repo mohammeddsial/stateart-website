@@ -136,6 +136,8 @@ function stateart_fields() {
 	$f['person_photo'] = array( 'footer', __( 'Brief form: contact person photo (square)', 'stateart' ), 'image', '' );
 	$f['person_whatsapp'] = array( 'footer', __( 'Brief form: WhatsApp number with country code, e.g. +92 300 1234567 (empty = no WhatsApp button)', 'stateart' ), 'text', '' );
 	$f['person_whatsapp_text'] = array( 'footer', __( 'WhatsApp: first message the client sees typed', 'stateart' ), 'text', 'Hi Stateart, I would like to discuss a project.' );
+	$f['booking_url'] = array( 'footer', __( 'Book a call: booking link (Cal.com, Calendly or Google Calendar appointment page). Empty = no Book a call buttons', 'stateart' ), 'text', '' );
+	$f['booking_label'] = array( 'footer', __( 'Book a call: button text', 'stateart' ), 'text', 'Book a call' );
 	$f['person_phone'] = array( 'footer', __( 'Brief form: contact person phone (empty = no call button)', 'stateart' ), 'text', $d['contact']['person_phone'] );
 
 	$f['cases_title_k'] = array( 'cases', __( 'Case studies page: dark words of the headline', 'stateart' ), 'text', $d['cases']['title_k'] );
@@ -344,6 +346,22 @@ function stateart_script_data() {
 }
 
 /** "Brief us" opens the brief drawer, on every page. */
+/** Booking link (empty string when not set). */
+function stateart_booking_url() {
+	$u = trim( (string) stateart_mod( 'booking_url' ) );
+	return preg_match( '#^https://#i', $u ) ? $u : '';
+}
+
+/** "Book a call" link; $class lets each place style it. */
+function stateart_booking_link( $class = 'u', $inner = '' ) {
+	$u = stateart_booking_url();
+	if ( ! $u ) {
+		return;
+	}
+	$label = (string) stateart_mod( 'booking_label' );
+	echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $u ) . '" target="_blank" rel="noopener">' . ( $inner ? $inner : esc_html( $label ) ) . '</a>';
+}
+
 function stateart_brief_button() {
 	echo '<button class="nav-brief" data-brief><span class="u">' . esc_html__( 'Brief us', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }

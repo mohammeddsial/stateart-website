@@ -129,6 +129,7 @@ foreach ( array( 'brand', 'campaigns', 'production' ) as $g ) : if ( empty( $sta
 <section class="cta pad" id="contact">
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); ?></h2>
   <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( stateart_mod( 'cta_button' ) ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button>
+  <?php if ( stateart_booking_url() ) : ?><p class="cta-call"><?php esc_html_e( 'Prefer to talk first?', 'stateart' ); ?> <?php stateart_booking_link( 'u' ); ?> →</p><?php endif; ?>
 </section>
 </div>
 </main>
