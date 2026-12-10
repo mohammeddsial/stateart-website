@@ -30,6 +30,7 @@ add_action(
 			'cta'       => __( '13. Contact call to action', 'stateart' ),
 			'footer'    => __( '14. Footer, contact details and brief form', 'stateart' ),
 			'cases'     => __( '15. Case studies page', 'stateart' ),
+			'seo'       => __( '16. SEO and AI search', 'stateart' ),
 		);
 		$p = 10;
 		foreach ( $sections as $id => $title ) {

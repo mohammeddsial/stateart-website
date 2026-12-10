@@ -1,0 +1,435 @@
+<?php
+/**
+ * Search and AI-answer visibility: titles, descriptions, canonical links, social cards,
+ * schema.org data, sitemap entries for case studies, robots.txt and /llms.txt.
+ * Settings: Appearance > Customize > Stateart homepage > 16. SEO and AI search.
+ * If Yoast, Rank Math, AIOSEO or SEOPress is active, the head tags here step aside
+ * (those plugins write their own); the sitemap, robots.txt and llms.txt parts stay.
+ *
+ * @package Stateart
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** True when a full SEO plugin is active and owns the head tags. */
+function stateart_seo_plugin() {
+	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' );
+}
+
+/** Service titles from the home page, plus the extra topics field. */
+function stateart_seo_topics() {
+	$out = array();
+	$d   = stateart_defaults();
+	for ( $k = 1; $k <= count( $d['services'] ); $k++ ) {
+		$t = trim( (string) stateart_mod( "svc_{$k}_title" ) );
+		if ( $t ) {
+			$out[] = $t;
+		}
+	}
+	return array_values( array_unique( array_merge( stateart_lines( stateart_mod( 'seo_topics' ) ), $out ) ) );
+}
+
+/** Text cut to a length at a word boundary. */
+function stateart_seo_cut( $text, $len = 158 ) {
+	$text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $text ) ) );
+	if ( mb_strlen( $text ) <= $len ) {
+		return $text;
+	}
+	$cut = mb_substr( $text, 0, $len - 1 );
+	$cut = preg_replace( '/\s+\S*$/u', '', $cut );
+	return rtrim( $cut, ' ,;:-' ) . '…';
+}
+
+/** Title, description, address and image of the page on this request. */
+function stateart_seo_page() {
+	$home = home_url( '/' );
+	$img  = stateart_mod( 'seo_image' );
+	$desc = stateart_mod( 'seo_description' );
+	if ( get_query_var( 'sa_cases' ) ) {
+		return array(
+			'type'  => 'cases',
+			'title' => __( 'Case studies', 'stateart' ) . ' | ' . get_bloginfo( 'name' ),
+			'desc'  => stateart_seo_cut( sprintf( __( 'Selected work by %1$s: branding, signage, print, campaigns and project execution for clients in Pakistan and the Gulf.', 'stateart' ), get_bloginfo( 'name' ) ) ),
+			'url'   => stateart_cases_url(),
+			'image' => $img,
+		);
+	}
+	$c = function_exists( 'stateart_current_case' ) ? stateart_current_case() : null;
+	if ( $c ) {
+		$text = $c['lead'] ? $c['lead'] : ( $c['intro'] ? $c['intro'] : $c['headline'] );
+		return array(
+			'type'  => 'case',
+			'case'  => $c,
+			'title' => wp_get_document_title(),
+			'desc'  => stateart_seo_cut( rtrim( $c['headline'], '.' ) . '. ' . $text ),
+			'url'   => $c['url'],
+			'image' => $c['cover'] ? $c['cover'] : ( $c['image'] ? $c['image'] : $img ),
+		);
+	}
+	if ( is_front_page() ) {
+		return array(
+			'type'  => 'home',
+			'title' => wp_get_document_title(),
+			'desc'  => stateart_seo_cut( $desc ),
+			'url'   => $home,
+			'image' => $img,
+		);
+	}
+	if ( is_singular() ) {
+		$p = get_queried_object();
+		return array(
+			'type'  => 'page',
+			'title' => wp_get_document_title(),
+			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : $p->post_content ),
+			'url'   => get_permalink( $p ),
+			'image' => has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'large' ) : $img,
+		);
+	}
+	return array(
+		'type'  => 'other',
+		'title' => wp_get_document_title(),
+		'desc'  => stateart_seo_cut( $desc ),
+		'url'   => '',
+		'image' => $img,
+	);
+}
+
+/* Home page title from the Customizer. */
+add_filter(
+	'pre_get_document_title',
+	function ( $title ) {
+		if ( stateart_seo_plugin() || ! is_front_page() ) {
+			return $title;
+		}
+		$t = trim( (string) stateart_mod( 'seo_title' ) );
+		return $t ? $t : $title;
+	},
+	20
+);
+
+/* Description, canonical, social cards and schema.org data in <head>. */
+add_action(
+	'wp_head',
+	function () {
+		if ( stateart_seo_plugin() ) {
+			return;
+		}
+		$p = stateart_seo_page();
+		if ( $p['desc'] ) {
+			echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">' . "\n";
+		}
+		/* WordPress writes the canonical link on normal pages; case pages need their own. */
+		if ( in_array( $p['type'], array( 'cases', 'case' ), true ) ) {
+			echo '<link rel="canonical" href="' . esc_url( $p['url'] ) . '">' . "\n";
+		}
+		$og = array(
+			'og:type'        => 'case' === $p['type'] ? 'article' : 'website',
+			'og:site_name'   => get_bloginfo( 'name' ),
+			'og:locale'      => str_replace( '-', '_', get_bloginfo( 'language' ) ),
+			'og:title'       => $p['title'],
+			'og:description' => $p['desc'],
+			'og:url'         => $p['url'],
+			'og:image'       => $p['image'],
+		);
+		foreach ( $og as $k => $v ) {
+			if ( $v ) {
+				echo '<meta property="' . esc_attr( $k ) . '" content="' . esc_attr( $v ) . '">' . "\n";
+			}
+		}
+		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+		echo '<meta name="twitter:title" content="' . esc_attr( $p['title'] ) . '">' . "\n";
+		if ( $p['desc'] ) {
+			echo '<meta name="twitter:description" content="' . esc_attr( $p['desc'] ) . '">' . "\n";
+		}
+		if ( $p['image'] ) {
+			echo '<meta name="twitter:image" content="' . esc_url( $p['image'] ) . '">' . "\n";
+		}
+		echo '<script type="application/ld+json">' . wp_json_encode( stateart_schema( $p ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	},
+	3
+);
+
+/** schema.org graph: the business, the website, and this page. */
+function stateart_schema( $p ) {
+	$home  = home_url( '/' );
+	$org   = $home . '#organization';
+	$name  = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Stateart';
+	$lines = stateart_lines( stateart_mod( 'office' ) );
+	$city  = trim( (string) stateart_mod( 'seo_city' ) );
+
+	$business = array(
+		'@type'       => array( 'ProfessionalService', 'Organization' ),
+		'@id'         => $org,
+		'name'        => $name,
+		'url'         => $home,
+		'logo'        => array(
+			'@type' => 'ImageObject',
+			'url'   => stateart_asset( 'img/stateart-site-icon-512.png' ),
+		),
+		'image'       => stateart_mod( 'seo_image' ),
+		'description' => stateart_mod( 'seo_description' ),
+		'slogan'      => stateart_mod( 'footer_copy' ),
+		'email'       => stateart_mod( 'email' ),
+		'areaServed'  => array(
+			array( '@type' => 'City', 'name' => $city ? $city : 'Lahore' ),
+			array( '@type' => 'Country', 'name' => 'Pakistan' ),
+		),
+		'knowsAbout'  => stateart_seo_topics(),
+	);
+	$alt = trim( (string) stateart_mod( 'seo_alt_name' ) );
+	if ( $alt ) {
+		$business['alternateName'] = $alt;
+	}
+	if ( $lines ) {
+		$business['address'] = array(
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => preg_replace( '/,\s*' . preg_quote( $city ? $city : 'Lahore', '/' ) . '\s*$/i', '', implode( ', ', $lines ) ),
+			'addressLocality' => $city ? $city : 'Lahore',
+			'addressRegion'   => 'Punjab',
+			'addressCountry'  => 'PK',
+		);
+	}
+	$phone = trim( (string) stateart_mod( 'seo_phone' ) );
+	if ( $phone ) {
+		$business['telephone'] = $phone;
+	}
+	$hours = trim( (string) stateart_mod( 'seo_hours' ) );
+	if ( $hours ) {
+		$business['openingHours'] = $hours;
+	}
+	$founded = trim( (string) stateart_mod( 'seo_founded' ) );
+	if ( $founded ) {
+		$business['foundingDate'] = $founded;
+	}
+	$same = array_values( array_filter( array_map( 'esc_url_raw', stateart_lines( stateart_mod( 'seo_social' ) ) ) ) );
+	if ( $same ) {
+		$business['sameAs'] = $same;
+	}
+
+	$graph = array(
+		$business,
+		array(
+			'@type'      => 'WebSite',
+			'@id'        => $home . '#website',
+			'url'        => $home,
+			'name'       => $name,
+			'publisher'  => array( '@id' => $org ),
+			'inLanguage' => get_bloginfo( 'language' ),
+		),
+	);
+
+	if ( $p['url'] ) {
+		$page = array(
+			'@type'       => 'case' === $p['type'] ? 'WebPage' : ( 'cases' === $p['type'] ? 'CollectionPage' : 'WebPage' ),
+			'@id'         => $p['url'] . '#webpage',
+			'url'         => $p['url'],
+			'name'        => $p['title'],
+			'description' => $p['desc'],
+			'isPartOf'    => array( '@id' => $home . '#website' ),
+			'about'       => array( '@id' => $org ),
+			'inLanguage'  => get_bloginfo( 'language' ),
+		);
+		if ( $p['image'] ) {
+			$page['primaryImageOfPage'] = array( '@type' => 'ImageObject', 'url' => $p['image'] );
+		}
+		$graph[] = $page;
+	}
+
+	if ( in_array( $p['type'], array( 'cases', 'case' ), true ) ) {
+		$crumbs = array(
+			array( 'Home', $home ),
+			array( __( 'Case studies', 'stateart' ), stateart_cases_url() ),
+		);
+		if ( 'case' === $p['type'] ) {
+			$crumbs[] = array( $p['case']['name'], $p['url'] );
+		}
+		$items = array();
+		foreach ( $crumbs as $i => $cr ) {
+			$items[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $cr[0], 'item' => $cr[1] );
+		}
+		$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $items );
+	}
+
+	if ( 'case' === $p['type'] ) {
+		$c    = $p['case'];
+		$work = array(
+			'@type'       => 'CreativeWork',
+			'@id'         => $p['url'] . '#work',
+			'name'        => $c['name'] . ': ' . rtrim( $c['headline'], '.' ),
+			'description' => $p['desc'],
+			'url'         => $p['url'],
+			'creator'     => array( '@id' => $org ),
+			'genre'       => $c['kind'],
+			'keywords'    => implode( ', ', (array) $c['tags'] ),
+		);
+		if ( $p['image'] ) {
+			$work['image'] = $p['image'];
+		}
+		$graph[] = $work;
+	}
+
+	if ( 'cases' === $p['type'] ) {
+		$items = array();
+		$i     = 1;
+		foreach ( stateart_cases() as $c ) {
+			$items[] = array( '@type' => 'ListItem', 'position' => $i++, 'url' => $c['url'], 'name' => $c['name'] );
+		}
+		$graph[] = array( '@type' => 'ItemList', 'name' => __( 'Case studies', 'stateart' ), 'itemListElement' => $items );
+	}
+
+	return array( '@context' => 'https://schema.org', '@graph' => $graph );
+}
+
+/* Case study pages in wp-sitemap.xml. */
+add_action(
+	'init',
+	function () {
+		if ( ! function_exists( 'wp_register_sitemap_provider' ) || ! class_exists( 'WP_Sitemaps_Provider' ) || ! get_option( 'permalink_structure' ) ) {
+			return;
+		}
+		if ( ! class_exists( 'Stateart_Sitemap_Cases' ) ) {
+			/** Sitemap entries for /case-studies/ and each case study. */
+			class Stateart_Sitemap_Cases extends WP_Sitemaps_Provider {
+				public function __construct() {
+					$this->name        = 'casestudies';
+					$this->object_type = 'casestudies';
+				}
+				public function get_url_list( $page_num, $object_subtype = '' ) {
+					$urls = array( array( 'loc' => stateart_cases_url() ) );
+					foreach ( stateart_cases() as $c ) {
+						$urls[] = array( 'loc' => $c['url'] );
+					}
+					return $urls;
+				}
+				public function get_max_num_pages( $object_subtype = '' ) {
+					return 1;
+				}
+			}
+		}
+		wp_register_sitemap_provider( 'casestudies', new Stateart_Sitemap_Cases() );
+	}
+);
+
+/* Keep the user list (it shows login names) out of the sitemap. */
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);
+
+/* robots.txt: sitemap address, and search and AI answer crawlers welcome. */
+add_filter(
+	'robots_txt',
+	function ( $output, $public ) {
+		if ( ! $public ) {
+			return $output;
+		}
+		$bots = array( 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot' );
+		$out  = rtrim( $output ) . "\n\n# Search engines and AI answer engines are welcome.\n";
+		foreach ( $bots as $b ) {
+			$out .= "User-agent: {$b}\nAllow: /\nDisallow: /wp-admin/\n\n";
+		}
+		if ( false === stripos( $output, 'Sitemap:' ) && get_option( 'permalink_structure' ) ) {
+			$out .= 'Sitemap: ' . home_url( '/wp-sitemap.xml' ) . "\n";
+		}
+		return $out;
+	},
+	20,
+	2
+);
+
+/* /llms.txt: a short plain-text guide to the business for AI assistants. */
+add_action(
+	'init',
+	function () {
+		add_rewrite_rule( '^llms\.txt$', 'index.php?sa_llms=1', 'top' );
+	}
+);
+add_filter(
+	'query_vars',
+	function ( $vars ) {
+		$vars[] = 'sa_llms';
+		return $vars;
+	}
+);
+add_filter(
+	'redirect_canonical',
+	function ( $url ) {
+		return get_query_var( 'sa_llms' ) ? false : $url;
+	}
+);
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! get_query_var( 'sa_llms' ) ) {
+			return;
+		}
+		status_header( 200 );
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Robots-Tag: noindex' );
+		echo stateart_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	},
+	0
+);
+
+/** The /llms.txt text (markdown). */
+function stateart_llms_txt() {
+	$name  = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Stateart';
+	$plain = function ( $t ) {
+		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $t ) ) );
+	};
+	$o  = '# ' . $name . "\n\n";
+	$o .= '> ' . $plain( stateart_mod( 'seo_description' ) ) . "\n\n";
+	$about = $plain( stateart_mod( 'intro_text' ) );
+	if ( $about ) {
+		$o .= $about . "\n\n";
+	}
+	$o .= "## Key facts\n\n";
+	$o .= '- Website: ' . home_url( '/' ) . "\n";
+	$o .= '- Based in: ' . ( stateart_mod( 'seo_city' ) ? stateart_mod( 'seo_city' ) : 'Lahore' ) . ", Pakistan\n";
+	$o .= '- Office: ' . implode( ', ', stateart_lines( stateart_mod( 'office' ) ) ) . "\n";
+	$prod = implode( ', ', stateart_lines( stateart_mod( 'production' ) ) );
+	if ( $prod ) {
+		$o .= '- ' . ( 0 === stripos( $prod, 'production' ) ? '' : 'Production: ' ) . $prod . "\n";
+	}
+	$o .= '- Email: ' . stateart_mod( 'email' ) . "\n";
+	if ( stateart_mod( 'seo_phone' ) ) {
+		$o .= '- Phone: ' . stateart_mod( 'seo_phone' ) . "\n";
+	}
+	if ( stateart_mod( 'seo_hours' ) ) {
+		$o .= '- Hours: ' . stateart_mod( 'seo_hours' ) . "\n";
+	}
+	$o .= '- How to start a project: send a brief at ' . home_url( '/#contact' ) . "\n";
+	$topics = stateart_seo_topics();
+	if ( $topics ) {
+		$o .= "\n## Services\n\n";
+		foreach ( $topics as $t ) {
+			$o .= '- ' . $t . "\n";
+		}
+	}
+	$inds = stateart_lines( stateart_mod( 'industries' ) );
+	if ( $inds ) {
+		$o .= "\n## Industries served\n\n- " . implode( "\n- ", $inds ) . "\n";
+	}
+	if ( get_option( 'permalink_structure' ) ) {
+		$o .= "\n## Case studies\n\n";
+		foreach ( stateart_cases() as $c ) {
+			$o .= '- [' . $c['name'] . '](' . $c['url'] . '): ' . $plain( rtrim( $c['headline'], '.' ) ) . "\n";
+		}
+	}
+	$extra = trim( (string) stateart_mod( 'seo_llms_extra' ) );
+	if ( $extra ) {
+		$o .= "\n## More\n\n" . $extra . "\n";
+	}
+	$same = stateart_lines( stateart_mod( 'seo_social' ) );
+	if ( $same ) {
+		$o .= "\n## Profiles\n\n- " . implode( "\n- ", $same ) . "\n";
+	}
+	return $o;
+}
