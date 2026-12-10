@@ -133,6 +133,8 @@ function stateart_fields() {
 	$f['person_name']  = array( 'footer', __( 'Brief form: contact person name', 'stateart' ), 'text', $d['contact']['person_name'] );
 	$f['person_role']  = array( 'footer', __( 'Brief form: contact person role', 'stateart' ), 'text', $d['contact']['person_role'] );
 	$f['person_photo'] = array( 'footer', __( 'Brief form: contact person photo (square)', 'stateart' ), 'image', '' );
+	$f['person_whatsapp'] = array( 'footer', __( 'Brief form: WhatsApp number with country code, e.g. +92 300 1234567 (empty = no WhatsApp button)', 'stateart' ), 'text', '' );
+	$f['person_whatsapp_text'] = array( 'footer', __( 'WhatsApp: first message the client sees typed', 'stateart' ), 'text', 'Hi Stateart, I would like to discuss a project.' );
 	$f['person_phone'] = array( 'footer', __( 'Brief form: contact person phone (empty = no call button)', 'stateart' ), 'text', $d['contact']['person_phone'] );
 
 	$f['cases_title_k'] = array( 'cases', __( 'Case studies page: dark words of the headline', 'stateart' ), 'text', $d['cases']['title_k'] );
