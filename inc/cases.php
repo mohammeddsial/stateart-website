@@ -206,9 +206,19 @@ add_action(
 	'parse_query',
 	function ( $q ) {
 		if ( $q->is_main_query() && ( $q->get( 'sa_cases' ) || '' !== (string) $q->get( 'sa_case' ) ) ) {
-			$q->is_home = false;
-			$q->is_page = false;
+			$q->is_home     = false;
+			$q->is_page     = false;
+			$q->is_singular = false;
+			$q->set( 'page_id', 0 );
 		}
+	}
+);
+
+/* With a static front page, never redirect these addresses to the home page. */
+add_filter(
+	'redirect_canonical',
+	function ( $url ) {
+		return stateart_is_case_page() ? false : $url;
 	}
 );
 
