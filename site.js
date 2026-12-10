@@ -163,21 +163,36 @@ document.addEventListener('click',e=>{
  setTimeout(()=>{jump(id==='#home'?0:el.getBoundingClientRect().top+scrollY-(id==='#intro'?0:80));history.replaceState(null,'',id);if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true});wipe.className='wipe cover uncover';setTimeout(()=>{wipe.className='wipe';wiping=false},760)},720);
 });
 
+/* ---------- service hover: images appear one by one at random spots (Widehue style) ---------- */
+const svcLayer=$('.svc-stack'),svcList=$('.svc');let trailTimers=[];
+function trail(link){
+ trailTimers.forEach(clearTimeout);trailTimers=[];if(svcLayer)svcLayer.replaceChildren();
+ $$('.svc a').forEach(a=>a.classList.toggle('on',a===link));if(svcList)svcList.classList.toggle('trail',!!link);
+ if(!link||!svcLayer||!link.dataset.imgs)return;
+ const srcs=link.dataset.imgs.split(',').filter(Boolean).sort(()=>Math.random()-.5);
+ srcs.forEach((src,i)=>trailTimers.push(setTimeout(()=>{
+  const im=new Image();im.alt='';im.src=src;svcLayer.append(im);
+  const w=im.offsetWidth||380,h=im.offsetHeight||280;
+  im.style.left=Math.round(Math.random()*Math.max(0,innerWidth-w))+'px';im.style.top=Math.round(Math.random()*Math.max(0,innerHeight-h))+'px';im.style.zIndex=1+i;
+ },i*750)));
+}
+addEventListener('scroll',()=>{if(lastSvcGlobal&&!lastSvcGlobal.matches(':hover'))trail(null)},{passive:true});
+let lastSvcGlobal=null;
 /* ---------- cursor, hover stacks, index peek ---------- */
 if(fine){
  const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="cursor-ball"><span></span></div>';document.body.append(c);
- const lab=$('span',c),stack=$('.svc-stack'),stackImgs=$$('img',stack),peek=$('.index-peek'),peekImg=$('img',peek);
+ const lab=$('span',c),peek=$('.index-peek'),peekImg=$('img',peek);
  let mx=0,my=0,cx=0,cy=0,sx=0,sy=0,px=0,py=0,lastSvc=null,lastName=null;
  addEventListener('pointermove',e=>{
   mx=e.clientX;my=e.clientY;const t=e.target.closest?e.target:document.body;
   const cu=t.closest('[data-cursor]');if(cu){lab.textContent=cu.dataset.cursor;c.classList.add('on')}else c.classList.remove('on');
   const s=t.closest('.svc a');
-  if(s!==lastSvc){const was=!!lastSvc;lastSvc=s;if(s){s.dataset.imgs.split(',').forEach((src,i)=>stackImgs[i].src=src);stack.classList.add('on');if(was){stack.classList.remove('refresh');void stack.offsetWidth;stack.classList.add('refresh')}}else stack.classList.remove('on','refresh')}
+  if(s!==lastSvc){lastSvc=s;lastSvcGlobal=s;trail(s)}
   const n=t.closest('.names li');
   if(n!==lastName){lastName=n;if(n){peekImg.src=n.dataset.img;peek.classList.toggle('logo',n.dataset.img.includes('/logos/'));peek.classList.add('on')}else peek.classList.remove('on')}
  },{passive:true});
  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;px+=(mx-px)*.14;py+=(my-py)*.14;
-  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;stack.style.transform=`translate3d(${(sx/innerWidth-.5)*28}px,${(sy/innerHeight-.5)*24}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;requestAnimationFrame(loop)})();
+  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;requestAnimationFrame(loop)})();
 }
 
 /* ---------- reveal on enter ---------- */
