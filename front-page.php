@@ -129,8 +129,33 @@ foreach ( array( 'brand', 'campaigns', 'production' ) as $g ) : if ( empty( $sta
 <section class="cta pad" id="contact">
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); ?></h2>
   <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( stateart_mod( 'cta_button' ) ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button>
-  <?php if ( stateart_booking_url() ) : ?><p class="cta-call"><?php esc_html_e( 'Prefer to talk first?', 'stateart' ); ?> <?php stateart_booking_link( 'u' ); ?> →</p><?php endif; ?>
+  <?php if ( stateart_booking_url() ) : ?><p class="cta-call"><?php esc_html_e( 'Prefer to talk first?', 'stateart' ); ?> <?php stateart_booking_link( 'u' ); ?> ↓</p><?php endif; ?>
 </section>
+
+<?php $stateart_book = stateart_booking_url(); if ( $stateart_book ) : $stateart_cal = preg_match( '#^https://(app\.)?cal\.com/(.+)$#i', $stateart_book, $stateart_m ) ? trim( strtok( $stateart_m[2], '?' ), '/' ) : ''; ?>
+<!-- 14. Book a call (inline calendar) -->
+<section class="book pad" id="book" data-nav="dark">
+  <p class="book-kicker"><?php echo esc_html( stateart_mod( 'booking_label' ) ); ?></p>
+  <h2 class="fill on-dark"><?php echo stateart_br( stateart_mod( 'booking_title' ) ); ?></h2>
+  <p class="book-text"><?php echo esc_html( stateart_mod( 'booking_text' ) ); ?></p>
+  <?php if ( $stateart_cal ) : ?>
+  <div class="book-cal" id="book-cal" data-cal="<?php echo esc_attr( $stateart_cal ); ?>"></div>
+  <?php else : ?>
+  <iframe class="book-cal book-frame" src="<?php echo esc_url( $stateart_book ); ?>" title="<?php echo esc_attr( stateart_mod( 'booking_label' ) ); ?>" loading="lazy"></iframe>
+  <?php endif; ?>
+  <p class="book-alt"><a class="u" href="<?php echo esc_url( $stateart_book ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Calendar not loading? Open it in a new tab', 'stateart' ); ?></a></p>
+</section>
+<?php if ( $stateart_cal ) : ?>
+<script>
+(function(){var el=document.getElementById('book-cal');if(!el)return;var go=function(){
+(function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
+Cal("init",{origin:"https://cal.com"});
+Cal("inline",{elementOrSelector:"#book-cal",calLink:el.getAttribute('data-cal'),layout:"month_view"});
+Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#00aeef"}},hideEventTypeDetails:false,layout:"month_view"});
+};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'600px'});io.observe(el)}else go();})();
+</script>
+<?php endif; endif; ?>
 </div>
 </main>
 <?php

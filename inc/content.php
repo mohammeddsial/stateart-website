@@ -137,6 +137,8 @@ function stateart_fields() {
 	$f['person_whatsapp'] = array( 'footer', __( 'Brief form: WhatsApp number with country code, e.g. +92 300 1234567 (empty = no WhatsApp button)', 'stateart' ), 'text', '' );
 	$f['person_whatsapp_text'] = array( 'footer', __( 'WhatsApp: first message the client sees typed', 'stateart' ), 'text', 'Hi Stateart, I would like to discuss a project.' );
 	$f['booking_url'] = array( 'footer', __( 'Book a call: booking link (Cal.com, Calendly or Google Calendar appointment page). Empty = no Book a call buttons', 'stateart' ), 'text', '' );
+	$f['booking_title'] = array( 'footer', __( 'Book a call: section headline', 'stateart' ), 'textarea', "Prefer to talk?\nBook a call with us." );
+	$f['booking_text'] = array( 'footer', __( 'Book a call: line under the headline', 'stateart' ), 'text', 'Pick a time that suits you. A 30-minute call with our Client Servicing team, free and with no obligation.' );
 	$f['booking_label'] = array( 'footer', __( 'Book a call: button text', 'stateart' ), 'text', 'Book a call' );
 	$f['person_phone'] = array( 'footer', __( 'Brief form: contact person phone (empty = no call button)', 'stateart' ), 'text', $d['contact']['person_phone'] );
 
@@ -359,7 +361,7 @@ function stateart_booking_link( $class = 'u', $inner = '' ) {
 		return;
 	}
 	$label = (string) stateart_mod( 'booking_label' );
-	echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $u ) . '" target="_blank" rel="noopener">' . ( $inner ? $inner : esc_html( $label ) ) . '</a>';
+	echo '<a class="' . esc_attr( $class ) . '" href="' . stateart_home() . '#book">' . ( $inner ? $inner : esc_html( $label ) ) . '</a>';
 }
 
 function stateart_brief_button() {
