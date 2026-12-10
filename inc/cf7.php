@@ -93,3 +93,38 @@ function stateart_cf7_sync_recipient() {
 }
 add_action( 'admin_init', 'stateart_cf7_sync_recipient', 20 );
 add_action( 'admin_init', 'stateart_cf7_create' );
+// Keep the form's recipient and template current without waiting for a wp-admin visit.
+add_action( 'wp_loaded', 'stateart_cf7_sync_recipient' );
+
+/* Save every brief that Contact Form 7 sends from the theme form in Briefs too. */
+add_action(
+	'wpcf7_mail_sent',
+	function ( $form ) {
+		if ( (int) $form->id() !== stateart_cf7_id() || ! class_exists( 'WPCF7_Submission' ) ) {
+			return;
+		}
+		$sub = WPCF7_Submission::get_instance();
+		if ( ! $sub ) {
+			return;
+		}
+		$d        = $sub->get_posted_data();
+		$name     = sanitize_text_field( (string) ( $d['your-name'] ?? '' ) );
+		$email    = sanitize_email( (string) ( $d['your-email'] ?? '' ) );
+		$services = sanitize_text_field( (string) ( $d['your-services'] ?? '' ) );
+		$message  = sanitize_textarea_field( (string) ( $d['your-message'] ?? '' ) );
+		$services = $services ? $services : 'Not specified';
+		$id       = wp_insert_post(
+			array(
+				'post_type'    => 'sa_brief',
+				'post_status'  => 'private',
+				'post_title'   => ( $name ? $name : $email ) . ' — ' . $services,
+				'post_content' => "Name: {$name}\nEmail: {$email}\nServices: {$services}\n\n{$message}",
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'sa_brief_email', $email );
+			update_post_meta( $id, 'sa_brief_services', $services );
+			update_post_meta( $id, 'sa_brief_mailed', 'yes' );
+		}
+	}
+);
