@@ -262,7 +262,7 @@ addEventListener('resize',onScroll);onScroll();
 function briefDone(name){const f=document.getElementById('brief-form');if(!f)return;const dlg=f.closest('dialog')||f.parentNode;const h=dlg.querySelector('h2');const e=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let p=dlg.querySelector('.brief-done');if(!p){p=document.createElement('div');p.className='brief-done';p.setAttribute('role','status');f.after(p);
   if(dlg.tagName==='DIALOG')dlg.addEventListener('close',()=>{p.hidden=true;f.hidden=false;if(h)h.hidden=false})}
- const msg=f.dataset.thanks||'Our Client Servicing team will contact you within the next 160 minutes.';
+ const msg=f.dataset.thanks||'Our Client Servicing team will contact you within the next 120 minutes.';
  p.innerHTML=`<div class="bd-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Thank you${name?', '+e(String(name).split(' ')[0]):''}.</h3><p>Your brief is with us. ${e(msg)}</p><button type="button" class="btn bd-again">Send another brief</button>`;
  f.hidden=true;if(h)h.hidden=true;p.hidden=false;p.querySelector('.bd-again').onclick=()=>{p.hidden=true;f.hidden=false;if(h)h.hidden=false;f.querySelector('input,textarea')?.focus()};p.querySelector('.bd-again').focus({preventScroll:true})}
 
