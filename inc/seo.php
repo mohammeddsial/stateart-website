@@ -56,6 +56,26 @@ function stateart_seo_page() {
 			'image' => $img,
 		);
 	}
+	if ( get_query_var( 'sa_services' ) ) {
+		return array(
+			'type'  => 'services',
+			'title' => wp_get_document_title(),
+			'desc'  => stateart_seo_cut( $desc ),
+			'url'   => stateart_services_url(),
+			'image' => $img,
+		);
+	}
+	$sv = stateart_current_service();
+	if ( $sv ) {
+		return array(
+			'type'    => 'service',
+			'service' => $sv,
+			'title'   => wp_get_document_title(),
+			'desc'    => stateart_seo_cut( $sv['desc'], 165 ),
+			'url'     => $sv['url'],
+			'image'   => $img,
+		);
+	}
 	$c = function_exists( 'stateart_current_case' ) ? stateart_current_case() : null;
 	if ( $c ) {
 		$text = $c['lead'] ? $c['lead'] : ( $c['intro'] ? $c['intro'] : $c['headline'] );
@@ -121,7 +141,7 @@ add_action(
 			echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">' . "\n";
 		}
 		/* WordPress writes the canonical link on normal pages; case pages need their own. */
-		if ( in_array( $p['type'], array( 'cases', 'case' ), true ) ) {
+		if ( in_array( $p['type'], array( 'cases', 'case', 'services', 'service' ), true ) ) {
 			echo '<link rel="canonical" href="' . esc_url( $p['url'] ) . '">' . "\n";
 		}
 		$og = array(
@@ -208,6 +228,19 @@ function stateart_schema( $p ) {
 		$business['sameAs'] = $same;
 	}
 
+	$business['hasOfferCatalog'] = array(
+		'@type'           => 'OfferCatalog',
+		'name'            => __( 'Services', 'stateart' ),
+		'itemListElement' => array_values(
+			array_map(
+				function ( $sv ) {
+					return array( '@type' => 'Offer', 'itemOffered' => array( '@type' => 'Service', 'name' => $sv['name'], 'url' => $sv['url'] ) );
+				},
+				stateart_services()
+			)
+		),
+	);
+
 	$graph = array(
 		$business,
 		array(
@@ -252,6 +285,61 @@ function stateart_schema( $p ) {
 		$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $items );
 	}
 
+	if ( in_array( $p['type'], array( 'services', 'service' ), true ) ) {
+		$items = array(
+			array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $home ),
+			array( '@type' => 'ListItem', 'position' => 2, 'name' => __( 'Services', 'stateart' ), 'item' => stateart_services_url() ),
+		);
+		if ( 'service' === $p['type'] ) {
+			$items[] = array( '@type' => 'ListItem', 'position' => 3, 'name' => $p['service']['name'], 'item' => $p['url'] );
+		}
+		$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $items );
+	}
+
+	if ( 'service' === $p['type'] ) {
+		$sv      = $p['service'];
+		$graph[] = array(
+			'@type'       => 'Service',
+			'@id'         => $p['url'] . '#service',
+			'name'        => $sv['name'],
+			'serviceType' => $sv['name'],
+			'description' => $sv['desc'],
+			'url'         => $p['url'],
+			'provider'    => array( '@id' => $org ),
+			'areaServed'  => array( '@type' => 'City', 'name' => $city ? $city : 'Lahore' ),
+			'hasOfferCatalog' => array(
+				'@type'           => 'OfferCatalog',
+				'name'            => $sv['name'],
+				'itemListElement' => array_map(
+					function ( $it ) {
+						return array( '@type' => 'Offer', 'itemOffered' => array( '@type' => 'Service', 'name' => $it ) );
+					},
+					$sv['items']
+				),
+			),
+		);
+	}
+
+	$faq = array();
+	if ( 'service' === $p['type'] ) {
+		$faq = $p['service']['faq'];
+	} elseif ( 'home' === $p['type'] ) {
+		$faq = stateart_home_faq();
+	}
+	$faq = array_values( array_filter( $faq, function ( $qa ) { return ! empty( $qa[0] ) && ! empty( $qa[1] ); } ) );
+	if ( $faq ) {
+		$graph[] = array(
+			'@type'      => 'FAQPage',
+			'@id'        => $p['url'] . '#faq',
+			'mainEntity' => array_map(
+				function ( $qa ) {
+					return array( '@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $qa[1] ) );
+				},
+				$faq
+			),
+		);
+	}
+
 	if ( 'case' === $p['type'] ) {
 		$c    = $p['case'];
 		$work = array(
@@ -293,11 +381,15 @@ add_action(
 			/** Sitemap entries for /case-studies/ and each case study. */
 			class Stateart_Sitemap_Cases extends WP_Sitemaps_Provider {
 				public function __construct() {
-					$this->name        = 'casestudies';
+					$this->name        = 'stateart';
 					$this->object_type = 'casestudies';
 				}
 				public function get_url_list( $page_num, $object_subtype = '' ) {
-					$urls = array( array( 'loc' => stateart_cases_url() ) );
+					$urls = array( array( 'loc' => stateart_services_url() ) );
+					foreach ( stateart_services() as $sv ) {
+						$urls[] = array( 'loc' => $sv['url'] );
+					}
+					$urls[] = array( 'loc' => stateart_cases_url() );
 					foreach ( stateart_cases() as $c ) {
 						$urls[] = array( 'loc' => $c['url'] );
 					}
@@ -308,7 +400,7 @@ add_action(
 				}
 			}
 		}
-		wp_register_sitemap_provider( 'casestudies', new Stateart_Sitemap_Cases() );
+		wp_register_sitemap_provider( 'stateart', new Stateart_Sitemap_Cases() );
 	}
 );
 
@@ -348,7 +440,8 @@ add_action(
 	'init',
 	function () {
 		add_rewrite_rule( '^llms\.txt$', 'index.php?sa_llms=1', 'top' );
-	}
+	},
+	5
 );
 add_filter(
 	'query_vars',
@@ -362,6 +455,22 @@ add_filter(
 	function ( $url ) {
 		return get_query_var( 'sa_llms' ) ? false : $url;
 	}
+);
+add_action(
+	'init',
+	function () {
+		$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		if ( rtrim( $base, '/' ) . '/llms.txt' !== $path || is_admin() ) {
+			return;
+		}
+		status_header( 200 );
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Robots-Tag: noindex' );
+		echo stateart_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	},
+	0
 );
 add_action(
 	'template_redirect',
@@ -406,11 +515,19 @@ function stateart_llms_txt() {
 		$o .= '- Hours: ' . stateart_mod( 'seo_hours' ) . "\n";
 	}
 	$o .= '- How to start a project: send a brief at ' . home_url( '/#contact' ) . "\n";
+	$o .= "\n## Services\n\n";
+	foreach ( stateart_services() as $sv ) {
+		$o .= '- [' . $sv['name'] . '](' . $sv['url'] . '): ' . $sv['desc'] . "\n";
+	}
 	$topics = stateart_seo_topics();
 	if ( $topics ) {
-		$o .= "\n## Services\n\n";
-		foreach ( $topics as $t ) {
-			$o .= '- ' . $t . "\n";
+		$o .= "\nAlso: " . implode( ', ', $topics ) . ".\n";
+	}
+	$faq = stateart_home_faq();
+	if ( $faq ) {
+		$o .= "\n## Frequently asked questions\n\n";
+		foreach ( $faq as $qa ) {
+			$o .= '### ' . $qa[0] . "\n" . $qa[1] . "\n\n";
 		}
 	}
 	$inds = stateart_lines( stateart_mod( 'industries' ) );

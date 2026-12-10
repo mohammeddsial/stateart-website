@@ -125,6 +125,14 @@ foreach ( array( 'brand', 'campaigns', 'production' ) as $g ) : if ( empty( $sta
   </div>
 </section>
 
+<!-- FAQ and service pages (SEO and AI answers) -->
+<?php $stateart_faq = stateart_home_faq(); if ( $stateart_faq ) : ?>
+<section class="cs-row pad faq home-faq" id="faq">
+  <div><h2 class="faq-h rv"><?php esc_html_e( 'Questions people ask', 'stateart' ); ?></h2><?php echo stateart_service_links(); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+  <div class="cs-body"><?php echo stateart_faq_html( $stateart_faq ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+</section>
+<?php endif; ?>
+
 <!-- 13. Contact call to action -->
 <section class="cta pad" id="contact">
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); ?></h2>
