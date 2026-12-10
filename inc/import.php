@@ -209,3 +209,26 @@ add_action(
 		exit;
 	}
 );
+
+/* Always-available page: Appearance > Stateart import. */
+add_action(
+	'admin_menu',
+	function () {
+		add_theme_page(
+			__( 'Import Stateart content', 'stateart' ),
+			__( 'Stateart import', 'stateart' ),
+			'manage_options',
+			'stateart-import',
+			function () {
+				$url  = wp_nonce_url( admin_url( 'admin-post.php?action=stateart_import' ), 'stateart_import' );
+				$done = stateart_has_items();
+				echo '<div class="wrap"><h1>' . esc_html__( 'Import Stateart content', 'stateart' ) . '</h1>';
+				echo '<p>' . esc_html__( 'Adds the Stateart projects (with case study pages), client logos and packages as editable posts. If content already exists, nothing is added twice.', 'stateart' ) . '</p>';
+				if ( $done ) {
+					echo '<p><strong>' . esc_html__( 'Content is already imported.', 'stateart' ) . '</strong> ' . esc_html__( 'Edit it under Projects, Clients and Packages.', 'stateart' ) . '</p>';
+				}
+				echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Import Stateart content', 'stateart' ) . '</a></p></div>';
+			}
+		);
+	}
+);
