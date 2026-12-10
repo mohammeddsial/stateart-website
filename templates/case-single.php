@@ -1,0 +1,89 @@
+<?php
+/**
+ * One case study: /case-studies/<slug>/
+ *
+ * @package Stateart
+ */
+
+$c = stateart_current_case();
+get_header();
+
+$all  = array_values( stateart_cases() );
+$pos  = array_search( $c['slug'], array_column( $all, 'slug' ), true );
+$next = array();
+for ( $k = 1; $k <= min( 3, count( $all ) - 1 ); $k++ ) {
+	$next[] = $all[ ( $pos + $k ) % count( $all ) ];
+}
+$row = function ( $h, $html, $cls = 'cs-row pad' ) {
+	if ( '' === trim( wp_strip_all_tags( $html ) ) ) {
+		return;
+	}
+	echo '<section class="' . esc_attr( $cls ) . '"><h3 class="rv">' . esc_html( $h ) . '</h3><div class="cs-body">' . $html . '</div></section>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+};
+$p   = function ( $text ) {
+	return $text ? '<p class="rv">' . esc_html( $text ) . '</p>' : '';
+};
+$dl  = function ( $cls, $pairs ) {
+	if ( ! $pairs ) {
+		return '';
+	}
+	$o = '<dl class="' . esc_attr( $cls ) . ' rv">';
+	foreach ( $pairs as $pr ) {
+		$o .= '<div><dt>' . esc_html( $pr[0] ) . ':</dt><dd>' . esc_html( $pr[1] ) . '</dd></div>';
+	}
+	return $o . '</dl>';
+};
+$fig = function ( $src, $extra = '' ) {
+	if ( ! $src ) {
+		return '';
+	}
+	return '<figure class="cs-img' . esc_attr( $extra ) . '"><div class="frame"><img src="' . esc_url( $src ) . '" alt="" loading="lazy"></div></figure>';
+};
+$s   = $c['sections'];
+$img = $c['images'];
+?>
+<main id="main">
+<section class="cs-hero pad">
+  <h1 class="cs-title"><span class="k"><?php echo esc_html( $c['title_k'] ); ?></span> <?php echo esc_html( $c['title'] ); ?></h1>
+<?php if ( $c['tags'] ) : ?>
+  <ul class="cs-tags" aria-label="<?php esc_attr_e( 'Tags', 'stateart' ); ?>"><?php foreach ( $c['tags'] as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?></ul>
+<?php endif; ?>
+</section>
+<?php if ( $c['cover'] ) : ?>
+<section class="cs-cover" aria-label="<?php esc_attr_e( 'Cover image', 'stateart' ); ?>"><div class="cs-cover-in"><img src="<?php echo esc_url( $c['cover'] ); ?>" alt="<?php echo esc_attr( $c['name'] ); ?>"></div></section>
+<?php endif; ?>
+<?php if ( $c['statement'] || $c['lead'] ) : ?>
+<section class="cs-statement pad"><?php if ( $c['statement'] ) : ?><h2 class="fill"><?php echo esc_html( $c['statement'] ); ?></h2><?php endif; ?><?php if ( $c['lead'] ) : ?><p class="cs-lead rv"><?php echo esc_html( $c['lead'] ); ?></p><?php endif; ?></section>
+<?php endif; ?>
+<?php
+$row( __( 'Introduction', 'stateart' ), $p( $c['intro'] ) . $dl( 'cs-facts', $c['facts'] ) );
+$row( $s[0][0], $p( $s[0][1] ) );
+if ( $img[0] ) {
+	echo '<div class="pad">' . $fig( $img[0] ) . '</div>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+$row( $s[1][0], $p( $s[1][1] ) );
+if ( $img[1] || $img[2] ) {
+	echo '<div class="cs-pair pad">' . $fig( $img[1] ) . $fig( $img[2] ) . '</div>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+$row( $s[2][0], $p( $s[2][1] ) );
+echo $fig( $img[3], ' full' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+$row( $s[3][0], $p( $s[3][1] ) );
+$stats = '';
+if ( $c['stats'] ) {
+	$stats = '<ul class="cs-stats rv">';
+	foreach ( $c['stats'] as $st ) {
+		$stats .= '<li><b data-count="' . esc_attr( $st[0] ) . '" data-suffix="' . esc_attr( $st[1] ) . '">' . esc_html( $st[0] . $st[1] ) . '</b><span>' . esc_html( $st[2] ) . '</span></li>';
+	}
+	$stats .= '</ul>';
+}
+$row( __( 'Outcome', 'stateart' ), $p( $c['outcome'] ) . $stats . $dl( 'cs-credits', $c['credits'] ), 'cs-row cs-outcome' );
+stateart_cta_section();
+?>
+<?php if ( $next ) : ?>
+<section class="cs-next pad" data-nav="dark" aria-label="<?php esc_attr_e( 'More case studies', 'stateart' ); ?>"><div class="cs-next-head rv"><p><?php esc_html_e( 'What’s next', 'stateart' ); ?></p><p><?php esc_html_e( 'Consider to check', 'stateart' ); ?></p></div>
+<ul class="cs-next-list"><?php foreach ( $next as $n ) : ?><li><a href="<?php echo esc_url( $n['url'] ); ?>" data-img="<?php echo esc_url( $n['image'] ? $n['image'] : $n['cover'] ); ?>"><?php echo esc_html( $n['short'] ); ?><sup><?php echo esc_html( $n['label'] ); ?></sup></a></li><?php endforeach; ?></ul></section>
+<div class="next-peek" aria-hidden="true"><img alt=""></div>
+<?php endif; ?>
+</main>
+<?php
+get_footer();

@@ -1,0 +1,288 @@
+<?php
+/**
+ * Case study pages: /case-studies/ (list) and /case-studies/<slug>/ (one project).
+ * Content comes from the Projects menu (fields in the "Case study page" box), or the theme defaults.
+ *
+ * @package Stateart
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Address of the case studies list. */
+function stateart_cases_url() {
+	return get_option( 'permalink_structure' ) ? home_url( '/case-studies/' ) : add_query_arg( 'sa_cases', '1', home_url( '/' ) );
+}
+
+/** Address of one case study page. */
+function stateart_case_url( $slug ) {
+	return get_option( 'permalink_structure' ) ? home_url( '/case-studies/' . rawurlencode( $slug ) . '/' ) : add_query_arg( 'sa_case', rawurlencode( $slug ), home_url( '/' ) );
+}
+
+/** Text with one "Label: value" (or "Label | value") per line, as pairs. */
+function stateart_case_pairs( $text, $sep = ':' ) {
+	$out = array();
+	foreach ( stateart_lines( $text ) as $line ) {
+		$bits  = explode( $sep, $line, 2 );
+		$out[] = array( trim( $bits[0] ), trim( $bits[1] ?? '' ) );
+	}
+	return $out;
+}
+
+/** "40+ | stationery items" lines as array( number, suffix, label ). */
+function stateart_case_stats( $text ) {
+	$out = array();
+	foreach ( stateart_case_pairs( $text, '|' ) as $p ) {
+		if ( preg_match( '/^([\d.,]+)\s*(.*)$/u', $p[0], $m ) ) {
+			$out[] = array( $m[1], $m[2], $p[1] );
+		} else {
+			$out[] = array( $p[0], '', $p[1] );
+		}
+	}
+	return $out;
+}
+
+/** One default project (from assets/data/defaults.json) as a case study. */
+function stateart_case_from_default( $p ) {
+	$c = $p['case'];
+	return array(
+		'slug'      => $p['slug'],
+		'name'      => $p['name'],
+		'short'     => $c['short'],
+		'label'     => $p['label'],
+		'group'     => $p['group'],
+		'size'      => $p['size'],
+		'headline'  => $p['headline'],
+		'kind'      => $p['kind'],
+		'image'     => $p['image'] ? stateart_asset( $p['image'] ) : '',
+		'title_k'   => $c['title_k'],
+		'title'     => $c['title'],
+		'tags'      => $c['tags'],
+		'cover'     => stateart_asset( $c['cover'] ),
+		'statement' => $c['statement'],
+		'lead'      => $c['lead'],
+		'intro'     => $c['intro'],
+		'facts'     => $c['facts'],
+		'sections'  => array_map(
+			function ( $s ) {
+				return array( $s['h'], $s['p'] );
+			},
+			$c['sections']
+		),
+		'images'    => array_map( 'stateart_asset', array( $c['wide1'], $c['pair'][0], $c['pair'][1], $c['wide2'] ) ),
+		'outcome'   => $c['outcome'],
+		'stats'     => $c['stats'],
+		'credits'   => $c['credits'],
+	);
+}
+
+/** All case studies, in card order, keyed by slug. */
+function stateart_cases() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$defs   = array();
+	$byname = array();
+	foreach ( stateart_defaults()['projects'] as $p ) {
+		$defs[ $p['slug'] ]                  = stateart_case_from_default( $p );
+		$byname[ strtolower( $p['name'] ) ] = $p['slug'];
+	}
+	$posts = stateart_posts( 'sa_project' );
+	$cache = array();
+	if ( ! $posts ) {
+		$cache = $defs;
+	} else {
+		$blank = array(
+			'short' => '', 'label' => '', 'group' => 'branding', 'size' => 'short', 'headline' => '', 'kind' => '', 'image' => '', 'title_k' => '', 'title' => '', 'tags' => array(), 'cover' => '',
+			'statement' => '', 'lead' => '', 'intro' => '', 'facts' => array(), 'sections' => array( array( '', '' ), array( '', '' ), array( '', '' ), array( '', '' ) ), 'images' => array( '', '', '', '' ),
+			'outcome' => '', 'stats' => array(), 'credits' => array(),
+		);
+		foreach ( $posts as $post ) {
+			$m    = function ( $k ) use ( $post ) {
+				return trim( (string) get_post_meta( $post->ID, $k, true ) );
+			};
+			$name = $m( 'sa_name' ) ? $m( 'sa_name' ) : get_the_title( $post );
+			$dk   = $byname[ strtolower( $name ) ] ?? '';
+			$c    = $dk ? $defs[ $dk ] : $blank;
+			$slug = sanitize_title( $m( 'sa_slug' ) ? $m( 'sa_slug' ) : ( $dk ? $dk : $name ) );
+			while ( isset( $cache[ $slug ] ) ) {
+				$slug .= '-2';
+			}
+			$thumb          = (string) get_the_post_thumbnail_url( $post, 'full' );
+			$c['slug']      = $slug;
+			$c['name']      = $name;
+			$c['headline']  = get_the_title( $post );
+			$c['size']      = $m( 'sa_size' ) ? $m( 'sa_size' ) : $c['size'];
+			$c['label']     = $m( 'sa_label' ) ? $m( 'sa_label' ) : $c['label'];
+			$c['kind']      = $m( 'sa_kind' ) ? $m( 'sa_kind' ) : $c['kind'];
+			$c['image']     = $thumb ? $thumb : $c['image'];
+			$c['short']     = $c['short'] ? $c['short'] : $name;
+			$c['group']     = $m( 'sa_group' ) ? $m( 'sa_group' ) : $c['group'];
+			$intro          = trim( wp_strip_all_tags( $post->post_content ) );
+			$c['intro']     = $intro ? $intro : $c['intro'];
+			$c['title_k']   = $m( 'sa_title_k' ) ? $m( 'sa_title_k' ) : ( $c['title_k'] ? $c['title_k'] : $name . ',' );
+			$c['title']     = $m( 'sa_title' ) ? $m( 'sa_title' ) : ( $c['title'] ? $c['title'] : lcfirst( $c['headline'] ) );
+			$c['cover']     = $m( 'sa_cover' ) ? $m( 'sa_cover' ) : ( $c['cover'] ? $c['cover'] : $thumb );
+			foreach ( array( 'statement', 'lead', 'outcome' ) as $k ) {
+				$c[ $k ] = $m( 'sa_' . $k ) ? $m( 'sa_' . $k ) : $c[ $k ];
+			}
+			if ( $m( 'sa_tags' ) ) {
+				$c['tags'] = array_values( array_filter( array_map( 'trim', explode( ',', $m( 'sa_tags' ) ) ), 'strlen' ) );
+			}
+			if ( $m( 'sa_facts' ) ) {
+				$c['facts'] = stateart_case_pairs( $m( 'sa_facts' ) );
+			}
+			if ( $m( 'sa_credits' ) ) {
+				$c['credits'] = stateart_case_pairs( $m( 'sa_credits' ) );
+			}
+			if ( $m( 'sa_stats' ) ) {
+				$c['stats'] = stateart_case_stats( $m( 'sa_stats' ) );
+			}
+			$titles = array( 'The challenge', 'Our approach', '', '' );
+			foreach ( array( 1, 2, 3, 4 ) as $n ) {
+				$h = $m( "sa_s{$n}_title" );
+				$p = $m( "sa_s{$n}_text" );
+				$c['sections'][ $n - 1 ] = array( $h ? $h : ( $c['sections'][ $n - 1 ][0] ? $c['sections'][ $n - 1 ][0] : $titles[ $n - 1 ] ), $p ? $p : $c['sections'][ $n - 1 ][1] );
+			}
+			$imgs = stateart_lines( $m( 'sa_images' ) );
+			foreach ( array( 0, 1, 2, 3 ) as $n ) {
+				if ( ! empty( $imgs[ $n ] ) ) {
+					$c['images'][ $n ] = esc_url_raw( $imgs[ $n ] );
+				} elseif ( ! $c['images'][ $n ] ) {
+					$c['images'][ $n ] = $c['cover'];
+				}
+			}
+			$cache[ $slug ] = $c;
+		}
+	}
+	foreach ( $cache as $slug => $c ) {
+		$cache[ $slug ]['url'] = stateart_case_url( $slug );
+	}
+	return $cache;
+}
+
+/** One case study, or null. */
+function stateart_case( $slug ) {
+	$all = stateart_cases();
+	return $all[ $slug ] ?? null;
+}
+
+/** The case study shown on this request, or null. */
+function stateart_current_case() {
+	$slug = get_query_var( 'sa_case' );
+	return '' === $slug ? null : stateart_case( sanitize_title( $slug ) );
+}
+
+/** True on the case studies list or a case study page. */
+function stateart_is_case_page() {
+	return (bool) get_query_var( 'sa_cases' ) || '' !== get_query_var( 'sa_case' );
+}
+
+add_action(
+	'init',
+	function () {
+		add_rewrite_rule( '^case-studies/?$', 'index.php?sa_cases=1', 'top' );
+		add_rewrite_rule( '^case-studies/([^/]+)/?$', 'index.php?sa_case=$matches[1]', 'top' );
+		if ( get_option( 'stateart_rewrite' ) !== STATEART_VERSION ) {
+			flush_rewrite_rules( false );
+			update_option( 'stateart_rewrite', STATEART_VERSION );
+		}
+	}
+);
+
+add_filter(
+	'query_vars',
+	function ( $vars ) {
+		$vars[] = 'sa_cases';
+		$vars[] = 'sa_case';
+		return $vars;
+	}
+);
+
+/* These pages are not the blog home, so is_front_page() stays false on them. */
+add_action(
+	'parse_query',
+	function ( $q ) {
+		if ( $q->is_main_query() && ( $q->get( 'sa_cases' ) || '' !== (string) $q->get( 'sa_case' ) ) ) {
+			$q->is_home = false;
+			$q->is_page = false;
+		}
+	}
+);
+
+add_action(
+	'template_redirect',
+	function () {
+		if ( '' !== get_query_var( 'sa_case' ) && ! stateart_current_case() ) {
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+		} elseif ( stateart_is_case_page() ) {
+			status_header( 200 );
+		}
+	}
+);
+
+add_filter(
+	'template_include',
+	function ( $template ) {
+		if ( get_query_var( 'sa_cases' ) ) {
+			return get_template_directory() . '/templates/case-list.php';
+		}
+		if ( stateart_current_case() ) {
+			return get_template_directory() . '/templates/case-single.php';
+		}
+		return $template;
+	},
+	99
+);
+
+add_filter(
+	'pre_get_document_title',
+	function ( $title ) {
+		if ( get_query_var( 'sa_cases' ) ) {
+			return __( 'Case studies', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
+		}
+		$c = stateart_current_case();
+		return $c ? $c['name'] . ': ' . rtrim( $c['headline'], '.' ) . ' | ' . get_bloginfo( 'name' ) : $title;
+	}
+);
+
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( ! is_front_page() ) {
+			$classes[] = 'inner';
+		}
+		return $classes;
+	}
+);
+
+/** The "Got a project in mind?" block, shared by the home page and inner pages. */
+function stateart_cta_section() {
+	?>
+<section class="cta pad" id="contact">
+  <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
+  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( stateart_mod( 'cta_button' ) ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button>
+</section>
+	<?php
+}
+
+/** One portfolio card (home page and the case studies list). */
+function stateart_case_card( $c ) {
+	$size = in_array( $c['size'], array( 'short', 'tall', 'wide' ), true ) ? $c['size'] : 'short';
+	?>
+    <a class="card <?php echo esc_attr( $size ); ?>" href="<?php echo esc_url( $c['url'] ); ?>" data-project="<?php echo esc_attr( $c['slug'] ); ?>" data-group="<?php echo esc_attr( $c['group'] ); ?>">
+      <div class="media<?php echo $c['image'] ? '' : ' type-card'; ?>">
+<?php if ( $c['image'] ) : ?>
+        <img src="<?php echo esc_url( $c['image'] ); ?>" alt="<?php echo esc_attr( $c['name'] ); ?>" loading="lazy">
+<?php else : ?>
+        <span><?php echo esc_html( $c['kind'] ); ?></span><strong><?php echo esc_html( $c['name'] ); ?></strong><span><?php echo esc_html( $c['label'] ); ?></span>
+<?php endif; ?>
+      </div>
+      <div class="cap"><h3 class="lines"><?php echo esc_html( $c['headline'] ); ?></h3><p><span><?php echo esc_html( $c['label'] ); ?>:</span> <span class="u"><?php echo esc_html( $c['name'] ); ?></span></p></div>
+    </a>
+	<?php
+}

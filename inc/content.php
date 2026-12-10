@@ -1,0 +1,330 @@
+<?php
+/**
+ * Content helpers: defaults, Customizer values and data from the
+ * Projects, Clients and Packages menus.
+ *
+ * @package Stateart
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Default content shipped with the theme (assets/data/defaults.json). */
+function stateart_defaults() {
+	static $d = null;
+	if ( null === $d ) {
+		$raw = file_get_contents( get_template_directory() . '/assets/data/defaults.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$d   = json_decode( $raw, true );
+	}
+	return $d;
+}
+
+/** Default contact email: info@ plus this site's own domain (www. removed). */
+function stateart_domain_email() {
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$host = $host ? preg_replace( '/^www\./i', '', $host ) : 'stateart.pk';
+	return 'info@' . $host;
+}
+
+/** URL for a theme asset path such as img/door.webp; full URLs pass through. */
+function stateart_asset( $path ) {
+	if ( ! $path ) {
+		return '';
+	}
+	if ( preg_match( '#^(https?:)?//#', $path ) ) {
+		return $path;
+	}
+	return get_template_directory_uri() . '/assets/' . ltrim( $path, '/' );
+}
+
+/** Every Customizer field: key => array( section, label, type, default ). */
+function stateart_fields() {
+	static $f = null;
+	if ( null !== $f ) {
+		return $f;
+	}
+	$d = stateart_defaults();
+	$f = array();
+
+	$f['hero_title'] = array( 'hero', __( 'Hero headline (new line = line break)', 'stateart' ), 'textarea', $d['hero']['title'] );
+	$f['hero_link']  = array( 'hero', __( 'Scroll link text', 'stateart' ), 'text', $d['hero']['link'] );
+	$f['hero_video'] = array( 'hero', __( 'Hero video (MP4, optional). When set it plays instead of the slideshow; image 1 is shown while it loads.', 'stateart' ), 'video', '' );
+	for ( $i = 1; $i <= 8; $i++ ) {
+		/* translators: %d: slide number */
+		$f[ "hero_img_$i" ] = array( 'hero', sprintf( __( 'Slideshow image %d', 'stateart' ), $i ), 'image', stateart_asset( $d['hero']['images'][ $i - 1 ] ?? '' ) );
+	}
+
+	$f['ticker_1']    = array( 'intro', __( 'Ticker text 1', 'stateart' ), 'text', $d['ticker'][0] );
+	$f['ticker_2']    = array( 'intro', __( 'Ticker text 2', 'stateart' ), 'text', $d['ticker'][1] );
+	$f['intro_title'] = array( 'intro', __( 'Intro headline', 'stateart' ), 'textarea', $d['intro']['title'] );
+	$f['intro_text']  = array( 'intro', __( 'Intro text (new line = line break)', 'stateart' ), 'textarea', $d['intro']['text'] );
+
+	foreach ( $d['services'] as $n => $s ) {
+		$k = $n + 1;
+		/* translators: %d: service number */
+		$f[ "svc_{$k}_title" ] = array( 'services', sprintf( __( 'Service %d title', 'stateart' ), $k ), 'text', $s['title'] );
+		/* translators: %d: service number */
+		$f[ "svc_{$k}_count" ] = array( 'services', sprintf( __( 'Service %d small number', 'stateart' ), $k ), 'text', $s['count'] );
+		/* translators: %d: service number */
+		$f[ "svc_{$k}_brief" ] = array( 'services', sprintf( __( 'Service %d: options ticked in the brief form when clicked (comma separated: Brand, Campaign, Media & digital, Design & print, Production, PR)', 'stateart' ), $k ), 'text', $s['brief'] ?? '' );
+		for ( $j = 1; $j <= 6; $j++ ) {
+			/* translators: 1: service number, 2: image number */
+			$f[ "svc_{$k}_img_$j" ] = array( 'services', sprintf( __( 'Service %1$d hover image %2$d', 'stateart' ), $k, $j ), 'image', stateart_asset( $s['images'][ $j - 1 ] ?? '' ) );
+		}
+	}
+
+	$f['proof_title'] = array( 'proof', __( 'Dark section headline', 'stateart' ), 'textarea', $d['proof']['title'] );
+	foreach ( $d['proof']['rows'] as $n => $r ) {
+		$k = $n + 1;
+		/* translators: %d: row number */
+		$f[ "proof_{$k}_title" ] = array( 'proof', sprintf( __( 'Row %d title', 'stateart' ), $k ), 'text', $r['title'] );
+		/* translators: %d: row number */
+		$f[ "proof_{$k}_img" ] = array( 'proof', sprintf( __( 'Row %d image', 'stateart' ), $k ), 'image', stateart_asset( $r['image'] ) );
+		/* translators: %d: row number */
+		$f[ "proof_{$k}_items" ] = array( 'proof', sprintf( __( 'Row %d items, one per line: Label | Value', 'stateart' ), $k ), 'textarea', $r['items'] );
+	}
+	$f['industries_title'] = array( 'proof', __( 'Industries heading', 'stateart' ), 'text', $d['proof']['industries_title'] );
+	$f['industries']       = array( 'proof', __( 'Industries, one per line', 'stateart' ), 'textarea', implode( "\n", $d['industries'] ) );
+
+	$f['clients_title'] = array( 'clients', __( 'Logo section heading', 'stateart' ), 'text', $d['clients_section']['title'] );
+	$f['score']         = array( 'clients', __( 'Big number (e.g. 100+)', 'stateart' ), 'text', $d['clients_section']['score'] );
+	$f['score_label']   = array( 'clients', __( 'Text under the big number', 'stateart' ), 'text', $d['clients_section']['score_label'] );
+	for ( $i = 1; $i <= 6; $i++ ) {
+		$st = $d['statements'][ $i - 1 ] ?? array( 'quote' => '', 'title' => '', 'sub' => '' );
+		/* translators: %d: slide number */
+		$f[ "st_{$i}_quote" ] = array( 'clients', sprintf( __( 'Slide %d quote (empty = hidden)', 'stateart' ), $i ), 'textarea', $st['quote'] );
+		/* translators: %d: slide number */
+		$f[ "st_{$i}_title" ] = array( 'clients', sprintf( __( 'Slide %d name', 'stateart' ), $i ), 'text', $st['title'] );
+		/* translators: %d: slide number */
+		$f[ "st_{$i}_sub" ] = array( 'clients', sprintf( __( 'Slide %d role or company', 'stateart' ), $i ), 'text', $st['sub'] );
+	}
+
+	$f['solutions_title'] = array( 'solutions', __( 'Solutions headline', 'stateart' ), 'textarea', $d['solutions']['title'] );
+	foreach ( $d['solutions']['tabs'] as $key => $label ) {
+		/* translators: %s: tab key */
+		$f[ "tab_$key" ] = array( 'solutions', sprintf( __( 'Tab label: %s', 'stateart' ), $key ), 'text', $label );
+	}
+
+	$f['cta_title']  = array( 'cta', __( 'Contact headline', 'stateart' ), 'textarea', $d['cta']['title'] );
+	$f['cta_button'] = array( 'cta', __( 'Button text', 'stateart' ), 'text', $d['cta']['button'] );
+
+	foreach ( $d['footer']['units'] as $n => $u ) {
+		$k = $n + 1;
+		/* translators: %d: item number */
+		$f[ "unit_{$k}_name" ] = array( 'footer', sprintf( __( 'Footer item %d name', 'stateart' ), $k ), 'text', $u['name'] );
+		/* translators: %d: item number */
+		$f[ "unit_{$k}_text" ] = array( 'footer', sprintf( __( 'Footer item %d text', 'stateart' ), $k ), 'text', $u['text'] );
+	}
+	$f['footer_copy'] = array( 'footer', __( 'Copyright line', 'stateart' ), 'text', $d['footer']['copy'] );
+	$f['email']       = array( 'footer', __( 'Contact email (empty = info@ your domain)', 'stateart' ), 'email', stateart_domain_email() );
+	$f['office']      = array( 'footer', __( 'Office address', 'stateart' ), 'textarea', $d['contact']['office'] );
+	$f['production']  = array( 'footer', __( 'Production address', 'stateart' ), 'textarea', $d['contact']['production'] );
+	$f['form_id']     = array( 'footer', __( 'Formspree form ID (empty = form opens the email app)', 'stateart' ), 'text', $d['contact']['form_id'] );
+	$f['person_name']  = array( 'footer', __( 'Brief form: contact person name', 'stateart' ), 'text', $d['contact']['person_name'] );
+	$f['person_role']  = array( 'footer', __( 'Brief form: contact person role', 'stateart' ), 'text', $d['contact']['person_role'] );
+	$f['person_photo'] = array( 'footer', __( 'Brief form: contact person photo (square)', 'stateart' ), 'image', '' );
+	$f['person_phone'] = array( 'footer', __( 'Brief form: contact person phone (empty = no call button)', 'stateart' ), 'text', $d['contact']['person_phone'] );
+
+	$f['cases_title_k'] = array( 'cases', __( 'Case studies page: dark words of the headline', 'stateart' ), 'text', $d['cases']['title_k'] );
+	$f['cases_title']   = array( 'cases', __( 'Case studies page: grey words of the headline', 'stateart' ), 'text', $d['cases']['title'] );
+
+	return $f;
+}
+
+/** A Customizer value, or its default. */
+function stateart_mod( $key ) {
+	$f = stateart_fields();
+	$v = get_theme_mod( 'sa_' . $key, isset( $f[ $key ] ) ? $f[ $key ][3] : '' );
+	if ( 'email' === $key && ! $v ) {
+		$v = stateart_domain_email();
+	}
+	return $v;
+}
+
+/** Escaped text with new lines turned into <br>. */
+function stateart_br( $text ) {
+	$lines = preg_split( '/\r\n|\r|\n/', trim( (string) $text ) );
+	return implode( '<br>', array_map( 'esc_html', $lines ) );
+}
+
+/** Non-empty lines of a textarea. */
+function stateart_lines( $text ) {
+	return array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $text ) ), 'strlen' ) );
+}
+
+/** "Label | Value" lines as pairs. */
+function stateart_pairs( $text ) {
+	$out = array();
+	foreach ( stateart_lines( $text ) as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+		$out[] = array( $parts[0], $parts[1] ?? '' );
+	}
+	return $out;
+}
+
+/** A value that counts up when it is a number with an optional suffix, like 16+. */
+function stateart_count_attr( $value ) {
+	if ( preg_match( '/^(\d+)(\D{0,3})$/', trim( $value ), $m ) ) {
+		return ' data-count="' . esc_attr( $m[1] ) . '" data-suffix="' . esc_attr( $m[2] ) . '"';
+	}
+	return '';
+}
+
+/** Section links work from any page. */
+function stateart_home() {
+	return is_front_page() ? '' : esc_url( home_url( '/' ) );
+}
+
+/** Formspree endpoint, or a placeholder that makes the form open the email app. */
+function stateart_form_action() {
+	$id = trim( (string) stateart_mod( 'form_id' ) );
+	return $id ? 'https://formspree.io/f/' . rawurlencode( $id ) : 'https://formspree.io/f/YOUR_FORM_ID';
+}
+
+/** Published posts of a type, in menu order. */
+function stateart_posts( $type ) {
+	return get_posts(
+		array(
+			'post_type'        => $type,
+			'post_status'      => 'publish',
+			'numberposts'      => 300,
+			'orderby'          => array( 'menu_order' => 'ASC', 'date' => 'ASC' ),
+			'suppress_filters' => false,
+		)
+	);
+}
+
+/** Portfolio cards: from the Projects menu, or the theme defaults. */
+function stateart_projects() {
+	$posts = stateart_posts( 'sa_project' );
+	if ( ! $posts ) {
+		return array_map(
+			function ( $p ) {
+				$p['image'] = stateart_asset( $p['image'] );
+				return $p;
+			},
+			stateart_defaults()['projects']
+		);
+	}
+	$out = array();
+	foreach ( $posts as $p ) {
+		$name  = get_post_meta( $p->ID, 'sa_name', true );
+		$out[] = array(
+			'headline'    => get_the_title( $p ),
+			'size'        => get_post_meta( $p->ID, 'sa_size', true ) ? get_post_meta( $p->ID, 'sa_size', true ) : 'short',
+			'image'       => (string) get_the_post_thumbnail_url( $p, 'large' ),
+			'label'       => get_post_meta( $p->ID, 'sa_label', true ),
+			'name'        => $name,
+			'kind'        => get_post_meta( $p->ID, 'sa_kind', true ),
+			'popup_title' => get_post_meta( $p->ID, 'sa_popup_title', true ) ? get_post_meta( $p->ID, 'sa_popup_title', true ) : $name,
+			'description' => wp_strip_all_tags( $p->post_content ),
+		);
+	}
+	return $out;
+}
+
+/** Client logos and the big client index. */
+function stateart_clients() {
+	$posts = stateart_posts( 'sa_client' );
+	$d     = stateart_defaults();
+	if ( ! $posts ) {
+		return array(
+			'logos' => array_map(
+				function ( $c ) {
+					return array( 'src' => stateart_asset( $c['logo'] ), 'name' => $c['name'] );
+				},
+				$d['clients']
+			),
+			'index' => array_map(
+				function ( $c ) {
+					$c['image'] = stateart_asset( $c['image'] );
+					return $c;
+				},
+				$d['index']
+			),
+		);
+	}
+	$logos = array();
+	$index = array();
+	foreach ( $posts as $p ) {
+		$logo = (string) get_the_post_thumbnail_url( $p, 'medium' );
+		if ( $logo ) {
+			$logos[] = array( 'src' => $logo, 'name' => get_the_title( $p ) );
+		}
+		if ( get_post_meta( $p->ID, 'sa_in_index', true ) ) {
+			$hover   = get_post_meta( $p->ID, 'sa_hover', true );
+			$short   = get_post_meta( $p->ID, 'sa_index_name', true );
+			$index[] = array(
+				'order'    => (int) get_post_meta( $p->ID, 'sa_index_order', true ),
+				'name'     => $short ? $short : get_the_title( $p ),
+				'sector'   => get_post_meta( $p->ID, 'sa_sector', true ),
+				'location' => get_post_meta( $p->ID, 'sa_location', true ),
+				'image'    => $hover ? $hover : $logo,
+			);
+		}
+	}
+	usort(
+		$index,
+		function ( $a, $b ) {
+			return $a['order'] <=> $b['order'];
+		}
+	);
+	return array( 'logos' => $logos, 'index' => $index );
+}
+
+/** Solution packages grouped by tab. */
+function stateart_packages() {
+	$posts = stateart_posts( 'sa_package' );
+	$list  = array();
+	if ( ! $posts ) {
+		$list = stateart_defaults()['packages'];
+	} else {
+		foreach ( $posts as $p ) {
+			$list[] = array(
+				'group'       => get_post_meta( $p->ID, 'sa_group', true ),
+				'icon'        => get_post_meta( $p->ID, 'sa_icon', true ),
+				'title'       => get_the_title( $p ),
+				'sub'         => get_post_meta( $p->ID, 'sa_sub', true ),
+				'description' => get_post_meta( $p->ID, 'sa_description', true ),
+				'box'         => get_post_meta( $p->ID, 'sa_box', true ),
+				'steps'       => get_post_meta( $p->ID, 'sa_steps', true ),
+			);
+		}
+	}
+	$out = array();
+	foreach ( $list as $p ) {
+		$g = $p['group'] ? $p['group'] : 'brand';
+		$out[ $g ][] = array(
+			'i'   => $p['icon'] ? $p['icon'] : 'a',
+			't'   => $p['title'],
+			's'   => $p['sub'],
+			'd'   => $p['description'],
+			'box' => stateart_lines( $p['box'] ),
+			'p'   => stateart_lines( $p['steps'] ),
+		);
+	}
+	return $out;
+}
+
+/** Everything the front-page script renders. */
+function stateart_script_data() {
+	$clients  = stateart_clients();
+	$projects = array();
+	foreach ( stateart_projects() as $i => $p ) {
+		$projects[ 'p' . $i ] = array( $p['kind'], $p['popup_title'], $p['description'] );
+	}
+	return array(
+		'logos'      => $clients['logos'],
+		'index'      => $clients['index'],
+		'industries' => stateart_lines( stateart_mod( 'industries' ) ),
+		'packs'      => stateart_packages(),
+		'projects'   => $projects,
+		'email'      => stateart_mod( 'email' ),
+	);
+}
+
+/** "Brief us" opens the brief drawer, on every page. */
+function stateart_brief_button() {
+	echo '<button class="nav-brief" data-brief><span class="u">' . esc_html__( 'Brief us', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}

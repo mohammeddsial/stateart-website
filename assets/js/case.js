@@ -1,0 +1,154 @@
+/* Stateart inner pages (case studies list and case study pages): motion, brief drawer, menu and page transitions. No libraries. */
+{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const root=document.documentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const form=$('#brief-form');
+const siteHost=location.hostname.replace(/^www\./,'');
+const siteEmail=(form&&form.dataset.fallback)||(/(^|\.)(vercel\.app|localhost)$|^$|^[\d.]+$/.test(siteHost)?'info@stateart.pk':'info@'+siteHost);
+$$('a[href^="mailto:info@stateart.pk"]').forEach(a=>{a.href='mailto:'+siteEmail;if(a.textContent.includes('@'))a.textContent=siteEmail});
+const yr=$('#year');if(yr)yr.textContent=new Date().getFullYear();
+
+/* ---------- page transition: colour wipe out, colour wipe in ---------- */
+const wipe=document.createElement('div');wipe.className='wipe';wipe.setAttribute('aria-hidden','true');wipe.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.body.append(wipe);
+let arrived=false;try{arrived=sessionStorage.getItem('saWipe')==='1';sessionStorage.removeItem('saWipe')}catch(e){}
+if(arrived&&!reduced){wipe.className='wipe cover instant';requestAnimationFrame(()=>requestAnimationFrame(()=>{wipe.className='wipe cover uncover';setTimeout(()=>wipe.className='wipe',900)}))}
+addEventListener('pageshow',e=>{if(e.persisted)wipe.className='wipe'});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.hasAttribute('data-brief'))return;
+ const u=new URL(a.getAttribute('href'),location.href);
+ if(!/^https?:|^file:/.test(u.protocol)||u.origin!==location.origin)return;
+ if(u.pathname===location.pathname){if(u.hash){const el=u.hash.length>1&&document.getElementById(decodeURIComponent(u.hash.slice(1)));if(el){e.preventDefault();jump(el.getBoundingClientRect().top+scrollY-80)}}return}
+ if(reduced)return;
+ e.preventDefault();try{sessionStorage.setItem('saWipe','1')}catch(x){}
+ wipe.className='wipe cover';setTimeout(()=>{location.href=u.href},700);
+});
+
+/* ---------- title: words rise one by one ---------- */
+function splitWords(el,cls){const words=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement('span');s.className=cls;if(cls==='wm'){const i=document.createElement('span');i.textContent=p;s.append(i);words.push(i)}else{s.textContent=p;words.push(s)}f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el);return words}
+$$('.cs-title').forEach(t=>splitWords(t,'wm').forEach((w,i)=>w.style.transitionDelay=(.15+i*.055)+'s'));
+const fills=$$('.fill').map(el=>({el,words:splitWords(el,'w')}));
+
+/* ---------- card captions (case studies list) ---------- */
+function capLines(h){
+ $$('br',h).forEach(b=>b.replaceWith(' '));const t=h.dataset.text||(h.dataset.text=h.textContent.replace(/\s+/g,' ').trim());
+ h.textContent='';const ws=t.split(' ').map(w=>{const s=document.createElement('span');s.style.display='inline-block';s.style.whiteSpace='pre';s.textContent=w+' ';h.append(s);return s});
+ const lines=[];let top=null;ws.forEach(s=>{const y=Math.round(s.offsetTop);if(top===null||Math.abs(y-top)>3){lines.push([]);top=y}lines[lines.length-1].push(s.textContent.trim())});
+ h.textContent='';h.setAttribute('aria-label',t);
+ lines.forEach((l,k)=>{const m=document.createElement('span');m.className='ln';m.setAttribute('aria-hidden','true');const s=document.createElement('span');s.style.transitionDelay=(120+k*95)+'ms';s.textContent=l.join(' ');m.append(s);h.append(m)});
+ h.style.setProperty('--after',(120+lines.length*95+150)+'ms');
+}
+const caps=$$('.card .cap');
+caps.forEach(cap=>{if(!$('.circle',cap)){const o=document.createElement('span');o.className='circle';o.setAttribute('aria-hidden','true');o.textContent='+';cap.append(o)}});
+const splitCaps=()=>caps.forEach(cap=>{const h=$('h3',cap);if(h){capLines(h);cap.style.setProperty('--after',h.style.getPropertyValue('--after'))}});
+splitCaps();if(document.fonts)document.fonts.ready.then(splitCaps);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(splitCaps,180)});
+$$('.card').forEach((c,i)=>{c.style.setProperty('--d',(i%2*100)+'ms');c.dataset.cursor=c.dataset.cursor||'View'});
+
+/* ---------- filters (case studies list) ---------- */
+$$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
+ const f=b.dataset.filter;$$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ $$('.work .card').forEach(c=>{const show=f==='all'||c.dataset.group===f;c.hidden=!show;if(show){c.classList.add('in');const cap=$('.cap',c);if(cap)cap.classList.add('in')}});
+}));
+
+/* ---------- reveal on enter ---------- */
+const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,suf=el.dataset.suffix||'';if(reduced){el.textContent=end+suf;return}const t=performance.now();(function st(n){const p=clamp((n-t)/1500,0,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)))+suf;if(p<1)requestAnimationFrame(st)})(t)};
+const targets=$$('.rv,.cs-img,.card,.cs-next-list,.foot-word');
+if(reduced||!('IntersectionObserver' in window)){targets.forEach(e=>e.classList.add('in'));caps.forEach(c=>c.classList.add('in'));$$('[data-count]').forEach(count);fills.forEach(f=>f.words.forEach(w=>w.classList.add('lit')))}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);$$('[data-count]',en.target).forEach(count)}),{rootMargin:'0px 0px -12% 0px'});
+ targets.forEach(e=>io.observe(e));
+ const capIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');capIO.unobserve(en.target)}}),{threshold:.35,rootMargin:'0px 0px -6% 0px'});
+ caps.forEach(c=>capIO.observe(c));
+}
+document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){c.classList.add('in');const cap=$('.cap',c);if(cap)cap.classList.add('in')}});
+requestAnimationFrame(()=>setTimeout(()=>root.classList.add('ready'),arrived?380:60));
+
+/* ---------- smooth scroll ---------- */
+let target=scrollY,curY=scrollY,anim=false;
+const maxY=()=>root.scrollHeight-innerHeight;
+function frame(){curY+=(target-curY)*.1;if(Math.abs(target-curY)<.5){curY=target;anim=false}scrollTo(0,curY);if(anim)requestAnimationFrame(frame)}
+if(fine&&!reduced){
+ root.classList.add('smooth');
+ addEventListener('wheel',e=>{
+  if(e.ctrlKey||$('dialog[open]')||document.body.classList.contains('locked'))return;
+  e.preventDefault();
+  const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+  if(!anim){curY=scrollY;target=scrollY}
+  target=clamp(target+d,0,maxY());
+  if(!anim){anim=true;requestAnimationFrame(frame)}
+ },{passive:false});
+ addEventListener('scroll',()=>{if(!anim)target=curY=scrollY},{passive:true});
+}
+function jump(y){anim=false;target=curY=y;scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+
+/* ---------- scroll-linked: text fill, cover opening, nav ---------- */
+const nav=$('#nav'),cover=$('.cs-cover');let lastY=scrollY;
+function onScroll(){
+ const vh=innerHeight,y=scrollY;
+ fills.forEach(({el,words})=>{const r=el.getBoundingClientRect();const p=clamp((vh*.9-r.top)/(vh*.55+r.height*.3),0,1);const lit=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<lit))});
+ if(cover&&!reduced){const r=cover.getBoundingClientRect();const p=clamp((vh-r.top)/vh,0,1);const inset=(1-p)*9;cover.style.setProperty('--inset',inset.toFixed(2)+'%');cover.style.setProperty('--zoom',(1+(1-p)*.18).toFixed(3))}
+ if(nav){if(y>innerHeight*.6&&y>lastY+4)nav.classList.add('hide');else if(y<lastY-4||y<innerHeight*.6)nav.classList.remove('hide')}
+ lastY=y;
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+/* ---------- cursor label and "what's next" image peek ---------- */
+if(fine){
+ const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="cursor-ball"><span></span></div>';document.body.append(c);
+ const lab=$('span',c),peek=$('.next-peek'),peekImg=peek&&$('img',peek);
+ let mx=0,my=0,cx=0,cy=0,px=0,py=0,lastN=null;
+ addEventListener('pointermove',e=>{
+  mx=e.clientX;my=e.clientY;const t=e.target.closest?e.target:document.body;
+  const cu=t.closest('[data-cursor]');if(cu){lab.textContent=cu.dataset.cursor;c.classList.add('on')}else c.classList.remove('on');
+  if(peek){const n=t.closest('.cs-next-list a[data-img]');if(n!==lastN){lastN=n;if(n){peekImg.src=n.dataset.img;peek.classList.add('on')}else peek.classList.remove('on')}}
+ },{passive:true});
+ (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;px+=(mx-px)*.14;py+=(my-py)*.14;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(peek)peek.style.transform=`translate3d(${px+30}px,${py-110}px,0)`;requestAnimationFrame(loop)})();
+}
+
+/* ---------- brief drawer (slides in from the right) ---------- */
+const brief=$('#brief-dialog');
+function shut(d){if(!d.open||d.classList.contains('closing'))return;if(reduced){d.close();return}d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');d.close()},430)}
+function openBrief(svc){
+ if(!brief)return;
+ if(svc!==undefined){const want=svc.split('|').filter(Boolean);$$('input[name=service]',brief).forEach(i=>{i.checked=want.includes(i.value)})}
+ brief.showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-brief]');if(b){e.preventDefault();openBrief(b.dataset.service)}});
+$$('dialog').forEach(d=>{
+ d.addEventListener('cancel',e=>{e.preventDefault();shut(d)});
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut(d)}});
+ $$('.close-dialog',d).forEach(b=>b.addEventListener('click',()=>shut(d)));
+});
+if(form){
+ const status=$('#form-status');const setStatus=(t,k)=>{status.textContent=t;status.className=k||''};
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const data=new FormData(form);if(data.get('_gotcha'))return;
+  const services=data.getAll('service');data.delete('service');data.set('services',services.join(', ')||'Not specified');
+  if(form.action.includes('YOUR_FORM_ID')||!/^https?:/.test(form.action)){const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nServices: ${data.get('services')}\n\n${data.get('message')}`;const a=document.createElement('a');a.href=`mailto:${siteEmail}?subject=${encodeURIComponent('Stateart project brief — '+data.get('name'))}&body=${encodeURIComponent(body)}`;a.click();setStatus(`Your email app should open with the brief. If it didn’t, email ${siteEmail}.`);return}
+  const btn=$('.submit',form);btn.disabled=true;setStatus('Sending your brief…');
+  try{const r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();setStatus('Thank you. Your brief is with us and we’ll reply by email.','ok')}
+  catch{setStatus(`Sorry, the brief didn’t send. Please try again, or email ${siteEmail}.`,'error')}
+  finally{btn.disabled=false}
+ });
+}
+
+/* ---------- phone and tablet menu ---------- */
+{
+ const menu=$('#menu'),mBtn=$('.nav-menu');
+ if(menu&&mBtn){
+  let lastFocus=null;
+  const openMenu=()=>{lastFocus=document.activeElement;menu.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>menu.classList.add('open')));mBtn.setAttribute('aria-expanded','true');document.body.classList.add('locked');setTimeout(()=>$('.menu-close',menu).focus(),60)};
+  const closeMenu=keep=>{menu.classList.remove('open');mBtn.setAttribute('aria-expanded','false');document.body.classList.remove('locked');setTimeout(()=>{if(!menu.classList.contains('open'))menu.hidden=true},reduced?0:750);if(!keep&&lastFocus)lastFocus.focus()};
+  mBtn.addEventListener('click',openMenu);
+  $('.menu-close',menu).addEventListener('click',()=>closeMenu());
+  $$('a',menu).forEach(a=>a.addEventListener('click',()=>closeMenu(true)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))closeMenu()});
+  addEventListener('resize',()=>{if(innerWidth>900&&menu.classList.contains('open'))closeMenu(true)});
+ }
+}
+}
