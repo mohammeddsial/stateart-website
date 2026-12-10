@@ -518,3 +518,7 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 .drawer .ts-box.invalid iframe{outline:1px solid #d6336c}
 #form-status.error{color:#d6336c}
 #form-status.ok{color:#0a8a5a}
+
+.cp-btn.cp-wa{background:#25d366}
+.cp-btn.cp-wa:hover{background:#128c7e}
+.cp-btn.cp-wa svg{width:20px;height:20px}
