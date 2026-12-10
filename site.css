@@ -522,3 +522,6 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 .cp-btn.cp-wa{background:#25d366}
 .cp-btn.cp-wa:hover{background:#128c7e}
 .cp-btn.cp-wa svg{width:20px;height:20px}
+/* intro = About us label */
+.intro-kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 28px;color:var(--ink)}
+.intro-kicker::before{content:'';display:inline-block;width:34px;height:3px;margin:0 12px 3px 0;vertical-align:middle;background:linear-gradient(90deg,#00aeef 0 33%,#ec008c 33% 66%,#ffe600 66%)}
