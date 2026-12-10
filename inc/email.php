@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump when the template changes so the Contact Form 7 form is updated. */
-define( 'STATEART_EMAIL_TPL', '2' );
+define( 'STATEART_EMAIL_TPL', '3' );
 
 /**
  * Build the email. Values must already be safe HTML (escaped, or CF7 mail-tags).
