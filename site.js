@@ -1,6 +1,8 @@
 /* Stateart site behaviour. Widehue-style motion, written from scratch, no libraries. */
 {
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+/* contact email: info@ + this site's domain; stateart.pk on preview hosts */
+const siteHost=location.hostname.replace(/^www\./,''),siteEmail=/(^|\.)(vercel\.app|localhost)$|^$|^[\d.]+$/.test(siteHost)?'info@stateart.pk':'info@'+siteHost;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root=document.documentElement;
@@ -69,7 +71,7 @@ $('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
  $('#logo-rows').innerHTML=[0,1,2].map(r=>{const ids=all.slice(r*per,r*per+per);const tile=(i,dup)=>`<div class="logo-tile"${dup?' aria-hidden="true"':''}><img src="${logo(i)}" alt="${dup?'':esc(logoNames[i])}" loading="lazy"></div>`;return `<div class="logo-row${r%2?' rev':''}">${ids.map(i=>tile(i)).join('')}${ids.map(i=>tile(i,1)).join('')}</div>`}).join('')}
 function renderPacks(key,animate){
  const box=$('#packs');
- box.innerHTML=packs[key].map((p,k)=>`<article class="pack${k===0?' open':''}"><button class="pack-head" aria-expanded="${k===0}"><div class="pack-ico">${ico[p.i]}</div><h3>${esc(p.t)}: <span>${esc(p.s)}</span></h3><p>${esc(p.d)}</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>WHAT’S IN THE BOX</h4><ul>${p.box.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>HOW WE WORK</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pack-ready"><b>Ready to get started?</b><p>We’ll answer all your questions. Fire away.</p><div class="btns"><button class="btn" data-brief>Get started</button><a class="u" href="mailto:info@adsquad.us">Email us</a></div></div></div></div></article>`).join('');
+ box.innerHTML=packs[key].map((p,k)=>`<article class="pack${k===0?' open':''}"><button class="pack-head" aria-expanded="${k===0}"><div class="pack-ico">${ico[p.i]}</div><h3>${esc(p.t)}: <span>${esc(p.s)}</span></h3><p>${esc(p.d)}</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>WHAT’S IN THE BOX</h4><ul>${p.box.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>HOW WE WORK</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pack-ready"><b>Ready to get started?</b><p>We’ll answer all your questions. Fire away.</p><div class="btns"><button class="btn" data-brief>Get started</button><a class="u" href="mailto:${siteEmail}">Email us</a></div></div></div></div></article>`).join('');
  if(animate){box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap')}
 }
 renderPacks('brand');
@@ -83,7 +85,7 @@ $$('.close-dialog').forEach(b=>b.addEventListener('click',()=>b.closest('dialog'
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 $$('[data-project]').forEach(c=>{c.dataset.cursor='View';c.addEventListener('click',e=>{e.preventDefault();const [k,t,d]=projects[c.dataset.project];$('#project-kind').textContent=k;$('#project-title').textContent=t;$('#project-description').textContent=d;proj.showModal()})});
 $('#project-brief').addEventListener('click',()=>{proj.close();brief.showModal()});
-const form=$('#brief-form'),status=$('#form-status'),fallback='info@adsquad.us';
+const form=$('#brief-form'),status=$('#form-status'),fallback=siteEmail;$$('a[href^="mailto:info@stateart.pk"]').forEach(a=>{a.href='mailto:'+siteEmail;if(a.textContent.includes('@'))a.textContent=siteEmail});
 const setStatus=(t,k)=>{status.textContent=t;status.className=k||''};
 form.addEventListener('submit',async e=>{
  e.preventDefault();const data=new FormData(form);if(data.get('_gotcha'))return;
