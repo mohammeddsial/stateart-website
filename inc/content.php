@@ -49,6 +49,7 @@ function stateart_fields() {
 
 	$f['hero_title'] = array( 'hero', __( 'Hero headline (new line = line break)', 'stateart' ), 'textarea', $d['hero']['title'] );
 	$f['hero_link']  = array( 'hero', __( 'Scroll link text', 'stateart' ), 'text', $d['hero']['link'] );
+	$f['hero_tagline'] = array( 'hero', __( 'Line under the hero logo (empty = hidden)', 'stateart' ), 'text', 'Print · Signage · Advertising' );
 	$f['hero_video'] = array( 'hero', __( 'Hero video (MP4, optional). When set it plays instead of the slideshow; image 1 is shown while it loads.', 'stateart' ), 'video', '' );
 	for ( $i = 1; $i <= 8; $i++ ) {
 		/* translators: %d: slide number */

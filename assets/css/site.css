@@ -378,6 +378,13 @@ body:not(.home) .nav{mix-blend-mode:normal;color:var(--ink);background:#fff}
 @media (max-width:420px){.nav-brief .u{display:none}}
 @media (prefers-reduced-motion:reduce){.menu,.menu nav a span,.menu-foot{transition:none!important}}
 
+/* ---------- hero tagline under the logo, in the logo's typeface (Jost) ---------- */
+.hero-word{flex-direction:column;align-items:center;--lw:clamp(260px,44vw,720px)}
+.hero-tag{display:block;width:var(--lw);margin-top:calc(var(--lw) * .028);font:300 calc(var(--lw) * .036)/1 'Jost',Arial,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;text-align:center;white-space:nowrap;color:#fff;transform:translateY(160%);opacity:0;transition:transform 1.3s var(--out) .35s,opacity .9s .35s}
+.ready .hero-tag{transform:none;opacity:1}
+.hero h1{font-family:'Jost','Inter Tight',Arial,sans-serif;font-weight:300;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){.hero-tag{transform:none!important;opacity:1!important}}
+
 /* ==================== Brief drawer (slides in from the right) ==================== */
 dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:none;width:min(620px,100%);max-width:none;border-radius:0;padding:64px 48px 36px;overflow-y:auto;overscroll-behavior:contain}
 dialog.drawer[open]{display:flex;flex-direction:column;animation:drawer-in .75s var(--out)}

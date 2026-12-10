@@ -30,7 +30,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$uri = get_template_directory_uri() . '/assets';
-		wp_enqueue_style( 'stateart-fonts', 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		wp_enqueue_style( 'stateart-fonts', 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Jost:wght@300;400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'stateart', $uri . '/css/site.css', array( 'stateart-fonts' ), STATEART_VERSION );
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'stateart', $uri . '/js/site.js', array(), STATEART_VERSION, true );
