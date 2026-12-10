@@ -69,8 +69,11 @@ function stateart_brief_submit( $req ) {
 	$email    = sanitize_email( (string) $req->get_param( 'email' ) );
 	$message  = sanitize_textarea_field( (string) $req->get_param( 'message' ) );
 	$services = sanitize_text_field( (string) $req->get_param( 'services' ) );
-	if ( ! is_email( $email ) || '' === $message ) {
-		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Please add a valid email and a message.' ), 400 );
+	if ( ! is_email( $email ) || mb_strlen( $name ) < 2 || mb_strlen( $message ) < 10 ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Please add your name, a valid email and a short message.' ), 400 );
+	}
+	if ( ! stateart_turnstile_ok( (string) $req->get_param( 'cf-turnstile-response' ) ) ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'captcha' ), 403 );
 	}
 
 	// At most 5 briefs per visitor every 10 minutes.
@@ -115,6 +118,26 @@ function stateart_brief_submit( $req ) {
 		$headers[] = 'From: Stateart website <' . $from . '>';
 	}
 	$sent = wp_mail( $to, 'New project brief — ' . ( $name ? $name : $email ), $html, $headers );
+	// Confirmation for the client.
+	$client_headers = array( 'Content-Type: text/html; charset=UTF-8' );
+	if ( is_email( $from ) ) {
+		$client_headers[] = 'Reply-To: ' . $from;
+		if ( false !== strpos( $from, '@' . $host ) ) {
+			$client_headers[] = 'From: Stateart Pakistan <' . $from . '>';
+		}
+	}
+	wp_mail(
+		$email,
+		'We have your brief — Stateart',
+		stateart_email_client_html(
+			array(
+				'name'     => esc_html( $name ),
+				'services' => esc_html( $services ),
+				'message'  => nl2br( esc_html( $message ), false ),
+			)
+		),
+		$client_headers
+	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_post_meta( $id, 'sa_brief_mailed', $sent ? 'yes' : 'no' );
 	}
@@ -150,3 +173,36 @@ add_action(
 	10,
 	2
 );
+
+/** Turnstile secret key (Customize > 14. Footer). */
+function stateart_turnstile_secret() {
+	return trim( (string) stateart_mod( 'turnstile_secret' ) );
+}
+
+/** Check a Turnstile token. Always true while no secret key is set. */
+function stateart_turnstile_ok( $token ) {
+	$secret = stateart_turnstile_secret();
+	if ( ! $secret ) {
+		return true;
+	}
+	$token = trim( (string) $token );
+	if ( '' === $token ) {
+		return false;
+	}
+	$res = wp_remote_post(
+		'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+		array(
+			'timeout' => 8,
+			'body'    => array(
+				'secret'   => $secret,
+				'response' => $token,
+				'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			),
+		)
+	);
+	if ( is_wp_error( $res ) ) {
+		return false;
+	}
+	$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+	return ! empty( $body['success'] );
+}

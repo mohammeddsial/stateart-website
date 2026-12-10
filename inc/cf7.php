@@ -47,6 +47,7 @@ function stateart_cf7_create() {
 				'use_html'           => true,
 				'exclude_blank'      => false,
 			),
+			'mail_2' => stateart_cf7_mail2( $host, $from ),
 		)
 	);
 	$form->save();
@@ -85,7 +86,12 @@ function stateart_cf7_sync_recipient() {
 			$mail['body']     = stateart_email_cf7_body();
 			$mail['use_html'] = true;
 		}
-		$form->set_properties( array( 'mail' => $mail ) );
+		$props = array( 'mail' => $mail );
+		if ( STATEART_EMAIL_TPL !== get_option( 'stateart_cf7_tpl' ) ) {
+			$host            = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+			$props['mail_2'] = stateart_cf7_mail2( $host, stateart_mod( 'email' ) );
+		}
+		$form->set_properties( $props );
 		$form->save();
 		update_option( 'stateart_cf7_to', $to );
 		update_option( 'stateart_cf7_tpl', STATEART_EMAIL_TPL );
@@ -127,4 +133,40 @@ add_action(
 			update_post_meta( $id, 'sa_brief_mailed', 'yes' );
 		}
 	}
+);
+
+/** Contact Form 7 "Mail (2)": the confirmation the client receives. */
+function stateart_cf7_mail2( $host, $from ) {
+	$from = (string) $from;
+	return array(
+		'active'             => true,
+		'subject'            => 'We have your brief — Stateart',
+		'sender'             => 'Stateart Pakistan <' . ( false !== strpos( $from, '@' . $host ) ? $from : 'wordpress@' . $host ) . '>',
+		'recipient'          => '[your-email]',
+		'body'               => stateart_email_cf7_client_body(),
+		'additional_headers' => is_email( $from ) ? 'Reply-To: ' . $from : '',
+		'attachments'        => '',
+		'use_html'           => true,
+		'exclude_blank'      => false,
+	);
+}
+
+/* CAPTCHA (Cloudflare Turnstile) for Contact Form 7 submissions from the drawer. */
+add_filter(
+	'wpcf7_spam',
+	function ( $spam, $submission = null ) {
+		if ( $spam || ! stateart_turnstile_secret() ) {
+			return $spam;
+		}
+		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! stateart_turnstile_ok( $token ) ) {
+			if ( $submission && method_exists( $submission, 'add_spam_log' ) ) {
+				$submission->add_spam_log( array( 'agent' => 'stateart-turnstile', 'reason' => 'CAPTCHA failed' ) );
+			}
+			return true;
+		}
+		return false;
+	},
+	10,
+	2
 );
