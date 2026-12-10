@@ -34,8 +34,9 @@ $stateart_cases = stateart_cases();
 <?php for ( $r = 0; $r < 4; $r++ ) : ?><div class="tk-pass"<?php echo $r ? ' aria-hidden="true"' : ''; ?>><?php stateart_ticker_render( $r ); ?></div><?php endfor; ?>
 </div></div>
 
-<!-- 4. Introduction -->
+<!-- 4. Introduction / About us -->
 <section class="intro pad" id="intro">
+  <span id="about" class="anchor" aria-hidden="true"></span><?php if ( stateart_mod( 'intro_kicker' ) ) : ?><p class="intro-kicker"><?php echo esc_html( stateart_mod( 'intro_kicker' ) ); ?></p><?php endif; ?>
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'intro_title' ) ); ?></h2>
   <div class="intro-foot">
     <p class="lines"><?php echo stateart_br( stateart_mod( 'intro_text' ) ); ?></p>

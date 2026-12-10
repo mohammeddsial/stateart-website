@@ -62,6 +62,7 @@ function stateart_fields() {
 	$f['ticker_label'] = array( 'intro', __( 'Label before the live events', 'stateart' ), 'text', 'Happening in Lahore' );
 	$f['ticker_max']   = array( 'intro', __( 'How many events to show (1–20)', 'stateart' ), 'text', '10' );
 	$f['ticker_date_format'] = array( 'intro', __( 'Event date format (PHP, e.g. j M)', 'stateart' ), 'text', 'j M' );
+	$f['intro_kicker'] = array( 'intro', __( 'Intro small label above the headline', 'stateart' ), 'text', isset( $d['intro']['kicker'] ) ? $d['intro']['kicker'] : 'About us' );
 	$f['intro_title'] = array( 'intro', __( 'Intro headline', 'stateart' ), 'textarea', $d['intro']['title'] );
 	$f['intro_text']  = array( 'intro', __( 'Intro text (new line = line break)', 'stateart' ), 'textarea', $d['intro']['text'] );
 
