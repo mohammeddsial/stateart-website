@@ -74,7 +74,7 @@ $stateart_cases = stateart_cases();
   <div class="index-peek" aria-hidden="true"><img alt=""></div>
 </section>
 
-<!-- 9. Dark section -->
+<!-- 9. How we work (dark) -->
 <section class="dark pad" id="proof" data-nav="dark">
   <h2 class="fill on-dark"><?php echo stateart_br( stateart_mod( 'proof_title' ) ); ?></h2>
   <div class="proof-rows">

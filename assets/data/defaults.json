@@ -1321,8 +1321,13 @@
   }
  ],
  "proof": {
-  "title": "Built with values.\nTrusted for 16+ years.",
+  "title": "How we work.\nFrom brief to installation.",
   "rows": [
+   {
+    "title": "Our process:",
+    "image": "img/profile.webp",
+    "items": "01 Brief | Goal, budget, timeline\n02 Site survey and measurement | On location\n03 Design and approval | Concept to sign-off\n04 Production and printing | Quality checked\n05 Installation and handover | On time, on site"
+   },
    {
     "title": "By the numbers:",
     "image": "img/hand-gold.webp",
@@ -1332,11 +1337,6 @@
     "title": "Our values:",
     "image": "img/hands.webp",
     "items": "Embracing authenticity | Honesty\nFostering client-centricity | Your goals first\nEncouraging innovation | New thinking\nCultivating agility | Fast to adapt\nUpholding social responsibility | Positive change"
-   },
-   {
-    "title": "Best practices:",
-    "image": "img/profile.webp",
-    "items": "Clear communication | Always\nStrategic planning | Before we start\nCollaboration and teamwork | Cross-functional\nTimely delivery | On schedule\nQuality assurance | Every stage\nContinuous improvement | Every project"
    }
   ],
   "industries_title": "Industries we’ve worked with."
