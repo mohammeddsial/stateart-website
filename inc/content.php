@@ -173,6 +173,22 @@ function stateart_fields() {
 function stateart_mod( $key ) {
 	$f = stateart_fields();
 	$v = get_theme_mod( 'sa_' . $key, isset( $f[ $key ] ) ? $f[ $key ][3] : '' );
+	// A value saved before the copy changed, still equal to an old default, follows the new default.
+	$legacy = array(
+		'intro_title' => array( 'Unlock the potential of your brand. We build brands people trust.' ),
+		'intro_text'  => array( "Strategy-first branding, creative, media and production.\nFrom the first idea to the final print, all under one roof." ),
+		'proof_title' => array( "Built with values.\nTrusted for 16+ years." ),
+		'ticker_1'    => array( 'Stateart is the brand, creative & media studio in Lahore' ),
+	);
+	if ( isset( $legacy[ $key ], $f[ $key ] ) && is_string( $v ) ) {
+		$norm = preg_replace( '/\s+/', ' ', trim( str_replace( array( '&amp;', '<br>' ), array( '&', ' ' ), $v ) ) );
+		foreach ( $legacy[ $key ] as $old ) {
+			if ( preg_replace( '/\s+/', ' ', trim( $old ) ) === $norm ) {
+				$v = $f[ $key ][3];
+				break;
+			}
+		}
+	}
 	if ( 'email' === $key && ! $v ) {
 		$v = stateart_domain_email();
 	}
