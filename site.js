@@ -2,7 +2,7 @@
 {
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 /* contact email: info@ + this site's domain; stateart.pk on preview hosts */
-const siteHost=location.hostname.replace(/^www\./,''),siteEmail=/(^|\.)(vercel\.app|localhost)$|^$|^[\d.]+$/.test(siteHost)?'info@stateart.pk':'info@'+siteHost;
+const siteHost=location.hostname.replace(/^www\./,''),siteEmail=(/(^|\.)stateart\.pk$/.test(siteHost)?'info@'+siteHost:'info@stateart.pk');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root=document.documentElement;

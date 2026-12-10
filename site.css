@@ -374,7 +374,7 @@ dialog legend{font-size:13px;color:#666}
 @media (prefers-reduced-motion:reduce){.hero-tag{transform:none!important;opacity:1!important}}
 
 /* ==================== Brief drawer (slides in from the right) ==================== */
-dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:none;width:min(620px,100%);max-width:none;border-radius:0;padding:64px 48px 36px;overflow-y:auto;overscroll-behavior:contain}
+dialog.drawer{color-scheme:light;background:#fff;color:var(--ink);position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:none;width:min(620px,100%);max-width:none;border-radius:0;padding:64px 48px 36px;overflow-y:auto;overscroll-behavior:contain}
 dialog.drawer[open]{display:flex;flex-direction:column;animation:drawer-in .75s var(--out)}
 dialog.drawer.closing{animation:drawer-out .43s var(--io) forwards}
 dialog.drawer::backdrop{background:#0f1a3680;backdrop-filter:blur(3px);animation:fade-in .5s ease}

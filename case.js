@@ -7,7 +7,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const form=$('#brief-form');
 const siteHost=location.hostname.replace(/^www\./,'');
-const siteEmail=(form&&form.dataset.fallback)||(/(^|\.)(vercel\.app|localhost)$|^$|^[\d.]+$/.test(siteHost)?'info@stateart.pk':'info@'+siteHost);
+const siteEmail=(form&&form.dataset.fallback)||((/(^|\.)stateart\.pk$/.test(siteHost)?'info@'+siteHost:'info@stateart.pk'));
 $$('a[href^="mailto:info@stateart.pk"]').forEach(a=>{a.href='mailto:'+siteEmail;if(a.textContent.includes('@'))a.textContent=siteEmail});
 const yr=$('#year');if(yr)yr.textContent=new Date().getFullYear();
 
