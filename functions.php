@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.12.2' );
+define( 'STATEART_VERSION', '1.12.3' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -58,4 +58,24 @@ add_action(
 		}
 	},
 	2
+);
+
+/*
+ * After a theme update goes live, clear page caches once (LiteSpeed Cache and the Hostinger plugin),
+ * so visitors don't keep seeing pages built by the old version.
+ */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'stateart_purged_ver' ) === STATEART_VERSION ) {
+			return;
+		}
+		update_option( 'stateart_purged_ver', STATEART_VERSION, false );
+		do_action( 'litespeed_purge_all' );
+		if ( function_exists( 'wp_cache_flush' ) ) {
+			wp_cache_flush();
+		}
+		do_action( 'hostinger_purge_cache' );
+	},
+	99
 );
