@@ -1,5 +1,5 @@
 # Sends this theme to stateart.pk (Hostinger) over SSH whenever the wp-theme branch changes.
-# Needs one repository secret: HOSTINGER_SSH_KEY (the private key whose public half is added in hPanel > Advanced > SSH Access).
+# Needs one repository secret: STATEART_SECRET (the private key whose public half is added in hPanel > Advanced > SSH Access).
 name: Deploy theme to stateart.pk
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
         env:
           KEY: ${{ secrets.STATEART_SECRET }}
         run: |
-          if [ -z "$KEY" ]; then echo "::error::Add the HOSTINGER_SSH_KEY repository secret first"; exit 1; fi
+          if [ -z "$KEY" ]; then echo "::error::Add the STATEART_SECRET repository secret first"; exit 1; fi
           mkdir -p ~/.ssh
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
