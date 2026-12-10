@@ -184,9 +184,24 @@ if(fine){
 $$('.intro-foot, .row h3, .row ul, .dark-kicker, .clients-kicker, .score, .slider, .tabs, .packs, .cta-btn, .foot-top>*, .foot-bar').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%3*.08)+'s'});
 $$('.tiles li').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%6*.05)+'s'});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');io.unobserve(el);$$('[data-count]',el).forEach(count);if(el.dataset.count)count(el)}),{rootMargin:'0px 0px -12% 0px'});
-/* portfolio cards: column stagger, per-line caption delays, + circle */
-$$('.card').forEach((c,i)=>{c.style.setProperty('--d',(i%2*100)+'ms');$$('.ln>span',c).forEach((s,k)=>s.style.transitionDelay=`calc(var(--d) + ${260+k*95}ms)`);const cap=$('.cap',c);if(cap&&!$('.circle',cap)){const o=document.createElement('span');o.className='circle';o.setAttribute('aria-hidden','true');o.textContent='+';cap.append(o)}});
-document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.card');if(c)c.classList.add('in')});
+/* portfolio cards: image wipe on the card, caption animates when the caption itself comes into view */
+function capLines(h){
+ const t=h.dataset.text||(h.dataset.text=($$('.ln>span',h).map(s=>s.textContent.trim()).join(' ')||h.textContent).replace(/\s+/g,' ').trim());
+ h.textContent='';const ws=t.split(' ').map(w=>{const s=document.createElement('span');s.style.display='inline-block';s.style.whiteSpace='pre';s.textContent=w+' ';h.append(s);return s});
+ const lines=[];let top=null;ws.forEach(s=>{const y=Math.round(s.offsetTop);if(top===null||Math.abs(y-top)>3){lines.push([]);top=y}lines[lines.length-1].push(s.textContent.trim())});
+ h.textContent='';h.setAttribute('aria-label',t);
+ lines.forEach((l,k)=>{const m=document.createElement('span');m.className='ln';m.setAttribute('aria-hidden','true');const s=document.createElement('span');s.style.transitionDelay=(120+k*95)+'ms';s.textContent=l.join(' ');m.append(s);h.append(m)});
+ h.style.setProperty('--after',(120+lines.length*95+150)+'ms');
+}
+const caps=$$('.card .cap');
+caps.forEach(cap=>{if(!$('.circle',cap)){const o=document.createElement('span');o.className='circle';o.setAttribute('aria-hidden','true');o.textContent='+';cap.append(o)}});
+const splitCaps=()=>caps.forEach(cap=>{const h=$('h3',cap);if(h){capLines(h);cap.style.setProperty('--after',h.style.getPropertyValue('--after'))}});
+splitCaps();if(document.fonts)document.fonts.ready.then(splitCaps);
+let capRz;addEventListener('resize',()=>{clearTimeout(capRz);capRz=setTimeout(splitCaps,180)});
+$$('.card').forEach((c,i)=>c.style.setProperty('--d',(i%2*100)+'ms'));
+const capIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');capIO.unobserve(en.target)}}),{threshold:.35,rootMargin:'0px 0px -6% 0px'});
+caps.forEach(c=>reduced?c.classList.add('in'):capIO.observe(c));
+document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){c.classList.add('in');const cap=$('.cap',c);if(cap)cap.classList.add('in')}});
 $$('.rv,.lines,.svc,.card,.names,.row,.foot-word,.score').filter(e=>e.classList.contains('card')||!e.closest('.card')).forEach(e=>io.observe(e));
 function count(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,suf=el.dataset.suffix||'',t=performance.now();(function st(n){const p=clamp((n-t)/1500,0,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)))+suf;if(p<1)requestAnimationFrame(st)})(t)}
 
