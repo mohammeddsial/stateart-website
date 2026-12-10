@@ -178,3 +178,6 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
   window.saTurnstile=()=>{window.saTsId=window.turnstile.render(box,{sitekey:key,action:'brief',theme:'light',callback:()=>setErr('captcha',false)})};
   const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=saTurnstile&render=explicit';s.async=true;s.defer=true;document.head.appendChild(s)}
 })();
+
+/* Contact links open the brief form full page */
+(()=>{const d=document.getElementById("brief-dialog");if(!d||!d.showModal)return;document.addEventListener("click",e=>{const a=e.target.closest("a[href$=\"#contact\"]");if(!a||a.hasAttribute("data-brief")||e.button||e.metaKey||e.ctrlKey)return;e.preventDefault();d.classList.add("full");if(!d.open)setTimeout(()=>d.showModal(),a.closest(".menu")?260:0)},true);d.addEventListener("close",()=>d.classList.remove("full"))})();

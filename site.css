@@ -525,3 +525,12 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 /* intro = About us label */
 .intro-kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 28px;color:var(--ink)}
 .intro-kicker::before{content:'';display:inline-block;width:34px;height:3px;margin:0 12px 3px 0;vertical-align:middle;background:linear-gradient(90deg,#00aeef 0 33%,#ec008c 33% 66%,#ffe600 66%)}
+
+/* Brief form, full page (opened from Contact) */
+dialog.drawer.full{inset:0;width:100%;padding:72px max(24px,calc((100% - 760px) / 2)) 48px}
+dialog.drawer.full[open]{animation:full-in .7s var(--out)}
+dialog.drawer.full.closing{animation:full-out .4s var(--io) forwards}
+dialog.drawer.full .close-dialog{right:32px;top:28px}
+dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
+@keyframes full-in{from{transform:translateY(40px);opacity:0}}
+@keyframes full-out{to{transform:translateY(40px);opacity:0}}
