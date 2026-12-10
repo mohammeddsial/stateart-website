@@ -80,10 +80,13 @@ $('#packs').addEventListener('click',e=>{const h=e.target.closest('.pack-head');
 
 /* ---------- dialogs and form ---------- */
 const brief=$('#brief-dialog'),proj=$('#project-dialog');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-brief]');if(b){e.preventDefault();brief.showModal()}});
-$$('.close-dialog').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
-$$('[data-project]').forEach(c=>{c.dataset.cursor='View';c.addEventListener('click',e=>{e.preventDefault();const [k,t,d]=projects[c.dataset.project];$('#project-kind').textContent=k;$('#project-title').textContent=t;$('#project-description').textContent=d;proj.showModal()})});
+/* drawer v1 */
+function shut(d){if(!d||!d.open||d.classList.contains('closing'))return;if(reduced||!d.classList.contains('drawer')){d.close();return}d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');d.close()},430)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-brief]');if(!b)return;e.preventDefault();const sv=b.dataset.service;if(sv!==undefined){const want=sv.split('|').filter(Boolean);$$('input[name=service]',brief).forEach(i=>{i.checked=want.includes(i.value)})}if(proj&&proj.open)proj.close();brief.showModal()});
+$$('dialog').forEach(d=>d.addEventListener('cancel',e=>{e.preventDefault();shut(d)}));
+$$('.close-dialog').forEach(b=>b.addEventListener('click',()=>shut(b.closest('dialog'))));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut(d)}}));
+$$('[data-project]').forEach(c=>{c.dataset.cursor='View';c.addEventListener('click',e=>{if(c.getAttribute('href')!=='#')return;e.preventDefault();const [k,t,d]=projects[c.dataset.project];$('#project-kind').textContent=k;$('#project-title').textContent=t;$('#project-description').textContent=d;proj.showModal()})});
 $('#project-brief').addEventListener('click',()=>{proj.close();brief.showModal()});
 const form=$('#brief-form'),status=$('#form-status'),fallback=siteEmail;$$('a[href^="mailto:info@stateart.pk"]').forEach(a=>{a.href='mailto:'+siteEmail;if(a.textContent.includes('@'))a.textContent=siteEmail});
 const setStatus=(t,k)=>{status.textContent=t;status.className=k||''};
@@ -129,12 +132,13 @@ if(reduced){
 }else{
 
 /* ---------- 1. loader ---------- */
-const loader=$('#loader');document.body.classList.add('locked');
+let arrived=false;try{arrived=sessionStorage.getItem('saWipe')==='1';sessionStorage.removeItem('saWipe')}catch(x){}
+const loader=$('#loader');if(arrived){loader.remove();root.classList.add('ready')}else{document.body.classList.add('locked');
 requestAnimationFrame(()=>loader.classList.add('lit'));
 let left=false;const t0=performance.now();
 function leave(){if(left)return;const wait=Math.max(0,1400-(performance.now()-t0));left=true;setTimeout(()=>{loader.classList.add('out');document.body.classList.remove('locked');root.classList.add('ready');setTimeout(()=>loader.remove(),1300)},wait)}
 ['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,leave,{once:true,passive:true}));
-setTimeout(leave,3400);
+setTimeout(leave,3400);}
 
 /* ---------- smooth scroll ---------- */
 let target=scrollY,curY=scrollY,anim=false;
@@ -157,8 +161,12 @@ const jump=y=>{anim=false;target=curY=y;scrollTo(0,y)};
 /* ---------- wipe on in-page links ---------- */
 const wipe=document.createElement('div');wipe.className='wipe';wipe.setAttribute('aria-hidden','true');wipe.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.body.append(wipe);
 let wiping=false;
+if(arrived){wipe.className='wipe cover instant';requestAnimationFrame(()=>requestAnimationFrame(()=>{wipe.className='wipe cover uncover';setTimeout(()=>{wipe.className='wipe'},900)}))}
+addEventListener('pageshow',e=>{if(e.persisted){wipe.className='wipe';wiping=false}});
+/* leaving for another page (case studies): colour wipe, then go */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.hasAttribute('data-brief'))return;const h=a.getAttribute('href');if(h.startsWith('#'))return;const u=new URL(h,location.href);if(!/^https?:|^file:/.test(u.protocol)||u.origin!==location.origin||u.pathname===location.pathname)return;e.preventDefault();try{sessionStorage.setItem('saWipe','1')}catch(x){}wipe.className='wipe cover';setTimeout(()=>{location.href=u.href},700)});
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const el=$(id);if(!el)return;
+ const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');if(id.length<2)return;const el=$(id);if(!el)return;
  e.preventDefault();if(wiping)return;wiping=true;wipe.className='wipe cover';
  setTimeout(()=>{jump(id==='#home'?0:el.getBoundingClientRect().top+scrollY-(id==='#intro'?0:80));history.replaceState(null,'',id);if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true});wipe.className='wipe cover uncover';setTimeout(()=>{wipe.className='wipe';wiping=false},760)},720);
 });
