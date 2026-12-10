@@ -509,3 +509,7 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 /* tagline under loader logo */
 .loader-word{display:flex;flex-direction:column;align-items:center;--lw:clamp(220px,24vw,340px)}
 .loader-tag{display:block;width:var(--lw);margin-top:calc(var(--lw) * .03);font:300 calc(var(--lw) * .037)/1 'Jost',Arial,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;text-align:center;white-space:nowrap;color:#fff}
+
+/* keep white logo + tagline readable on light hero images */
+.hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,26,54,.55) 0%,rgba(15,26,54,.12) 38%,rgba(15,26,54,.12) 62%,rgba(15,26,54,.6) 100%)}
+.hero-word,.hero h1{filter:drop-shadow(0 2px 14px rgba(15,26,54,.35))}
