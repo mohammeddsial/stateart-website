@@ -493,3 +493,7 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
  .next-peek{display:none}
 }
 @media (prefers-reduced-motion:reduce){.wm>span,.cs-tags li,.cs-img .frame,.cs-img img,.cs-next-list a{transform:none!important;clip-path:none!important;opacity:1!important;transition:none!important}}
+
+/* tagline under loader logo */
+.loader-word{display:flex;flex-direction:column;align-items:center;--lw:clamp(220px,24vw,340px)}
+.loader-tag{display:block;width:var(--lw);margin-top:calc(var(--lw) * .03);font:300 calc(var(--lw) * .037)/1 'Jost',Arial,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;text-align:center;white-space:nowrap;color:#fff}
