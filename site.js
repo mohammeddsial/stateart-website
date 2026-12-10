@@ -95,7 +95,7 @@ form.addEventListener('submit',async e=>{
  const services=data.getAll('service');data.delete('service');data.set('services',services.join(', ')||'Not specified');
  if(form.action.includes('YOUR_FORM_ID')){const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nServices: ${data.get('services')}\n\n${data.get('message')}`;const a=document.createElement('a');a.href=`mailto:${fallback}?subject=${encodeURIComponent('Stateart project brief — '+data.get('name'))}&body=${encodeURIComponent(body)}`;a.click();setStatus(`Your email app should open with the brief. If it didn’t, email ${fallback}.`);return}
  const btn=$('.submit',form);btn.disabled=true;setStatus('Sending your brief…');
- try{const r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();setStatus('Thank you. Your brief is with us and we’ll reply by email.','ok')}
+ try{const r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;briefDone(data.get('name'));form.reset();setStatus('','')}
  catch{setStatus(`Sorry, the brief didn’t send. Please try again, or email ${fallback}.`,'error')}
  finally{btn.disabled=false}
 });
@@ -257,3 +257,11 @@ addEventListener('resize',onScroll);onScroll();
  }
 }
 }
+
+/* brief sent: hide the form, show the thank-you panel */
+function briefDone(name){const f=document.getElementById('brief-form');if(!f)return;const dlg=f.closest('dialog')||f.parentNode;const h=dlg.querySelector('h2');const e=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let p=dlg.querySelector('.brief-done');if(!p){p=document.createElement('div');p.className='brief-done';p.setAttribute('role','status');f.after(p);
+  if(dlg.tagName==='DIALOG')dlg.addEventListener('close',()=>{p.hidden=true;f.hidden=false;if(h)h.hidden=false})}
+ const msg=f.dataset.thanks||'Our Client Servicing team will contact you within the next 160 minutes.';
+ p.innerHTML=`<div class="bd-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Thank you${name?', '+e(String(name).split(' ')[0]):''}.</h3><p>Your brief is with us. ${e(msg)}</p><button type="button" class="btn bd-again">Send another brief</button>`;
+ f.hidden=true;if(h)h.hidden=true;p.hidden=false;p.querySelector('.bd-again').onclick=()=>{p.hidden=true;f.hidden=false;if(h)h.hidden=false;f.querySelector('input,textarea')?.focus()};p.querySelector('.bd-again').focus({preventScroll:true})}
