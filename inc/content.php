@@ -123,6 +123,7 @@ function stateart_fields() {
 	}
 	$f['footer_copy'] = array( 'footer', __( 'Copyright line', 'stateart' ), 'text', $d['footer']['copy'] );
 	$f['email']       = array( 'footer', __( 'Contact email (empty = info@ your domain)', 'stateart' ), 'email', stateart_domain_email() );
+	$f['notify_email'] = array( 'footer', __( 'Send brief form emails to (not shown on the site)', 'stateart' ), 'email', 'stateartpakistan@gmail.com' );
 	$f['office']      = array( 'footer', __( 'Office address', 'stateart' ), 'textarea', $d['contact']['office'] );
 	$f['production']  = array( 'footer', __( 'Production address', 'stateart' ), 'textarea', $d['contact']['production'] );
 	$f['form_id']     = array( 'footer', __( 'Formspree form ID (leave empty: the form uses Contact Form 7, or the built-in sender)', 'stateart' ), 'text', $d['contact']['form_id'] );

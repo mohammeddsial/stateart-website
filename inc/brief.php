@@ -97,8 +97,7 @@ function stateart_brief_submit( $req ) {
 		update_post_meta( $id, 'sa_brief_services', $services );
 	}
 
-	$to   = stateart_mod( 'email' );
-	$to   = is_email( $to ) ? $to : get_option( 'admin_email' );
+	$to   = stateart_notify_email();
 	$sent = wp_mail(
 		$to,
 		'New Stateart project brief — ' . ( $name ? $name : $email ),
