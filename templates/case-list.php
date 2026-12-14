@@ -16,6 +16,7 @@ $stateart_filters = array(
 <main id="main">
 <section class="cs-hero list pad">
   <h1 class="cs-title"><span class="k"><?php echo esc_html( stateart_mod( 'cases_title_k' ) ); ?></span> <?php echo esc_html( stateart_mod( 'cases_title' ) ); ?></h1>
+  <p class="cs-lead rv"><?php echo esc_html( stateart_page_summary( 'case-studies' ) ); ?></p>
   <div class="cs-filter" role="group" aria-label="<?php esc_attr_e( 'Filter case studies', 'stateart' ); ?>">
 <?php foreach ( $stateart_filters as $k => $label ) : ?>
     <button type="button" data-filter="<?php echo esc_attr( $k ); ?>" aria-pressed="<?php echo 'all' === $k ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?></button>

@@ -42,6 +42,18 @@ function stateart_seo_cut( $text, $len = 158 ) {
 	return rtrim( $cut, ' ,;:-' ) . '…';
 }
 
+/** Page-specific summaries shared by metadata and visible introductory text. */
+function stateart_page_summary( $page ) {
+	$summaries = array(
+		'about' => 'Stateart is a Lahore-based print, signage and advertising company. Meet the team behind our design, production and installation services.',
+		'contact' => 'Contact Stateart in Lahore for printing, signage and advertising. Share your project size, quantity, location and deadline to request a quote.',
+		'how-we-work' => 'See how Stateart takes your project from brief and site survey through design, approval, production and installation in Lahore.',
+		'services' => 'Explore Stateart services in Lahore: printing, signage, outdoor advertising, branding, event setups, exhibition stands, packaging and fit-outs.',
+		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
+	);
+	return $summaries[ $page ] ?? '';
+}
+
 /** Title, description, address and image of the page on this request. */
 function stateart_seo_page() {
 	$home = home_url( '/' );
@@ -51,7 +63,7 @@ function stateart_seo_page() {
 		return array(
 			'type'  => 'cases',
 			'title' => __( 'Case studies', 'stateart' ) . ' | ' . get_bloginfo( 'name' ),
-			'desc'  => stateart_seo_cut( sprintf( __( 'Selected work by %1$s: branding, signage, print, campaigns and project execution for clients in Pakistan and the Gulf.', 'stateart' ), get_bloginfo( 'name' ) ) ),
+			'desc'  => stateart_page_summary( 'case-studies' ),
 			'url'   => stateart_cases_url(),
 			'image' => $img,
 		);
@@ -60,7 +72,7 @@ function stateart_seo_page() {
 		return array(
 			'type'  => 'services',
 			'title' => wp_get_document_title(),
-			'desc'  => stateart_seo_cut( $desc ),
+			'desc'  => stateart_page_summary( 'services' ),
 			'url'   => stateart_services_url(),
 			'image' => $img,
 		);
@@ -108,10 +120,11 @@ function stateart_seo_page() {
 	}
 	if ( is_singular() ) {
 		$p = get_queried_object();
+		$summary = stateart_page_summary( $p->post_name );
 		return array(
 			'type'  => 'page',
 			'title' => wp_get_document_title(),
-			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : ( trim( wp_strip_all_tags( $p->post_content ) ) ? $p->post_content : $desc ) ),
+			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : ( $summary ? $summary : ( trim( wp_strip_all_tags( $p->post_content ) ) ? $p->post_content : $desc ) ) ),
 			'url'   => get_permalink( $p ),
 			'image' => has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'large' ) : $img,
 		);
