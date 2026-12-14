@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "https://stateart.pk/", "permanent": false },
+    { "source": "/case-studies/:path*", "destination": "https://stateart.pk/case-studies/:path*", "permanent": false },
+    { "source": "/:path*", "destination": "https://stateart.pk/", "permanent": false }
+  ]
+}
