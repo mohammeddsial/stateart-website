@@ -11,6 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function stateart_portfolio() {
+	static $data;
+	if ( ! isset( $data ) ) {
+		$data = json_decode( file_get_contents( get_template_directory() . '/assets/data/portfolio.json' ), true );
+	}
+	return $data;
+}
+
 /** All service pages, keyed by slug, with their address. */
 function stateart_services() {
 	static $all = null;
@@ -23,6 +31,9 @@ function stateart_services() {
 	foreach ( (array) $list as $s ) {
 		$s['url']          = stateart_service_url( $s['slug'] );
 		$all[ $s['slug'] ] = $s;
+	}
+	foreach ( stateart_portfolio()['media'] as $item ) {
+		$all[ $item['service'] ]['gallery'][] = $item;
 	}
 	return $all;
 }
@@ -250,16 +261,34 @@ function stateart_service_gallery( $s ) {
 		return '';
 	}
 	$base = get_template_directory_uri() . '/assets/img/work/';
-	$o    = '<section class="svc-work pad" id="work" aria-labelledby="work-h"><div class="svc-work-head"><h2 id="work-h" class="rv">' . esc_html__( 'Our work', 'stateart' ) . '</h2><p class="rv">' . esc_html( sprintf( /* translators: %d: number of photos */ _n( '%d photo', '%d photos', count( $s['gallery'] ), 'stateart' ), count( $s['gallery'] ) ) ) . '</p></div><ul class="svc-grid">';
+	$videos = count( array_filter( array_column( $s['gallery'], 'video' ) ) );
+	$photos = count( $s['gallery'] ) - $videos;
+	$counts = array();
+	if ( $photos ) {
+		$counts[] = sprintf( _n( '%d photo', '%d photos', $photos, 'stateart' ), $photos );
+	}
+	if ( $videos ) {
+		$counts[] = sprintf( _n( '%d video', '%d videos', $videos, 'stateart' ), $videos );
+	}
+	$o    = '<section class="svc-work pad" id="work" aria-labelledby="work-h"><div class="svc-work-head"><h2 id="work-h" class="rv">' . esc_html__( 'Our work', 'stateart' ) . '</h2><p class="rv">' . esc_html( implode( ' · ', $counts ) ) . '</p></div><ul class="svc-grid">';
 	foreach ( $s['gallery'] as $i => $g ) {
 		$alt = $s['name'];
 		if ( ! empty( $g['client'] ) ) {
 			$alt = $g['client'] . ': ' . $s['name'];
 		}
+		$alt = $g['alt'] ?? $alt;
 		if ( ! empty( $g['concept'] ) ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
 		$big  = $base . $g['src'] . '.webp';
+		$more = '';
+		if ( ! empty( $s['slug'] ) && ! empty( $g['case'] ) ) {
+			$more = '<a class="portfolio-link" href="' . esc_url( stateart_case_url( $g['case'] ) ) . '">' . esc_html( $g['client'] ) . ' · View project ↗</a>';
+		}
+		if ( ! empty( $g['video'] ) ) {
+			$o .= '<li class="svc-shot"><video controls playsinline muted preload="none" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" poster="' . esc_url( $big ) . '" src="' . esc_url( $base . $g['src'] . '.mp4' ) . '" aria-label="' . esc_attr( $alt ) . '"></video><p class="clip-caption">' . esc_html( $alt ) . '</p>' . $more . '</li>';
+			continue;
+		}
 		$small = $base . $g['src'] . '-s.webp';
 		$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
 		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
@@ -269,7 +298,7 @@ function stateart_service_gallery( $s ) {
 		if ( ! empty( $g['client'] ) ) {
 			$o .= '<span class="svc-cap">' . esc_html( $g['client'] ) . '</span>';
 		}
-		$o .= '</a></li>';
+		$o .= '</a>' . $more . '</li>';
 	}
 	return $o . '</ul></section>';
 }

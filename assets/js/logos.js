@@ -9,6 +9,10 @@
  const items=logos.map(x=>({...x,name:labels[x.name]||x.name}));
  // Project artwork supplements the CMS until individual logo files are supplied.
  const additions=[
+  {name:'String Knots',src:asset('../img/work/portfolio/string-knots-2-s.webp')},
+  {name:'Rumi Sultan',src:asset('../img/work/portfolio/rumi-sultan-39-s.webp')},
+  {name:'Reidius Technologies',src:asset('../img/work/portfolio/reidius-technologies-82-s.webp')},
+  {name:'H2O Water',src:asset('../img/work/portfolio/h2o-water-79-s.webp')},
   {name:'Krusteez',src:asset('../img/work/branding/01-s.webp')},
   {name:'Shah Noor Developers',src:asset('../img/work/branding/03-s.webp')},
   {name:'Golden Kebab',src:asset('golden-kebab.jpeg'),sheet:true}
@@ -17,6 +21,7 @@
   if(!items.some(x=>x.name.toLowerCase()===item.name.toLowerCase())) items.splice(2+r*13,0,item);
  });
  const work=new Map([
+  ['String Knots','string-knots'],['Rumi Sultan','rumi-sultan'],
   ['OZ Developers','oz-developers'],['Lahore Sky','oz-developers'],
   ['Government of Punjab','punjab-government'],['Shah Noor Developers','shah-noor-developers'],
   ['Golden Kebab','golden-kebab'],['Krusteez','krusteez']
@@ -24,9 +29,10 @@
  const per=Math.ceil(items.length/3);
  function tile(item,duplicate){
   const slug=work.get(item.name);
-  const cell=document.createElement(slug?'a':'div');
-  if(slug){
-   cell.href='/case-studies/'+slug+'/';
+  const brandGallery=['H2O Water','Reidius Technologies'].includes(item.name);
+  const cell=document.createElement(slug||brandGallery?'a':'div');
+  if(slug||brandGallery){
+   cell.href=slug?'/case-studies/'+slug+'/':'/services/branding/#work';
    cell.setAttribute('aria-label','View '+item.name+' work');
    cell.dataset.cursor='View';
    if(duplicate)cell.tabIndex=-1;

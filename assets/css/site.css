@@ -778,3 +778,13 @@ a.logo-tile:focus-visible img{filter:none;opacity:1}
  .faq-search{margin-bottom:16px}
  .faq-directory .page-hero{padding-bottom:24px}
 }
+
+.svc-shot video{display:block;width:100%;height:auto;max-height:72vh;background:#101b38}
+.svc-shot .clip-caption,.svc-shot .portfolio-link{font-size:15px;line-height:1.4;margin:0;padding:10px 12px;background:var(--soft)}
+.svc-shot .portfolio-link{text-decoration:underline;text-underline-offset:3px}
+.portfolio-story .svc-grid{columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.portfolio-story .svc-shot:only-child{grid-column:1/-1}
+.portfolio-story .svc-shot img{max-height:75vh;object-fit:contain}
+.portfolio-story .svc-shot a:hover img{transform:none}
+.portfolio-nav{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:700px){.portfolio-story .svc-grid{grid-template-columns:100%}}

@@ -158,6 +158,30 @@ function stateart_cases() {
 			$cache[ $slug ] = $c;
 		}
 	}
+	$portfolio = stateart_portfolio();
+	foreach ( $portfolio['media'] as $item ) {
+		if ( isset( $item['case'], $cache[ $item['case'] ] ) && ! isset( $portfolio['stories'][ $item['case'] ] ) ) {
+			$cache[ $item['case'] ]['gallery'][] = $item;
+		}
+	}
+	foreach ( $portfolio['stories'] as $slug => $story ) {
+		if ( isset( $cache[ $slug ] ) ) {
+			continue;
+		}
+		$gallery = array_map( function ( $id ) use ( $portfolio ) {
+			return $portfolio['media'][ $id ];
+		}, $story['media'] );
+		$services = array_intersect_key( stateart_services(), array_flip( array_column( $gallery, 'service' ) ) );
+		$tags = array_column( $services, 'name' );
+		$cover = stateart_asset( 'img/work/' . $gallery[0]['src'] . '.webp' );
+		$cache[ $slug ] = array(
+			'slug' => $slug, 'name' => $story['name'], 'short' => $story['name'],
+			'headline' => $story['headline'], 'lead' => $story['lead'],
+			'label' => implode( ' & ', $tags ), 'kind' => $tags[0], 'tags' => $tags,
+			'group' => $story['group'], 'size' => 'short', 'cover' => $cover,
+			'image' => $cover, 'gallery' => $gallery, 'related_services' => array_keys( $services ),
+		);
+	}
 	// Logo-linked concept galleries yield to any matching project added in WordPress.
 	foreach ( array(
 		'krusteez' => array( 'Krusteez', 'Storefront and packaging concepts', 'The yellow K appears on the shop sign, takeaway boxes, cups and bags against a deep red background.', array( 'img/concepts/krusteez-brand.jpeg', 'img/concepts/krusteez-front.jpeg', 'img/work/branding/01.webp' ) ),
@@ -257,6 +281,9 @@ add_filter(
 	function ( $template ) {
 		if ( get_query_var( 'sa_cases' ) ) {
 			return get_template_directory() . '/templates/case-list.php';
+		}
+		if ( ! empty( stateart_current_case()['related_services'] ) ) {
+			return get_template_directory() . '/templates/portfolio.php';
 		}
 		if ( ! empty( stateart_current_case()['concept_art'] ) ) {
 			return get_template_directory() . '/templates/client-concept.php';
