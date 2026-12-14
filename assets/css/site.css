@@ -342,6 +342,7 @@ body:not(.home) .nav{mix-blend-mode:normal;color:var(--ink);background:#fff}
 .loader-word .logo-svg{width:clamp(220px,24vw,340px)}
 .nav-logo .logo-svg{width:132px}
 .nav-logo .lg-bar{display:none}
+body:not(.home) .nav-logo .lg-bar{display:inline}
 .hero-word{color:#fff;font-size:0;letter-spacing:0;padding-bottom:0;top:36px}
 @media (max-width:900px){.hero-word{top:84px}}
 .hero-word .logo-svg{width:clamp(260px,44vw,720px);transform:translateY(110%);transition:transform 1.3s var(--out) .15s}
@@ -663,3 +664,11 @@ dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 @media (max-width:600px){.lb{padding:50px 8px}.lb-p,.lb-n{top:auto;bottom:40px;transform:none}}
 /* Services dropdown: two columns when the list is long */
 .nav-sub.cols{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;min-width:480px}
+
+/* 1.16 CMY bar on the nav logo. On the home page the nav blends (difference) over the video,
+   which would invert the colours, so the bar is a separate element placed over the logo. */
+.nav-cmy{position:fixed;z-index:51;display:flex;pointer-events:none;opacity:0;transition:opacity .4s,transform .6s var(--io)}
+.nav-cmy i{flex:1;background:var(--cyan)}.nav-cmy i:nth-child(2){background:var(--magenta)}.nav-cmy i:nth-child(3){background:var(--yellow)}
+.nav.show-logo~.nav-cmy,.nav:has(.nav-drop:hover)~.nav-cmy,.nav:has(.nav-drop:focus-within)~.nav-cmy{opacity:1}
+.nav.hide~.nav-cmy{opacity:0;transform:translateY(-120px)}
+body:not(.home) .nav-cmy{display:none}

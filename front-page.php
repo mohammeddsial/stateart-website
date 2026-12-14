@@ -117,7 +117,7 @@ $stateart_cases = stateart_cases();
   <div class="plans-body">
     <div class="tabs" role="tablist" aria-label="<?php esc_attr_e( 'Solution groups', 'stateart' ); ?>">
 <?php $stateart_packs = stateart_packages(); $first = true;
-foreach ( array( 'brand', 'campaigns', 'production' ) as $g ) : if ( empty( $stateart_packs[ $g ] ) ) { continue; } ?>
+foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( empty( $stateart_packs[ $g ] ) ) { continue; } ?>
       <button role="tab" aria-selected="<?php echo $first ? 'true' : 'false'; ?>" data-tab="<?php echo esc_attr( $g ); ?>"><?php echo esc_html( stateart_mod( "tab_$g" ) ); ?></button>
 <?php $first = false; endforeach; ?>
     </div>
