@@ -232,3 +232,65 @@ add_action(
 		);
 	}
 );
+
+/*
+ * One-time logo refresh (owner's "Updated Logos", 2026-12-14): sharper logos for clients that
+ * were already imported as Client posts. Only the logo (featured image) changes; a client the
+ * owner has deleted stays deleted. Runs once per STATEART_LOGOS_VER.
+ */
+define( 'STATEART_LOGOS_VER', '1' );
+
+/** Old client name => array( new name, theme logo path ). */
+function stateart_logo_updates() {
+	return array(
+		'Savour Foods' => array( 'Savour Foods', 'img/logos/v2/02.webp' ),
+		'OZ Developers' => array( 'OZ Developers', 'img/logos/v2/06.webp' ),
+		'Onic' => array( 'Onic', 'img/logos/v2/27.webp' ),
+		'Wise Market' => array( 'Wise Market', 'img/logos/v2/32.webp' ),
+		'Government of Punjab' => array( 'Government of Punjab', 'img/logos/v2/33.webp' ),
+		'GetGroup' => array( 'GetGroup', 'img/logos/v2/34.webp' ),
+		'Technoor' => array( 'Technoor', 'img/logos/v2/39.webp' ),
+		'Kingdom Group' => array( 'Kingdom Group', 'img/logos/v2/41.webp' ),
+		'Team 9' => array( 'Team 9', 'img/logos/v2/40.webp' ),
+		'Pearl-Continental' => array( 'Pearl-Continental', 'img/logos/v2/48.webp' ),
+		'Munafiz City' => array( 'Muhafiz City', 'img/logos/v2/49.webp' ),
+		'School crest' => array( 'School crest', 'img/logos/v2/50.webp' ),
+		'Socioon' => array( 'Socioon', 'img/logos/v2/51.webp' ),
+		'Victoria’s' => array( 'Victoria’s', 'img/logos/v2/52.webp' ),
+		'Al Asal Developers' => array( 'Al Asal Developers', 'img/logos/v2/53.webp' ),
+	);
+}
+
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'stateart_logos_ver' ) === STATEART_LOGOS_VER || ! post_type_exists( 'sa_client' ) ) {
+			return;
+		}
+		update_option( 'stateart_logos_ver', STATEART_LOGOS_VER, false );
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		foreach ( stateart_logo_updates() as $old => $new ) {
+			$posts = get_posts(
+				array(
+					'post_type'   => 'sa_client',
+					'post_status' => 'any',
+					'title'       => $old,
+					'numberposts' => 5,
+				)
+			);
+			foreach ( $posts as $p ) {
+				$img = stateart_import_image( $new[1], $new[0] . ' logo' );
+				if ( $img ) {
+					set_post_thumbnail( $p->ID, $img );
+				}
+				if ( $new[0] !== $old ) {
+					wp_update_post( array( 'ID' => $p->ID, 'post_title' => $new[0] ) );
+					if ( get_post_meta( $p->ID, 'sa_index_name', true ) === $old ) {
+						update_post_meta( $p->ID, 'sa_index_name', $new[0] );
+					}
+				}
+			}
+		}
+	},
+	20
+);
