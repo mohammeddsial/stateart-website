@@ -47,6 +47,8 @@
     <button class="nav-brief" data-brief><span class="u">Brief us</span><span class="arrow-circle" aria-hidden="true">→</span></button>
   </nav>
 </header>
+<span class="nav-cmy" id="nav-cmy" aria-hidden="true"><i></i><i></i><i></i></span>
+<script>(function(){var b=document.getElementById('nav-cmy'),s=document.querySelector('.nav-logo .logo-svg');if(!b||!s)return;function p(){var a=s.parentNode,nv=a.parentNode.getBoundingClientRect(),r=s.getBoundingClientRect(),ar=a.getBoundingClientRect();b.style.left=(nv.left+a.offsetLeft+(r.left-ar.left)+r.width*0.292)+'px';b.style.top=(nv.top+a.offsetTop+(r.top-ar.top))+'px';b.style.width=(r.width*0.4158)+'px';b.style.height=Math.max(2,r.height*9/154)+'px'}p();addEventListener('resize',p);addEventListener('load',p)})();</script>
 
 <!-- Phone and tablet menu -->
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
@@ -150,12 +152,12 @@
 
 <!-- 12. Tabbed solutions with expandable packages -->
 <section class="plans pad" id="solutions">
-  <h2 class="fill">Full suite of brand<br>and creative solutions</h2>
+  <h2 class="fill">Thirteen services.<br>One team from idea to install.</h2>
   <div class="plans-body">
     <div class="tabs" role="tablist" aria-label="Solution groups">
-      <button role="tab" aria-selected="true" data-tab="brand">Brand</button>
-      <button role="tab" aria-selected="false" data-tab="campaigns">Campaigns</button>
-      <button role="tab" aria-selected="false" data-tab="production">Production</button>
+      <button role="tab" aria-selected="true" data-tab="print">Print &amp; signage</button>
+      <button role="tab" aria-selected="false" data-tab="events">Events &amp; displays</button>
+      <button role="tab" aria-selected="false" data-tab="build">Build &amp; brand</button>
     </div>
     <div class="packs" id="packs"></div>
   </div>

@@ -534,3 +534,9 @@ dialog.drawer.full .close-dialog{right:32px;top:28px}
 dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 @keyframes full-in{from{transform:translateY(40px);opacity:0}}
 @keyframes full-out{to{transform:translateY(40px);opacity:0}}
+/* 1.16 CMY bar on the nav logo. On the home page the nav blends (difference) over the video,
+   which would invert the colours, so the bar is a separate element placed over the logo. */
+.nav-cmy{position:fixed;z-index:51;display:flex;pointer-events:none;opacity:0;transition:opacity .4s,transform .6s var(--io)}
+.nav-cmy i{flex:1;background:var(--cyan)}.nav-cmy i:nth-child(2){background:var(--magenta)}.nav-cmy i:nth-child(3){background:var(--yellow)}
+.nav.show-logo~.nav-cmy,.nav:has(.nav-drop:hover)~.nav-cmy,.nav:has(.nav-drop:focus-within)~.nav-cmy{opacity:1}
+.nav.hide~.nav-cmy{opacity:0;transform:translateY(-120px)}
