@@ -78,7 +78,8 @@
     "client": "Toppy",
     "concept": false
    }
-  ]
+  ],
+  "group": "print"
  },
  {
   "slug": "signage",
@@ -334,7 +335,8 @@
     "client": "Ceylon City Mart",
     "concept": false
    }
-  ]
+  ],
+  "group": "print"
  },
  {
   "slug": "outdoor-advertising",
@@ -506,7 +508,8 @@
     "client": "",
     "concept": false
    }
-  ]
+  ],
+  "group": "print"
  },
  {
   "slug": "branding",
@@ -573,7 +576,8 @@
     "client": "Shah Noor Developers",
     "concept": false
    }
-  ]
+  ],
+  "group": "build"
  },
  {
   "slug": "project-execution",
@@ -702,7 +706,8 @@
     "client": "",
     "concept": false
    }
-  ]
+  ],
+  "group": "build"
  },
  {
   "slug": "events-stages",
@@ -979,7 +984,8 @@
     "client": "Haier",
     "concept": false
    }
-  ]
+  ],
+  "group": "events"
  },
  {
   "slug": "exhibition-stands",
@@ -1055,7 +1061,8 @@
     "client": "OZ Developers (Lahore Sky)",
     "concept": false
    }
-  ]
+  ],
+  "group": "events"
  },
  {
   "slug": "interiors-fit-outs",
@@ -1139,7 +1146,8 @@
     "client": "Toppy",
     "concept": false
    }
-  ]
+  ],
+  "group": "build"
  },
  {
   "slug": "architectural-models",
@@ -1278,7 +1286,8 @@
     "client": "Shah Noor Developers",
     "concept": false
    }
-  ]
+  ],
+  "group": "build"
  },
  {
   "slug": "sculptures-monuments",
@@ -1373,7 +1382,8 @@
     "client": "",
     "concept": false
    }
-  ]
+  ],
+  "group": "events"
  },
  {
   "slug": "festive-decor",
@@ -1505,7 +1515,8 @@
     "client": "",
     "concept": false
    }
-  ]
+  ],
+  "group": "events"
  },
  {
   "slug": "corporate-gifts",
@@ -1678,7 +1689,8 @@
     "client": "",
     "concept": false
    }
-  ]
+  ],
+  "group": "print"
  },
  {
   "slug": "packaging",
@@ -1740,6 +1752,7 @@
     "client": "",
     "concept": false
    }
-  ]
+  ],
+  "group": "print"
  }
 ]

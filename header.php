@@ -35,6 +35,8 @@
     <?php stateart_brief_button(); ?>
   </nav>
 </header>
+<?php if ( is_front_page() ) : ?><span class="nav-cmy" id="nav-cmy" aria-hidden="true"><i></i><i></i><i></i></span>
+<script>(function(){var b=document.getElementById('nav-cmy'),s=document.querySelector('.nav-logo .logo-svg');if(!b||!s)return;function p(){var a=s.parentNode,nv=a.parentNode.getBoundingClientRect(),r=s.getBoundingClientRect(),ar=a.getBoundingClientRect();b.style.left=(nv.left+a.offsetLeft+(r.left-ar.left)+r.width*0.292)+'px';b.style.top=(nv.top+a.offsetTop+(r.top-ar.top))+'px';b.style.width=(r.width*0.4158)+'px';b.style.height=Math.max(2,r.height*9/154)+'px'}p();addEventListener('resize',p);addEventListener('load',p)})();</script><?php endif; ?>
 
 <!-- Phone and tablet menu -->
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>

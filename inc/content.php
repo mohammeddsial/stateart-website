@@ -179,6 +179,7 @@ function stateart_mod( $key ) {
 		'intro_text'  => array( "Strategy-first branding, creative, media and production.\nFrom the first idea to the final print, all under one roof." ),
 		'proof_title' => array( "Built with values.\nTrusted for 16+ years." ),
 		'ticker_1'    => array( 'Stateart is the brand, creative & media studio in Lahore' ),
+		'solutions_title' => array( "Full suite of brand\nand creative solutions" ),
 	);
 	if ( isset( $legacy[ $key ], $f[ $key ] ) && is_string( $v ) ) {
 		$norm = preg_replace( '/\s+/', ' ', trim( str_replace( array( '&amp;', '<br>' ), array( '&', ' ' ), $v ) ) );
@@ -335,33 +336,20 @@ function stateart_clients() {
 
 /** Solution packages grouped by tab. */
 function stateart_packages() {
-	$posts = stateart_posts( 'sa_package' );
-	$list  = array();
-	if ( ! $posts ) {
-		$list = stateart_defaults()['packages'];
-	} else {
-		foreach ( $posts as $p ) {
-			$list[] = array(
-				'group'       => get_post_meta( $p->ID, 'sa_group', true ),
-				'icon'        => get_post_meta( $p->ID, 'sa_icon', true ),
-				'title'       => get_the_title( $p ),
-				'sub'         => get_post_meta( $p->ID, 'sa_sub', true ),
-				'description' => get_post_meta( $p->ID, 'sa_description', true ),
-				'box'         => get_post_meta( $p->ID, 'sa_box', true ),
-				'steps'       => get_post_meta( $p->ID, 'sa_steps', true ),
-			);
-		}
-	}
-	$out = array();
-	foreach ( $list as $p ) {
-		$g = $p['group'] ? $p['group'] : 'brand';
+	// The service packs follow the service pages (assets/data/services.json), grouped by tab.
+	$icons = array( 'a', 'b', 'c' );
+	$out   = array();
+	foreach ( stateart_services() as $sv ) {
+		$g = ! empty( $sv['group'] ) ? $sv['group'] : 'print';
+		$n = isset( $out[ $g ] ) ? count( $out[ $g ] ) : 0;
 		$out[ $g ][] = array(
-			'i'   => $p['icon'] ? $p['icon'] : 'a',
-			't'   => $p['title'],
-			's'   => $p['sub'],
-			'd'   => $p['description'],
-			'box' => stateart_lines( $p['box'] ),
-			'p'   => stateart_lines( $p['steps'] ),
+			'i'   => $icons[ $n % 3 ],
+			't'   => $sv['name'],
+			's'   => implode( ', ', array_slice( $sv['tags'], 0, 2 ) ),
+			'd'   => $sv['lead'],
+			'box' => $sv['items'],
+			'p'   => $sv['process'],
+			'u'   => $sv['url'],
 		);
 	}
 	return $out;
