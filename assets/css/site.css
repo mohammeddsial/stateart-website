@@ -672,3 +672,48 @@ dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 .nav.show-logo~.nav-cmy,.nav:has(.nav-drop:hover)~.nav-cmy,.nav:has(.nav-drop:focus-within)~.nav-cmy{opacity:1}
 .nav.hide~.nav-cmy{opacity:0;transform:translateY(-120px)}
 body:not(.home) .nav-cmy{display:none}
+.hero-word{--lw:min(480px,calc(100vw - 2 * var(--pad)))}
+.hero-word .logo-svg{width:calc(var(--lw) * .533333)}
+.hero-word .hero-tag{margin-top:calc(var(--lw) * .033);font-size:calc(var(--lw) * .041);letter-spacing:.3em;text-indent:.3em}
+
+#intro.intro{display:grid;grid-template-columns:53% 44%;column-gap:3%;grid-template-rows:auto 1fr auto}
+#intro #about{position:absolute}
+#intro .intro-kicker,#intro h2,#intro .intro-foot{grid-column:1}
+#intro h2{font-size:clamp(42px,4vw,80px)}
+#intro .intro-foot{margin-top:clamp(40px,5vw,96px)}
+#intro::after{content:"";grid-column:2;grid-row:1/4;align-self:center;aspect-ratio:1280/853;background:url("stateart-storefront.jpeg") center/contain no-repeat}
+@media(max-width:900px){
+#intro.intro{display:block}
+#intro .intro-foot{margin-top:32px;padding-bottom:28px;border:0}
+#intro::after{display:block}
+}
+
+/* Service introductions use a detail from the corresponding gallery. */
+main:has(.svc-work img[src*="architectural-models/"]){--work-photo:url("../img/work/architectural-models/03.webp")}
+main:has(.svc-work img[src*="branding/"]){--work-photo:url("../img/work/branding/03.webp")}
+main:has(.svc-work img[src*="corporate-gifts/"]){--work-photo:url("../img/work/corporate-gifts/02.webp")}
+main:has(.svc-work img[src*="events-stages/"]){--work-photo:url("../img/work/events-stages/02.webp")}
+main:has(.svc-work img[src*="exhibition-stands/"]){--work-photo:url("../img/work/exhibition-stands/03.webp")}
+main:has(.svc-work img[src*="festive-decor/"]){--work-photo:url("../img/work/festive-decor/03.webp")}
+main:has(.svc-work img[src*="interiors-fit-outs/"]){--work-photo:url("../img/work/interiors-fit-outs/01.webp")}
+main:has(.svc-work img[src*="outdoor-advertising/"]){--work-photo:url("../img/work/outdoor-advertising/04.webp")}
+main:has(.svc-work img[src*="packaging/"]){--work-photo:url("../img/work/packaging/02.webp")}
+main:has(.svc-work img[src*="printing/"]){--work-photo:url("../img/work/printing/02.webp")}
+main:has(.svc-work img[src*="project-execution/"]){--work-photo:url("../img/work/project-execution/03.webp")}
+main:has(.svc-work img[src*="sculptures-monuments/"]){--work-photo:url("../img/work/sculptures-monuments/03.webp")}
+main:has(.svc-work img[src*="signage/"]){--work-photo:url("../img/work/signage/08.webp")}
+
+main:has(>.svc-hero + .cs-statement + .svc-work){display:grid;grid-template-columns:51% 49%}
+main:has(>.svc-hero + .cs-statement + .svc-work)>*{grid-column:1/-1;min-width:0}
+main:has(>.svc-hero + .cs-statement + .svc-work)>.svc-hero{grid-column:1;grid-row:1;padding-bottom:0;gap:26px}
+main:has(>.svc-hero + .cs-statement + .svc-work)>.cs-statement{grid-column:1;grid-row:2;padding-block:clamp(40px,4vw,76px) 36px}
+main:has(>.svc-work)>.svc-hero .cs-title{font-size:clamp(44px,5.1vw,94px);overflow-wrap:anywhere}
+.svc-hero + .cs-statement:has(+ .svc-work) h2{font-size:clamp(32px,3vw,58px);max-width:24ch}
+.svc-hero + .cs-statement:has(+ .svc-work) .cs-lead{margin-top:26px;max-width:48ch}
+main:has(>.svc-hero + .cs-statement + .svc-work)::before{content:"";grid-column:2;grid-row:1/3;margin:150px var(--pad) 36px 0;background:var(--work-photo) center/cover no-repeat}
+main:has(.svc-work img[src*="branding/"])::before{background-size:contain}
+@media(max-width:900px){
+main:has(>.svc-hero + .cs-statement + .svc-work){grid-template-columns:100%}
+main:has(>.svc-hero + .cs-statement + .svc-work)::before{grid-column:1;grid-row:2;aspect-ratio:1.5;margin:32px var(--pad) 0}
+main:has(>.svc-hero + .cs-statement + .svc-work)>.cs-statement{grid-row:3;padding-bottom:0}
+}
