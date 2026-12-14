@@ -752,3 +752,27 @@ a.logo-tile:focus-visible img{filter:none;opacity:1}
 .concept-art img:first-child{grid-column:1/-1;max-height:85vh;object-fit:contain}
 .concept-art img:last-child:nth-child(2){grid-column:1/-1;max-width:960px;justify-self:center}
 @media(max-width:700px){.concept-art{grid-template-columns:100%}.work-more{margin-top:32px}}
+
+/* FAQ directory */
+.faq-directory .page-hero{align-items:center;text-align:center;padding-bottom:36px}
+.faq-directory .cs-title{max-width:100%;font-size:clamp(44px,6vw,94px);text-wrap:balance}
+.faq-directory [hidden]{display:none}
+.faq-search{margin:0 auto 32px;max-width:calc(720px + 2 * var(--pad))}
+.faq-field{display:flex;align-items:center;gap:14px;border:1px solid #c5cbd6;border-radius:40px;padding:0 24px;background:#fff;color:var(--ink)}
+.faq-field:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #00aeef22}
+.faq-field input{width:100%;min-width:0;height:62px;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:18px;padding:0}
+.faq-field input::placeholder{color:#636d80}
+.faq-field input::-webkit-search-cancel-button{display:none}
+.faq-field svg,.faq-field button{flex:none}
+.faq-field button{font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.faq-search p{margin:12px 0 0;min-height:22px;text-align:center;color:#505b72;font-size:15px}
+.faq-search .view-all{display:flex;margin:22px auto 0}
+.faq-groups section+section{margin-top:0}
+.faq-groups section:not([hidden])~section:not([hidden]){margin-top:clamp(56px,6vw,84px)}
+@media(max-width:600px){
+ .faq-field{padding:0 16px;gap:9px}
+ .faq-field input{height:52px;font-size:16px}
+ .faq-field svg{width:19px}
+ .faq-search{margin-bottom:16px}
+ .faq-directory .page-hero{padding-bottom:24px}
+}

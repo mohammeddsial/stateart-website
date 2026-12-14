@@ -181,3 +181,83 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
 
 /* Contact links open the brief form full page */
 (()=>{const d=document.getElementById("brief-dialog");if(!d||!d.showModal)return;document.addEventListener("click",e=>{const a=e.target.closest("a[href$=\"#contact\"]");if(!a||a.hasAttribute("data-brief")||e.button||e.metaKey||e.ctrlKey)return;e.preventDefault();d.classList.add("full");if(!d.open)setTimeout(()=>d.showModal(),a.closest(".menu")?260:0)},true);d.addEventListener("close",()=>d.classList.remove("full"))})();
+
+
+// Use the rendered FAQ content so changes in WordPress are searchable immediately.
+(()=>{
+ const input=document.getElementById('faq-query');
+ if(!input)return;
+ const search=input.closest('.faq-search');
+ const clear=search.querySelector('button');
+ const status=search.querySelector('[role=status]');
+ const layout=document.querySelector('.faq-layout');
+ const dialog=document.getElementById('brief-dialog');
+ const ask=document.createElement('button');
+ ask.type='button';
+ ask.className='view-all';
+ ask.textContent='Ask our team →';
+ ask.hidden=true;
+ search.append(ask);
+ let timer, lastPrefill='', prompted=false;
+ function askTeam(){
+  clearTimeout(timer);
+  if(!layout.hidden||!dialog||dialog.open||!input.value.trim())return;
+  const message=dialog.querySelector('textarea[name="message"]');
+  if(message&&(!message.value||message.value===lastPrefill)){
+   message.value=lastPrefill=input.value.trim();
+   message.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  prompted=true;
+  document.querySelector('.nav-brief[data-brief]').click();
+ }
+ ask.addEventListener('click',askTeam);
+ input.addEventListener('blur',()=>clearTimeout(timer));
+ input.addEventListener('compositionstart',()=>clearTimeout(timer));
+ const normalize=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const groups=Array.from(layout.querySelectorAll('.faq-groups section'),section=>{
+  const link=layout.querySelector('a[href="#'+section.id+'"]');
+  const name=section.querySelector('h2').textContent;
+  const items=Array.from(section.querySelectorAll('details'),el=>({
+   el,text:normalize([name,el.querySelector('summary h3').textContent,el.querySelector('p').textContent].join(' '))
+  }));
+  return {section,link,items};
+ });
+ function filter(event){
+  clearTimeout(timer);
+  const terms=normalize(input.value).split(' ').filter(Boolean);
+  let total=0;
+  for(const {section,link,items} of groups){
+   let count=0;
+   for(const {el,text} of items){
+    el.hidden=!terms.every(term=>text.includes(term));
+    if(!el.hidden)count++;
+   }
+   section.hidden=link.hidden=count===0;
+   link.querySelector('span').textContent=count;
+   total+=count;
+  }
+  layout.hidden=total===0;
+  ask.hidden=!!total||!dialog;
+  if(total)prompted=false;
+  clear.hidden=!input.value;
+  status.textContent=!total?'No matching questions. Try another search or ask our team.':
+   terms.length ? total+(total===1?' matching question':' matching questions') : '';
+  if(!total&&!prompted&&event&&!event.isComposing){
+   timer=setTimeout(()=>{
+    if(document.activeElement===input&&!document.hidden)askTeam();
+   },1500);
+  }
+ }
+ clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
+ input.addEventListener('input',filter);
+ input.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&input.value){event.preventDefault();clear.click()}
+  if(event.key==='Enter'&&!event.isComposing){
+   if(layout.hidden){event.preventDefault();askTeam();return}
+   const first=layout.querySelector('details:not([hidden]) summary');
+   if(first){event.preventDefault();first.focus();first.scrollIntoView({block:'center'})}
+  }
+ });
+ search.hidden=false;
+ filter();
+})();
