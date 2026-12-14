@@ -170,7 +170,7 @@ a:hover .u,a.u:hover,button:hover .u{background-size:0 1px;background-position:1
 @media (hover:hover){.logo-row:hover{animation-play-state:paused}}
 .logo-tile{width:190px;height:140px;background:var(--soft);display:grid;place-items:center;padding:22px}
 .logo-tile img{max-height:64px;max-width:140px;width:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.85;transition:filter .35s,opacity .35s}
-@media (hover:hover){@media (hover:hover){.logo-tile:hover img{filter:none;opacity:1}}
+@media (hover:hover){.logo-tile:hover img{filter:none;opacity:1}}
 .quotes{background:#ededed;margin-top:2px;padding-top:100px;padding-bottom:100px;display:grid;grid-template-columns:5fr 7fr;gap:var(--pad);align-items:center}
 .score b{display:block;font-size:clamp(110px,16.6vw,240px);line-height:1;font-weight:400;letter-spacing:-.05em}
 .score span{color:#777;font-size:16px}
