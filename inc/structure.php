@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the one-time setup again (it only adds what is missing). */
-define( 'STATEART_STRUCTURE_VER', '1' );
+define( 'STATEART_STRUCTURE_VER', '2' ); // 2: services added from the photo folders (1.14.0).
 
 add_action(
 	'after_setup_theme',
@@ -102,8 +102,14 @@ function stateart_structure_setup() {
 		$ids[ $slug ] = stateart_ensure_page( $slug, $page[0], 0, $page[1] );
 	}
 	$order = 1;
+	$added = array();
 	foreach ( stateart_services() as $s ) {
-		$ids[ 'services/' . $s['slug'] ] = stateart_ensure_page( $s['slug'], $s['name'], $ids['services'], '', $order++ );
+		$path = 'services/' . $s['slug'];
+		$had  = (bool) stateart_page( $path );
+		$ids[ $path ] = stateart_ensure_page( $s['slug'], $s['name'], $ids['services'], '', $order++ );
+		if ( ! $had && $ids[ $path ] ) {
+			$added[ $ids[ $path ] ] = $s['name'];
+		}
 	}
 
 	// Home as the static front page (the design still comes from the theme and the Customizer).
@@ -140,6 +146,56 @@ function stateart_structure_setup() {
 		$locations[ $loc ] = $menu_id;
 	}
 	set_theme_mod( 'nav_menu_locations', $locations );
+
+	// Service pages made by this run also go into menus that already existed (updates from 1.13).
+	if ( $added ) {
+		stateart_menus_add_services( $locations, $added, $ids['services'] );
+	}
+}
+
+/**
+ * Adds new service pages to the main menu (under "Services") and the footer services menu,
+ * unless the menu already links to them. $added = array( page ID => title ).
+ */
+function stateart_menus_add_services( $locations, $added, $services_id ) {
+	foreach ( array( 'primary', 'footer_services' ) as $loc ) {
+		if ( empty( $locations[ $loc ] ) ) {
+			continue;
+		}
+		$items = wp_get_nav_menu_items( $locations[ $loc ], array( 'update_menu_item_cache' => false ) );
+		if ( ! is_array( $items ) ) {
+			continue;
+		}
+		$parent = 0;
+		$have   = array();
+		foreach ( $items as $it ) {
+			if ( 'page' === $it->object ) {
+				$have[ (int) $it->object_id ] = true;
+				if ( 'primary' === $loc && (int) $it->object_id === (int) $services_id && ! $it->menu_item_parent ) {
+					$parent = (int) $it->ID;
+				}
+			}
+		}
+		if ( 'primary' === $loc && ! $parent ) {
+			continue; // No "Services" item to hang them under: the owner changed the menu, leave it.
+		}
+		foreach ( $added as $page_id => $title ) {
+			if ( empty( $have[ $page_id ] ) ) {
+				wp_update_nav_menu_item(
+					$locations[ $loc ],
+					0,
+					array(
+						'menu-item-title'     => $title,
+						'menu-item-status'    => 'publish',
+						'menu-item-parent-id' => $parent,
+						'menu-item-object'    => 'page',
+						'menu-item-object-id' => (int) $page_id,
+						'menu-item-type'      => 'post_type',
+					)
+				);
+			}
+		}
+	}
 }
 
 /** Creates a page unless one with this slug (under $parent) exists. Returns its ID (0 on failure). */
@@ -301,7 +357,7 @@ function stateart_nav_desktop() {
 		echo '<div class="nav-drop">';
 		echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( $n['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '"><span class="vh">' . esc_html( sprintf( /* translators: %s: menu item */ __( 'Show %s', 'stateart' ), $n['title'] ) ) . '</span><span aria-hidden="true">▾</span></button>';
-		echo '<ul class="nav-sub" id="' . esc_attr( $id ) . '">';
+		echo '<ul class="nav-sub' . ( count( $n['children'] ) > 7 ? ' cols' : '' ) . '" id="' . esc_attr( $id ) . '">';
 		foreach ( $n['children'] as $c ) {
 			echo '<li><a href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( $c['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
