@@ -434,12 +434,54 @@ function stateart_page_body() {
 }
 
 /** The dark "How we work" section (process, numbers, values) with industries, shared by inner pages. */
+/** Portfolio and values share the same editable content across all pages. */
+function stateart_proof_feature( $i, $items, $img ) {
+ if ( 1 === (int) $i ) {
+ ?>
+ <article class="proof-feature proof-process">
+   <div class="proof-feature-head"><p class="proof-eyebrow">From brief to installation</p><h3><?php echo esc_html( rtrim( stateart_mod( 'proof_1_title' ), ':' ) ); ?><span>.</span></h3><p class="proof-summary">A clear path from your first idea to the final handover.</p></div>
+   <ol class="proof-steps">
+   <?php foreach ( $items as $it ) : ?>
+     <li><h4><?php echo esc_html( preg_replace( '/^\d+\s*/', '', $it[0] ) ); ?></h4><p><?php echo esc_html( $it[1] ); ?></p></li>
+   <?php endforeach; ?>
+   </ol>
+ </article>
+ <?php
+ return;
+ }
+ $portfolio = 2 === (int) $i;
+ ?>
+ <article class="proof-feature <?php echo $portfolio ? 'proof-portfolio' : 'proof-values'; ?>">
+   <div class="proof-feature-head">
+     <p class="proof-eyebrow"><?php echo $portfolio ? '01 / Our work in perspective' : '02 / What we stand for'; ?></p>
+     <h3><?php echo esc_html( rtrim( stateart_mod( "proof_{$i}_title" ), ':' ) ); ?><span>.</span></h3>
+     <p class="proof-summary"><?php echo $portfolio ? 'Different disciplines. One team to bring it all together.' : 'Good work starts with the way we work together.'; ?></p>
+     <a class="proof-link" href="<?php echo esc_url( $portfolio ? stateart_cases_url() : stateart_page_url( 'contact', '#contact' ) ); ?>"><?php echo $portfolio ? 'Explore our work' : 'Start a conversation'; ?> <span aria-hidden="true">↗</span></a>
+   </div>
+   <?php if ( $portfolio ) : ?>
+   <dl class="proof-metrics">
+   <?php foreach ( $items as $it ) : ?>
+     <div><dt><?php echo esc_html( $it[0] ); ?></dt><dd><?php echo esc_html( $it[1] ); ?></dd></div>
+   <?php endforeach; ?>
+   </dl>
+   <?php else : ?>
+   <ol class="proof-principles">
+   <?php foreach ( $items as $it ) : ?>
+     <li><h4><?php echo esc_html( $it[1] ); ?></h4><p><?php echo esc_html( $it[0] ); ?></p></li>
+   <?php endforeach; ?>
+   </ol>
+   <?php endif; ?>
+ </article>
+ <?php
+}
+
 function stateart_proof_section( $rows = array( 1, 2, 3 ), $industries = true ) {
 	?>
 <section class="dark pad" data-nav="dark">
   <h2 class="fill on-dark"><?php echo stateart_br( stateart_mod( 'proof_title' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
   <div class="proof-rows">
 	<?php foreach ( $rows as $i ) : $items = stateart_pairs( stateart_mod( "proof_{$i}_items" ) ); if ( ! $items ) { continue; } $img = stateart_mod( "proof_{$i}_img" ); ?>
+    <?php if ( in_array( (int) $i, array( 1, 2, 3 ), true ) ) { stateart_proof_feature( $i, $items, $img ); continue; } ?>
     <article class="row in">
       <div class="row-img"><?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"><?php endif; ?></div>
       <h3><?php echo esc_html( stateart_mod( "proof_{$i}_title" ) ); ?></h3>

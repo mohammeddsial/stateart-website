@@ -88,6 +88,7 @@ $stateart_cases = stateart_cases();
   <h2 class="fill on-dark"><?php echo stateart_br( stateart_mod( 'proof_title' ) ); ?></h2>
   <div class="proof-rows">
 <?php for ( $i = 1; $i <= 3; $i++ ) : $items = stateart_pairs( stateart_mod( "proof_{$i}_items" ) ); if ( ! $items ) { continue; } $img = stateart_mod( "proof_{$i}_img" ); ?>
+    <?php if ( in_array( (int) $i, array( 1, 2, 3 ), true ) ) { stateart_proof_feature( $i, $items, $img ); continue; } ?>
     <article class="row">
       <div class="row-img"><?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"><?php endif; ?></div>
       <h3><?php echo esc_html( stateart_mod( "proof_{$i}_title" ) ); ?></h3>
