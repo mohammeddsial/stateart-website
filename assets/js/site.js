@@ -9,7 +9,7 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* ---------- content (comes from WordPress: Customizer and the Projects, Clients and Packages menus) ---------- */
 const D=(window.STATEART&&window.STATEART.data)||{};
-const logos=D.logos||[],index=D.index||[],industries=D.industries||[],packs=D.packs||{},projects=D.projects||{};
+const index=D.index||[],industries=D.industries||[],packs=D.packs||{},projects=D.projects||{};
 const fallback=D.email||'';
 const ico={
  a:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="9"/><path d="M22 4v36M4 22h36"/></svg>',
@@ -19,51 +19,6 @@ const ico={
 /* ---------- render ---------- */
 $('#names').innerHTML=index.map(x=>`<li data-img="${esc(x.image)}"><span class="t">${esc(x.sector)}</span><span class="n"><span>${esc(x.name)}</span></span><span class="l">${esc(x.location)}</span></li>`).join('');
 $('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
-{
- const asset=path=>new URL(path,document.currentScript.src).href;
- const labels={'Team 9':'Team 99','School crest':'Forman Christian College'};
- const items=logos.map(x=>({...x,name:labels[x.name]||x.name}));
- // Project artwork supplements the CMS until individual logo files are supplied.
- const additions=[
-  {name:'Krusteez',src:asset('../img/work/branding/01-s.webp')},
-  {name:'Shah Noor Developers',src:asset('../img/work/branding/03-s.webp')},
-  {name:'Golden Kebab',src:asset('golden-kebab.jpeg'),sheet:true}
- ];
- additions.forEach((item,r)=>{
-  if(!items.some(x=>x.name.toLowerCase()===item.name.toLowerCase())) items.splice(2+r*13,0,item);
- });
- const per=Math.ceil(items.length/3);
- function tile(item,duplicate){
-  const cell=document.createElement('div');
-  cell.className='logo-tile'; cell.style.background='#fff'; cell.style.boxShadow='inset 0 0 0 1px #f2f2f2';
-  if(duplicate)cell.setAttribute('aria-hidden','true');
-  const img=new Image();
-  img.alt=duplicate?'':item.name;
-  img.loading='lazy';
-  img.style.cssText='filter:none;opacity:1;mix-blend-mode:normal;max-width:min(140px,100%);object-fit:contain';
-  if(item.name==='Shah Noor Developers')img.style.maxHeight='90px';
-  if(item.sheet){
-   // Display the white upper-right variant from the original four-colour sheet.
-   const frame=document.createElement('span');
-   frame.style.cssText='display:block;width:94px;aspect-ratio:1.53;overflow:hidden';
-   img.style.cssText+=';width:204%;max-width:none;max-height:none;transform:translate(-50%,0)';
-   frame.append(img);
-   cell.append(frame);
-  }else cell.append(img);
-  img.src=item.src;
-  return cell;
- }
- const rows=$('#logo-rows');
- for(let r=0;r<3;r++){
-  const group=items.slice(r*per,(r+1)*per);
-  if(!group.length)continue;
-  const row=document.createElement('div');
-  row.className=r%2?'logo-row rev':'logo-row';
-  const repeats=Math.max(1,Math.ceil(innerWidth/((innerWidth<=560?142:192)*group.length)));
-  for(let n=0;n<(reduced?1:2*repeats);n++)group.forEach(x=>row.append(tile(x,n>0)));
-  rows.append(row);
- }
-}
 function renderPacks(key,animate){
  const box=$('#packs');
  box.innerHTML=(packs[key]||[]).map((p,k)=>`<article class="pack${k===0?' open':''}"><button class="pack-head" aria-expanded="${k===0}"><div class="pack-ico">${ico[p.i]||ico.a}</div><h3>${esc(p.t)}: <span>${esc(p.s)}</span></h3><p>${esc(p.d)}</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>WHAT WE DO</h4><ul>${p.box.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>HOW IT WORKS</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pack-ready"><b>Price: on quote</b><p>Every job is sized to your brief. Tell us what you need and we reply with a quote.</p><div class="btns"><button class="btn" data-brief>Get a quote</button>${p.u?`<a class="u" href="${esc(p.u)}">See ${esc(p.t)}</a>`:''}${fallback?`<a class="u" href="mailto:${esc(fallback)}">Email us</a>`:''}</div></div></div></div></article>`).join('');

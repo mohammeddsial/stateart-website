@@ -162,13 +162,15 @@ a:hover .u,a.u:hover,button:hover .u{background-size:0 1px;background-position:1
 /* ---------- 10+11. Clients ---------- */
 .clients{padding-top:140px;overflow:hidden}
 .clients-kicker{text-align:center;font-size:18px;margin:0 0 40px}
-.logo-rows{display:grid;gap:2px}
-.logo-row{display:flex;gap:2px;width:max-content;animation:marq 60s linear infinite}
-.logo-row.rev{animation-direction:reverse;animation-duration:70s}
-.logo-rows:hover .logo-row{animation-play-state:paused}
+.logo-rows{display:grid;gap:2px;overflow:hidden}
+.page-logos .logo-rows{margin:40px calc(-1 * var(--pad)) 0}
+@keyframes logo-scroll{to{transform:translate3d(var(--travel),0,0)}}
+.logo-row{display:flex;gap:2px;width:max-content;animation:logo-scroll 60s linear infinite}
+.logo-row.rev{animation-direction:reverse}
+@media (hover:hover){.logo-row:hover{animation-play-state:paused}}
 .logo-tile{width:190px;height:140px;background:var(--soft);display:grid;place-items:center;padding:22px}
 .logo-tile img{max-height:64px;max-width:140px;width:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.85;transition:filter .35s,opacity .35s}
-.logo-tile:hover img{filter:none;opacity:1}
+@media (hover:hover){@media (hover:hover){.logo-tile:hover img{filter:none;opacity:1}}
 .quotes{background:#ededed;margin-top:2px;padding-top:100px;padding-bottom:100px;display:grid;grid-template-columns:5fr 7fr;gap:var(--pad);align-items:center}
 .score b{display:block;font-size:clamp(110px,16.6vw,240px);line-height:1;font-weight:400;letter-spacing:-.05em}
 .score span{color:#777;font-size:16px}
