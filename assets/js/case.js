@@ -222,8 +222,13 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  const groups=Array.from(layout.querySelectorAll('.faq-groups section'),section=>{
   const link=layout.querySelector('a[href="#'+section.id+'"]');
   const name=section.querySelector('h2').textContent;
+  const aliases={
+   'faq-signage':'Lahore Pakistan',
+   'faq-festive-decor':'Ramadan decoration items Pakistan',
+   'faq-corporate-gifts':'custom corporate gifts Pakistan'
+  };
   const items=Array.from(section.querySelectorAll('details'),el=>({
-   el,text:normalize([name,el.querySelector('summary h3').textContent,el.querySelector('p').textContent].join(' '))
+   el,text:normalize([name,aliases[section.id]||'',el.querySelector('summary h3').textContent,el.querySelector('p').textContent].join(' '))
   }));
   return {section,link,items};
  });

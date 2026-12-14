@@ -768,7 +768,7 @@ a.logo-tile:focus-visible img{filter:none;opacity:1}
 .faq-field svg,.faq-field button{flex:none}
 .faq-field button{font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
 .faq-search p{margin:12px 0 0;min-height:22px;text-align:center;color:#505b72;font-size:15px}
-.faq-search .view-all{display:flex;margin:22px auto 0}
+.faq-search .view-all:not([hidden]){display:flex;margin:22px auto 0}
 .faq-groups section+section{margin-top:0}
 .faq-groups section:not([hidden])~section:not([hidden]){margin-top:clamp(56px,6vw,84px)}
 @media(max-width:600px){
