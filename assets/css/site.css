@@ -591,3 +591,49 @@ dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 .faq-item[open] .faq-ico{transform:rotate(45deg)}
 .faq-item p{margin:0 0 24px;max-width:680px;font-size:17px;line-height:1.5;color:#555}
 .home-faq{border-top:1px solid var(--line)}
+
+/* ---------- 1.13 site structure: menus, dropdown, footer columns, inner pages ---------- */
+.nav-drop{position:relative;display:flex;align-items:center;gap:4px}
+.nav-drop-btn{color:inherit;font-size:12px;line-height:1;padding:6px 2px;opacity:.8}
+.nav-sub{list-style:none;margin:0;padding:14px 0;position:absolute;top:calc(100% + 14px);left:-20px;min-width:240px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(15,26,54,.14);border-top:3px solid var(--cyan);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--out),visibility 0s .35s}
+.nav-sub::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
+.nav-sub a{display:block;padding:9px 22px;font-size:16px;white-space:nowrap;transition:background .2s,color .2s}
+.nav-sub a:hover,.nav-sub a:focus-visible,.nav-sub a[aria-current]{background:var(--soft);color:var(--navy)}
+.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub,.nav-drop.open .nav-sub{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--out),visibility 0s}
+.nav:has(.nav-drop:hover),.nav:has(.nav-drop:focus-within),.nav:has(.nav-drop.open){mix-blend-mode:normal;color:var(--ink);background:#fff}
+.nav:has(.nav-drop:hover) .nav-logo,.nav:has(.nav-drop:focus-within) .nav-logo{opacity:1;transform:none}
+.nav nav a.is-current,.nav nav a[aria-current]{text-decoration-thickness:2px}
+@media (max-width:900px){.nav .nav-drop{display:none}}
+.menu-sub{list-style:none;margin:2px 0 14px;padding:0 0 0 4px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.menu-sub a{font-size:17px;color:#cfd6ea;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.3)}
+.menu-sub a:hover,.menu-sub a:active{color:var(--yellow)}
+.menu nav a[aria-current] span{color:var(--yellow)}
+.foot-top{grid-template-columns:1.1fr 1fr 1.2fr}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.foot-col a{color:#ddd}
+.foot-col a:hover{color:#fff}
+.foot-h{margin:0 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a93b0}
+.foot-top-link{margin-right:auto}
+@media (max-width:1100px){.foot-top{grid-template-columns:1fr 1fr}.foot-cols{grid-column:1/-1}}
+@media (max-width:700px){.foot-top{grid-template-columns:1fr}.foot-cols{grid-template-columns:1fr 1fr}}
+/* Service and inner page heroes: no full-screen gap when there is no cover image */
+.cs-hero.svc-hero,.cs-hero.list.svc-hero,.cs-hero.page-hero{min-height:0;justify-content:flex-start;gap:40px;padding-bottom:80px}
+.svc-cover{height:70vh}
+.svc-cover img{width:100%;height:100%;object-fit:cover}
+.page-hero .cs-lead{max-width:640px;margin-top:0}
+.page-intro{padding-top:40px}
+.page-body .page-content{max-width:760px}
+.page-logos{padding-top:120px;padding-bottom:40px}
+.logo-grid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.logo-grid li{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;padding:18px}
+.logo-grid img{max-width:100%;max-height:70px;object-fit:contain}
+@media (max-width:900px){.logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.contact-info address{font-style:normal;line-height:1.5}
+.contact-info .foot-h{color:var(--mute);margin-top:4px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+@media (max-width:700px){.contact-grid{grid-template-columns:1fr}}
+.contact-btns{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.cta-btn.small{margin-top:10px;font-size:20px}
+.menu nav .menu-sub a{display:inline;overflow:visible;font-size:18px;line-height:1.4;letter-spacing:0;padding:0}
+.nav.hide .nav-sub{opacity:0;visibility:hidden}

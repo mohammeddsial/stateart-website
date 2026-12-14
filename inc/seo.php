@@ -56,7 +56,7 @@ function stateart_seo_page() {
 			'image' => $img,
 		);
 	}
-	if ( get_query_var( 'sa_services' ) ) {
+	if ( stateart_is_services_list() ) {
 		return array(
 			'type'  => 'services',
 			'title' => wp_get_document_title(),
@@ -102,7 +102,7 @@ function stateart_seo_page() {
 		return array(
 			'type'  => 'page',
 			'title' => wp_get_document_title(),
-			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : $p->post_content ),
+			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : ( trim( wp_strip_all_tags( $p->post_content ) ) ? $p->post_content : $desc ) ),
 			'url'   => get_permalink( $p ),
 			'image' => has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'large' ) : $img,
 		);
@@ -141,7 +141,7 @@ add_action(
 			echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">' . "\n";
 		}
 		/* WordPress writes the canonical link on normal pages; case pages need their own. */
-		if ( in_array( $p['type'], array( 'cases', 'case', 'services', 'service' ), true ) ) {
+		if ( in_array( $p['type'], array( 'cases', 'case', 'services', 'service' ), true ) && ! is_singular() ) {
 			echo '<link rel="canonical" href="' . esc_url( $p['url'] ) . '">' . "\n";
 		}
 		$og = array(
@@ -385,9 +385,12 @@ add_action(
 					$this->object_type = 'casestudies';
 				}
 				public function get_url_list( $page_num, $object_subtype = '' ) {
-					$urls = array( array( 'loc' => stateart_services_url() ) );
-					foreach ( stateart_services() as $sv ) {
-						$urls[] = array( 'loc' => $sv['url'] );
+					$urls = array();
+					if ( ! stateart_services_page() ) { // Real pages are already in the WordPress pages sitemap.
+						$urls[] = array( 'loc' => stateart_services_url() );
+						foreach ( stateart_services() as $sv ) {
+							$urls[] = array( 'loc' => $sv['url'] );
+						}
 					}
 					$urls[] = array( 'loc' => stateart_cases_url() );
 					foreach ( stateart_cases() as $c ) {
