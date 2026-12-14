@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.17.0' );
+define( 'STATEART_VERSION', '1.18.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -23,6 +23,30 @@ require get_template_directory() . '/inc/ticker.php';
 require get_template_directory() . '/inc/structure.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/seo.php';
+
+// Install once. Respect existing pages and subsequent editorial changes.
+add_action( 'init', function () {
+	if ( get_option( 'stateart_faq_installed' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'faq' );
+	if ( ! $page ) {
+		$id = wp_insert_post( array(
+			'post_type' => 'page', 'post_status' => 'publish',
+			'post_name' => 'faq', 'post_title' => 'Frequently asked questions',
+			'post_excerpt' => 'Answers about printing, signage, outdoor advertising, events and other Stateart services in Lahore.',
+		) );
+		if ( ! $id ) {
+			return;
+		}
+	}
+	update_option( 'stateart_faq_installed', 1 );
+}, 40 );
+
+function stateart_faq_url() {
+	$page = get_page_by_path( 'faq' );
+	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : '';
+}
 
 add_action(
 	'after_setup_theme',

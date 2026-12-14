@@ -717,3 +717,23 @@ main:has(>.svc-hero + .cs-statement + .svc-work){grid-template-columns:100%}
 main:has(>.svc-hero + .cs-statement + .svc-work)::before{grid-column:1;grid-row:2;aspect-ratio:1.5;margin:32px var(--pad) 0}
 main:has(>.svc-hero + .cs-statement + .svc-work)>.cs-statement{grid-row:3;padding-bottom:0}
 }
+
+.faq-more{display:inline-block;margin-top:24px}
+.faq-layout{display:grid;grid-template-columns:minmax(240px,26%) minmax(0,1fr);gap:9vw;align-items:start;padding-bottom:64px}
+.faq-categories{position:sticky;top:100px;max-height:calc(100svh - 125px);overflow:auto}
+.faq-categories p{margin:0 0 18px;text-transform:uppercase;font-size:13px;letter-spacing:.12em}
+.faq-categories p::before{content:"";display:inline-block;width:34px;height:3px;margin:0 12px 3px 0;background:linear-gradient(90deg,var(--cyan) 33%,var(--magenta) 33% 67%,var(--yellow) 67%)}
+.faq-categories a{display:flex;justify-content:space-between;gap:12px;padding:11px 6px;border-top:1px solid var(--line);font-size:17px}
+.faq-categories span{font-variant-numeric:tabular-nums;color:#586279}
+.faq-categories a:is(:hover,:focus-visible){background:var(--soft)}
+.faq-groups{max-width:920px}
+.faq-groups .faq-list{max-width:none}
+.faq-groups section{scroll-margin-top:100px}
+.faq-groups section+section{margin-top:84px}
+@media(max-width:850px){
+.faq-layout{display:block}
+.faq-categories{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.faq-categories p{width:100%}
+.faq-categories a{font-size:14px;border:0;background:var(--soft);border-radius:24px;padding:9px 13px}
+.faq-groups section+section{margin-top:56px}
+}

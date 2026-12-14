@@ -136,7 +136,9 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
 <?php $stateart_faq = stateart_home_faq(); if ( $stateart_faq ) : ?>
 <section class="cs-row pad faq home-faq" id="faq">
   <div><h2 class="faq-h rv"><?php esc_html_e( 'Questions people ask', 'stateart' ); ?></h2></div>
-  <div class="cs-body"><?php echo stateart_faq_html( $stateart_faq ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+  <div class="cs-body"><?php echo stateart_faq_html( $stateart_faq ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    <?php if ( stateart_faq_url() ) : ?><a class="u faq-more" href="<?php echo esc_url( stateart_faq_url() ); ?>">Browse all FAQs →</a><?php endif; ?>
+  </div>
 </section>
 <?php endif; ?>
 

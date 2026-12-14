@@ -392,6 +392,9 @@ function stateart_footer_column( $location, $title ) {
 			echo '<li><a class="u" href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( $c['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 	}
+	if ( 'footer_company' === $location && stateart_faq_url() && ! in_array( stateart_faq_url(), array_column( $tree, 'url' ), true ) ) {
+		echo '<li><a class="u" href="' . esc_url( stateart_faq_url() ) . '">FAQs</a></li>';
+	}
 	echo '</ul></nav>';
 }
 
