@@ -41,6 +41,7 @@ $stateart_cases = stateart_cases();
   <div class="intro-foot">
     <p class="lines"><?php echo stateart_br( stateart_mod( 'intro_text' ) ); ?></p>
   </div>
+  <img class="intro-storefront" width="1280" height="853" src="<?php echo esc_url( get_template_directory_uri() . '/assets/css/stateart-storefront.jpeg' ); ?>" alt="Stateart shopfront with colourful window graphics and a pavement sign">
 </section>
 
 <!-- 5. Services with hover image stacks -->

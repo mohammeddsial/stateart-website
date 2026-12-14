@@ -676,16 +676,16 @@ body:not(.home) .nav-cmy{display:none}
 .hero-word .logo-svg{width:calc(var(--lw) * .533333)}
 .hero-word .hero-tag{margin-top:calc(var(--lw) * .033);font-size:calc(var(--lw) * .041);letter-spacing:.3em;text-indent:.3em}
 
-#intro.intro{display:grid;grid-template-columns:53% 44%;column-gap:3%;grid-template-rows:auto 1fr auto}
-#intro #about{position:absolute}
-#intro .intro-kicker,#intro h2,#intro .intro-foot{grid-column:1}
-#intro h2{font-size:clamp(42px,4vw,80px)}
-#intro .intro-foot{margin-top:clamp(40px,5vw,96px)}
-#intro::after{content:"";grid-column:2;grid-row:1/4;align-self:center;aspect-ratio:1280/853;background:url("stateart-storefront.jpeg") center/contain no-repeat}
+:is(#intro,.page-intro).intro{display:grid;grid-template-columns:53% 44%;column-gap:3%;grid-template-rows:auto 1fr auto}
+:is(#intro,.page-intro) #about{position:absolute}
+:is(#intro,.page-intro) .intro-kicker,:is(#intro,.page-intro) h2,:is(#intro,.page-intro) .intro-foot{grid-column:1}
+:is(#intro,.page-intro) h2{font-size:clamp(42px,4vw,80px)}
+:is(#intro,.page-intro) .intro-foot{margin-top:clamp(40px,5vw,96px)}
+:is(#intro,.page-intro) .intro-storefront{grid-column:2;grid-row:1/4;align-self:center;display:block;width:100%;height:auto;min-width:0}
 @media(max-width:900px){
-#intro.intro{display:block}
-#intro .intro-foot{margin-top:32px;padding-bottom:28px;border:0}
-#intro::after{display:block}
+:is(#intro,.page-intro).intro{display:block}
+:is(#intro,.page-intro) .intro-foot{margin-top:32px;padding-bottom:28px;border:0}
+:is(#intro,.page-intro) .intro-storefront{display:block}
 }
 
 /* Service introductions use a detail from the corresponding gallery. */
