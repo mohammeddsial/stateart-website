@@ -16,9 +16,21 @@
  additions.forEach((item,r)=>{
   if(!items.some(x=>x.name.toLowerCase()===item.name.toLowerCase())) items.splice(2+r*13,0,item);
  });
+ const work=new Map([
+  ['OZ Developers','oz-developers'],['Lahore Sky','oz-developers'],
+  ['Government of Punjab','punjab-government'],['Shah Noor Developers','shah-noor-developers'],
+  ['Golden Kebab','golden-kebab'],['Krusteez','krusteez']
+ ]);
  const per=Math.ceil(items.length/3);
  function tile(item,duplicate){
-  const cell=document.createElement('div');
+  const slug=work.get(item.name);
+  const cell=document.createElement(slug?'a':'div');
+  if(slug){
+   cell.href='/case-studies/'+slug+'/';
+   cell.setAttribute('aria-label','View '+item.name+' work');
+   cell.dataset.cursor='View';
+   if(duplicate)cell.tabIndex=-1;
+  }
   cell.className='logo-tile';
   if(duplicate)cell.setAttribute('aria-hidden','true');
   const img=new Image();

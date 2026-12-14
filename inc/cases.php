@@ -158,6 +158,22 @@ function stateart_cases() {
 			$cache[ $slug ] = $c;
 		}
 	}
+	// Logo-linked concept galleries yield to any matching project added in WordPress.
+	foreach ( array(
+		'krusteez' => array( 'Krusteez', 'Storefront and packaging concepts', 'The yellow K appears on the shop sign, takeaway boxes, cups and bags against a deep red background.', array( 'img/concepts/krusteez-brand.jpeg', 'img/concepts/krusteez-front.jpeg', 'img/work/branding/01.webp' ) ),
+		'golden-kebab' => array( 'Golden Kebab', 'Restaurant signage and logo concepts', 'Four colour treatments show how the chef’s hat and wordmark work on light and dark backgrounds. The corner storefront pairs a yellow fascia with a black wordmark.', array( 'img/concepts/golden-kebab-front.jpeg', 'js/golden-kebab.jpeg' ) ),
+	) as $slug => $project ) {
+		if ( isset( $cache[ $slug ] ) ) {
+			continue;
+		}
+		list( $name, $headline, $lead, $art ) = $project;
+		$cache[ $slug ] = array(
+			'slug' => $slug, 'name' => $name, 'short' => $name, 'headline' => $headline,
+			'lead' => $lead, 'label' => 'Branding concept', 'kind' => 'Branding', 'tags' => array( 'Branding', 'Signage' ),
+			'group' => 'build', 'size' => 'short', 'image' => stateart_asset( $art[0] ),
+			'cover' => stateart_asset( $art[0] ), 'concept_art' => array_map( 'stateart_asset', $art ),
+		);
+	}
 	foreach ( $cache as $slug => $c ) {
 		$cache[ $slug ]['url'] = stateart_case_url( $slug );
 	}
@@ -241,6 +257,9 @@ add_filter(
 	function ( $template ) {
 		if ( get_query_var( 'sa_cases' ) ) {
 			return get_template_directory() . '/templates/case-list.php';
+		}
+		if ( ! empty( stateart_current_case()['concept_art'] ) ) {
+			return get_template_directory() . '/templates/client-concept.php';
 		}
 		if ( stateart_current_case() ) {
 			return get_template_directory() . '/templates/case-single.php';

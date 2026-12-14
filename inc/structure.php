@@ -347,8 +347,19 @@ function stateart_menu_attrs( $n ) {
 }
 
 /** Desktop header links (with a dropdown for items that have children). */
+function stateart_primary_links() {
+	$links = stateart_menu_tree( 'primary' );
+	$url = stateart_faq_url();
+	if ( $url && ! in_array( untrailingslashit( $url ), array_map( 'untrailingslashit', array_column( $links, 'url' ) ), true ) ) {
+		$position = array_search( 'Contact', array_column( $links, 'title' ), true );
+		array_splice( $links, false === $position ? count( $links ) : $position, 0, array(
+			array( 'title' => 'FAQs', 'url' => $url, 'children' => array(), 'current' => is_page( 'faq' ) ),
+		) );
+	}
+	return $links;
+}
 function stateart_nav_desktop() {
-	foreach ( stateart_menu_tree( 'primary' ) as $i => $n ) {
+	foreach ( stateart_primary_links() as $i => $n ) {
 		if ( ! $n['children'] ) {
 			echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( $n['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			continue;
@@ -367,7 +378,7 @@ function stateart_nav_desktop() {
 
 /** Phone and tablet menu links (children shown as a small list under their parent). */
 function stateart_nav_mobile() {
-	foreach ( stateart_menu_tree( 'primary' ) as $n ) {
+	foreach ( stateart_primary_links() as $n ) {
 		echo '<a href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '><span>' . esc_html( $n['title'] ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( $n['children'] ) {
 			echo '<ul class="menu-sub">';

@@ -71,8 +71,9 @@ $stateart_cases = stateart_cases();
 <!-- 6–7. Portfolio cards -->
 <section class="work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
   <div class="grid">
-<?php foreach ( $stateart_cases as $c ) { stateart_case_card( $c ); } ?>
+<?php foreach ( $stateart_cases as $c ) { if ( empty( $c['concept_art'] ) ) { stateart_case_card( $c ); } } ?>
   </div>
+  <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">View all case studies <span aria-hidden="true">→</span></a></div>
 </section>
 
 <!-- 8. Client index -->
@@ -138,7 +139,7 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
 <section class="cs-row pad faq home-faq" id="faq">
   <div><h2 class="faq-h rv"><?php esc_html_e( 'Questions people ask', 'stateart' ); ?></h2></div>
   <div class="cs-body"><?php echo stateart_faq_html( $stateart_faq ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-    <?php if ( stateart_faq_url() ) : ?><a class="u faq-more" href="<?php echo esc_url( stateart_faq_url() ); ?>">Browse all FAQs →</a><?php endif; ?>
+    <?php if ( stateart_faq_url() ) : ?><a class="view-all faq-more" href="<?php echo esc_url( stateart_faq_url() ); ?>">View all FAQs <span aria-hidden="true">→</span></a><?php endif; ?>
   </div>
 </section>
 <?php endif; ?>
