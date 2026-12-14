@@ -97,6 +97,15 @@ function stateart_seo_page() {
 			'image' => $img,
 		);
 	}
+	if ( is_page( 'faq' ) ) {
+		return array(
+			'type'  => 'faq',
+			'title' => wp_get_document_title(),
+			'desc'  => 'Compare printing and 3D sign board costs in Lahore, plan billboard campaigns, and find out what to send for a custom packaging or exhibition stall quote.',
+			'url'   => get_permalink(),
+			'image' => $img,
+		);
+	}
 	if ( is_singular() ) {
 		$p = get_queried_object();
 		return array(
@@ -120,6 +129,9 @@ function stateart_seo_page() {
 add_filter(
 	'pre_get_document_title',
 	function ( $title ) {
+		if ( is_page( 'faq' ) && ! stateart_seo_plugin() ) {
+			return 'Printing, Signage and Advertising FAQs in Lahore | Stateart';
+		}
 		if ( stateart_seo_plugin() || ! is_front_page() ) {
 			return $title;
 		}
@@ -266,6 +278,20 @@ function stateart_schema( $p ) {
 		);
 		if ( $p['image'] ) {
 			$page['primaryImageOfPage'] = array( '@type' => 'ImageObject', 'url' => $p['image'] );
+		}
+		if ( 'faq' === $p['type'] ) {
+			$page['@type'] = 'FAQPage';
+			$page['mainEntity'] = array();
+			foreach ( stateart_faq_groups() as $slug => $group ) {
+				foreach ( $group['faq'] as $qa ) {
+					if ( ! empty( $qa[0] ) && ! empty( $qa[1] ) ) {
+						$page['mainEntity'][] = array(
+							'@type' => 'Question', 'name' => $qa[0],
+							'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $qa[1] ),
+						);
+					}
+				}
+			}
 		}
 		$graph[] = $page;
 	}
@@ -501,6 +527,9 @@ function stateart_llms_txt() {
 	$about = $plain( stateart_mod( 'intro_text' ) );
 	if ( $about ) {
 		$o .= $about . "\n\n";
+	}
+	if ( stateart_faq_url() ) {
+		$o .= '[Printing, signage and advertising FAQs in Lahore](' . stateart_faq_url() . ")\n\n";
 	}
 	$o .= "## Key facts\n\n";
 	$o .= '- Website: ' . home_url( '/' ) . "\n";

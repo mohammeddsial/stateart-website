@@ -187,6 +187,54 @@ function stateart_service_links( $skip = '' ) {
 	return $o . '</ul>';
 }
 
+/** Keep the FAQ directory and its structured data in sync. */
+function stateart_faq_groups() {
+	$groups = array();
+	$general = stateart_home_faq();
+	if ( $general ) {
+		$groups['general'] = array( 'name' => 'General', 'faq' => $general );
+	}
+	$extra = array(
+		'printing' => array(
+			array( 'What affects the price of flex printing in Lahore?', 'Start with the finished banner size. A 6 ft by 3 ft banner covers 18 square feet. To compare quotes, ask for the same material, quantity and finishing, and check whether delivery and installation are included.' ),
+			array( 'How much does it cost to print 500 or 1,000 visiting cards in Lahore?', 'The price depends on the paper, finish, number of printed sides and quantity. For a business card printing quote, send the artwork and ask for both quantities on the same paper so you can compare the cost per card.' ),
+			array( 'Should I choose digital or offset printing?', 'Digital printing usually suits small orders and designs that change between copies. Offset printing can cost less per copy on larger runs of the same design. Share your quantity and deadline so we can compare the two.' ),
+		),
+		'signage' => array(
+			array( 'How much does a 3D sign board cost in Lahore?', 'The price depends on letter height, material, lighting and installation access. Send a straight-on photo of the shopfront, the available width and height, your logo and the location. We can then quote for acrylic or metal letters with or without LEDs.' ),
+			array( 'What is the difference between an LED sign board and an acrylic sign board?', 'Acrylic is a material and LED is a light source. A shop sign can use both. Acrylic letters can be unlit, lit through the face or backlit to create a halo on the wall.' ),
+		),
+		'outdoor-advertising' => array(
+			array( 'What determines billboard advertising rates in Lahore?', 'The location, board size and booking dates affect the cost. Tell us which areas you want to reach and how long the campaign will run. Ask for media rental, printing and installation as separate items so you can compare sites.' ),
+		),
+		'exhibition-stands' => array(
+			array( 'What do you need for exhibition stall design and fabrication in Lahore?', 'Send the venue, event dates, floor plan, stall dimensions and the number of open sides. Include the products you want to display, any storage or screen requirements and the time available for setup.' ),
+		),
+		'festive-decor' => array(
+			array( 'What Ramadan decorations can you install for a shop or mall?', 'Options include entrance arches, lanterns, crescents and illuminated Eid greetings. Share a photo of the entrance, measurements, the city and the date the display needs to be ready.' ),
+		),
+		'corporate-gifts' => array(
+			array( 'Can I order customised corporate Eid gifts in Pakistan?', 'Yes. We can put together branded gift boxes with items such as diaries, bottles and pens. Share your logo, quantity, budget per box, delivery cities and the date recipients need their gifts.' ),
+		),
+		'packaging' => array(
+			array( 'How do I get a quote for custom packaging boxes in Lahore?', 'Send the product dimensions, weight, quantity and a photo. Tell us whether the box is for shipping, retail display or gifting. That helps us recommend a box style and prepare a sample before the full order.' ),
+		),
+	);
+	foreach ( stateart_services() as $service ) {
+		$slug = $service['slug'];
+		$service['faq'] = array_merge( $extra[ $slug ] ?? array(), $service['faq'] ?? array() );
+		foreach ( $service['faq'] as $i => $qa ) {
+			if ( 'Do you work outside Lahore?' === $qa[0] ) {
+				$service['faq'][ $i ][0] = sprintf( 'Do you offer %s outside Lahore?', str_replace( '&', 'and', $service['name'] ) );
+			}
+		}
+		if ( $service['faq'] ) {
+			$groups[ $slug ] = $service;
+		}
+	}
+	return $groups;
+}
+
 /** Home page FAQ: Customizer "Question | Answer" lines. */
 function stateart_home_faq() {
 	return stateart_pairs( stateart_mod( 'faq' ) );

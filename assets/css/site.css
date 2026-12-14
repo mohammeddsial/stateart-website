@@ -755,6 +755,8 @@ a.logo-tile:focus-visible img{filter:none;opacity:1}
 
 /* FAQ directory */
 .faq-directory .page-hero{align-items:center;text-align:center;padding-bottom:36px}
+.faq-directory .page-hero .cs-lead{max-width:68ch;font-size:clamp(16px,1.3vw,20px);line-height:1.5;color:#505b72;text-wrap:pretty}
+.faq-directory .page-hero{gap:20px}
 .faq-directory .cs-title{max-width:100%;font-size:clamp(44px,6vw,94px);text-wrap:balance}
 .faq-directory [hidden]{display:none}
 .faq-search{margin:0 auto 32px;max-width:calc(720px + 2 * var(--pad))}

@@ -213,7 +213,12 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  ask.addEventListener('click',askTeam);
  input.addEventListener('blur',()=>clearTimeout(timer));
  input.addEventListener('compositionstart',()=>clearTimeout(timer));
- const normalize=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const normalize=text=>text.toLowerCase()
+  .replace(/sign\s*boards?\b/g,'signboard')
+  .replace(/\b(costs?|prices?|rates?|pricing)\b/g,'price')
+  .replace(/\b(customized|customised)\b/g,'custom')
+  .replace(/\b(visiting|business) cards?\b/g,'business card')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const groups=Array.from(layout.querySelectorAll('.faq-groups section'),section=>{
   const link=layout.querySelector('a[href="#'+section.id+'"]');
   const name=section.querySelector('h2').textContent;

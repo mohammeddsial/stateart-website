@@ -1,19 +1,10 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 get_header();
-$groups = array();
-$general = stateart_home_faq();
-if ( $general ) {
-	$groups['general'] = array( 'name' => 'General', 'faq' => $general );
-}
-foreach ( stateart_services() as $service ) {
-	if ( ! empty( $service['faq'] ) ) {
-		$groups[ $service['slug'] ] = $service;
-	}
-}
+$groups = stateart_faq_groups();
 ?>
 <main id="main" class="faq-directory">
-  <?php stateart_page_hero( 'Frequently asked', 'questions' ); ?>
+  <?php stateart_page_hero( 'Frequently asked', 'questions', 'Planning a project in Lahore or elsewhere in Pakistan? Find out what affects printing, signage and outdoor advertising costs, and what to send for a quote.' ); ?>
   <div class="faq-search pad" role="search" aria-label="FAQs" hidden>
     <div class="faq-field">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
