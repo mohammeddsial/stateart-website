@@ -6,17 +6,78 @@
   "title": "company in Lahore",
   "seo_title": "Printing Company in Lahore | Offset, Digital & Flex Printing | Stateart",
   "desc": "Stateart is a printing company in Lahore for offset, digital, flex and vinyl printing: brochures, catalogues, stationery, packaging, banners and standees, designed and produced in-house.",
-  "tags": ["Offset printing", "Digital printing", "Flex & vinyl", "Packaging"],
+  "tags": [
+   "Offset printing",
+   "Digital printing",
+   "Flex & vinyl",
+   "Packaging"
+  ],
   "statement": "Print that looks the way it was designed, every time.",
   "lead": "From one box of business cards to a city-wide campaign, we design, proof, print and deliver from our own production unit in Lahore.",
-  "items": ["Business cards, letterheads and full stationery sets", "Brochures, catalogues, company profiles and annual reports", "Flyers, posters and leaflets for campaigns", "Packaging, boxes, labels and stickers", "Flex, vinyl and banner printing in large format", "Standees, roll-ups, backdrops and event print", "Corporate gifts and branded merchandise"],
-  "process": ["Brief: you tell us the quantity, size, paper and deadline.", "Design or file check: our studio designs it, or checks your files for print.", "Proof: you approve a digital or physical proof before anything is printed.", "Print and finish: cutting, binding, lamination, foiling or die-cutting as needed.", "Delivery: to your office, shop or event site."],
+  "items": [
+   "Business cards, letterheads and full stationery sets",
+   "Brochures, catalogues, company profiles and annual reports",
+   "Flyers, posters and leaflets for campaigns",
+   "Packaging, boxes, labels and stickers",
+   "Flex, vinyl and banner printing in large format",
+   "Standees, roll-ups, backdrops and event print",
+   "Corporate gifts and branded merchandise"
+  ],
+  "process": [
+   "Brief: you tell us the quantity, size, paper and deadline.",
+   "Design or file check: our studio designs it, or checks your files for print.",
+   "Proof: you approve a digital or physical proof before anything is printed.",
+   "Print and finish: cutting, binding, lamination, foiling or die-cutting as needed.",
+   "Delivery: to your office, shop or event site."
+  ],
   "why": "One team handles design and print, so colours, sizes and finishes match your brand. Our production unit is on McLeod Road, Lahore, which keeps quality and timelines in our own hands.",
   "faq": [
-   ["Do you print small quantities?", "Yes. We handle short runs on digital presses and large runs on offset, and we will tell you which is better value for your job."],
-   ["Can you design the print for us?", "Yes. Our studio designs everything from stationery to catalogues, or we can print from your own files after a pre-press check."],
-   ["How do I get a printing quote?", "Send a brief with the item, quantity, size and deadline through the form on this site, or book a call. We reply with a quote and options."],
-   ["Do you deliver outside Lahore?", "Yes. We deliver printing to other cities in Pakistan. Tell us the address in your brief."]
+   [
+    "Do you print small quantities?",
+    "Yes. We handle short runs on digital presses and large runs on offset, and we will tell you which is better value for your job."
+   ],
+   [
+    "Can you design the print for us?",
+    "Yes. Our studio designs everything from stationery to catalogues, or we can print from your own files after a pre-press check."
+   ],
+   [
+    "How do I get a printing quote?",
+    "Send a brief with the item, quantity, size and deadline through the form on this site, or book a call. We reply with a quote and options."
+   ],
+   [
+    "Do you deliver outside Lahore?",
+    "Yes. We deliver printing to other cities in Pakistan. Tell us the address in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "printing/01",
+    "w": 1280,
+    "h": 1068,
+    "client": "OneAir",
+    "concept": false
+   },
+   {
+    "src": "printing/02",
+    "w": 1280,
+    "h": 958,
+    "client": "OneAir",
+    "concept": false
+   },
+   {
+    "src": "printing/03",
+    "w": 976,
+    "h": 900,
+    "client": "Noor Garden",
+    "concept": false
+   },
+   {
+    "src": "printing/04",
+    "w": 875,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   }
   ]
  },
  {
@@ -26,17 +87,274 @@
   "title": "company in Lahore",
   "seo_title": "Signage Company in Lahore | 3D, LED & Shop Signboards | Stateart",
   "desc": "Stateart makes shop signboards and signage in Lahore: 3D acrylic letters, LED and backlit signs, panaflex, office and wayfinding signs. Designed, fabricated and installed by one team.",
-  "tags": ["Shop signboards", "3D letters", "LED signs", "Wayfinding"],
+  "tags": [
+   "Shop signboards",
+   "3D letters",
+   "LED signs",
+   "Wayfinding"
+  ],
   "statement": "Signs that get seen from the street and remembered inside.",
   "lead": "We design, fabricate and install signage for shops, offices, showrooms and buildings, from a single signboard to a full branch rollout.",
-  "items": ["Shop front signboards and fascia", "3D acrylic, steel and brass letters", "LED, neon and backlit light-box signs", "Panaflex and flex face signboards", "Office reception logos and interior signage", "Wayfinding, directional and safety signs", "Pylon, pole and building signs"],
-  "process": ["Site survey: we measure the wall or space and check power and access.", "Design: placement, size and material options with a visual on your site photo.", "Approval: you sign off the design and material.", "Fabrication: made at our production unit.", "Installation: our team fixes, wires and tests on site."],
+  "items": [
+   "Shop front signboards and fascia",
+   "3D acrylic, steel and brass letters",
+   "LED, neon and backlit light-box signs",
+   "Panaflex and flex face signboards",
+   "Office reception logos and interior signage",
+   "Wayfinding, directional and safety signs",
+   "Pylon, pole and building signs"
+  ],
+  "process": [
+   "Site survey: we measure the wall or space and check power and access.",
+   "Design: placement, size and material options with a visual on your site photo.",
+   "Approval: you sign off the design and material.",
+   "Fabrication: made at our production unit.",
+   "Installation: our team fixes, wires and tests on site."
+  ],
   "why": "We handle the whole job from survey to installation, so you deal with one team and one timeline. Every sign follows your brand guidelines, across one shop or many.",
   "faq": [
-   ["What types of signboards do you make?", "3D acrylic and metal letters, LED and backlit signs, panaflex signboards, light boxes, office and wayfinding signs, and building signs."],
-   ["Do you install the signs?", "Yes. Our team surveys the site, installs, wires and tests every sign, in Lahore and in other cities."],
-   ["Can you do signage for many branches?", "Yes. We plan rollouts so every branch gets the same look, size and finish."],
-   ["How do I get a signage quote?", "Send a brief with the location, a photo of the wall or space and rough size. We will arrange a site survey and quote."]
+   [
+    "What types of signboards do you make?",
+    "3D acrylic and metal letters, LED and backlit signs, panaflex signboards, light boxes, office and wayfinding signs, and building signs."
+   ],
+   [
+    "Do you install the signs?",
+    "Yes. Our team surveys the site, installs, wires and tests every sign, in Lahore and in other cities."
+   ],
+   [
+    "Can you do signage for many branches?",
+    "Yes. We plan rollouts so every branch gets the same look, size and finish."
+   ],
+   [
+    "How do I get a signage quote?",
+    "Send a brief with the location, a photo of the wall or space and rough size. We will arrange a site survey and quote."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "signage/01",
+    "w": 732,
+    "h": 1280,
+    "client": "Hari Bhavanam",
+    "concept": false
+   },
+   {
+    "src": "signage/02",
+    "w": 780,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "signage/03",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "signage/04",
+    "w": 676,
+    "h": 1200,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "signage/05",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "signage/06",
+    "w": 736,
+    "h": 982,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "signage/07",
+    "w": 750,
+    "h": 1000,
+    "client": "Marcu Bakery",
+    "concept": true
+   },
+   {
+    "src": "signage/08",
+    "w": 720,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/09",
+    "w": 720,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/10",
+    "w": 1280,
+    "h": 720,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/11",
+    "w": 720,
+    "h": 1280,
+    "client": "Miraas",
+    "concept": false
+   },
+   {
+    "src": "signage/12",
+    "w": 1280,
+    "h": 960,
+    "client": "CDB Properties",
+    "concept": false
+   },
+   {
+    "src": "signage/13",
+    "w": 1280,
+    "h": 720,
+    "client": "CDB Properties",
+    "concept": false
+   },
+   {
+    "src": "signage/14",
+    "w": 960,
+    "h": 1280,
+    "client": "Make Up Shake Up",
+    "concept": false
+   },
+   {
+    "src": "signage/15",
+    "w": 960,
+    "h": 1280,
+    "client": "Gold Arena Jewellers",
+    "concept": false
+   },
+   {
+    "src": "signage/16",
+    "w": 720,
+    "h": 1280,
+    "client": "Munchie Chicken",
+    "concept": false
+   },
+   {
+    "src": "signage/17",
+    "w": 963,
+    "h": 1280,
+    "client": "Krusteez",
+    "concept": true
+   },
+   {
+    "src": "signage/18",
+    "w": 1400,
+    "h": 1050,
+    "client": "KFC",
+    "concept": false
+   },
+   {
+    "src": "signage/19",
+    "w": 1400,
+    "h": 1050,
+    "client": "CBD Punjab",
+    "concept": false
+   },
+   {
+    "src": "signage/20",
+    "w": 1280,
+    "h": 960,
+    "client": "Bahria Town",
+    "concept": false
+   },
+   {
+    "src": "signage/21",
+    "w": 1280,
+    "h": 960,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/22",
+    "w": 960,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/23",
+    "w": 1050,
+    "h": 1400,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "signage/24",
+    "w": 1280,
+    "h": 719,
+    "client": "Bahria Town",
+    "concept": false
+   },
+   {
+    "src": "signage/25",
+    "w": 960,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/26",
+    "w": 960,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/27",
+    "w": 960,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/28",
+    "w": 960,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/29",
+    "w": 531,
+    "h": 300,
+    "client": "KFC",
+    "concept": false
+   },
+   {
+    "src": "signage/30",
+    "w": 534,
+    "h": 265,
+    "client": "Park and Drink",
+    "concept": false
+   },
+   {
+    "src": "signage/31",
+    "w": 961,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "signage/32",
+    "w": 549,
+    "h": 420,
+    "client": "Ceylon City Mart",
+    "concept": false
+   }
   ]
  },
  {
@@ -46,17 +364,176 @@
   "title": "in Lahore",
   "seo_title": "Outdoor Advertising in Lahore | Billboards, Streamers & Vehicle Branding | Stateart",
   "desc": "Outdoor advertising in Lahore by Stateart: billboards and hoardings, streamers, pole signs, mall and in-store branding, vehicle branding and activations, planned, printed and installed.",
-  "tags": ["Billboards", "Streamers", "Vehicle branding", "Activations"],
+  "tags": [
+   "Billboards",
+   "Streamers",
+   "Vehicle branding",
+   "Activations"
+  ],
   "statement": "Your campaign, out where people actually are.",
   "lead": "We plan, design, print and install outdoor and on-ground advertising, so a campaign goes from idea to the street with one team.",
-  "items": ["Billboards and hoardings", "Streamers, pole signs and bunting", "Mall, retail and in-store branding", "Vehicle and fleet branding", "Shop and market branding drives", "Event, exhibition and activation branding", "Campaign creative for outdoor and print"],
-  "process": ["Plan: the audience, areas and formats that suit your budget.", "Create: campaign design adapted to each size and site.", "Produce: printing and fabrication at our production unit.", "Install: our team puts it up and sends photo proof.", "Maintain and remove: on the dates agreed."],
+  "items": [
+   "Billboards and hoardings",
+   "Streamers, pole signs and bunting",
+   "Mall, retail and in-store branding",
+   "Vehicle and fleet branding",
+   "Shop and market branding drives",
+   "Event, exhibition and activation branding",
+   "Campaign creative for outdoor and print"
+  ],
+  "process": [
+   "Plan: the audience, areas and formats that suit your budget.",
+   "Create: campaign design adapted to each size and site.",
+   "Produce: printing and fabrication at our production unit.",
+   "Install: our team puts it up and sends photo proof.",
+   "Maintain and remove: on the dates agreed."
+  ],
   "why": "Media planning, creative, printing and installation sit under one roof, so the campaign stays consistent and on schedule. You get photo proof of every installation.",
   "faq": [
-   ["What outdoor advertising do you handle?", "Billboards, streamers, pole signs, mall and in-store branding, vehicle branding, and on-ground activations."],
-   ["Do you design the campaign too?", "Yes. Our studio creates the campaign and adapts it to every size and location."],
-   ["Will I see proof that the ads went up?", "Yes. We share photos of each installation."],
-   ["How do I start an outdoor campaign?", "Send a brief with your product, target areas, dates and budget, and we will propose a plan."]
+   [
+    "What outdoor advertising do you handle?",
+    "Billboards, streamers, pole signs, mall and in-store branding, vehicle branding, and on-ground activations."
+   ],
+   [
+    "Do you design the campaign too?",
+    "Yes. Our studio creates the campaign and adapts it to every size and location."
+   ],
+   [
+    "Will I see proof that the ads went up?",
+    "Yes. We share photos of each installation."
+   ],
+   [
+    "How do I start an outdoor campaign?",
+    "Send a brief with your product, target areas, dates and budget, and we will propose a plan."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "outdoor-advertising/01",
+    "w": 960,
+    "h": 1280,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/02",
+    "w": 960,
+    "h": 1280,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/03",
+    "w": 720,
+    "h": 1280,
+    "client": "Punjab Government",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/04",
+    "w": 1280,
+    "h": 720,
+    "client": "Coca-Cola",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/05",
+    "w": 960,
+    "h": 1280,
+    "client": "Punjab Government",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/06",
+    "w": 963,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/07",
+    "w": 963,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/08",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/09",
+    "w": 960,
+    "h": 1280,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/10",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/11",
+    "w": 1280,
+    "h": 637,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/12",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/13",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/14",
+    "w": 1280,
+    "h": 960,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/15",
+    "w": 1280,
+    "h": 960,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/16",
+    "w": 1280,
+    "h": 935,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "outdoor-advertising/17",
+    "w": 1127,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "outdoor-advertising/18",
+    "w": 1280,
+    "h": 935,
+    "client": "",
+    "concept": false
+   }
   ]
  },
  {
@@ -66,17 +543,99 @@
   "title": "and design in Lahore",
   "seo_title": "Branding Agency in Lahore | Logo, Identity & Brand Design | Stateart",
   "desc": "Branding and design in Lahore by Stateart: logos, brand identity, guidelines, packaging and office branding, designed by our studio and carried through to print and signage.",
-  "tags": ["Logo design", "Brand identity", "Packaging", "Office branding"],
+  "tags": [
+   "Logo design",
+   "Brand identity",
+   "Packaging",
+   "Office branding"
+  ],
   "statement": "A brand that looks the same on a card, a sign and a screen.",
   "lead": "We build brand identities and then make them real in print, signage and spaces, so nothing gets lost between the design and the final product.",
-  "items": ["Logo design and brand identity", "Brand guidelines", "Stationery and company profiles", "Packaging design", "Office, shop and showroom branding", "Social media and digital design", "Brand refresh for existing businesses"],
-  "process": ["Discover: your business, audience and competitors.", "Concept: two or three identity directions.", "Refine: one direction developed into a full system.", "Guidelines: rules for colours, type and use.", "Roll out: print, signage and digital, made by us."],
+  "items": [
+   "Logo design and brand identity",
+   "Brand guidelines",
+   "Stationery and company profiles",
+   "Packaging design",
+   "Office, shop and showroom branding",
+   "Social media and digital design",
+   "Brand refresh for existing businesses"
+  ],
+  "process": [
+   "Discover: your business, audience and competitors.",
+   "Concept: two or three identity directions.",
+   "Refine: one direction developed into a full system.",
+   "Guidelines: rules for colours, type and use.",
+   "Roll out: print, signage and digital, made by us."
+  ],
   "why": "Most studios stop at the design file. We carry the brand through to printing, signage and installation, which keeps it consistent everywhere people see it.",
   "faq": [
-   ["What is included in a branding project?", "Usually a logo, colours, typography, guidelines and the first applications such as stationery and signage. We shape the scope to your needs."],
-   ["Can you refresh our existing brand?", "Yes. We can modernise a logo and identity while keeping what people already recognise."],
-   ["Do you also produce the branded items?", "Yes. We print, fabricate and install, so the brand is made the way it was designed."],
-   ["How do I start a branding project?", "Send a brief about your business and goals, or book a call with our team."]
+   [
+    "What is included in a branding project?",
+    "Usually a logo, colours, typography, guidelines and the first applications such as stationery and signage. We shape the scope to your needs."
+   ],
+   [
+    "Can you refresh our existing brand?",
+    "Yes. We can modernise a logo and identity while keeping what people already recognise."
+   ],
+   [
+    "Do you also produce the branded items?",
+    "Yes. We print, fabricate and install, so the brand is made the way it was designed."
+   ],
+   [
+    "How do I start a branding project?",
+    "Send a brief about your business and goals, or book a call with our team."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "branding/01",
+    "w": 1280,
+    "h": 426,
+    "client": "Krusteez",
+    "concept": false
+   },
+   {
+    "src": "branding/02",
+    "w": 1280,
+    "h": 853,
+    "client": "Krusteez",
+    "concept": true
+   },
+   {
+    "src": "branding/03",
+    "w": 800,
+    "h": 600,
+    "client": "Shah Noor Developers",
+    "concept": false
+   },
+   {
+    "src": "branding/04",
+    "w": 962,
+    "h": 631,
+    "client": "Golden Kebab",
+    "concept": true
+   },
+   {
+    "src": "branding/05",
+    "w": 1400,
+    "h": 933,
+    "client": "Golden Kebab",
+    "concept": true
+   },
+   {
+    "src": "branding/06",
+    "w": 1280,
+    "h": 852,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "branding/07",
+    "w": 735,
+    "h": 414,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": true
+   }
   ]
  },
  {
@@ -86,17 +645,1486 @@
   "title": "for brands in Lahore",
   "seo_title": "Branding Project Execution in Lahore | Fit-outs, Exhibitions & Rollouts | Stateart",
   "desc": "Stateart executes branding projects in Lahore: shop and office branding fit-outs, exhibition stands, event setups and multi-branch rollouts, from survey to installation and handover.",
-  "tags": ["Retail rollouts", "Exhibition stands", "Event setups", "Fit-outs"],
+  "tags": [
+   "Retail rollouts",
+   "Exhibition stands",
+   "Event setups",
+   "Fit-outs"
+  ],
   "statement": "From concept to concrete, delivered on site.",
   "lead": "We take a branding or advertising project from plan to handover: survey, design, production, installation and snag list, with one team accountable.",
-  "items": ["Shop, showroom and office branding fit-outs", "Exhibition stands and kiosks", "Event stages, backdrops and setups", "Multi-branch retail branding rollouts", "Interior graphics, wall wraps and frosting", "Site surveys, installation and maintenance"],
-  "process": ["Survey: measurements, photos and site conditions.", "Plan: drawings, materials, budget and timeline.", "Produce: printing and fabrication at our production unit.", "Install: on-site work by our own team.", "Handover: final check, snag fixes and photos."],
+  "items": [
+   "Shop, showroom and office branding fit-outs",
+   "Exhibition stands and kiosks",
+   "Event stages, backdrops and setups",
+   "Multi-branch retail branding rollouts",
+   "Interior graphics, wall wraps and frosting",
+   "Site surveys, installation and maintenance"
+  ],
+  "process": [
+   "Survey: measurements, photos and site conditions.",
+   "Plan: drawings, materials, budget and timeline.",
+   "Produce: printing and fabrication at our production unit.",
+   "Install: on-site work by our own team.",
+   "Handover: final check, snag fixes and photos."
+  ],
   "why": "One accountable team from survey to handover means fewer handoffs, fewer surprises and a result that matches the approved design.",
   "faq": [
-   ["What kind of projects do you execute?", "Shop and office branding, exhibition stands, event setups, interior graphics and multi-branch rollouts."],
-   ["Do you work to our brand guidelines?", "Yes. We follow your guidelines, or help create them if they do not exist yet."],
-   ["Can you handle several sites at once?", "Yes. We plan rollouts across branches and cities with one schedule."],
-   ["How do I start a project?", "Send a brief with the sites, scope and dates. We will arrange a survey and send a plan and quote."]
+   [
+    "What kind of projects do you execute?",
+    "Shop and office branding, exhibition stands, event setups, interior graphics and multi-branch rollouts."
+   ],
+   [
+    "Do you work to our brand guidelines?",
+    "Yes. We follow your guidelines, or help create them if they do not exist yet."
+   ],
+   [
+    "Can you handle several sites at once?",
+    "Yes. We plan rollouts across branches and cities with one schedule."
+   ],
+   [
+    "How do I start a project?",
+    "Send a brief with the sites, scope and dates. We will arrange a survey and send a plan and quote."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "project-execution/01",
+    "w": 780,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "project-execution/02",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "project-execution/03",
+    "w": 1280,
+    "h": 960,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "project-execution/04",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "project-execution/05",
+    "w": 1280,
+    "h": 935,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "project-execution/06",
+    "w": 1280,
+    "h": 720,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "project-execution/07",
+    "w": 1400,
+    "h": 1050,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "project-execution/08",
+    "w": 1280,
+    "h": 719,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "project-execution/09",
+    "w": 720,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "project-execution/10",
+    "w": 720,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "project-execution/11",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "events-stages",
+  "name": "Events & stages",
+  "title_k": "Event stages",
+  "title": "and setups in Lahore",
+  "seo_title": "Event Stage & Backdrop Setup in Lahore | Launches, Ceremonies & Concerts | Stateart",
+  "desc": "Stateart designs and builds event stages, backdrops, truss gates, LED screens, welcome walls and lighting in Lahore for launches, ceremonies, conferences, weddings and concerts.",
+  "tags": [
+   "Stages & backdrops",
+   "Truss & LED screens",
+   "Entry gates",
+   "Event branding"
+  ],
+  "statement": "The stage, the screens and the welcome, built and ready before your guests arrive.",
+  "lead": "We plan, print, build and light event setups for corporate launches, signing ceremonies, conferences, sports finals, weddings and public events, and our team stays on site until the event ends.",
+  "items": [
+   "Stages, risers and printed backdrops",
+   "Truss structures, entry gates and photo walls",
+   "LED screens, sound and stage lighting",
+   "Step-and-repeat media walls and welcome walls",
+   "Hall decor, table setups and directional signage",
+   "Branded games and activations such as spin wheels",
+   "Opening and ground-breaking ceremony setups"
+  ],
+  "process": [
+   "Brief: date, venue, guest count and the look you want.",
+   "Design: 3D view of the stage, backdrop and entry.",
+   "Production: print, fabrication and equipment booking.",
+   "Setup: our crew builds and tests everything on site a day ahead where possible.",
+   "Event day and dismantling: we stay on site, then clear the venue."
+  ],
+  "why": "Design, printing, fabrication and setup sit with one team, so the backdrop, screens and branding match and nothing is left waiting on a third supplier on event day.",
+  "faq": [
+   [
+    "How early should we book an event setup?",
+    "Two to three weeks is comfortable for most corporate events. Smaller setups can be done in a few days if materials are in stock."
+   ],
+   [
+    "Do you provide LED screens and lighting?",
+    "Yes. We arrange LED screens, truss, sound and lighting with the stage, so you have one point of contact."
+   ],
+   [
+    "Can you set up in a hotel or marquee?",
+    "Yes. We work in hotels, halls, marquees, offices and open grounds, and we follow the venue rules for setup times."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "events-stages/01",
+    "w": 1125,
+    "h": 771,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "events-stages/02",
+    "w": 1280,
+    "h": 809,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/03",
+    "w": 1280,
+    "h": 825,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/04",
+    "w": 1280,
+    "h": 720,
+    "client": "Alfa OZ Sports",
+    "concept": false
+   },
+   {
+    "src": "events-stages/05",
+    "w": 1280,
+    "h": 720,
+    "client": "Alfa OZ Sports",
+    "concept": false
+   },
+   {
+    "src": "events-stages/06",
+    "w": 720,
+    "h": 1280,
+    "client": "Alfa OZ Sports",
+    "concept": false
+   },
+   {
+    "src": "events-stages/07",
+    "w": 1280,
+    "h": 720,
+    "client": "Alfa OZ Sports",
+    "concept": false
+   },
+   {
+    "src": "events-stages/08",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "events-stages/09",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "events-stages/10",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "events-stages/11",
+    "w": 1280,
+    "h": 720,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/12",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "events-stages/13",
+    "w": 1280,
+    "h": 720,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "events-stages/14",
+    "w": 564,
+    "h": 752,
+    "client": "Rogers",
+    "concept": false
+   },
+   {
+    "src": "events-stages/15",
+    "w": 719,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "events-stages/16",
+    "w": 719,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "events-stages/17",
+    "w": 720,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "events-stages/18",
+    "w": 720,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "events-stages/19",
+    "w": 933,
+    "h": 1400,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/20",
+    "w": 1200,
+    "h": 1200,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/21",
+    "w": 1179,
+    "h": 1108,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/22",
+    "w": 1050,
+    "h": 1400,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/23",
+    "w": 875,
+    "h": 1400,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/24",
+    "w": 736,
+    "h": 981,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/25",
+    "w": 1152,
+    "h": 864,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/26",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/27",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/28",
+    "w": 963,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/29",
+    "w": 963,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/30",
+    "w": 1280,
+    "h": 719,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "events-stages/31",
+    "w": 1280,
+    "h": 960,
+    "client": "Horwin",
+    "concept": false
+   },
+   {
+    "src": "events-stages/32",
+    "w": 1280,
+    "h": 960,
+    "client": "Haier",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "exhibition-stands",
+  "name": "Exhibition stands",
+  "title_k": "Exhibition stands",
+  "title": "and displays in Lahore",
+  "seo_title": "Exhibition Stand Design & Fabrication in Lahore | Kiosks & POS Displays | Stateart",
+  "desc": "Stateart designs and fabricates exhibition stands, kiosks, in-store displays and POS units in Lahore for expos, malls and retail promotions.",
+  "tags": [
+   "Exhibition stands",
+   "Kiosks",
+   "In-store displays",
+   "POS units"
+  ],
+  "statement": "A stand that draws people in and says who you are from across the hall.",
+  "lead": "We design and build exhibition stands, mall kiosks, product displays and point-of-sale units, then install them at the venue or in your stores.",
+  "items": [
+   "Custom exhibition stands for expos and trade shows",
+   "Mall kiosks and pop-up stalls",
+   "Product display units and gondola ends",
+   "Point-of-sale stands, shelf branding and dispensers",
+   "Backlit panels and lightboxes for stands",
+   "Storage, counters and meeting areas inside the stand"
+  ],
+  "process": [
+   "Brief: event, stand size and what you want to show.",
+   "Design: 3D stand design and material plan for approval.",
+   "Fabrication: built and printed in our workshop.",
+   "Installation: set up at the venue before opening.",
+   "Dismantling and storage when the show ends."
+  ],
+  "why": "We build in our own workshop and print in-house, so the graphics fit the structure exactly and changes can be made fast.",
+  "faq": [
+   [
+    "Can a stand be reused for the next exhibition?",
+    "Yes. We can design modular stands that pack down and are reused with new graphics."
+   ],
+   [
+    "Do you make in-store displays for retail chains?",
+    "Yes. We make display units and POS stands in batches and install them across stores."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "exhibition-stands/01",
+    "w": 640,
+    "h": 480,
+    "client": "Hydro Water",
+    "concept": false
+   },
+   {
+    "src": "exhibition-stands/02",
+    "w": 736,
+    "h": 415,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "exhibition-stands/03",
+    "w": 1280,
+    "h": 853,
+    "client": "GSK",
+    "concept": false
+   },
+   {
+    "src": "exhibition-stands/04",
+    "w": 960,
+    "h": 1280,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "interiors-fit-outs",
+  "name": "Interiors & fit-outs",
+  "title_k": "Interiors",
+  "title": "and fit-outs in Lahore",
+  "seo_title": "Interior Design & Fit-out Company in Lahore | Restaurants, Retail & Offices | Stateart",
+  "desc": "Stateart designs and fits out restaurants, cafes, retail stores, offices and lobbies in Lahore, from 3D design to ceilings, lighting, branding walls and furniture.",
+  "tags": [
+   "Restaurants & cafes",
+   "Retail stores",
+   "Offices & lobbies",
+   "Branded walls"
+  ],
+  "statement": "Spaces that look like your brand, from the first 3D view to the last light fitting.",
+  "lead": "We design interiors in 3D, then carry out the fit-out: false ceilings, lighting, wall finishes, branded walls, counters and furniture for restaurants, shops and offices.",
+  "items": [
+   "3D interior design and walkthrough views",
+   "Restaurant, cafe and food-court fit-outs",
+   "Retail store and showroom interiors",
+   "Office, lobby and corridor interiors",
+   "False ceilings, lighting and wall finishes",
+   "Branded walls, neon and graphic murals",
+   "Counters, seating and custom furniture"
+  ],
+  "process": [
+   "Site visit and measurements.",
+   "Concept and 3D design for approval.",
+   "Bill of quantities and timeline.",
+   "Fit-out by our team with regular site updates.",
+   "Handover with signage and branding in place."
+  ],
+  "why": "Interior, signage and branding come from one team, so the space, the signboard and the menu boards all speak the same brand language.",
+  "faq": [
+   [
+    "Do you only design, or also build?",
+    "Both. We can give you 3D designs only, or design and carry out the full fit-out."
+   ],
+   [
+    "Can you work on a running restaurant or shop?",
+    "Yes. We plan the work in phases or at night to keep closures short."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "interiors-fit-outs/01",
+    "w": 1024,
+    "h": 768,
+    "client": "Hydro Water",
+    "concept": false
+   },
+   {
+    "src": "interiors-fit-outs/02",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/03",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "interiors-fit-outs/04",
+    "w": 1200,
+    "h": 939,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/05",
+    "w": 896,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/06",
+    "w": 1200,
+    "h": 938,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/07",
+    "w": 1200,
+    "h": 1200,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/08",
+    "w": 675,
+    "h": 1200,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/09",
+    "w": 1280,
+    "h": 720,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "interiors-fit-outs/10",
+    "w": 1400,
+    "h": 788,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/11",
+    "w": 1400,
+    "h": 788,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/12",
+    "w": 1400,
+    "h": 1050,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "interiors-fit-outs/13",
+    "w": 1400,
+    "h": 788,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/14",
+    "w": 1400,
+    "h": 788,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/15",
+    "w": 1400,
+    "h": 788,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/16",
+    "w": 1280,
+    "h": 719,
+    "client": "Toppy",
+    "concept": false
+   },
+   {
+    "src": "interiors-fit-outs/17",
+    "w": 1280,
+    "h": 719,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/18",
+    "w": 1280,
+    "h": 719,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/19",
+    "w": 1280,
+    "h": 719,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/20",
+    "w": 1280,
+    "h": 963,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/21",
+    "w": 719,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/22",
+    "w": 1280,
+    "h": 720,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/23",
+    "w": 1280,
+    "h": 720,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/24",
+    "w": 1280,
+    "h": 963,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/25",
+    "w": 1280,
+    "h": 963,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/26",
+    "w": 1280,
+    "h": 720,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/27",
+    "w": 960,
+    "h": 1280,
+    "client": "Toppy",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/28",
+    "w": 1280,
+    "h": 963,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "interiors-fit-outs/29",
+    "w": 1280,
+    "h": 963,
+    "client": "",
+    "concept": true
+   }
+  ]
+ },
+ {
+  "slug": "architectural-models",
+  "name": "Architectural models",
+  "title_k": "Architectural models",
+  "title": "in Lahore",
+  "seo_title": "Architectural Scale Model Makers in Lahore | Real Estate & Building Models | Stateart",
+  "desc": "Stateart makes architectural scale models in Lahore for real estate developers, architects and sales centres: lit building models, master plans and display cases.",
+  "tags": [
+   "Building models",
+   "Master plans",
+   "Lit models",
+   "Display cases"
+  ],
+  "statement": "Let buyers see the project before a single brick is laid.",
+  "lead": "We make detailed scale models of towers, housing schemes, malls and mosques for sales centres, exhibitions and launches, with working lights, landscaping, cars and display cases.",
+  "items": [
+   "Scale models of towers, apartments and commercial buildings",
+   "Master plan models for housing societies",
+   "Interior lighting and night-view effects",
+   "Landscaping, roads, cars and people to scale",
+   "Glass display cases and branded bases",
+   "Repair and update of existing models"
+  ],
+  "process": [
+   "Brief: drawings, scale and size of the model.",
+   "Plan: material, lighting and timeline.",
+   "Build: cut, assembled and finished by hand.",
+   "Lighting and landscaping.",
+   "Delivery and placement at your sales centre or event."
+  ],
+  "why": "Our model makers work with the same team that builds your sales-centre branding and launch event, so the model, the signage and the event are ready together.",
+  "faq": [
+   [
+    "What do you need to make a model?",
+    "Architectural drawings (plans and elevations) or a 3D file. We can help choose the right scale for your space."
+   ],
+   [
+    "How long does a model take?",
+    "It depends on size and detail; most building models take a few weeks. Tell us your launch date in the brief."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "architectural-models/01",
+    "w": 960,
+    "h": 1280,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/02",
+    "w": 1280,
+    "h": 960,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/03",
+    "w": 1280,
+    "h": 960,
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/04",
+    "w": 768,
+    "h": 1024,
+    "client": "Sparco Tower",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/05",
+    "w": 768,
+    "h": 1024,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/06",
+    "w": 768,
+    "h": 1024,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/07",
+    "w": 1024,
+    "h": 768,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/08",
+    "w": 1400,
+    "h": 1050,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/09",
+    "w": 1024,
+    "h": 574,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/10",
+    "w": 1050,
+    "h": 1400,
+    "client": "The Pearl Mall",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/11",
+    "w": 1024,
+    "h": 461,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/12",
+    "w": 1024,
+    "h": 768,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "architectural-models/13",
+    "w": 1024,
+    "h": 768,
+    "client": "Shah Noor Developers",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "sculptures-monuments",
+  "name": "Sculptures & monuments",
+  "title_k": "Sculptures",
+  "title": "and monuments in Lahore",
+  "seo_title": "Sculptures & Monuments Makers in Lahore | Statues, Landmarks & Fibreglass Art | Stateart",
+  "desc": "Stateart makes sculptures, statues, landmark monuments and fibreglass art in Lahore for housing societies, parks, roundabouts and corporate spaces.",
+  "tags": [
+   "Statues & busts",
+   "Landmark monuments",
+   "Fibreglass art",
+   "Heritage pieces"
+  ],
+  "statement": "Landmarks people remember and take pictures with.",
+  "lead": "We design and make statues, busts, life-size heritage scenes and landmark monuments for housing societies, parks, roundabouts and corporate campuses, then install them on site.",
+  "items": [
+   "Statues and busts in stone finish or fibreglass",
+   "Life-size heritage and cultural scenes",
+   "Landmark monuments and entrance features",
+   "Roundabout and park installations",
+   "Lettering and plaques for monuments"
+  ],
+  "process": [
+   "Concept sketch or 3D model for approval.",
+   "Sculpting and moulding.",
+   "Finishing and painting.",
+   "Foundation and installation on site."
+  ],
+  "why": "We handle the design, making and installation, and our civil and signage teams take care of the base, lighting and nameplates.",
+  "faq": [
+   [
+    "What materials do you use?",
+    "Mostly fibreglass with stone, metal or painted finishes, chosen for the weather and the budget."
+   ],
+   [
+    "Can you install large pieces on site?",
+    "Yes. We arrange transport, cranes and foundations for large sculptures."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "sculptures-monuments/01",
+    "w": 744,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "sculptures-monuments/02",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "sculptures-monuments/03",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "sculptures-monuments/04",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "sculptures-monuments/05",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "sculptures-monuments/06",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "sculptures-monuments/07",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "festive-decor",
+  "name": "Festive & Ramadan decor",
+  "title_k": "Festive decor",
+  "title": "and Ramadan lighting in Lahore",
+  "seo_title": "Ramadan, Eid & Festive Decor in Lahore | Light Installations & Arches | Stateart",
+  "desc": "Stateart makes Ramadan, Eid, Independence Day and seasonal decor in Lahore: light installations, arches, lanterns, neon greetings and mall and roundabout displays.",
+  "tags": [
+   "Ramadan & Eid decor",
+   "Light installations",
+   "Arches & lanterns",
+   "Mall displays"
+  ],
+  "statement": "Seasonal decor that turns a road, mall or lobby into the place everyone visits.",
+  "lead": "We design, fabricate and install festive decor for Ramadan, Eid, Independence Day and other seasons, for malls, housing societies, hotels, roads and roundabouts.",
+  "items": [
+   "Ramadan and Eid arches, lanterns and crescents",
+   "LED and neon greeting installations",
+   "Roundabout and road decor",
+   "Mall atriums, lobbies and entrances",
+   "Photo spots and seasonal stages",
+   "Installation, maintenance and removal after the season"
+  ],
+  "process": [
+   "Brief: location, season and budget.",
+   "Design: concept and 3D views.",
+   "Fabrication and lighting in our workshop.",
+   "Night-time installation and testing.",
+   "Maintenance during the season and removal after."
+  ],
+  "why": "Fabrication, lighting and installation are in-house, so pieces go up on time before the season starts and stay lit until it ends.",
+  "faq": [
+   [
+    "When should we order Ramadan decor?",
+    "Four to six weeks before Ramadan is best, so design, fabrication and installation finish before the first night."
+   ],
+   [
+    "Do you maintain the lights during the season?",
+    "Yes. We can include checks and repairs for the whole season."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "festive-decor/01",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/02",
+    "w": 958,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/03",
+    "w": 1200,
+    "h": 675,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/04",
+    "w": 720,
+    "h": 1280,
+    "client": "Miraas",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/05",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/06",
+    "w": 960,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/07",
+    "w": 1280,
+    "h": 989,
+    "client": "Punjab Government",
+    "concept": true
+   },
+   {
+    "src": "festive-decor/08",
+    "w": 688,
+    "h": 1217,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/09",
+    "w": 1048,
+    "h": 1008,
+    "client": "Miraas",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/10",
+    "w": 867,
+    "h": 583,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/11",
+    "w": 1280,
+    "h": 787,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/12",
+    "w": 538,
+    "h": 418,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "festive-decor/13",
+    "w": 1280,
+    "h": 989,
+    "client": "Punjab Government",
+    "concept": true
+   },
+   {
+    "src": "festive-decor/14",
+    "w": 444,
+    "h": 300,
+    "client": "",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "corporate-gifts",
+  "name": "Corporate gifts & awards",
+  "title_k": "Corporate gifts",
+  "title": "and awards in Lahore",
+  "seo_title": "Corporate Gifts, Branded Merchandise & Award Shields in Lahore | Stateart",
+  "desc": "Stateart makes branded corporate gift sets, merchandise, uniforms, award shields and framing in Lahore for staff, clients and events.",
+  "tags": [
+   "Gift sets",
+   "Branded merchandise",
+   "Uniforms & jackets",
+   "Award shields"
+  ],
+  "statement": "Gifts and awards people keep, with your brand on them.",
+  "lead": "We source, brand and pack corporate gift sets, merchandise and uniforms, and make award shields, plaques and frames for events and recognition.",
+  "items": [
+   "Executive gift boxes with diaries, bottles and pens",
+   "Branded bags, mugs, keychains and power banks",
+   "Jackets, caps, safety vests and helmets with your logo",
+   "Award shields, plaques and souvenirs",
+   "Framing for shirts, certificates and memorabilia",
+   "Custom gift packaging and inserts"
+  ],
+  "process": [
+   "Brief: quantity, budget and who it is for.",
+   "Options and samples.",
+   "Branding by printing, embroidery or engraving.",
+   "Packing and delivery."
+  ],
+  "why": "Our studio designs the branding and the packaging, so a gift set looks like one product, not a box of separate items.",
+  "faq": [
+   [
+    "What is the minimum quantity?",
+    "It depends on the item. Many gift sets start from small quantities; tell us your number and we will suggest options."
+   ],
+   [
+    "Can you make award shields for an event?",
+    "Yes. We design and make shields and plaques with names and logos, ready before your event."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "corporate-gifts/01",
+    "w": 1199,
+    "h": 799,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/02",
+    "w": 960,
+    "h": 738,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/03",
+    "w": 720,
+    "h": 720,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/04",
+    "w": 720,
+    "h": 720,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/05",
+    "w": 440,
+    "h": 440,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/06",
+    "w": 1019,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/07",
+    "w": 1001,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/08",
+    "w": 1280,
+    "h": 1278,
+    "client": "Starline",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/09",
+    "w": 1280,
+    "h": 1274,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/10",
+    "w": 1280,
+    "h": 885,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/11",
+    "w": 842,
+    "h": 615,
+    "client": "HERO",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/12",
+    "w": 856,
+    "h": 626,
+    "client": "HERO",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/13",
+    "w": 1280,
+    "h": 852,
+    "client": "Cresco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/14",
+    "w": 1280,
+    "h": 1280,
+    "client": "Cresco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/15",
+    "w": 1280,
+    "h": 879,
+    "client": "Cresco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/16",
+    "w": 1280,
+    "h": 1280,
+    "client": "Cresco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/17",
+    "w": 1280,
+    "h": 852,
+    "client": "Cresco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/18",
+    "w": 1400,
+    "h": 875,
+    "client": "Metco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/19",
+    "w": 719,
+    "h": 1280,
+    "client": "Shah Noor Developers",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/20",
+    "w": 1174,
+    "h": 1400,
+    "client": "Descon",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/21",
+    "w": 487,
+    "h": 629,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/22",
+    "w": 1094,
+    "h": 750,
+    "client": "Metco",
+    "concept": true
+   },
+   {
+    "src": "corporate-gifts/23",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/24",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/25",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/26",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "corporate-gifts/27",
+    "w": 720,
+    "h": 1280,
+    "client": "",
+    "concept": false
+   }
+  ]
+ },
+ {
+  "slug": "packaging",
+  "name": "Packaging design",
+  "title_k": "Packaging",
+  "title": "design and printing in Lahore",
+  "seo_title": "Packaging Design & Box Printing in Lahore | Custom Boxes & Bags | Stateart",
+  "desc": "Stateart designs and prints custom packaging in Lahore: product boxes, rigid gift boxes, tubes, paper bags and labels.",
+  "tags": [
+   "Box design",
+   "Rigid boxes",
+   "Paper bags",
+   "Labels"
+  ],
+  "statement": "Packaging that sells the product before the box is opened.",
+  "lead": "We design packaging and print it: product boxes, rigid gift boxes, kraft tubes, paper bags, sleeves and labels, with inserts and finishes such as foil and embossing.",
+  "items": [
+   "Packaging design and dielines",
+   "Product and mailer boxes",
+   "Rigid gift boxes with inserts",
+   "Kraft tubes and cylinders",
+   "Paper and gift bags",
+   "Labels, sleeves and stickers"
+  ],
+  "process": [
+   "Brief: product size, quantity and style.",
+   "Design and dieline.",
+   "Sample or mock-up for approval.",
+   "Printing, die-cutting and finishing.",
+   "Delivery."
+  ],
+  "why": "Design and print are under one roof, so the box fits the product and the colours match your brand.",
+  "faq": [
+   [
+    "Can you make a sample before the full order?",
+    "Yes. We make a sample or mock-up for approval before production."
+   ],
+   [
+    "Do you design packaging for new brands?",
+    "Yes. Our studio can create the full packaging design from your brand or logo."
+   ],
+   [
+    "Do you work outside Lahore?",
+    "Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "packaging/01",
+    "w": 1200,
+    "h": 813,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "packaging/02",
+    "w": 736,
+    "h": 561,
+    "client": "",
+    "concept": false
+   },
+   {
+    "src": "packaging/03",
+    "w": 1056,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/04",
+    "w": 500,
+    "h": 635,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/05",
+    "w": 863,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/06",
+    "w": 1006,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/07",
+    "w": 1052,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/08",
+    "w": 979,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/09",
+    "w": 1065,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/10",
+    "w": 1085,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/11",
+    "w": 992,
+    "h": 1280,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/12",
+    "w": 1280,
+    "h": 852,
+    "client": "",
+    "concept": true
+   },
+   {
+    "src": "packaging/13",
+    "w": 1280,
+    "h": 960,
+    "client": "",
+    "concept": true
+   }
   ]
  }
 ]

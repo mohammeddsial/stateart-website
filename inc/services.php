@@ -191,3 +191,50 @@ function stateart_service_links( $skip = '' ) {
 function stateart_home_faq() {
 	return stateart_pairs( stateart_mod( 'faq' ) );
 }
+
+/**
+ * Photo gallery of one service: real project photos bundled with the theme
+ * (assets/img/work/<service>/NN.webp, small copy NN-s.webp). Photos marked "concept"
+ * are designs or 3D views, labelled "Concept" until real photos are approved.
+ */
+function stateart_service_gallery( $s ) {
+	if ( empty( $s['gallery'] ) ) {
+		return '';
+	}
+	$base = get_template_directory_uri() . '/assets/img/work/';
+	$o    = '<section class="svc-work pad" id="work" aria-labelledby="work-h"><div class="svc-work-head"><h2 id="work-h" class="rv">' . esc_html__( 'Our work', 'stateart' ) . '</h2><p class="rv">' . esc_html( sprintf( /* translators: %d: number of photos */ _n( '%d photo', '%d photos', count( $s['gallery'] ), 'stateart' ), count( $s['gallery'] ) ) ) . '</p></div><ul class="svc-grid">';
+	foreach ( $s['gallery'] as $i => $g ) {
+		$alt = $s['name'];
+		if ( ! empty( $g['client'] ) ) {
+			$alt = $g['client'] . ': ' . $s['name'];
+		}
+		if ( ! empty( $g['concept'] ) ) {
+			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
+		}
+		$big  = $base . $g['src'] . '.webp';
+		$small = $base . $g['src'] . '-s.webp';
+		$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
+		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+		if ( ! empty( $g['concept'] ) ) {
+			$o .= '<span class="svc-tag">' . esc_html__( 'Concept', 'stateart' ) . '</span>';
+		}
+		if ( ! empty( $g['client'] ) ) {
+			$o .= '<span class="svc-cap">' . esc_html( $g['client'] ) . '</span>';
+		}
+		$o .= '</a></li>';
+	}
+	return $o . '</ul></section>';
+}
+
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! stateart_current_service() ) {
+			return;
+		}
+		?>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Photo viewer', 'stateart' ); ?>" hidden><img alt=""><p class="lb-cap"></p><button type="button" class="lb-x" aria-label="<?php esc_attr_e( 'Close', 'stateart' ); ?>">&times;</button><button type="button" class="lb-p" aria-label="<?php esc_attr_e( 'Previous photo', 'stateart' ); ?>">&larr;</button><button type="button" class="lb-n" aria-label="<?php esc_attr_e( 'Next photo', 'stateart' ); ?>">&rarr;</button></div>
+<script>(function(){var b=document.getElementById('lb'),a=[].slice.call(document.querySelectorAll('[data-lb]'));if(!b||!a.length)return;var im=b.querySelector('img'),cp=b.querySelector('.lb-cap'),i=0,last=null;function show(n){i=(n+a.length)%a.length;var x=a[i],t=x.querySelector('img');im.src=x.href;im.alt=t.alt;cp.textContent=t.alt+'  ·  '+(i+1)+' / '+a.length}function open(n){last=document.activeElement;show(n);b.hidden=false;document.documentElement.style.overflow='hidden';b.querySelector('.lb-x').focus()}function shut(){b.hidden=true;im.src='';document.documentElement.style.overflow='';if(last)last.focus()}a.forEach(function(x,n){x.addEventListener('click',function(e){e.preventDefault();open(n)})});b.querySelector('.lb-x').onclick=shut;b.querySelector('.lb-p').onclick=function(){show(i-1)};b.querySelector('.lb-n').onclick=function(){show(i+1)};b.addEventListener('click',function(e){if(e.target===b)shut()});document.addEventListener('keydown',function(e){if(b.hidden)return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)})})();</script>
+		<?php
+	}
+);
