@@ -167,20 +167,6 @@
     "concept": false
    },
    {
-    "src": "signage/06",
-    "w": 736,
-    "h": 982,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "signage/07",
-    "w": 750,
-    "h": 1000,
-    "client": "Marcu Bakery",
-    "concept": true
-   },
-   {
     "src": "signage/08",
     "w": 720,
     "h": 1280,
@@ -242,13 +228,6 @@
     "h": 1280,
     "client": "Munchie Chicken",
     "concept": false
-   },
-   {
-    "src": "signage/17",
-    "w": 963,
-    "h": 1280,
-    "client": "Krusteez",
-    "concept": true
    },
    {
     "src": "signage/18",
@@ -521,13 +500,6 @@
     "concept": false
    },
    {
-    "src": "outdoor-advertising/17",
-    "w": 1127,
-    "h": 1280,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
     "src": "outdoor-advertising/18",
     "w": 1280,
     "h": 935,
@@ -595,46 +567,11 @@
     "concept": false
    },
    {
-    "src": "branding/02",
-    "w": 1280,
-    "h": 853,
-    "client": "Krusteez",
-    "concept": true
-   },
-   {
     "src": "branding/03",
     "w": 800,
     "h": 600,
     "client": "Shah Noor Developers",
     "concept": false
-   },
-   {
-    "src": "branding/04",
-    "w": 962,
-    "h": 631,
-    "client": "Golden Kebab",
-    "concept": true
-   },
-   {
-    "src": "branding/05",
-    "w": 1400,
-    "h": 933,
-    "client": "Golden Kebab",
-    "concept": true
-   },
-   {
-    "src": "branding/06",
-    "w": 1280,
-    "h": 852,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "branding/07",
-    "w": 735,
-    "h": 414,
-    "client": "OZ Developers (Lahore Sky)",
-    "concept": true
    }
   ]
  },
@@ -1175,53 +1112,11 @@
     "concept": false
    },
    {
-    "src": "interiors-fit-outs/02",
-    "w": 720,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
     "src": "interiors-fit-outs/03",
     "w": 960,
     "h": 1280,
     "client": "",
     "concept": false
-   },
-   {
-    "src": "interiors-fit-outs/04",
-    "w": 1200,
-    "h": 939,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/05",
-    "w": 896,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/06",
-    "w": 1200,
-    "h": 938,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/07",
-    "w": 1200,
-    "h": 1200,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/08",
-    "w": 675,
-    "h": 1200,
-    "client": "",
-    "concept": true
    },
    {
     "src": "interiors-fit-outs/09",
@@ -1231,20 +1126,6 @@
     "concept": false
    },
    {
-    "src": "interiors-fit-outs/10",
-    "w": 1400,
-    "h": 788,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/11",
-    "w": 1400,
-    "h": 788,
-    "client": "",
-    "concept": true
-   },
-   {
     "src": "interiors-fit-outs/12",
     "w": 1400,
     "h": 1050,
@@ -1252,123 +1133,11 @@
     "concept": false
    },
    {
-    "src": "interiors-fit-outs/13",
-    "w": 1400,
-    "h": 788,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/14",
-    "w": 1400,
-    "h": 788,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/15",
-    "w": 1400,
-    "h": 788,
-    "client": "",
-    "concept": true
-   },
-   {
     "src": "interiors-fit-outs/16",
     "w": 1280,
     "h": 719,
     "client": "Toppy",
     "concept": false
-   },
-   {
-    "src": "interiors-fit-outs/17",
-    "w": 1280,
-    "h": 719,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/18",
-    "w": 1280,
-    "h": 719,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/19",
-    "w": 1280,
-    "h": 719,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/20",
-    "w": 1280,
-    "h": 963,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/21",
-    "w": 719,
-    "h": 1280,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/22",
-    "w": 1280,
-    "h": 720,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/23",
-    "w": 1280,
-    "h": 720,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/24",
-    "w": 1280,
-    "h": 963,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/25",
-    "w": 1280,
-    "h": 963,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/26",
-    "w": 1280,
-    "h": 720,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/27",
-    "w": 960,
-    "h": 1280,
-    "client": "Toppy",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/28",
-    "w": 1280,
-    "h": 963,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "interiors-fit-outs/29",
-    "w": 1280,
-    "h": 963,
-    "client": "",
-    "concept": true
    }
   ]
  },
@@ -1695,13 +1464,6 @@
     "concept": false
    },
    {
-    "src": "festive-decor/07",
-    "w": 1280,
-    "h": 989,
-    "client": "Punjab Government",
-    "concept": true
-   },
-   {
     "src": "festive-decor/08",
     "w": 688,
     "h": 1217,
@@ -1735,13 +1497,6 @@
     "h": 418,
     "client": "",
     "concept": false
-   },
-   {
-    "src": "festive-decor/13",
-    "w": 1280,
-    "h": 989,
-    "client": "Punjab Government",
-    "concept": true
    },
    {
     "src": "festive-decor/14",
@@ -1868,62 +1623,6 @@
     "concept": false
    },
    {
-    "src": "corporate-gifts/11",
-    "w": 842,
-    "h": 615,
-    "client": "HERO",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/12",
-    "w": 856,
-    "h": 626,
-    "client": "HERO",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/13",
-    "w": 1280,
-    "h": 852,
-    "client": "Cresco",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/14",
-    "w": 1280,
-    "h": 1280,
-    "client": "Cresco",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/15",
-    "w": 1280,
-    "h": 879,
-    "client": "Cresco",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/16",
-    "w": 1280,
-    "h": 1280,
-    "client": "Cresco",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/17",
-    "w": 1280,
-    "h": 852,
-    "client": "Cresco",
-    "concept": true
-   },
-   {
-    "src": "corporate-gifts/18",
-    "w": 1400,
-    "h": 875,
-    "client": "Metco",
-    "concept": true
-   },
-   {
     "src": "corporate-gifts/19",
     "w": 719,
     "h": 1280,
@@ -1943,13 +1642,6 @@
     "h": 629,
     "client": "",
     "concept": false
-   },
-   {
-    "src": "corporate-gifts/22",
-    "w": 1094,
-    "h": 750,
-    "client": "Metco",
-    "concept": true
    },
    {
     "src": "corporate-gifts/23",
@@ -2047,83 +1739,6 @@
     "h": 561,
     "client": "",
     "concept": false
-   },
-   {
-    "src": "packaging/03",
-    "w": 1056,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/04",
-    "w": 500,
-    "h": 635,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/05",
-    "w": 863,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/06",
-    "w": 1006,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/07",
-    "w": 1052,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/08",
-    "w": 979,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/09",
-    "w": 1065,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/10",
-    "w": 1085,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/11",
-    "w": 992,
-    "h": 1280,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/12",
-    "w": 1280,
-    "h": 852,
-    "client": "",
-    "concept": true
-   },
-   {
-    "src": "packaging/13",
-    "w": 1280,
-    "h": 960,
-    "client": "",
-    "concept": true
    }
   ]
  }
