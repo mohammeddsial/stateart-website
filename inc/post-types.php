@@ -15,12 +15,12 @@ function stateart_meta_fields() {
 		'sa_project' => array(
 			'sa_size'        => array( __( 'Card shape', 'stateart' ), 'select', array( 'short' => __( 'Short', 'stateart' ), 'tall' => __( 'Tall', 'stateart' ), 'wide' => __( 'Wide (full row)', 'stateart' ) ) ),
 			'sa_label'       => array( __( 'Small label, e.g. Branding', 'stateart' ), 'text' ),
-			'sa_name'        => array( __( 'Client or service name, e.g. Wasl Properties', 'stateart' ), 'text' ),
+			'sa_name'        => array( __( 'Client or service name, e.g. Toppy', 'stateart' ), 'text' ),
 			'sa_kind'        => array( __( 'Pop-up kicker, e.g. Branding · Real estate', 'stateart' ), 'text' ),
 			'sa_popup_title' => array( __( 'Pop-up title (empty = client name)', 'stateart' ), 'text' ),
-			'sa_slug'        => array( __( 'CASE STUDY PAGE — page address, e.g. wasl (gives /case-studies/wasl/)', 'stateart' ), 'text' ),
+			'sa_slug'        => array( __( 'CASE STUDY PAGE — page address, e.g. toppy (gives /case-studies/toppy/)', 'stateart' ), 'text' ),
 			'sa_group'       => array( __( 'Filter on the case studies page', 'stateart' ), 'select', array( 'branding' => __( 'Branding', 'stateart' ), 'campaigns' => __( 'Campaigns', 'stateart' ), 'services' => __( 'Services', 'stateart' ) ) ),
-			'sa_title_k'     => array( __( 'Page headline: dark words, e.g. Wasl,', 'stateart' ), 'text' ),
+			'sa_title_k'     => array( __( 'Page headline: dark words, e.g. Toppy,', 'stateart' ), 'text' ),
 			'sa_title'       => array( __( 'Page headline: grey words', 'stateart' ), 'text' ),
 			'sa_tags'        => array( __( 'Tags, comma separated', 'stateart' ), 'text' ),
 			'sa_cover'       => array( __( 'Big cover image URL (empty = featured image)', 'stateart' ), 'url' ),
@@ -45,7 +45,7 @@ function stateart_meta_fields() {
 			'sa_index_name'  => array( __( 'Short name for the big list (optional)', 'stateart' ), 'text' ),
 			'sa_index_order' => array( __( 'Position in the big list (1, 2, 3…)', 'stateart' ), 'number' ),
 			'sa_sector'      => array( __( 'Sector, e.g. Brand / Real estate', 'stateart' ), 'text' ),
-			'sa_location'    => array( __( 'Location, e.g. Dubai, UAE', 'stateart' ), 'text' ),
+			'sa_location'    => array( __( 'Location, e.g. Lahore', 'stateart' ), 'text' ),
 			'sa_hover'       => array( __( 'Hover image URL (empty = logo). Copy it from the Media Library.', 'stateart' ), 'url' ),
 		),
 		'sa_package' => array(
@@ -96,7 +96,7 @@ add_filter(
 	'enter_title_here',
 	function ( $text, $post ) {
 		$map = array(
-			'sa_project' => __( 'Card headline, e.g. Branding a leading real estate name in Dubai.', 'stateart' ),
+			'sa_project' => __( 'Card headline, e.g. Shop fronts, signs and launch setups for Toppy.', 'stateart' ),
 			'sa_client'  => __( 'Client name', 'stateart' ),
 			'sa_package' => __( 'Package title, e.g. Brand experience', 'stateart' ),
 		);

@@ -53,8 +53,15 @@ $stateart_cases = stateart_cases();
 	}
 	$imgs = array_filter( $imgs );
 	$c    = stateart_mod( "svc_{$i}_count" );
-	$brf  = implode( '|', array_filter( array_map( 'trim', explode( ',', (string) stateart_mod( "svc_{$i}_brief" ) ) ), 'strlen' ) ); ?>
-    <li><a href="#contact" data-brief data-service="<?php echo esc_attr( $brf ); ?>" data-cursor="<?php esc_attr_e( 'Brief us', 'stateart' ); ?>" data-imgs="<?php echo esc_attr( implode( ',', array_map( 'esc_url', $imgs ) ) ); ?>"><?php echo esc_html( $t ); ?><?php if ( $c ) : ?><sup>(<?php echo esc_html( $c ); ?>)</sup><?php endif; ?></a></li>
+	$brf  = implode( '|', array_filter( array_map( 'trim', explode( ',', (string) stateart_mod( "svc_{$i}_brief" ) ) ), 'strlen' ) );
+	$surl = '';
+	foreach ( stateart_services() as $sv ) {
+		if ( 0 === strcasecmp( trim( $sv['name'] ), trim( $t ) ) ) {
+			$surl = $sv['url'];
+			break;
+		}
+	} ?>
+    <li><?php if ( $surl ) : ?><a href="<?php echo esc_url( $surl ); ?>" data-cursor="<?php esc_attr_e( 'View', 'stateart' ); ?>" <?php else : ?><a href="#contact" data-brief data-service="<?php echo esc_attr( $brf ); ?>" data-cursor="<?php esc_attr_e( 'Brief us', 'stateart' ); ?>" <?php endif; ?>data-imgs="<?php echo esc_attr( implode( ',', array_map( 'esc_url', $imgs ) ) ); ?>"><?php echo esc_html( $t ); ?><?php if ( $c ) : ?><sup>(<?php echo esc_html( $c ); ?>)</sup><?php endif; ?></a></li>
 <?php endfor; ?>
   </ul>
   <div class="svc-stack" aria-hidden="true"></div>

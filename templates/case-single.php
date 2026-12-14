@@ -57,6 +57,9 @@ $img = $c['images'];
 <?php endif; ?>
 <?php
 $row( __( 'Introduction', 'stateart' ), $p( $c['intro'] ) . $dl( 'cs-facts', $c['facts'] ) );
+if ( ! empty( $c['gallery'] ) ) {
+	echo stateart_service_gallery( array( 'name' => $c['name'], 'gallery' => $c['gallery'] ) ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+}
 $row( $s[0][0], $p( $s[0][1] ) );
 if ( $img[0] ) {
 	echo '<div class="pad">' . $fig( $img[0] ) . '</div>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput

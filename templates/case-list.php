@@ -8,9 +8,9 @@
 get_header();
 $stateart_filters = array(
 	'all'       => __( 'All', 'stateart' ),
-	'branding'  => __( 'Branding', 'stateart' ),
-	'campaigns' => __( 'Campaigns', 'stateart' ),
-	'services'  => __( 'Services', 'stateart' ),
+	'signage'   => __( 'Signage & outdoor', 'stateart' ),
+	'events'    => __( 'Events & displays', 'stateart' ),
+	'build'     => __( 'Build & brand', 'stateart' ),
 );
 ?>
 <main id="main">

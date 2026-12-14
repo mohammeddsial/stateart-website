@@ -229,7 +229,8 @@ function stateart_service_gallery( $s ) {
 add_action(
 	'wp_footer',
 	function () {
-		if ( ! stateart_current_service() ) {
+		$case = function_exists( 'stateart_current_case' ) ? stateart_current_case() : null;
+		if ( ! stateart_current_service() && empty( $case['gallery'] ) ) {
 			return;
 		}
 		?>
