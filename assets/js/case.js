@@ -167,7 +167,7 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  const field=n=>f.querySelector(`[name="${n}"]`);
  const holder=n=>n==='service'?f.querySelector('fieldset'):n==='captcha'?f.querySelector('.ts-box'):field(n).closest('label');
  const setErr=(n,on)=>{const h=holder(n);if(!h)return;let e=h.querySelector(':scope > .f-err');if(on){if(!e){e=document.createElement('span');e.className='f-err';e.id='err-'+n;h.appendChild(e)}e.textContent=msgs[n];h.classList.add('invalid')}else{if(e)e.remove();h.classList.remove('invalid')}
-  const el=n==='service'||n==='captcha'?null:field(n);if(el){el.setAttribute('aria-invalid',on?'true':'false');on?el.setAttribute('aria-describedby','err-'+n):el.removeAttribute('aria-describedby')}};
+  const el=n==='service'||n==='captcha'?null:field(n);if(el){el.setAttribute('aria-invalid',on?'true':'false');const ids=(el.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='err-'+n);if(on)ids.push('err-'+n);ids.length?el.setAttribute('aria-describedby',ids.join(' ')):el.removeAttribute('aria-describedby')}};
  const checks={email:()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(field('email').value.trim()),name:()=>field('name').value.trim().length>=2&&!/\d{3,}/.test(field('name').value),phone:()=>field('phone').value.replace(/\D/g,'').length>=7,message:()=>field('message').value.trim().length>=15,service:()=>!!f.querySelector('input[name=service]:checked'),captcha:()=>!f.querySelector('.ts-box')||!!(f.querySelector('[name="cf-turnstile-response"]')||{}).value};
  const run=(names,show)=>{let first=null;names.forEach(n=>{const ok=checks[n]();if(show)setErr(n,!ok);if(!ok&&!first)first=n});return first};
  const all=Object.keys(checks);const touched=new Set();
@@ -198,21 +198,17 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  ask.textContent='Ask our team →';
  ask.hidden=true;
  search.append(ask);
- let timer, lastPrefill='', prompted=false;
+ let lastPrefill='';
  function askTeam(){
-  clearTimeout(timer);
   if(!layout.hidden||!dialog||dialog.open||!input.value.trim())return;
   const message=dialog.querySelector('textarea[name="message"]');
   if(message&&(!message.value||message.value===lastPrefill)){
    message.value=lastPrefill=input.value.trim();
    message.dispatchEvent(new Event('input',{bubbles:true}));
   }
-  prompted=true;
   document.querySelector('.nav-brief[data-brief]').click();
  }
  ask.addEventListener('click',askTeam);
- input.addEventListener('blur',()=>clearTimeout(timer));
- input.addEventListener('compositionstart',()=>clearTimeout(timer));
  const normalize=text=>text.toLowerCase()
   .replace(/sign\s*boards?\b/g,'signboard')
   .replace(/\b(costs?|prices?|rates?|pricing)\b/g,'price')
@@ -233,7 +229,6 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
   return {section,link,items};
  });
  function filter(event){
-  clearTimeout(timer);
   const terms=normalize(input.value).split(' ').filter(Boolean);
   let total=0;
   for(const {section,link,items} of groups){
@@ -248,15 +243,9 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
   }
   layout.hidden=total===0;
   ask.hidden=!!total||!dialog;
-  if(total)prompted=false;
   clear.hidden=!input.value;
   status.textContent=!total?'No matching questions. Try another search or ask our team.':
    terms.length ? total+(total===1?' matching question':' matching questions') : '';
-  if(!total&&!prompted&&event&&!event.isComposing){
-   timer=setTimeout(()=>{
-    if(document.activeElement===input&&!document.hidden)askTeam();
-   },1500);
-  }
  }
  clear.addEventListener('click',()=>{input.value='';filter();input.focus()});
  input.addEventListener('input',filter);
