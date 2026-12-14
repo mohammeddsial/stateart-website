@@ -86,6 +86,55 @@ function stateart_import_image( $path, $title ) {
 	return 0;
 }
 
+
+/** One project (from defaults.json) as a Projects post with its case study fields; returns the post id. */
+function stateart_insert_project( $p, $i ) {
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'sa_project',
+			'post_status'  => 'publish',
+			'post_title'   => $p['headline'],
+			'post_content' => $p['description'],
+			'menu_order'   => $i + 1,
+		)
+	);
+	foreach ( array( 'size', 'label', 'name', 'kind', 'popup_title', 'slug', 'group' ) as $k ) {
+		update_post_meta( $id, 'sa_' . $k, $p[ $k ] ?? '' );
+	}
+	if ( ! empty( $p['case'] ) ) {
+		$cs = $p['case'];
+		$ln = function ( $rows, $sep ) {
+			return implode( "\n", array_map( function ( $r ) use ( $sep ) { return implode( $sep, $r ); }, $rows ) );
+		};
+		$meta = array(
+			'sa_title_k'   => $cs['title_k'],
+			'sa_title'     => $cs['title'],
+			'sa_tags'      => implode( ', ', $cs['tags'] ),
+			'sa_cover'     => stateart_asset( $cs['cover'] ),
+			'sa_statement' => $cs['statement'],
+			'sa_lead'      => $cs['lead'],
+			'sa_facts'     => $ln( $cs['facts'], ': ' ),
+			'sa_images'    => implode( "\n", array_map( 'stateart_asset', array( $cs['wide1'], $cs['pair'][0], $cs['pair'][1], $cs['wide2'] ) ) ),
+			'sa_outcome'   => $cs['outcome'],
+			'sa_stats'     => implode( "\n", array_map( function ( $r ) { return $r[0] . $r[1] . ' | ' . $r[2]; }, $cs['stats'] ) ),
+			'sa_credits'   => $ln( $cs['credits'], ': ' ),
+		);
+		foreach ( $cs['sections'] as $n => $sec ) {
+			$meta[ 'sa_s' . ( $n + 1 ) . '_title' ] = $sec['h'];
+			$meta[ 'sa_s' . ( $n + 1 ) . '_text' ]  = $sec['p'];
+		}
+		foreach ( $meta as $mk => $mv ) {
+			update_post_meta( $id, $mk, $mv );
+		}
+		wp_update_post( array( 'ID' => $id, 'post_content' => $cs['intro'] ) );
+	}
+	$img = stateart_import_image( $p['image'], $p['name'] );
+	if ( $img ) {
+		set_post_thumbnail( $id, $img );
+	}
+	return $id;
+}
+
 add_action(
 	'admin_post_stateart_import',
 	function () {
@@ -106,49 +155,7 @@ add_action(
 		$d = stateart_defaults();
 
 		foreach ( $d['projects'] as $i => $p ) {
-			$id = wp_insert_post(
-				array(
-					'post_type'    => 'sa_project',
-					'post_status'  => 'publish',
-					'post_title'   => $p['headline'],
-					'post_content' => $p['description'],
-					'menu_order'   => $i + 1,
-				)
-			);
-			foreach ( array( 'size', 'label', 'name', 'kind', 'popup_title', 'slug', 'group' ) as $k ) {
-				update_post_meta( $id, 'sa_' . $k, $p[ $k ] ?? '' );
-			}
-			if ( ! empty( $p['case'] ) ) {
-				$cs = $p['case'];
-				$ln = function ( $rows, $sep ) {
-					return implode( "\n", array_map( function ( $r ) use ( $sep ) { return implode( $sep, $r ); }, $rows ) );
-				};
-				$meta = array(
-					'sa_title_k'   => $cs['title_k'],
-					'sa_title'     => $cs['title'],
-					'sa_tags'      => implode( ', ', $cs['tags'] ),
-					'sa_cover'     => stateart_asset( $cs['cover'] ),
-					'sa_statement' => $cs['statement'],
-					'sa_lead'      => $cs['lead'],
-					'sa_facts'     => $ln( $cs['facts'], ': ' ),
-					'sa_images'    => implode( "\n", array_map( 'stateart_asset', array( $cs['wide1'], $cs['pair'][0], $cs['pair'][1], $cs['wide2'] ) ) ),
-					'sa_outcome'   => $cs['outcome'],
-					'sa_stats'     => implode( "\n", array_map( function ( $r ) { return $r[0] . $r[1] . ' | ' . $r[2]; }, $cs['stats'] ) ),
-					'sa_credits'   => $ln( $cs['credits'], ': ' ),
-				);
-				foreach ( $cs['sections'] as $n => $sec ) {
-					$meta[ 'sa_s' . ( $n + 1 ) . '_title' ] = $sec['h'];
-					$meta[ 'sa_s' . ( $n + 1 ) . '_text' ]  = $sec['p'];
-				}
-				foreach ( $meta as $mk => $mv ) {
-					update_post_meta( $id, $mk, $mv );
-				}
-				wp_update_post( array( 'ID' => $id, 'post_content' => $cs['intro'] ) );
-			}
-			$img = stateart_import_image( $p['image'], $p['name'] );
-			if ( $img ) {
-				set_post_thumbnail( $id, $img );
-			}
+			stateart_insert_project( $p, $i );
 		}
 
 		$client_ids = array();
@@ -293,4 +300,90 @@ add_action(
 		}
 	},
 	20
+);
+
+/*
+ * One-time content swap (owner, 2026-12-14: "still showing old concept client data"). The agency
+ * mock-up projects (Wasl, Al Masraf, RTA, PROW and the service cards) and the UAE client logos go
+ * to the Trash, where they can still be restored; the real client projects from the work photos
+ * are added as Projects, and the client index lists the real clients. Runs once per STATEART_CONTENT_VER.
+ */
+define( 'STATEART_CONTENT_VER', '1' );
+
+/** Names of the old mock-up projects. */
+function stateart_old_projects() {
+	return array( 'Wasl Properties', 'Al Masraf', 'RTA', 'PROW IT', 'Media planning', 'Digital media marketing', 'TV production', 'Creative & design', 'PR services' );
+}
+
+/** Old client logos that are not Stateart's own work. */
+function stateart_old_clients() {
+	return array( 'Aesthetica Clinic', 'Al Masraf', 'Al-Futtaim Group', 'Aries Filmworks', 'Department of Economic Development', 'Department of Municipal Affairs', 'Doyle Dane Bernbach', 'Dubai Electricity & Water Authority', 'Emax', 'Emirates Global Aluminium', 'HTC', 'IDC', 'Intel', 'Landmark Retail', 'Leo Burnett', 'MRM', 'Microsoft', 'Mubadala', 'Nedaa', 'PROW', 'RTA Dubai', 'Simba Dickie Group', 'TDIC', 'Wasl', 'i-mate' );
+}
+
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'stateart_content_ver' ) === STATEART_CONTENT_VER || ! post_type_exists( 'sa_project' ) ) {
+			return;
+		}
+		update_option( 'stateart_content_ver', STATEART_CONTENT_VER, false );
+		if ( ! stateart_has_items() ) {
+			return; // Nothing imported: the site already shows the new theme defaults.
+		}
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$d   = stateart_defaults();
+		$low = function ( $s ) {
+			return strtolower( trim( html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' ) ) );
+		};
+
+		// Projects: old mock-ups to the Trash, real client projects in.
+		$old = array_map( $low, stateart_old_projects() );
+		foreach ( get_posts( array( 'post_type' => 'sa_project', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'numberposts' => 300 ) ) as $p ) {
+			if ( in_array( $low( get_post_meta( $p->ID, 'sa_name', true ) ), $old, true ) ) {
+				wp_trash_post( $p->ID );
+			}
+		}
+		$have = array();
+		foreach ( get_posts( array( 'post_type' => 'sa_project', 'post_status' => 'any', 'numberposts' => 300 ) ) as $p ) {
+			$have[] = $low( get_post_meta( $p->ID, 'sa_name', true ) );
+		}
+		foreach ( $d['projects'] as $i => $p ) {
+			if ( ! in_array( $low( $p['name'] ), $have, true ) ) {
+				stateart_insert_project( $p, $i );
+			}
+		}
+
+		// Clients: UAE / agency logos to the Trash; the index shows the real clients.
+		$gone = array_map( $low, stateart_old_clients() );
+		$all  = get_posts( array( 'post_type' => 'sa_client', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'numberposts' => 500 ) );
+		foreach ( $all as $p ) {
+			if ( in_array( $low( $p->post_title ), $gone, true ) ) {
+				wp_trash_post( $p->ID );
+				continue;
+			}
+			delete_post_meta( $p->ID, 'sa_in_index' );
+		}
+		foreach ( $d['index'] as $i => $x ) {
+			$match = 0;
+			foreach ( $all as $p ) {
+				if ( 'trash' !== get_post_status( $p->ID ) && $low( $p->post_title ) === $low( $x['name'] ) ) {
+					$match = $p->ID;
+					break;
+				}
+			}
+			if ( ! $match ) {
+				$match = wp_insert_post( array( 'post_type' => 'sa_client', 'post_status' => 'publish', 'post_title' => $x['name'], 'menu_order' => 900 + $i ) );
+			}
+			if ( ! $match || is_wp_error( $match ) ) {
+				continue;
+			}
+			update_post_meta( $match, 'sa_in_index', '1' );
+			update_post_meta( $match, 'sa_index_name', $x['name'] );
+			update_post_meta( $match, 'sa_index_order', (string) ( $i + 1 ) );
+			update_post_meta( $match, 'sa_sector', $x['sector'] );
+			update_post_meta( $match, 'sa_location', $x['location'] );
+			update_post_meta( $match, 'sa_hover', stateart_asset( $x['image'] ) );
+		}
+	},
+	21
 );

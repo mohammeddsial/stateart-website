@@ -161,7 +161,7 @@ function stateart_fields() {
 		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',
-		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Over 16 years we have worked with 100+ brands across 25+ industries.',
+		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Our clients include Toppy, OZ Developers, KFC, Bahria Town and the Government of Punjab.',
 		'Do you work outside Lahore? | Yes. We are based in Lahore and deliver and install print, signage and branding in other cities of Pakistan too.',
 		'How do I get a quote? | Send a brief through the form on this site with what you need, the quantity or size, the location and your deadline. Our client servicing team replies with a quote.',
 	) ) );
@@ -178,10 +178,29 @@ function stateart_mod( $key ) {
 		'intro_title' => array( 'Unlock the potential of your brand. We build brands people trust.' ),
 		'intro_text'  => array( "Strategy-first branding, creative, media and production.\nFrom the first idea to the final print, all under one roof." ),
 		'proof_title' => array( "Built with values.\nTrusted for 16+ years." ),
+		'faq'         => array( str_replace( 'Our clients include Toppy, OZ Developers, KFC, Bahria Town and the Government of Punjab.', 'Over 16 years we have worked with 100+ brands across 25+ industries.', $f['faq'][3] ) ),
 		'ticker_1'    => array( 'Stateart is the brand, creative & media studio in Lahore' ),
 		'solutions_title' => array( "Full suite of brand\nand creative solutions" ),
 	);
-	if ( isset( $legacy[ $key ], $f[ $key ] ) && is_string( $v ) ) {
+	static $legacy_json = null;
+	if ( null === $legacy_json ) {
+		// Old defaults (the agency mock content replaced in 1.17.0), as saved before the real client work went in.
+		$legacy_json = json_decode( (string) file_get_contents( get_template_directory() . '/assets/data/legacy.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$legacy_json = is_array( $legacy_json ) ? $legacy_json : array();
+	}
+	if ( isset( $legacy_json[ $key ] ) ) {
+		$legacy[ $key ] = array_merge( $legacy[ $key ] ?? array(), $legacy_json[ $key ] );
+	}
+	if ( isset( $legacy[ $key ], $f[ $key ] ) && is_string( $v ) && 'image' === $f[ $key ][2] ) {
+		// An image still pointing at an old default file (theme copy or Media Library copy) follows the new default.
+		foreach ( $legacy[ $key ] as $old ) {
+			$tail = basename( $old );
+			if ( $v && $tail && ( substr( $v, -strlen( $old ) ) === $old || false !== strpos( $v, 'stateart-' . str_replace( '/', '-', $old ) ) || substr( $v, -strlen( $tail ) ) === $tail ) ) {
+				$v = $f[ $key ][3];
+				break;
+			}
+		}
+	} elseif ( isset( $legacy[ $key ], $f[ $key ] ) && is_string( $v ) ) {
 		$norm = preg_replace( '/\s+/', ' ', trim( str_replace( array( '&amp;', '<br>' ), array( '&', ' ' ), $v ) ) );
 		foreach ( $legacy[ $key ] as $old ) {
 			if ( preg_replace( '/\s+/', ' ', trim( $old ) ) === $norm ) {

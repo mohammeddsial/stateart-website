@@ -73,6 +73,7 @@ function stateart_case_from_default( $p ) {
 		'images'    => array_map( 'stateart_asset', array( $c['wide1'], $c['pair'][0], $c['pair'][1], $c['wide2'] ) ),
 		'outcome'   => $c['outcome'],
 		'stats'     => $c['stats'],
+		'gallery'   => $c['gallery'] ?? array(),
 		'credits'   => $c['credits'],
 	);
 }
@@ -97,7 +98,7 @@ function stateart_cases() {
 		$blank = array(
 			'short' => '', 'label' => '', 'group' => 'branding', 'size' => 'short', 'headline' => '', 'kind' => '', 'image' => '', 'title_k' => '', 'title' => '', 'tags' => array(), 'cover' => '',
 			'statement' => '', 'lead' => '', 'intro' => '', 'facts' => array(), 'sections' => array( array( '', '' ), array( '', '' ), array( '', '' ), array( '', '' ) ), 'images' => array( '', '', '', '' ),
-			'outcome' => '', 'stats' => array(), 'credits' => array(),
+			'outcome' => '', 'stats' => array(), 'credits' => array(), 'gallery' => array(),
 		);
 		foreach ( $posts as $post ) {
 			$m    = function ( $k ) use ( $post ) {
@@ -150,7 +151,7 @@ function stateart_cases() {
 			foreach ( array( 0, 1, 2, 3 ) as $n ) {
 				if ( ! empty( $imgs[ $n ] ) ) {
 					$c['images'][ $n ] = esc_url_raw( $imgs[ $n ] );
-				} elseif ( ! $c['images'][ $n ] ) {
+				} elseif ( ! $c['images'][ $n ] && empty( $c['gallery'] ) ) {
 					$c['images'][ $n ] = $c['cover'];
 				}
 			}

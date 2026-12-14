@@ -3,14 +3,14 @@
   "title": "Stateart is the print, signage\n& advertising company in Lahore",
   "link": "Scroll down",
   "images": [
-   "img/hand-gold.webp",
-   "img/case-wasl.jpg",
-   "img/door.webp",
-   "img/case-prow.jpg",
-   "img/shadow.webp",
-   "img/camera.webp",
-   "img/case-almasraf.jpg",
-   "img/hands.webp"
+   "img/work/signage/31.webp",
+   "img/work/architectural-models/02.webp",
+   "img/work/events-stages/06.webp",
+   "img/work/festive-decor/09.webp",
+   "img/work/outdoor-advertising/05.webp",
+   "img/work/exhibition-stands/04.webp",
+   "img/work/events-stages/12.webp",
+   "img/work/outdoor-advertising/14.webp"
   ]
  },
  "ticker": [
@@ -19,118 +19,907 @@
  ],
  "intro": {
   "kicker": "About us",
-  "title": "Since 2007, we have helped brands get seen, trusted and remembered.",
-  "text": "Stateart Pakistan is a Lahore-based print, signage and advertising company.\n16+ years, 100+ brands, 25+ industries. From the first idea to the final installation, all under one roof."
+  "title": "We help brands get seen, trusted and remembered.",
+  "text": "Stateart Pakistan is a Lahore-based print, signage and advertising company.\nWe design, print, fabricate and install, from the first idea to the final installation, all under one roof."
  },
  "services": [
   {
-   "title": "Brand experience",
-   "count": "9",
+   "title": "Signage",
+   "count": "29",
    "images": [
-    "img/chess.webp",
-    "img/pyramids.webp",
-    "img/case-wasl.jpg",
-    "img/idea.webp",
-    "img/hand-gold.webp",
-    "img/door.webp"
+    "img/work/signage/01.webp",
+    "img/work/signage/02.webp",
+    "img/work/signage/03.webp",
+    "img/work/signage/04.webp",
+    "img/work/signage/05.webp",
+    "img/work/signage/08.webp"
    ],
-   "brief": "Brand"
+   "brief": ""
   },
   {
-   "title": "Customer experience",
-   "count": "6",
+   "title": "Outdoor advertising",
+   "count": "17",
    "images": [
-    "img/hands.webp",
-    "img/case-almasraf.jpg",
-    "img/door.webp",
-    "img/coconut.webp",
-    "img/profile.webp",
-    "img/growth.webp"
+    "img/work/outdoor-advertising/01.webp",
+    "img/work/outdoor-advertising/02.webp",
+    "img/work/outdoor-advertising/03.webp",
+    "img/work/outdoor-advertising/04.webp",
+    "img/work/outdoor-advertising/05.webp",
+    "img/work/outdoor-advertising/06.webp"
    ],
-   "brief": "Brand"
+   "brief": ""
   },
   {
-   "title": "Employee experience",
-   "count": "8",
+   "title": "Events & stages",
+   "count": "32",
    "images": [
-    "img/profile.webp",
-    "img/shadow.webp",
-    "img/hands.webp",
-    "img/hand-gold.webp",
-    "img/chess.webp",
-    "img/tools.webp"
+    "img/work/events-stages/01.webp",
+    "img/work/events-stages/02.webp",
+    "img/work/events-stages/03.webp",
+    "img/work/events-stages/04.webp",
+    "img/work/events-stages/05.webp",
+    "img/work/events-stages/06.webp"
    ],
-   "brief": "Brand"
+   "brief": ""
   },
   {
-   "title": "Campaigns & media",
-   "count": "7",
+   "title": "Architectural models",
+   "count": "13",
    "images": [
-    "img/media-buying.webp",
-    "img/charts.webp",
-    "img/case-prow.jpg",
-    "img/colour.webp",
-    "img/growth.webp",
-    "img/camera.webp"
+    "img/work/architectural-models/01.webp",
+    "img/work/architectural-models/02.webp",
+    "img/work/architectural-models/03.webp",
+    "img/work/architectural-models/04.webp",
+    "img/work/architectural-models/05.webp",
+    "img/work/architectural-models/06.webp"
    ],
-   "brief": "Campaign, Media & digital"
+   "brief": ""
   },
   {
-   "title": "Digital & design",
-   "count": "9",
+   "title": "Festive & Ramadan decor",
+   "count": "12",
    "images": [
-    "img/colour.webp",
-    "img/idea.webp",
-    "img/growth.webp",
-    "img/charts.webp",
-    "img/pyramids.webp",
-    "img/case-wasl.jpg"
+    "img/work/festive-decor/01.webp",
+    "img/work/festive-decor/02.webp",
+    "img/work/festive-decor/03.webp",
+    "img/work/festive-decor/04.webp",
+    "img/work/festive-decor/05.webp",
+    "img/work/festive-decor/06.webp"
    ],
-   "brief": "Media & digital, Design & print"
+   "brief": ""
   },
   {
-   "title": "Production & PR",
-   "count": "5",
+   "title": "Project execution",
+   "count": "11",
    "images": [
-    "img/camera.webp",
-    "img/tools.webp",
-    "img/coconut.webp",
-    "img/case-prow.jpg",
-    "img/shadow.webp",
-    "img/media-buying.webp"
+    "img/work/project-execution/01.webp",
+    "img/work/project-execution/02.webp",
+    "img/work/project-execution/03.webp",
+    "img/work/project-execution/04.webp",
+    "img/work/project-execution/05.webp",
+    "img/work/project-execution/06.webp"
    ],
-   "brief": "Production, PR"
+   "brief": ""
   }
  ],
  "projects": [
   {
-   "headline": "Branding a leading real estate name in Dubai.",
-   "size": "short",
-   "image": "img/case-wasl.jpg",
-   "label": "Branding",
-   "name": "Wasl Properties",
-   "kind": "Branding · Real estate",
-   "popup_title": "Wasl Properties",
-   "description": "Branding for a leading real estate entity in Dubai, built in partnership with the Dubai Real Estate Corporation. A testament to effective branding and strategic partnership.",
-   "slug": "wasl",
-   "group": "branding",
+   "headline": "Shop fronts, signs and launch setups for Toppy.",
+   "size": "tall",
+   "image": "img/work/signage/31.webp",
+   "label": "Signage & events",
+   "name": "Toppy",
+   "kind": "Signage · Restaurants",
+   "popup_title": "Toppy",
+   "description": "Toppy is a pizza restaurant brand. We made and installed its shop-front signs and set up its store launches.",
+   "slug": "toppy",
+   "group": "signage",
    "case": {
-    "short": "Wasl",
-    "title_k": "Wasl,",
-    "title": "branding a leading real estate name in Dubai.",
+    "short": "Toppy",
+    "title_k": "Toppy,",
+    "title": "shop fronts, signs and launch setups.",
     "tags": [
-     "Real estate",
-     "Branding",
-     "Stationery"
+     "Signage",
+     "Printing",
+     "Project execution",
+     "Events & stages",
+     "Interiors & fit-outs"
     ],
-    "cover": "img/case-wasl.jpg",
-    "statement": "A brand system built to carry one of Dubai’s biggest property portfolios, from the boardroom to the building site.",
-    "lead": "Wasl manages homes, offices and landmark developments across Dubai, in partnership with the Dubai Real Estate Corporation.",
-    "intro": "Wasl came to us with a portfolio that had grown faster than its brand. Every development spoke in its own voice, and the parent name was getting lost. We were asked to create a single, confident identity that could sit on a tower hoarding as easily as on a tenancy letter.",
+    "cover": "img/work/signage/31.webp",
+    "statement": "From a bare building frame to a lit red shop front: signage, store branding and opening-day setups for Toppy.",
+    "lead": "Toppy is a pizza restaurant brand. We made and installed its shop-front signs and set up its store launches.",
+    "intro": "These are photos from our Toppy projects: illuminated logo and letter signs, lightbox signs, red cladding on a four-storey front, printed table tops, an in-store promotion poster, and truss and backdrop setups for opening events.",
     "facts": [
      [
       "Client",
-      "Wasl Properties"
+      "Toppy"
+     ],
+     [
+      "Industry",
+      "Food & restaurants"
+     ],
+     [
+      "Scope of work",
+      "Shop-front signage, facade cladding, store branding, event setups, print"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "signage/31",
+      "w": 961,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "printing/04",
+      "w": 875,
+      "h": 1280,
+      "client": "Printing"
+     },
+     {
+      "src": "signage/08",
+      "w": 720,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/09",
+      "w": 720,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/10",
+      "w": 1280,
+      "h": 720,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/21",
+      "w": 1280,
+      "h": 960,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/22",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/25",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/26",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/27",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/28",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "project-execution/03",
+      "w": 1280,
+      "h": 960,
+      "client": "Project execution"
+     },
+     {
+      "src": "project-execution/08",
+      "w": 1280,
+      "h": 719,
+      "client": "Project execution"
+     },
+     {
+      "src": "project-execution/09",
+      "w": 720,
+      "h": 1280,
+      "client": "Project execution"
+     },
+     {
+      "src": "project-execution/10",
+      "w": 720,
+      "h": 1280,
+      "client": "Project execution"
+     },
+     {
+      "src": "events-stages/15",
+      "w": 719,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/16",
+      "w": 719,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/17",
+      "w": 720,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/18",
+      "w": 720,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "interiors-fit-outs/16",
+      "w": 1280,
+      "h": 719,
+      "client": "Interiors & fit-outs"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Billboards, events and scale models for OZ Developers.",
+   "size": "short",
+   "image": "img/work/architectural-models/02.webp",
+   "label": "Outdoor, events & models",
+   "name": "OZ Developers (Lahore Sky)",
+   "kind": "Real estate",
+   "popup_title": "OZ Developers (Lahore Sky)",
+   "description": "OZ Developers builds Lahore Sky. We produced its outdoor campaign, its event setups and its architectural models.",
+   "slug": "oz-developers",
+   "group": "events",
+   "case": {
+    "short": "OZ Developers",
+    "title_k": "OZ Developers,",
+    "title": "billboards, events and scale models.",
+    "tags": [
+     "Architectural models",
+     "Outdoor advertising",
+     "Events & stages",
+     "Exhibition stands"
+    ],
+    "cover": "img/work/architectural-models/02.webp",
+    "statement": "One developer, many touchpoints: outdoor ads, lit signs, ceremonies and a scale model of the Lahore Sky project.",
+    "lead": "OZ Developers builds Lahore Sky. We produced its outdoor campaign, its event setups and its architectural models.",
+    "intro": "These are photos from our OZ Developers work: roadside standees and illuminated campaign signs, ambassador panels, media walls, an MOU signing ceremony and a ground-breaking ceremony, an exhibition stand, and lit scale models of the development.",
+    "facts": [
+     [
+      "Client",
+      "OZ Developers (Lahore Sky)"
+     ],
+     [
+      "Industry",
+      "Real estate"
+     ],
+     [
+      "Scope of work",
+      "Outdoor advertising, illuminated signs, event stages and backdrops, exhibition stand, architectural models"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "architectural-models/02",
+      "w": 1280,
+      "h": 960,
+      "client": "Architectural models"
+     },
+     {
+      "src": "outdoor-advertising/01",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/02",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/09",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/10",
+      "w": 1280,
+      "h": 720,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/11",
+      "w": 1280,
+      "h": 637,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/12",
+      "w": 1280,
+      "h": 720,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/14",
+      "w": 1280,
+      "h": 960,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/15",
+      "w": 1280,
+      "h": 960,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "events-stages/01",
+      "w": 1125,
+      "h": 771,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/08",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/09",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/10",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/12",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/13",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "exhibition-stands/04",
+      "w": 960,
+      "h": 1280,
+      "client": "Exhibition stands"
+     },
+     {
+      "src": "architectural-models/01",
+      "w": 960,
+      "h": 1280,
+      "client": "Architectural models"
+     },
+     {
+      "src": "architectural-models/03",
+      "w": 1280,
+      "h": 960,
+      "client": "Architectural models"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A stage and LED backdrop for an Alfa OZ Sports event.",
+   "size": "tall",
+   "image": "img/work/events-stages/06.webp",
+   "label": "Events & stages",
+   "name": "Alfa OZ Sports",
+   "kind": "Events · Sports",
+   "popup_title": "Alfa OZ Sports",
+   "description": "We set up the stage and screen for an Alfa OZ Sports event in a hotel ballroom.",
+   "slug": "alfa-oz-sports",
+   "group": "events",
+   "case": {
+    "short": "Alfa OZ Sports",
+    "title_k": "Alfa OZ Sports,",
+    "title": "a stage and LED backdrop for a ballroom event.",
+    "tags": [
+     "Events & stages"
+    ],
+    "cover": "img/work/events-stages/06.webp",
+    "statement": "A full ballroom setup: stage, LED screen backdrop and branding for an Alfa OZ Sports evening.",
+    "lead": "We set up the stage and screen for an Alfa OZ Sports event in a hotel ballroom.",
+    "intro": "These photos show the event we set up for Alfa OZ Sports: a raised stage with a large LED backdrop carrying the event branding, in a ballroom laid out for guests.",
+    "facts": [
+     [
+      "Client",
+      "Alfa OZ Sports"
+     ],
+     [
+      "Industry",
+      "Sports"
+     ],
+     [
+      "Scope of work",
+      "Event stage, LED backdrop, event branding"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "events-stages/06",
+      "w": 720,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/04",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/05",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/07",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A shop-front sign and festive lights for Miraas.",
+   "size": "short",
+   "image": "img/work/festive-decor/09.webp",
+   "label": "Signage & festive decor",
+   "name": "Miraas",
+   "kind": "Signage · Restaurants",
+   "popup_title": "Miraas",
+   "description": "We made the shop-front sign for Miraas and dressed its front for the festive season.",
+   "slug": "miraas",
+   "group": "signage",
+   "case": {
+    "short": "Miraas",
+    "title_k": "Miraas,",
+    "title": "a shop-front sign and festive lights.",
+    "tags": [
+     "Festive & Ramadan decor",
+     "Signage"
+    ],
+    "cover": "img/work/festive-decor/09.webp",
+    "statement": "A lit shop front and a festive entrance arch that make Miraas stand out at night.",
+    "lead": "We made the shop-front sign for Miraas and dressed its front for the festive season.",
+    "intro": "These photos show our Miraas work: the illuminated shop-front sign, string lights across the front, and a decorated entrance arch with a red carpet.",
+    "facts": [
+     [
+      "Client",
+      "Miraas"
+     ],
+     [
+      "Industry",
+      "Food & restaurants"
+     ],
+     [
+      "Scope of work",
+      "Shop-front signage, festive lighting and decor"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "festive-decor/09",
+      "w": 1048,
+      "h": 1008,
+      "client": "Festive & Ramadan decor"
+     },
+     {
+      "src": "signage/11",
+      "w": 720,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "festive-decor/04",
+      "w": 720,
+      "h": 1280,
+      "client": "Festive & Ramadan decor"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Lit roadside signs for the Punjab Government.",
+   "size": "short",
+   "image": "img/work/outdoor-advertising/05.webp",
+   "label": "Outdoor advertising",
+   "name": "Punjab Government",
+   "kind": "Government",
+   "popup_title": "Punjab Government",
+   "description": "We made and installed illuminated roadside signs for a Government of Punjab campaign.",
+   "slug": "punjab-government",
+   "group": "signage",
+   "case": {
+    "short": "Punjab Government",
+    "title_k": "Punjab Government,",
+    "title": "lit roadside signs.",
+    "tags": [
+     "Outdoor advertising"
+    ],
+    "cover": "img/work/outdoor-advertising/05.webp",
+    "statement": "Illuminated roadside signs for a Government of Punjab public campaign.",
+    "lead": "We made and installed illuminated roadside signs for a Government of Punjab campaign.",
+    "intro": "These photos show the roadside signs: a lit cut-out sign and a tall pole sign on a city road, seen at night and at sunset.",
+    "facts": [
+     [
+      "Client",
+      "Punjab Government"
+     ],
+     [
+      "Industry",
+      "Government"
+     ],
+     [
+      "Scope of work",
+      "Outdoor advertising, illuminated roadside signs"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "outdoor-advertising/05",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/03",
+      "w": 720,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A logo, a scale model and site gear for Shah Noor Developers.",
+   "size": "tall",
+   "image": "img/work/architectural-models/13.webp",
+   "label": "Branding, models & gifts",
+   "name": "Shah Noor Developers",
+   "kind": "Real estate",
+   "popup_title": "Shah Noor Developers",
+   "description": "Shah Noor Developers is a property developer. We worked on its brand, a scale model of its residence and branded site gear.",
+   "slug": "shah-noor-developers",
+   "group": "build",
+   "case": {
+    "short": "Shah Noor Developers",
+    "title_k": "Shah Noor Developers,",
+    "title": "a logo, a scale model and site gear.",
+    "tags": [
+     "Architectural models",
+     "Branding",
+     "Corporate gifts & awards"
+    ],
+    "cover": "img/work/architectural-models/13.webp",
+    "statement": "From the logo to a lit scale model and branded hard hats for the site.",
+    "lead": "Shah Noor Developers is a property developer. We worked on its brand, a scale model of its residence and branded site gear.",
+    "intro": "These photos show our Shah Noor Developers work: the logo, a lit architectural model of the residential building, and branded safety helmets.",
+    "facts": [
+     [
+      "Client",
+      "Shah Noor Developers"
+     ],
+     [
+      "Industry",
+      "Real estate"
+     ],
+     [
+      "Scope of work",
+      "Branding, architectural model, branded merchandise"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "architectural-models/13",
+      "w": 1024,
+      "h": 768,
+      "client": "Architectural models"
+     },
+     {
+      "src": "branding/03",
+      "w": 800,
+      "h": 600,
+      "client": "Branding"
+     },
+     {
+      "src": "corporate-gifts/19",
+      "w": 719,
+      "h": 1280,
+      "client": "Corporate gifts & awards"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A drive-thru pylon sign for KFC.",
+   "size": "wide",
+   "image": "img/work/signage/18.webp",
+   "label": "Signage",
+   "name": "KFC",
+   "kind": "Signage · Restaurants",
+   "popup_title": "KFC",
+   "description": "We worked on an illuminated pylon sign for a KFC drive-thru.",
+   "slug": "kfc",
+   "group": "signage",
+   "case": {
+    "short": "KFC",
+    "title_k": "KFC,",
+    "title": "a drive-thru pylon sign.",
+    "tags": [
+     "Signage"
+    ],
+    "cover": "img/work/signage/18.webp",
+    "statement": "A tall illuminated pylon sign that shows the KFC drive-thru from far down the road.",
+    "lead": "We worked on an illuminated pylon sign for a KFC drive-thru.",
+    "intro": "These photos show the KFC pylon sign at night, lit up above the drive-thru.",
+    "facts": [
+     [
+      "Client",
+      "KFC"
+     ],
+     [
+      "Industry",
+      "Food & restaurants"
+     ],
+     [
+      "Scope of work",
+      "Pylon signage"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "signage/18",
+      "w": 1400,
+      "h": 1050,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/29",
+      "w": 531,
+      "h": 300,
+      "client": "Signage"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Roadside landmark signs for Bahria Town Peshawar.",
+   "size": "tall",
+   "image": "img/work/signage/24.webp",
+   "label": "Signage",
+   "name": "Bahria Town",
+   "kind": "Real estate",
+   "popup_title": "Bahria Town",
+   "description": "We worked on the roadside signs at the Bahria Town Peshawar landmark.",
+   "slug": "bahria-town",
+   "group": "signage",
+   "case": {
+    "short": "Bahria Town",
+    "title_k": "Bahria Town,",
+    "title": "roadside landmark signs in Peshawar.",
+    "tags": [
+     "Signage"
+    ],
+    "cover": "img/work/signage/24.webp",
+    "statement": "Large roadside signs at the Bahria Town Peshawar landmark.",
+    "lead": "We worked on the roadside signs at the Bahria Town Peshawar landmark.",
+    "intro": "These photos show the Bahria Town Peshawar signs on the roundabout in front of the landmark arches.",
+    "facts": [
+     [
+      "Client",
+      "Bahria Town"
      ],
      [
       "Industry",
@@ -138,872 +927,141 @@
      ],
      [
       "Location",
-      "Dubai, UAE"
+      "Peshawar"
      ],
      [
       "Scope of work",
-      "Brand identity, stationery, guidelines"
+      "Outdoor signage"
      ]
     ],
     "sections": [
      {
-      "h": "The challenge",
-      "p": "Dozens of projects, three audiences (investors, tenants and partners) and one name that had to mean quality to all of them. The new brand had to feel established without looking old, and work in English and Arabic side by side."
+      "h": "",
+      "p": ""
      },
      {
-      "h": "Our approach",
-      "p": "We started with a brand audit of every touchpoint, then built a simple architecture: one master brand, with clear rules for how each development borrows from it. Typography, colour and a modular grid do the heavy lifting, so new projects can launch without a fresh design job."
+      "h": "",
+      "p": ""
      },
      {
-      "h": "Identity and stationery",
-      "p": "The stationery suite was the first place the system went live: letterheads, business cards, folders and envelopes, all printed and finished in our Lahore production unit. A full set of guidelines followed, so every supplier gets it right the first time."
+      "h": "",
+      "p": ""
      },
      {
-      "h": "Bringing it all together",
-      "p": "From signage to sales brochures, the same few elements repeat with discipline. The result is a brand people recognise across the city, before they read the name."
+      "h": "",
+      "p": ""
      }
     ],
-    "wide1": "img/pyramids.webp",
+    "wide1": "",
     "pair": [
-     "img/door.webp",
-     "img/hand-gold.webp"
+     "",
+     ""
     ],
-    "wide2": "img/chess.webp",
-    "outcome": "A unified brand that the Wasl team now rolls out across new developments in-house, using the guidelines we delivered.",
-    "stats": [
-     [
-      "1",
-      "",
-      "master brand"
-     ],
-     [
-      "40",
-      "+",
-      "stationery items"
-     ],
-     [
-      "2",
-      "",
-      "languages"
-     ]
-    ],
-    "credits": [
-     [
-      "Creative direction",
-      "Stateart brand team"
-     ],
-     [
-      "Identity design",
-      "Stateart studio"
-     ],
-     [
-      "Print production",
-      "Stateart production unit"
-     ]
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "signage/24",
+      "w": 1280,
+      "h": 719,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/20",
+      "w": 1280,
+      "h": 960,
+      "client": "Signage"
+     }
     ]
    }
   },
   {
-   "headline": "Modernizing joint economic ventures among UAE, Libya & Algeria.",
-   "size": "tall",
-   "image": "img/case-almasraf.jpg",
-   "label": "Brand experience",
-   "name": "Al Masraf",
-   "kind": "Brand, customer and employee experience · Banking",
-   "popup_title": "Al Masraf",
-   "description": "Brand strategy, portfolio architecture, messaging, visual identity and guidelines, verbal branding, signage, customer journey mapping, service design, EVP and culture activation, and campaign production for a bank modernizing joint economic ventures among the UAE, Libya and Algeria.",
-   "slug": "almasraf",
-   "group": "branding",
+   "headline": "A display stand and showroom fit-out for Hydro Water.",
+   "size": "short",
+   "image": "img/work/exhibition-stands/01.webp",
+   "label": "Display & fit-out",
+   "name": "Hydro Water",
+   "kind": "Retail",
+   "popup_title": "Hydro Water",
+   "description": "We built a product display and fitted out a showroom space for Hydro Water.",
+   "slug": "hydro-water",
+   "group": "build",
    "case": {
-    "short": "Al Masraf",
-    "title_k": "Al Masraf,",
-    "title": "a bank modernized for three nations.",
+    "short": "Hydro Water",
+    "title_k": "Hydro Water,",
+    "title": "a display stand and showroom fit-out.",
     "tags": [
-     "Banking",
-     "Brand experience",
-     "Customer experience"
+     "Exhibition stands",
+     "Interiors & fit-outs"
     ],
-    "cover": "img/case-almasraf.jpg",
-    "statement": "Modernizing a bank built on joint economic ventures among the UAE, Libya and Algeria, inside and out.",
-    "lead": "Al Masraf supports trade and investment between the UAE and North Africa, with a history that goes back decades.",
-    "intro": "The bank had a proud history but an identity that no longer matched its ambitions. We worked across brand, customer and employee experience, so the change customers saw on the outside was matched by how people worked on the inside.",
+    "cover": "img/work/exhibition-stands/01.webp",
+    "statement": "A lit product display and a showroom corner built around Hydro Water’s filters and dispensers.",
+    "lead": "We built a product display and fitted out a showroom space for Hydro Water.",
+    "intro": "These photos show the Hydro Water display stand with lit plinths for its filters, and the showroom corner with ceiling and wall branding.",
     "facts": [
      [
       "Client",
-      "Al Masraf"
+      "Hydro Water"
      ],
      [
       "Industry",
-      "Banking, finance"
-     ],
-     [
-      "Location",
-      "UAE"
+      "Water solutions"
      ],
      [
       "Scope of work",
-      "Brand strategy, identity, CX, EVP, campaigns"
+      "Display stand, interior fit-out"
      ]
     ],
     "sections": [
      {
-      "h": "The challenge",
-      "p": "Three shareholder nations, a conservative sector and a customer base that ranged from large corporates to individual account holders. The brand had to feel trustworthy and modern at the same time."
+      "h": "",
+      "p": ""
      },
      {
-      "h": "Our approach",
-      "p": "We built the brand strategy and portfolio architecture first, then the messaging and visual identity. Customer journey mapping showed where the experience broke down, and service design fixed those moments one by one."
+      "h": "",
+      "p": ""
      },
      {
-      "h": "Inside out",
-      "p": "An employee value proposition and culture activation programme brought staff along before the public launch. People who believe in the brand explain it better than any advert."
+      "h": "",
+      "p": ""
      },
      {
-      "h": "Launch",
-      "p": "Signage, verbal branding and a full campaign rolled out together, so customers met the new bank everywhere at once."
+      "h": "",
+      "p": ""
      }
     ],
-    "wide1": "img/hands.webp",
+    "wide1": "",
     "pair": [
-     "img/profile.webp",
-     "img/coconut.webp"
+     "",
+     ""
     ],
-    "wide2": "img/growth.webp",
-    "outcome": "A modern banking brand with one story for customers and staff, and guidelines the bank now manages itself.",
-    "stats": [
-     [
-      "3",
-      "",
-      "nations"
-     ],
-     [
-      "8",
-      "",
-      "workstreams"
-     ],
-     [
-      "1",
-      "",
-      "shared story"
-     ]
-    ],
-    "credits": [
-     [
-      "Brand strategy",
-      "Stateart brand team"
-     ],
-     [
-      "Customer experience",
-      "Stateart CX team"
-     ],
-     [
-      "Campaign production",
-      "Stateart media"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Elevating the transportation experience of Dubai.",
-   "size": "tall",
-   "image": "",
-   "label": "Campaign",
-   "name": "RTA",
-   "kind": "Customer experience and campaign · Government",
-   "popup_title": "RTA Dubai",
-   "description": "Customer and employee experience activation, internal and external branding, and campaign assets across print ads, OOH, lamp posts and wayfinders for Dubai’s Roads and Transport Authority.",
-   "slug": "rta",
-   "group": "campaigns",
-   "case": {
-    "short": "RTA",
-    "title_k": "RTA,",
-    "title": "elevating the journey of Dubai.",
-    "tags": [
-     "Government",
-     "Campaign",
-     "Wayfinding"
-    ],
-    "cover": "img/shadow.webp",
-    "statement": "Campaigns and wayfinding that make moving around one of the world’s busiest cities a little easier, every day.",
-    "lead": "Dubai’s Roads and Transport Authority looks after the city’s roads, metro, buses and taxis.",
-    "intro": "RTA asked us to help activate its customer and employee experience programmes, and to carry the message into the street. The work ran from internal branding to print ads, outdoor, lamp post banners and wayfinding.",
-    "facts": [
-     [
-      "Client",
-      "Roads and Transport Authority"
-     ],
-     [
-      "Industry",
-      "Government, transport"
-     ],
-     [
-      "Location",
-      "Dubai, UAE"
-     ],
-     [
-      "Scope of work",
-      "CX activation, branding, OOH campaign"
-     ]
-    ],
-    "sections": [
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
      {
-      "h": "The challenge",
-      "p": "Millions of people pass RTA messages every day, usually in a hurry. Every piece had to be read in seconds, in two languages, from a moving car."
+      "src": "exhibition-stands/01",
+      "w": 640,
+      "h": 480,
+      "client": "Exhibition stands"
      },
      {
-      "h": "Our approach",
-      "p": "We kept the system bold and simple: big type, strong colour, one message per piece. Internal branding came first, so staff knew the promise before the public saw it."
-     },
-     {
-      "h": "Out on the street",
-      "p": "Print ads, outdoor sites, lamp post banners and wayfinders were designed as one family, then produced and installed to a tight government timeline."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "The same visual language now runs through RTA’s customer and employee communications, from the depot to the roadside."
+      "src": "interiors-fit-outs/01",
+      "w": 1024,
+      "h": 768,
+      "client": "Interiors & fit-outs"
      }
-    ],
-    "wide1": "img/tools.webp",
-    "pair": [
-     "img/camera.webp",
-     "img/charts.webp"
-    ],
-    "wide2": "img/door.webp",
-    "outcome": "A campaign system RTA can extend across new services and seasons without starting from scratch.",
-    "stats": [
-     [
-      "4",
-      "",
-      "media formats"
-     ],
-     [
-      "2",
-      "",
-      "languages"
-     ],
-     [
-      "1",
-      "",
-      "visual language"
-     ]
-    ],
-    "credits": [
-     [
-      "Campaign concept",
-      "Stateart creative team"
-     ],
-     [
-      "Design",
-      "Stateart studio"
-     ],
-     [
-      "Production",
-      "Stateart production unit"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Strengthening PROW’s cybersecurity leadership in the region.",
-   "size": "short",
-   "image": "img/case-prow.jpg",
-   "label": "Exhibition & brand",
-   "name": "PROW IT",
-   "kind": "Brand experience and campaign · Cybersecurity",
-   "popup_title": "PROW Information Technology",
-   "description": "Brand activation plan, exhibition experience design and branding, concept and creative copy and graphic design for a regional leader in cybersecurity, information security and data management.",
-   "slug": "prow",
-   "group": "branding",
-   "case": {
-    "short": "PROW",
-    "title_k": "PROW,",
-    "title": "leading cybersecurity on the show floor.",
-    "tags": [
-     "Cybersecurity",
-     "Exhibition",
-     "Brand activation"
-    ],
-    "cover": "img/case-prow.jpg",
-    "statement": "An exhibition experience that made a complex cybersecurity offer easy to understand, from across the hall.",
-    "lead": "PROW Information Technology is a regional leader in cybersecurity, information security and data management.",
-    "intro": "PROW wanted to stand out at the region’s biggest technology shows, where every stand promises security. We created the brand activation plan, designed and branded the exhibition experience, and wrote the concept and copy.",
-    "facts": [
-     [
-      "Client",
-      "PROW Information Technology"
-     ],
-     [
-      "Industry",
-      "Cybersecurity, IT"
-     ],
-     [
-      "Location",
-      "UAE"
-     ],
-     [
-      "Scope of work",
-      "Brand activation, exhibition design, copy"
-     ]
-    ],
-    "sections": [
-     {
-      "h": "The challenge",
-      "p": "Cybersecurity is invisible. Visitors walk past dozens of stands that look and sound the same. PROW needed a reason for people to stop, and a story they could repeat afterwards."
-     },
-     {
-      "h": "Our approach",
-      "p": "We turned PROW’s three core services into three clear zones on the stand, each with one headline and one demo. Lighting and graphics guide visitors through the story in the right order."
-     },
-     {
-      "h": "The stand",
-      "p": "The stand was designed, built and branded as one piece, with graphics produced in-house so changes could be made right up to opening day."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "Brochures, giveaways and follow-up emails used the same concept, so the conversation started on the stand carried on afterwards."
-     }
-    ],
-    "wide1": "img/idea.webp",
-    "pair": [
-     "img/shadow.webp",
-     "img/tools.webp"
-    ],
-    "wide2": "img/chess.webp",
-    "outcome": "A stand concept PROW can reuse and resize for every show in its calendar.",
-    "stats": [
-     [
-      "3",
-      "",
-      "service zones"
-     ],
-     [
-      "1",
-      "",
-      "clear story"
-     ],
-     [
-      "100",
-      "%",
-      "in-house graphics"
-     ]
-    ],
-    "credits": [
-     [
-      "Concept and copy",
-      "Stateart creative team"
-     ],
-     [
-      "Stand design",
-      "Stateart studio"
-     ],
-     [
-      "Graphics production",
-      "Stateart production unit"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Media planned with real data and the brand’s needs in mind.",
-   "size": "short",
-   "image": "img/charts.webp",
-   "label": "Service",
-   "name": "Media planning",
-   "kind": "Service",
-   "popup_title": "Media planning",
-   "description": "Our media team plans with statistics from monitoring companies and professional knowledge, using every major planning tool to make your spend effective.",
-   "slug": "media-planning",
-   "group": "services",
-   "case": {
-    "short": "Media planning",
-    "title_k": "Media planning,",
-    "title": "the art of placement.",
-    "tags": [
-     "Media",
-     "Planning",
-     "Buying"
-    ],
-    "cover": "img/charts.webp",
-    "statement": "Every rupee placed where your audience actually is, backed by monitoring data and years of judgement.",
-    "lead": "Our media team plans with statistics from monitoring companies and every major planning tool.",
-    "intro": "Good creative work fails in the wrong place. Our media planning service matches your message to the right channels, times and budgets, across print, TV, digital and outdoor.",
-    "facts": [
-     [
-      "Service",
-      "Media planning and buying"
-     ],
-     [
-      "Channels",
-      "Print, TV, digital, outdoor"
-     ],
-     [
-      "Location",
-      "Pakistan and the Gulf"
-     ],
-     [
-      "Scope of work",
-      "Strategy, planning, buying, reporting"
-     ]
-    ],
-    "sections": [
-     {
-      "h": "The challenge",
-      "p": "Media costs rise every year, and audiences are spread across more screens than ever. Clients need to know their budget is working, not just being spent."
-     },
-     {
-      "h": "Our approach",
-      "p": "We start from your business goal, not the channel. Monitoring data shows where your audience spends time, and our planners build a mix that reaches them at the right frequency."
-     },
-     {
-      "h": "Buying and reporting",
-      "p": "Our buying team negotiates placements, and clear reports show what ran, where and what it delivered, so the next plan is smarter than the last."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "Planning, buying and creative sit under one roof, so the message and the media are designed together."
-     }
-    ],
-    "wide1": "img/media-buying.webp",
-    "pair": [
-     "img/colour.webp",
-     "img/profile.webp"
-    ],
-    "wide2": "img/growth.webp",
-    "outcome": "Media plans that are easy to read, easy to approve and easy to measure.",
-    "stats": [
-     [
-      "4",
-      "",
-      "channel types"
-     ],
-     [
-      "1",
-      "",
-      "plan"
-     ],
-     [
-      "100",
-      "%",
-      "transparent reporting"
-     ]
-    ],
-    "credits": [
-     [
-      "Media strategy",
-      "Stateart media team"
-     ],
-     [
-      "Planning and buying",
-      "Stateart media team"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Your brand on the right screen, at the right time.",
-   "size": "tall",
-   "image": "img/colour.webp",
-   "label": "Service",
-   "name": "Digital media marketing",
-   "kind": "Service",
-   "popup_title": "Digital media marketing",
-   "description": "Customised marketing plans and flexible packages for SEO, social media, Google and YouTube. We make your brand prominent at the right time, on the right screen.",
-   "slug": "digital-marketing",
-   "group": "services",
-   "case": {
-    "short": "Digital marketing",
-    "title_k": "Digital marketing,",
-    "title": "the right screen at the right time.",
-    "tags": [
-     "Digital",
-     "Social",
-     "Search"
-    ],
-    "cover": "img/colour.webp",
-    "statement": "Customised plans and flexible packages that make your brand prominent online, and keep it there.",
-    "lead": "SEO, social media, Google, YouTube and LinkedIn, planned and managed by one team.",
-    "intro": "Digital is where most customers meet a brand first. We build customised digital plans and flexible packages, from paid ads to organic growth, so your brand shows up where people are already looking.",
-    "facts": [
-     [
-      "Service",
-      "Digital media marketing"
-     ],
-     [
-      "Channels",
-      "Facebook, Instagram, Google, YouTube, LinkedIn"
-     ],
-     [
-      "Location",
-      "Pakistan and the Gulf"
-     ],
-     [
-      "Scope of work",
-      "Strategy, ads, SEO, content"
-     ]
-    ],
-    "sections": [
-     {
-      "h": "The challenge",
-      "p": "Every platform has its own rules, formats and algorithms. Brands either spread themselves too thin or put everything on one channel."
-     },
-     {
-      "h": "Our approach",
-      "p": "We pick the few channels that matter for your audience, set clear goals for each, and test creative quickly so budget moves to what works."
-     },
-     {
-      "h": "Content and ads",
-      "p": "Our studio produces the ads and content in-house, from short videos to carousels, sized and written for each platform."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "Monthly reports show reach, engagement and leads in plain language, with the next steps already planned."
-     }
-    ],
-    "wide1": "img/charts.webp",
-    "pair": [
-     "img/idea.webp",
-     "img/hands.webp"
-    ],
-    "wide2": "img/media-buying.webp",
-    "outcome": "A digital presence that grows month by month, with numbers you can see.",
-    "stats": [
-     [
-      "6",
-      "",
-      "platforms"
-     ],
-     [
-      "1",
-      "",
-      "team"
-     ],
-     [
-      "12",
-      "",
-      "reports a year"
-     ]
-    ],
-    "credits": [
-     [
-      "Digital strategy",
-      "Stateart digital team"
-     ],
-     [
-      "Content",
-      "Stateart studio"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Broadcast-quality commercials, infomercials and documentaries.",
-   "size": "wide",
-   "image": "img/camera.webp",
-   "label": "Service",
-   "name": "TV production",
-   "kind": "Service",
-   "popup_title": "TV production",
-   "description": "Broadcast-quality TV commercials, infomercials and documentaries, with advanced cameras, lighting, cranes, a professional crew, uncompressed editing, graphics and animation.",
-   "slug": "tv-production",
-   "group": "services",
-   "case": {
-    "short": "TV production",
-    "title_k": "TV production,",
-    "title": "broadcast quality from script to screen.",
-    "tags": [
-     "TV",
-     "Video",
-     "Production"
-    ],
-    "cover": "img/camera.webp",
-    "statement": "A fully equipped production department for commercials, infomercials and documentaries.",
-    "lead": "Advanced cameras, lighting, cranes and track trolleys, with a professional crew to run them.",
-    "intro": "Our TV production unit takes a project from concept to broadcast. Scripting, casting, filming, uncompressed editing, graphics and animation all happen in-house, so quality and timelines stay under control.",
-    "facts": [
-     [
-      "Service",
-      "TV production"
-     ],
-     [
-      "Formats",
-      "Commercials, infomercials, documentaries"
-     ],
-     [
-      "Location",
-      "Lahore, Pakistan"
-     ],
-     [
-      "Scope of work",
-      "Concept, filming, editing, animation"
-     ]
-    ],
-    "sections": [
-     {
-      "h": "The challenge",
-      "p": "TV is still the biggest stage for many brands, and the most expensive one to get wrong. Every second on air has to earn its place."
-     },
-     {
-      "h": "Our approach",
-      "p": "We start with a clear idea and a tight script, then plan every shot before the crew arrives. Less waste on set means more of the budget on screen."
-     },
-     {
-      "h": "On set and in the edit",
-      "p": "Our own cameras, lighting, cranes and track trolleys, plus an uncompressed edit suite and in-house graphics and animation team."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "Every film goes through quality assurance before delivery, in the formats each channel needs."
-     }
-    ],
-    "wide1": "img/shadow.webp",
-    "pair": [
-     "img/door.webp",
-     "img/pyramids.webp"
-    ],
-    "wide2": "img/colour.webp",
-    "outcome": "Broadcast-ready films, delivered on time and on budget.",
-    "stats": [
-     [
-      "3",
-      "",
-      "formats"
-     ],
-     [
-      "1",
-      "",
-      "in-house crew"
-     ],
-     [
-      "100",
-      "%",
-      "quality checked"
-     ]
-    ],
-    "credits": [
-     [
-      "Direction",
-      "Stateart production unit"
-     ],
-     [
-      "Editing and animation",
-      "Stateart post-production"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Big ideas at a bigger scale, from brochures to hoardings.",
-   "size": "tall",
-   "image": "img/idea.webp",
-   "label": "Service",
-   "name": "Creative & design",
-   "kind": "Service",
-   "popup_title": "Creative & design",
-   "description": "Big ideas at a bigger scale, with high efficiency. Brochures, giveaways, stationery, packaging and outdoor displays like hoardings.",
-   "slug": "creative-design",
-   "group": "services",
-   "case": {
-    "short": "Creative & design",
-    "title_k": "Creative & design,",
-    "title": "big ideas at a bigger scale.",
-    "tags": [
-     "Design",
-     "Print",
-     "Packaging"
-    ],
-    "cover": "img/idea.webp",
-    "statement": "Excellent, cost-effective advertising material at any scale, from a business card to a city hoarding.",
-    "lead": "Brochures, giveaways, stationery, packaging and outdoor displays, designed and produced under one roof.",
-    "intro": "Our creative studio and production unit work side by side. Ideas are designed with the print process in mind, so what you approve on screen is exactly what arrives on site.",
-    "facts": [
-     [
-      "Service",
-      "Creative and design"
-     ],
-     [
-      "Formats",
-      "Brochures, stationery, packaging, hoardings"
-     ],
-     [
-      "Location",
-      "Lahore, Pakistan"
-     ],
-     [
-      "Scope of work",
-      "Concept, design, print, installation"
-     ]
-    ],
-    "sections": [
-     {
-      "h": "The challenge",
-      "p": "Print and outdoor still carry big budgets, and mistakes are expensive. Brands need design that looks great and can be produced without surprises."
-     },
-     {
-      "h": "Our approach",
-      "p": "Designers and production staff review every job together, choosing materials and finishes early so the idea survives the print run."
-     },
-     {
-      "h": "Production",
-      "p": "From short runs of premium stationery to large-format hoardings, our production unit handles printing, finishing and installation."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "One team, one timeline and one point of contact, from the first sketch to the final install."
-     }
-    ],
-    "wide1": "img/hand-gold.webp",
-    "pair": [
-     "img/coconut.webp",
-     "img/tools.webp"
-    ],
-    "wide2": "img/chess.webp",
-    "outcome": "Design that stands out, produced at the quality and cost you planned for.",
-    "stats": [
-     [
-      "5",
-      "",
-      "product lines"
-     ],
-     [
-      "1",
-      "",
-      "roof"
-     ],
-     [
-      "0",
-      "",
-      "surprises"
-     ]
-    ],
-    "credits": [
-     [
-      "Creative direction",
-      "Stateart studio"
-     ],
-     [
-      "Production",
-      "Stateart production unit"
-     ]
-    ]
-   }
-  },
-  {
-   "headline": "Press, interviews and promotions that get people talking.",
-   "size": "short",
-   "image": "img/growth.webp",
-   "label": "Service",
-   "name": "PR services",
-   "kind": "Service",
-   "popup_title": "PR services",
-   "description": "Press conferences, press releases, interviews in newspapers and on TV channels, and promotional campaigns through cross-promotion with other brands.",
-   "slug": "pr-services",
-   "group": "services",
-   "case": {
-    "short": "PR services",
-    "title_k": "PR services,",
-    "title": "stories that get people talking.",
-    "tags": [
-     "PR",
-     "Press",
-     "Promotions"
-    ],
-    "cover": "img/growth.webp",
-    "statement": "Healthy contacts with print and electronic media, and promotions that travel further than paid media alone.",
-    "lead": "Press conferences, press releases, interviews and cross-brand promotions.",
-    "intro": "Earned media builds trust that advertising can’t buy. Our PR team turns your news into stories journalists want to cover, and arranges the interviews and events that put your people in front of the public.",
-    "facts": [
-     [
-      "Service",
-      "Public relations"
-     ],
-     [
-      "Channels",
-      "Newspapers, TV, online media"
-     ],
-     [
-      "Location",
-      "Pakistan and the Gulf"
-     ],
-     [
-      "Scope of work",
-      "Press, interviews, events, promotions"
-     ]
-    ],
-    "sections": [
-     {
-      "h": "The challenge",
-      "p": "Newsrooms receive hundreds of releases a day. Most are never read. Brands need a real story and the right contact to tell it to."
-     },
-     {
-      "h": "Our approach",
-      "p": "We find the angle that matters to each outlet, prepare spokespeople, and time announcements so they land when editors are looking for news."
-     },
-     {
-      "h": "Promotions",
-      "p": "Cross-promotion with partner brands stretches budgets and reaches new audiences, with campaigns designed by our own studio."
-     },
-     {
-      "h": "Bringing it all together",
-      "p": "Coverage reports show where your story appeared and who it reached."
-     }
-    ],
-    "wide1": "img/hands.webp",
-    "pair": [
-     "img/profile.webp",
-     "img/door.webp"
-    ],
-    "wide2": "img/pyramids.webp",
-    "outcome": "More of the right people hearing your story, from sources they already trust.",
-    "stats": [
-     [
-      "3",
-      "",
-      "media types"
-     ],
-     [
-      "1",
-      "",
-      "story at a time"
-     ],
-     [
-      "12",
-      "",
-      "reports a year"
-     ]
-    ],
-    "credits": [
-     [
-      "PR strategy",
-      "Stateart PR team"
-     ],
-     [
-      "Promotions design",
-      "Stateart studio"
-     ]
     ]
    }
   }
  ],
  "clients": [
   {
-   "name": "Microsoft",
-   "logo": "img/logos/00.webp"
-  },
-  {
-   "name": "Intel",
-   "logo": "img/logos/01.webp"
-  },
-  {
    "name": "Savour Foods",
    "logo": "img/logos/v2/02.webp"
-  },
-  {
-   "name": "HTC",
-   "logo": "img/logos/03.webp"
-  },
-  {
-   "name": "i-mate",
-   "logo": "img/logos/04.webp"
   },
   {
    "name": "Client crest",
@@ -1026,68 +1084,12 @@
    "logo": "img/logos/09.webp"
   },
   {
-   "name": "Simba Dickie Group",
-   "logo": "img/logos/10.webp"
-  },
-  {
-   "name": "Wasl",
-   "logo": "img/logos/11.webp"
-  },
-  {
-   "name": "Al-Futtaim Group",
-   "logo": "img/logos/12.webp"
-  },
-  {
-   "name": "Al Masraf",
-   "logo": "img/logos/13.webp"
-  },
-  {
-   "name": "Mubadala",
-   "logo": "img/logos/14.webp"
-  },
-  {
-   "name": "Emirates Global Aluminium",
-   "logo": "img/logos/15.webp"
-  },
-  {
-   "name": "RTA Dubai",
-   "logo": "img/logos/16.webp"
-  },
-  {
-   "name": "Leo Burnett",
-   "logo": "img/logos/17.webp"
-  },
-  {
-   "name": "Doyle Dane Bernbach",
-   "logo": "img/logos/18.webp"
-  },
-  {
-   "name": "Department of Economic Development",
-   "logo": "img/logos/19.webp"
-  },
-  {
    "name": "Client crest",
    "logo": "img/logos/20.webp"
   },
   {
    "name": "AquaSafe",
    "logo": "img/logos/21.webp"
-  },
-  {
-   "name": "Emax",
-   "logo": "img/logos/22.webp"
-  },
-  {
-   "name": "Nedaa",
-   "logo": "img/logos/23.webp"
-  },
-  {
-   "name": "Department of Municipal Affairs",
-   "logo": "img/logos/24.webp"
-  },
-  {
-   "name": "TDIC",
-   "logo": "img/logos/25.webp"
   },
   {
    "name": "Tech Work",
@@ -1106,14 +1108,6 @@
    "logo": "img/logos/29.webp"
   },
   {
-   "name": "Aries Filmworks",
-   "logo": "img/logos/30.webp"
-  },
-  {
-   "name": "MRM",
-   "logo": "img/logos/31.webp"
-  },
-  {
    "name": "Wise Market",
    "logo": "img/logos/v2/32.webp"
   },
@@ -1124,18 +1118,6 @@
   {
    "name": "GetGroup",
    "logo": "img/logos/v2/34.webp"
-  },
-  {
-   "name": "Aesthetica Clinic",
-   "logo": "img/logos/35.webp"
-  },
-  {
-   "name": "Landmark Retail",
-   "logo": "img/logos/36.webp"
-  },
-  {
-   "name": "IDC",
-   "logo": "img/logos/37.webp"
   },
   {
    "name": "Flippin Pizza",
@@ -1154,16 +1136,8 @@
    "logo": "img/logos/v2/41.webp"
   },
   {
-   "name": "Dubai Electricity & Water Authority",
-   "logo": "img/logos/42.webp"
-  },
-  {
    "name": "Studio 5D",
    "logo": "img/logos/43.webp"
-  },
-  {
-   "name": "PROW",
-   "logo": "img/logos/44.webp"
   },
   {
    "name": "Ginza",
@@ -1236,88 +1210,130 @@
  ],
  "index": [
   {
-   "name": "Wasl",
-   "sector": "Brand / Real estate",
-   "location": "Dubai, UAE",
-   "image": "img/case-wasl.jpg"
-  },
-  {
-   "name": "Al Masraf",
-   "sector": "Brand / Banking",
-   "location": "UAE",
-   "image": "img/case-almasraf.jpg"
-  },
-  {
-   "name": "RTA",
-   "sector": "Campaign / Government",
-   "location": "Dubai, UAE",
-   "image": "img/logos/16.webp"
-  },
-  {
-   "name": "PROW",
-   "sector": "Exhibition / Cybersecurity",
-   "location": "UAE",
-   "image": "img/case-prow.jpg"
-  },
-  {
-   "name": "Mubadala",
-   "sector": "Brand",
-   "location": "Abu Dhabi, UAE",
-   "image": "img/logos/14.webp"
-  },
-  {
-   "name": "EGA",
-   "sector": "Brand / Metals",
-   "location": "UAE",
-   "image": "img/logos/15.webp"
-  },
-  {
-   "name": "DEWA",
-   "sector": "Campaign / Utilities",
-   "location": "Dubai, UAE",
-   "image": "img/logos/42.webp"
-  },
-  {
-   "name": "Al-Futtaim",
-   "sector": "Brand / Retail",
-   "location": "Dubai, UAE",
-   "image": "img/logos/12.webp"
-  },
-  {
-   "name": "TDIC",
-   "sector": "Brand / Tourism",
-   "location": "Abu Dhabi, UAE",
-   "image": "img/logos/25.webp"
-  },
-  {
-   "name": "Emax",
-   "sector": "Campaign / Retail",
-   "location": "UAE",
-   "image": "img/logos/22.webp"
-  },
-  {
-   "name": "Pearl-Continental",
-   "sector": "Campaign / Hospitality",
+   "name": "Toppy",
+   "sector": "Signage / Events",
    "location": "Pakistan",
-   "image": "img/logos/v2/48.webp"
+   "image": "img/work/signage/08.webp"
   },
   {
-   "name": "Savour Foods",
-   "sector": "Campaign / F&B",
+   "name": "OZ Developers",
+   "sector": "Outdoor / Events / Models",
    "location": "Pakistan",
-   "image": "img/logos/v2/02.webp"
+   "image": "img/work/outdoor-advertising/14.webp"
   },
   {
-   "name": "Gwadar CPEC Holding",
-   "sector": "Brand / Real estate",
-   "location": "Gwadar, Pakistan",
-   "image": "img/logos/60.webp"
+   "name": "Alfa OZ Sports",
+   "sector": "Events",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/06.webp"
   },
   {
-   "name": "Smart Green Farms",
-   "sector": "Brand / Real estate",
-   "location": "Lahore, Pakistan",
-   "image": "img/logos/61.webp"
+   "name": "Miraas",
+   "sector": "Signage / Festive decor",
+   "location": "Pakistan",
+   "image": "img/work/signage/11.webp"
+  },
+  {
+   "name": "Punjab Government",
+   "sector": "Outdoor advertising",
+   "location": "Pakistan",
+   "image": "img/work/outdoor-advertising/03.webp"
+  },
+  {
+   "name": "Shah Noor Developers",
+   "sector": "Branding / Models",
+   "location": "Pakistan",
+   "image": "img/work/architectural-models/13.webp"
+  },
+  {
+   "name": "KFC",
+   "sector": "Signage",
+   "location": "Pakistan",
+   "image": "img/work/signage/29.webp"
+  },
+  {
+   "name": "Bahria Town",
+   "sector": "Signage",
+   "location": "Peshawar",
+   "image": "img/work/signage/20.webp"
+  },
+  {
+   "name": "Hydro Water",
+   "sector": "Display / Fit-out",
+   "location": "Pakistan",
+   "image": "img/work/interiors-fit-outs/01.webp"
+  },
+  {
+   "name": "CDB Properties",
+   "sector": "Signage",
+   "location": "Pakistan",
+   "image": "img/work/signage/12.webp"
+  },
+  {
+   "name": "OneAir",
+   "sector": "Printing",
+   "location": "Pakistan",
+   "image": "img/work/printing/01.webp"
+  },
+  {
+   "name": "Coca-Cola",
+   "sector": "Outdoor advertising",
+   "location": "Pakistan",
+   "image": "img/work/outdoor-advertising/04.webp"
+  },
+  {
+   "name": "GSK",
+   "sector": "Exhibition stands",
+   "location": "Pakistan",
+   "image": "img/work/exhibition-stands/03.webp"
+  },
+  {
+   "name": "Haier",
+   "sector": "Events & stages",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/32.webp"
+  },
+  {
+   "name": "Horwin",
+   "sector": "Events & stages",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/31.webp"
+  },
+  {
+   "name": "Descon",
+   "sector": "Corporate gifts & awards",
+   "location": "Pakistan",
+   "image": "img/work/corporate-gifts/20.webp"
+  },
+  {
+   "name": "The Pearl Mall",
+   "sector": "Architectural models",
+   "location": "Pakistan",
+   "image": "img/work/architectural-models/10.webp"
+  },
+  {
+   "name": "Krusteez",
+   "sector": "Branding",
+   "location": "Pakistan",
+   "image": "img/work/branding/01.webp"
+  },
+  {
+   "name": "Rogers",
+   "sector": "Events & stages",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/14.webp"
+  },
+  {
+   "name": "Starline",
+   "sector": "Corporate gifts & awards",
+   "location": "Pakistan",
+   "image": "img/work/corporate-gifts/08.webp"
+  },
+  {
+   "name": "Sparco Tower",
+   "sector": "Architectural models",
+   "location": "Pakistan",
+   "image": "img/work/architectural-models/04.webp"
   }
  ],
  "proof": {
@@ -1325,72 +1341,50 @@
   "rows": [
    {
     "title": "Our process:",
-    "image": "img/profile.webp",
+    "image": "img/work/project-execution/09.webp",
     "items": "01 Brief | Goal, budget, timeline\n02 Site survey and measurement | On location\n03 Design and approval | Concept to sign-off\n04 Production and printing | Quality checked\n05 Installation and handover | On time, on site"
    },
    {
-    "title": "By the numbers:",
-    "image": "img/hand-gold.webp",
-    "items": "Years building brands | 16+\nBrands we have worked with | 100+\nIndustries served | 25+\nCountries | 3+"
+    "title": "Our portfolio:",
+    "image": "img/work/signage/26.webp",
+    "items": "Services under one roof | 13\nProject photos on this site | 150+\nClients in these photos | 40+\nHome base | Lahore"
    },
    {
     "title": "Our values:",
-    "image": "img/hands.webp",
+    "image": "img/work/events-stages/12.webp",
     "items": "Embracing authenticity | Honesty\nFostering client-centricity | Your goals first\nEncouraging innovation | New thinking\nCultivating agility | Fast to adapt\nUpholding social responsibility | Positive change"
    }
   ],
   "industries_title": "Industries we’ve worked with."
  },
  "industries": [
-  "Automotive",
-  "Bakeries",
-  "Catering",
-  "Clinics",
-  "Consultancy",
-  "Dental services",
-  "Energy",
-  "Engineering",
-  "Events",
-  "Exhibitions",
-  "Fashion",
-  "Food & beverage",
-  "Finance",
-  "Free zones",
-  "Government",
-  "Healthcare",
-  "Homeland security",
-  "Hospitality",
-  "Information tech",
-  "Leisure & entertainment",
-  "Legal",
-  "Logistics",
-  "Lubricants",
-  "Media",
-  "Metals",
-  "Oil & gas",
   "Real estate",
+  "Restaurants & food",
+  "Government",
   "Retail",
-  "Schools",
-  "Special needs",
-  "Supply chain",
-  "Sustainable living",
-  "Telecom",
-  "Training",
-  "Travel",
-  "Universities",
-  "Urban development",
-  "Tobacco"
+  "Sports",
+  "Beverages",
+  "Consumer electronics",
+  "Automotive",
+  "Healthcare",
+  "Water solutions",
+  "Jewellery",
+  "Beauty & fashion",
+  "Construction",
+  "Shopping malls",
+  "Hospitality",
+  "Events"
  ],
  "clients_section": {
-  "title": "We’ve helped over 100 brands, including:",
-  "score": "100+",
-  "score_label": "brands trust Stateart"
+  "title": "Some of the brands we have worked with:",
+  "score": "40+",
+  "score_label": "clients in our project photos"
  },
  "statements": [
   {
    "quote": "We work without limits to fulfil our clients’ demands, and give every brand a strong footing from concept to concrete.",
    "title": "About us",
-   "sub": "Two decades in advertising, printing and media"
+   "sub": "Stateart studio"
   },
   {
    "quote": "There ought to be a tremendous sense of pride and love for what you do. That commitment shows in everything we make for a client.",
@@ -1416,89 +1410,7 @@
    "build": "Build & brand"
   }
  },
- "packages": [
-  {
-   "group": "brand",
-   "icon": "a",
-   "title": "Brand experience",
-   "sub": "strategy-first",
-   "description": "Define who you are, what you stand for and how you show up.",
-   "box": "Brand strategy\nResearch and customer insights\nBrand portfolio architecture\nMessaging and storytelling\nBrand naming\nVisual and verbal identity\nBrand management and governance\nBrand activation",
-   "steps": "Detailed project briefing\nIdeation and concepts\nPresentation with written rationale\nUp to three rounds of feedback\nFinalisation and sign-off\nSupply of digital brand assets"
-  },
-  {
-   "group": "brand",
-   "icon": "b",
-   "title": "Customer experience",
-   "sub": "trust at every touchpoint",
-   "description": "Strengthen relationships by designing every moment a customer has with you.",
-   "box": "Customer profiles\nCustomer strategy\nCustomer journey mapping\nExperience blueprint\nService design\nExperience activation",
-   "steps": "Detailed project briefing\nIdeation and concepts\nPresentation with written rationale\nUp to three rounds of feedback\nFinalisation and sign-off\nSupply of digital brand assets"
-  },
-  {
-   "group": "brand",
-   "icon": "c",
-   "title": "Employee experience",
-   "sub": "culture from within",
-   "description": "Bring your purpose to life for the people who deliver it.",
-   "box": "Purpose, values and ways of working\nResearch and talent insights\nEmployee journey mapping\nEVP framework and messaging\nEmployee communications\nCulture activation campaigns\nExperience management\nEmployee believer profile",
-   "steps": "Detailed project briefing\nIdeation and concepts\nPresentation with written rationale\nUp to three rounds of feedback\nFinalisation and sign-off\nSupply of digital brand assets"
-  },
-  {
-   "group": "campaigns",
-   "icon": "b",
-   "title": "Campaigns",
-   "sub": "ideas with reach",
-   "description": "From the first concept to assets across video, print and digital.",
-   "box": "Campaign strategy and planning\nConcept and creative copy\nCreative prototyping and testing\nAsset production: video, print, digital\nBuyer journey mapping\nContent strategy\nOwned content development",
-   "steps": "Client briefing session\nStrategic planning\nStudio brainstorming\nCreative director approval\nMilestone updates\nWeekly status report"
-  },
-  {
-   "group": "campaigns",
-   "icon": "a",
-   "title": "Media planning",
-   "sub": "the art of placement",
-   "description": "Media planned with monitoring data, professional judgement and your brand’s needs.",
-   "box": "Media strategy\nPlanning with industry statistics\nMedia buying\nPrint, TV, digital and outdoor\nBudget and reach planning",
-   "steps": "Client briefing session\nStrategic planning\nStudio brainstorming\nCreative director approval\nMilestone updates\nWeekly status report"
-  },
-  {
-   "group": "campaigns",
-   "icon": "c",
-   "title": "Digital media marketing",
-   "sub": "the right screen",
-   "description": "Customised plans and flexible packages to make your brand prominent online.",
-   "box": "Facebook and Instagram ads\nGoogle ads\nYouTube ads and monetisation\nLinkedIn\nTargeted ads\nSEO and social media growth",
-   "steps": "Client briefing session\nStrategic planning\nStudio brainstorming\nCreative director approval\nMilestone updates\nWeekly status report"
-  },
-  {
-   "group": "production",
-   "icon": "c",
-   "title": "Creative & design",
-   "sub": "made to stand out",
-   "description": "Excellent, cost-effective advertising material at any scale.",
-   "box": "Brochures\nGiveaways\nStationery\nPackaging\nOutdoor displays and hoardings",
-   "steps": "Client briefing session\nStrategic planning\nStudio brainstorming\nCreative director approval\nMilestone updates\nWeekly status report"
-  },
-  {
-   "group": "production",
-   "icon": "a",
-   "title": "TV production",
-   "sub": "broadcast quality",
-   "description": "A fully equipped department for commercials, infomercials and documentaries.",
-   "box": "TV commercials\nInfomercials\nDocumentaries\nCameras, lighting, cranes and track trolleys\nGraphics and animation\nSet design",
-   "steps": "Concept development\nFilming with a professional crew\nUncompressed editing\nGraphics and animation\nQuality assurance\nTimely delivery"
-  },
-  {
-   "group": "production",
-   "icon": "b",
-   "title": "PR services",
-   "sub": "get people talking",
-   "description": "Healthy contacts with print and electronic media, and promotions that travel.",
-   "box": "Press conferences\nPress releases\nNewspaper and TV interviews\nCross-brand promotional campaigns",
-   "steps": "Client briefing session\nStrategic planning\nStudio brainstorming\nCreative director approval\nMilestone updates\nWeekly status report"
-  }
- ],
+ "packages": [],
  "cta": {
   "title": "Got a project in mind?\nLet’s talk.",
   "button": "Brief us"
@@ -1506,16 +1418,16 @@
  "footer": {
   "units": [
    {
-    "name": "brand",
-    "text": "Strategy, identity and the experiences around it."
+    "name": "print",
+    "text": "Printing, packaging and corporate gifts, made in-house."
    },
    {
-    "name": "media",
-    "text": "Campaigns, media planning and digital marketing."
+    "name": "signage",
+    "text": "Shop fronts, signs, billboards and outdoor ads."
    },
    {
-    "name": "production",
-    "text": "TV, print, packaging and PR, made in-house."
+    "name": "execution",
+    "text": "Events, exhibitions, models and installation."
    }
   ],
   "copy": "From concept to concrete."
@@ -1531,7 +1443,7 @@
   "person_photo": ""
  },
  "cases": {
-  "title_k": "Work that works,",
-  "title": "with real outcomes."
+  "title_k": "Our work,",
+  "title": "for real clients."
  }
 }
