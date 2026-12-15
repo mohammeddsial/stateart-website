@@ -266,6 +266,14 @@ function stateart_services() {
                 'alt'=>['','Toppy red restaurant frontage at dusk','Toppy illuminated arrow sign on a pole','Toppy dining room with games tables','Toppy pickup counter design','Toppy launch photo wall on a truss','Toppy Stop the Slice timer game','Toppy roadside shelter design','Toppy circular counter sign'][$i],
                 'w'=>1536,'h'=>1024,'concept'=>true,'video'=>false];
         }
+        if ($slug==='signage') {
+            foreach ([1,2,3,4] as $i) {
+                $gallery[]=['src'=>'studies/made-com-'.$i,'artwork'=>'made-com-'.$i,
+                    'client'=>'MADE.COM','case'=>'made-com',
+                    'alt'=>['','MADE.COM illuminated lettering from the front','MADE.COM yellow-lit letters on a workbench','Light around the dot in MADE.COM','Proposed MADE.COM storefront at dusk'][$i],
+                    'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+            }
+        }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
         foreach ($socioon_views[$slug] ?? [] as $i) {
             $gallery[]=['src'=>'studies/socioon-'.$i,'artwork'=>'socioon-'.$i,

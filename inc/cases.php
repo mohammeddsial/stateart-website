@@ -246,6 +246,7 @@ function stateart_cases() {
       'technoor'=>['Technoor in print and across the office','Brand identity concepts','build'],
       'the-pearl-mall'=>['The Pearl Mall and Residency in miniature','Architectural model','build'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
+      'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
