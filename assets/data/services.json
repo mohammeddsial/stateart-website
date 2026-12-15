@@ -1833,5 +1833,141 @@
    }
   ],
   "group": "print"
+ },
+ {
+  "slug": "medals",
+  "name": "Medals",
+  "title_k": "Custom medals",
+  "title": "for awards and commemorations in Lahore",
+  "seo_title": "Custom Medals in Lahore | Sports and Souvenir Medals | Stateart",
+  "desc": "Order custom sports medals and commemorative medallions in Lahore. Send Stateart your design, quantity and event date for a quote.",
+  "tags": [
+   "Sports medals",
+   "Commemorative medallions",
+   "Ribbon colours",
+   "Display stands"
+  ],
+  "statement": "A medal can mark a finish line or tell the story of a place.",
+  "lead": "We design custom medals in Lahore for school sports days, tournaments and commemorative events. Choose a ribbon for the podium or a stand for a desk.",
+  "items": [
+   "First, second and third place medals",
+   "Participation medals with your event logo",
+   "Commemorative medallions with raised artwork",
+   "Ribbon colours and desktop display stands"
+  ],
+  "process": [
+   "Send your event date, logo and quantities for each award category.",
+   "We lay out the design at the proposed medal size and check that the lettering is easy to read.",
+   "Review the artwork, finish and ribbon or stand before production.",
+   "We check the finished medals against the approved design and sort them by category for handover."
+  ],
+  "why": "A large numeral makes a winning place clear in a podium photo. On a desk, a viewer can get close enough to see the arches and windows in a raised architectural design.",
+  "faq": [
+   [
+    "Can I order different medals for each place?",
+    "Yes. Share the quantities for each position and specify whether the numeral, finish or ribbon should change."
+   ],
+   [
+    "Can a medal feature a building or a logo?",
+    "Yes. Send a clear front-facing photo or vector logo. We simplify fine details so the design reads at the chosen diameter."
+   ],
+   [
+    "How do I get a price and delivery date?",
+    "Send the quantity, preferred size, finish, delivery location and event date. Include any ribbon or stand requirements so we can quote the complete set."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/medals-1",
+    "artwork": "medals-1",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Gold-tone first-place medal with raised laurel branches and a dark green ribbon",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/medals-2",
+    "artwork": "medals-2",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Bronze-tone medallion with a raised mosque design on a curved desktop stand",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
+  "group": "print"
+ },
+ {
+  "slug": "albums",
+  "name": "Albums",
+  "title_k": "Photo album design",
+  "title": "and printing in Lahore",
+  "seo_title": "Photo Album Design and Printing in Lahore | Stateart",
+  "desc": "Turn event photos, family portraits or project archives into a printed album. Stateart designs the pages, cover and presentation case in Lahore.",
+  "tags": [
+   "Photo albums",
+   "Page layout",
+   "Hardcover binding",
+   "Presentation cases"
+  ],
+  "statement": "A full page sets the scene. The next two frames bring the details closer.",
+  "lead": "We design and print photo albums in Lahore for families, businesses and institutions. We arrange the photographs, fit captions around them and plan the cover and binding. The two mockups below show a Lahore architecture album in a presentation case and a sample spread.",
+  "items": [
+   "Wedding and family albums with names and dates",
+   "Event albums and commemorative books for organisations",
+   "Project portfolios for architects, designers and builders",
+   "Hard covers, foil lettering and fitted presentation cases"
+  ],
+  "process": [
+   "Share the original photos, captions, number of copies and preferred delivery date. Flag any images that need a full page.",
+   "We check image resolution and arrange the pictures in sequence. A sample spread shows the crop, margins and space beside the binding.",
+   "Review the page order, names, dates and cover artwork in a digital proof. Confirm the paper, binding and finish before printing.",
+   "We print and bind the approved pages, check the sequence and cover alignment, then fit the album into its case if requested."
+  ],
+  "why": "A photograph can lose a face or a building edge where two pages meet. We plan the crop around the binding and reserve full pages for images that need an uninterrupted view.",
+  "faq": [
+   [
+    "Can I send photos from my phone?",
+    "Yes. Send the original files where possible. We check how large each image can print and flag any that need a smaller frame or a higher-resolution copy."
+   ],
+   [
+    "Can I review the album before printing?",
+    "Yes. You can check the layout, cropping, captions, page order and cover in a digital proof. Ask for a physical sample if you need to compare paper or colour."
+   ],
+   [
+    "What do you need for a quote?",
+    "Share the approximate photo count, album size, number of copies and deadline. Mention any cover finish or presentation case you have in mind."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/albums-1",
+    "artwork": "albums-1",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Navy Lahore photo album with a gold mosque illustration in a fitted presentation case",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/albums-2",
+    "artwork": "albums-2",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Open photo album pairing a full-page mosque view with details of arches and tilework",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
+  "group": "print"
  }
 ]
