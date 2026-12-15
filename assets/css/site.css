@@ -184,8 +184,9 @@ a:hover .u,a.u:hover,button:hover .u{background-size:0 1px;background-position:1
 .slide figcaption b{display:block;font-weight:500}
 .slide figcaption span{color:#777}
 .slider-ui{display:flex;justify-content:space-between;align-items:center;margin-top:48px}
-.dots{display:flex;gap:6px}
-.dots button{width:8px;height:8px;border-radius:50%;background:#c8c8c8;transition:background .3s,width .3s}
+.dots{display:flex;gap:16px}
+.dots button{position:relative;width:8px;height:8px;border-radius:50%;background:#c8c8c8;transition:background .3s,width .3s}
+.dots button::before{content:"";position:absolute;inset:-8px}
 .dots button[aria-current=true]{background:var(--ink);width:24px;border-radius:4px}
 .slider-btns{display:flex;gap:10px}
 .circle-btn{width:48px;height:48px;border:1px solid var(--ink);border-radius:50%;transition:background .3s,color .3s}
@@ -314,7 +315,6 @@ dialog legend{font-size:13px;color:#666}
  .hero-foot>a{opacity:1}
  .logo-row,.ticker-track{flex-wrap:wrap;width:auto}
 }
-@media (min-width:901px) and (max-width:1180px){.hero-word{top:58px}}
 
 /* ---------- WordPress ---------- */
 .admin-bar .nav{top:32px}
@@ -347,6 +347,8 @@ body:not(.home) .nav{mix-blend-mode:normal;color:var(--ink);background:#fff}
 body:not(.home) .nav-logo .lg-bar{display:inline}
 .hero-word{color:#fff;font-size:0;letter-spacing:0;padding-bottom:0;top:36px}
 @media (max-width:900px){.hero-word{top:84px}}
+/* 901-1180px: the full nav row reaches over the hero logo, so push the logo below it. This must come after the base .hero-word rule above. */
+@media (min-width:901px) and (max-width:1180px){.hero-word{top:58px}}
 .hero-word .logo-svg{width:min(256px,53.333333%);height:auto;transform:translateY(110%);transition:transform 1.3s var(--out) .15s}
 .ready .hero-word .logo-svg{transform:none}
 .foot-word{font-size:0;letter-spacing:0;margin:70px 0 0;padding-top:0}
