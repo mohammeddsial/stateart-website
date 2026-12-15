@@ -193,7 +193,7 @@ function stateart_services() {
             }
         }
         $savour_views = [
-            'branding'=>[1=>'Savour wordmark in purple and white'],
+            'branding'=>[1=>'Savour Foods logo in pink and white'],
             'packaging'=>[2=>'Savour takeaway carton',3=>'Savour paper bag'],
             'signage'=>[4=>'Savour illuminated projecting sign'],
         ];
