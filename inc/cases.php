@@ -440,8 +440,20 @@ function stateart_case_grid( $home = false ) {
 	$pattern = $home
 		? array( 'tall', 'short', 'short', 'tall', 'wide' )
 		: array( 'tall', 'short', 'tall', 'short', 'short', 'tall', 'wide' );
-	$cards   = array();
-	foreach ( stateart_cases() as $c ) {
+	$cases = stateart_cases();
+	if ( $home ) {
+		$featured = array( 'punjab-government', 'oz-developers', 'kfc', 'toppy', 'miraas' );
+		$ordered  = array();
+		foreach ( $featured as $slug ) {
+			if ( isset( $cases[ $slug ] ) ) {
+				$ordered[ $slug ] = $cases[ $slug ];
+			}
+		}
+		// Fill any unavailable slot from the remaining clients in their usual order.
+		$cases = $ordered + $cases;
+	}
+	$cards = array();
+	foreach ( $cases as $c ) {
 		if ( ! empty( $c['parent_client'] ) || in_array( $c['slug'], array( 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ), true ) ) {
 			continue;
 		}
