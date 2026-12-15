@@ -318,6 +318,10 @@ function stateart_cases() {
             $cache[$slug]['tags']=['Branding','Site helmets'];
             $cache[$slug]['related_services']=['branding','corporate-gifts'];
         }
+        if ($slug === 'toppy') {
+            $cache[$slug]['intro']='The original sketch and eight AI mockups trace the Toppy restaurant from the street sign to the pickup counter. Project photos and videos informed the frontage, dining room, launch backdrop and timer game. The shelter and pickup counter are design studies.';
+            $cache[$slug]['related_services']=['signage','interiors-fit-outs','events-stages','printing','outdoor-advertising','project-execution'];
+        }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
         $cache[$slug]['gallery']=[];

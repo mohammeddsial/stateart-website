@@ -33,6 +33,30 @@ function stateart_asset( $path ) {
     if ($path === 'img/work/corporate-gifts/08.webp') $path='img/studies/starline-1.webp';
     if ($path === 'img/work/portfolio/string-knots-29.webp') $path='img/studies/string-knots-2.webp';
     if ($path === 'img/work/architectural-models/10.webp') $path='img/studies/the-pearl-mall-1.webp';
+    static $toppy_views = [
+        'img/work/printing/04.webp'=>6,
+        'img/work/interiors-fit-outs/16.webp'=>3,
+        'img/work/project-execution/03.webp'=>8,
+        'img/work/project-execution/08.webp'=>2,
+        'img/work/project-execution/09.webp'=>1,
+        'img/work/project-execution/10.webp'=>8,
+        'img/work/events-stages/15.webp'=>5,
+        'img/work/events-stages/16.webp'=>5,
+        'img/work/events-stages/17.webp'=>5,
+        'img/work/events-stages/18.webp'=>5,
+        'img/work/signage/08.webp'=>2,
+        'img/work/signage/09.webp'=>1,
+        'img/work/signage/10.webp'=>8,
+        'img/work/signage/21.webp'=>2,
+        'img/work/signage/22.webp'=>8,
+        'img/work/signage/25.webp'=>1,
+        'img/work/signage/26.webp'=>2,
+        'img/work/signage/27.webp'=>8,
+        'img/work/signage/28.webp'=>2,
+        'img/work/signage/31.webp'=>1,
+    ];
+    if (is_string($path) && isset($toppy_views[$path])) $path='img/studies/toppy-'.$toppy_views[$path].'.webp';
+    if (is_string($path) && strpos($path,'img/work/studies/toppy-')===0) $path=str_replace('img/work/studies/','img/studies/',$path);
     static $shah_noor_views = [
         'img/work/architectural-models/13.webp' => 1,
         'img/work/branding/03.webp' => 1,
@@ -415,6 +439,7 @@ function stateart_clients() {
 			if ( 'Shah Noor Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/shah-noor-developers-1.webp' ); }
 			if ( 'Starline' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/starline-1.webp' ); }
 			if ( 'The Pearl Mall' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/the-pearl-mall-1.webp' ); }
+			if ( 'Toppy' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/toppy-2.webp' ); }
 			if ( 'Rogers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/rogers-4.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );

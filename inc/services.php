@@ -92,6 +92,7 @@ function stateart_services() {
     foreach($all as $slug=>$service){
         $gallery=[];
         foreach($service['gallery']??[] as $shot){
+            if (($shot['client'] ?? '') === 'Toppy') continue;
             $src=$shot['src'];
             if (isset($punjab_views[$src])) {
                 $view = $punjab_views[$src];
@@ -254,6 +255,16 @@ function stateart_services() {
                 'client'=>'Victoria’s Coffee','case'=>'victorias-coffee',
                 'alt'=>['','Victoria’s Coffee logo on paper','Victoria’s Coffee takeaway cup','Victoria’s Coffee pouch','Victoria’s Coffee illuminated round sign'][$i],
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
+        $toppy_views = [
+            'signage'=>[1,2,8], 'events-stages'=>[5], 'interiors-fit-outs'=>[3,4],
+            'printing'=>[6], 'outdoor-advertising'=>[7], 'project-execution'=>[2,8],
+        ];
+        foreach ($toppy_views[$slug] ?? [] as $i) {
+            $gallery[]=['src'=>'studies/toppy-'.$i,'artwork'=>'toppy-'.$i,
+                'client'=>'Toppy','case'=>'toppy',
+                'alt'=>['','Toppy red restaurant frontage at dusk','Toppy illuminated arrow sign on a pole','Toppy dining room with games tables','Toppy pickup counter design','Toppy launch photo wall on a truss','Toppy Stop the Slice timer game','Toppy roadside shelter design','Toppy circular counter sign'][$i],
+                'w'=>1536,'h'=>1024,'concept'=>true,'video'=>false];
         }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
         foreach ($socioon_views[$slug] ?? [] as $i) {
