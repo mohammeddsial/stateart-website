@@ -1333,6 +1333,7 @@
    ]
   ],
   "gallery": [
+   {"src": "studies/sculptures-1", "artwork": "sculptures-1", "client": "", "case": "", "video": false, "concept": true, "alt": "Sculpture concept with three folded brass petals on a circular plinth", "w": 1536, "h": 1024},
    {
     "src": "sculptures-monuments/01",
     "w": 744,
@@ -1964,6 +1965,221 @@
     "video": false,
     "concept": true,
     "alt": "Open photo album pairing a full-page mosque view with details of arches and tilework",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
+  "group": "print"
+ },
+ {
+  "slug": "trophies",
+  "name": "Trophies",
+  "title_k": "Custom trophies",
+  "title": "for tournaments and awards in Lahore",
+  "seo_title": "Custom Trophies in Lahore | Cricket and Sports Awards | Stateart",
+  "desc": "Order custom cricket trophies, championship cups and presentation awards in Lahore. Send Stateart your award categories, quantities and event date for a quote.",
+  "tags": [
+   "Cricket trophies",
+   "Championship cups",
+   "Player awards",
+   "Presentation plaques"
+  ],
+  "statement": "The shape of a trophy can tell you which game it celebrates.",
+  "lead": "We design trophies for schools, clubs and company tournaments in Lahore. A tall championship trophy gives the winning team a centrepiece, while a smaller bat and wicket can mark an individual performance.",
+  "items": [
+   "Championship trophies for winning teams and runners-up",
+   "Cricket awards for batting, bowling and player of the match",
+   "Star trophies for school and workplace achievements",
+   "Presentation plaques with names, dates and event logos"
+  ],
+  "process": [
+   "Share your award categories, quantities, event date and preferred sizes.",
+   "We sketch the main shape and plan where the logo, award title and name will fit.",
+   "Review the finish and check the wording for each category before production.",
+   "We check each trophy against the award list and group the finished pieces in presentation order."
+  ],
+  "why": "The winning team needs a trophy that stands out in a group photograph. For an individual award, the details matter up close, from the seam on the cricket ball to the spelling of the name on the base.",
+  "faq": [
+   [
+    "Can we order matching team and individual trophies?",
+    "Yes. We can repeat the finish and base design across different sizes, then change the motif or title for each category."
+   ],
+   [
+    "What if we only know the winners on the day?",
+    "We can use the event name, year and award category on each base. If you need individual names, share your announcement schedule so we can check the timing."
+   ],
+   [
+    "What do you need for a quote?",
+    "Send the number of trophies in each category, approximate height, preferred finish, delivery location and event date. Include any logo or artwork you want to use."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/trophies-1",
+    "artwork": "trophies-1",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Silver-tone championship trophy with a polished sphere above five star cutouts",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/trophies-2",
+    "artwork": "trophies-2",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Gold-tone cricket bat, ball and stumps on a stepped black trophy base",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
+  "group": "print"
+ },
+ {
+  "slug": "lights",
+  "name": "Lights",
+  "title_k": "Decorative lights",
+  "title": "for events and public spaces in Lahore",
+  "seo_title": "Decorative Lights and LED Installations in Lahore | Stateart",
+  "desc": "Plan illuminated entrances, lanterns and walk-through light displays in Lahore. Send site photos, dimensions and event dates for a lighting quote.",
+  "tags": [
+   "LED arches",
+   "Light tunnels",
+   "Lanterns",
+   "Pathway lighting"
+  ],
+  "statement": "A brighter entrance helps visitors find their way after dark.",
+  "lead": "We design and install decorative lights for event entrances, public gardens and retail spaces in Lahore. Choose a single illuminated feature or a sequence of arches along a path.",
+  "items": [
+   "Illuminated arches and entrance features",
+   "Freestanding decorative lanterns",
+   "Walk-through LED tunnels",
+   "Light sculptures for plazas and gardens"
+  ],
+  "process": [
+   "Share site photos, the path width and the dates when the lights will run.",
+   "We map the main sightlines and propose spacing, colours and light levels.",
+   "We prepare the frames and test the lighting before installation.",
+   "We review the display after dark and adjust the spacing and brightness on site."
+  ],
+  "why": "An entrance needs to stand out from a distance. Along a walkway, visitors see each frame up close. We plan the spacing and brightness for both views.",
+  "faq": [
+   [
+    "Can you design around a particular theme?",
+    "Yes. Send your colours, event artwork and a photo of the venue so we can propose suitable shapes and finishes."
+   ],
+   [
+    "What information do you need for a quote?",
+    "Include the location, dimensions, installation dates, access times and any venue restrictions."
+   ],
+   [
+    "Can we see examples of outdoor installations?",
+    "The concepts below show three approaches from the Punjab Government project, including a crescent corridor and a freestanding lantern."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/punjab-government-5",
+    "artwork": "punjab-government-5",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "A walkway framed by illuminated crescents",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-6",
+    "artwork": "punjab-government-6",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "Oversized decorative lantern",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-9",
+    "artwork": "punjab-government-9",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "Triangular LED light tunnel",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
+  "group": "build"
+ },
+ {
+  "slug": "flags",
+  "name": "Flags",
+  "title_k": "Custom flag printing",
+  "title": "for events and outdoor displays in Lahore",
+  "seo_title": "Custom Flag Printing in Lahore | Handheld and Outdoor Flags | Stateart",
+  "desc": "Order printed fabric flags in Lahore for sports teams, promotions and outdoor displays. Share your logo, sizes and quantities for a quote.",
+  "tags": [
+   "Handheld flags",
+   "Outdoor flags",
+   "Team flags",
+   "Fabric printing"
+  ],
+  "statement": "A flag should be easy to recognise even when the fabric folds.",
+  "lead": "We design and print promotional flags in Lahore, from small flags for supporters to large flags for outdoor poles. We adapt the artwork to the viewing distance and the way each flag hangs.",
+  "items": [
+   "Handheld flags for giveaways and launches",
+   "Supporter flags in team colours",
+   "Outdoor flags for venues and entrances",
+   "Stitched sleeves and attachment points to suit your pole"
+  ],
+  "process": [
+   "Tell us where the flags will fly and send the size, quantity and artwork for each design.",
+   "We leave space for the hem and pole sleeve, then check the logo at the intended viewing distance.",
+   "Review a proof showing the colours, layout and attachment side.",
+   "We print the approved artwork, finish the edges and check each design against the order."
+  ],
+  "why": "On a handheld flag, a wide sleeve can take up valuable space beside a logo. On an outdoor flag, folds can hide fine lettering. We adjust the margins and simplify small details for each size.",
+  "faq": [
+   [
+    "Can I use one design for handheld and outdoor flags?",
+    "Yes. We adjust the spacing and scale for each format so the key shapes stay visible."
+   ],
+   [
+    "Will the flag fit my existing pole?",
+    "Send a photo of the fittings, the pole diameter and the distance between clips if applicable. We can then confirm the sleeve or attachment layout."
+   ],
+   [
+    "How do I get a quote?",
+    "Share the dimensions, quantity per design, delivery location and event date. Let us know if you also need handheld sticks."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/flags-1",
+    "artwork": "flags-1",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Handheld printed fabric flag with a white sleeve and flowing green, navy and orange bands",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/flags-2",
+    "artwork": "flags-2",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Outdoor printed flag with sweeping colours on a white pole above the Lahore skyline",
     "w": 1536,
     "h": 1024
    }

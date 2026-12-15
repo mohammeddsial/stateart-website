@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the one-time setup again (it only adds what is missing). */
-define( 'STATEART_STRUCTURE_VER', '4' ); // Register medals and albums.
+define( 'STATEART_STRUCTURE_VER', '5' ); // Register trophies, lights and flags.
 
 add_action(
 	'after_setup_theme',

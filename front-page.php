@@ -63,11 +63,13 @@ get_header();
 	} ?>
     <li><?php if ( $surl ) : ?><a href="<?php echo esc_url( $surl ); ?>" data-cursor="<?php esc_attr_e( 'View', 'stateart' ); ?>" <?php else : ?><a href="#contact" data-brief data-service="<?php echo esc_attr( $brf ); ?>" data-cursor="<?php esc_attr_e( 'Brief us', 'stateart' ); ?>" <?php endif; ?>data-imgs="<?php echo esc_attr( implode( ',', array_map( 'esc_url', $imgs ) ) ); ?>"><?php echo esc_html( $t ); ?><?php if ( $c ) : ?><sup>(<?php echo esc_html( $c ); ?>)</sup><?php endif; ?></a></li>
 <?php endfor; ?>
-<?php foreach ( array( 'custom-calligraphy', 'medals', 'albums' ) as $service_slug ) :
+<?php foreach ( array( 'custom-calligraphy', 'medals', 'albums', 'trophies', 'sculptures-monuments', 'lights', 'interiors-fit-outs', 'flags' ) as $service_slug ) :
     $service = stateart_services()[ $service_slug ];
     $images  = array();
     foreach ( $service['gallery'] as $shot ) {
-        $images[] = stateart_asset( 'img/studies/' . $shot['artwork'] . '.webp' );
+        if ( ! empty( $shot['artwork'] ) ) {
+            $images[] = stateart_asset( 'img/studies/' . $shot['artwork'] . '.webp' );
+        }
     }
 ?>
     <li><a href="<?php echo esc_url( $service['url'] ); ?>" data-cursor="<?php esc_attr_e( 'View', 'stateart' ); ?>" data-imgs="<?php echo esc_attr( implode( ',', $images ) ); ?>"><?php echo esc_html( $service['name'] ); ?></a></li>
