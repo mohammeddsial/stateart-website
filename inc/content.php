@@ -314,6 +314,7 @@ function stateart_client_artwork( $name, $fallback ) {
 	$logos = array(
 		'Kingdom Group' => 'kingdom-group-1.webp',
 		'Muhafiz City' => 'muhafiz-city-1.webp',
+		'Onic' => 'onic-1.webp',
 	);
 	return isset( $logos[ $name ] ) ? 'img/studies/' . $logos[ $name ] : $fallback;
 }
