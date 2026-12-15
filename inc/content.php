@@ -30,6 +30,8 @@ function stateart_domain_email() {
 /** URL for a theme asset path such as img/door.webp; full URLs pass through. */
 function stateart_asset( $path ) {
     static $oz_images = [
+        'img/work/signage/20.webp' => 'img/studies/oz-developers-bahria-sky-2.webp',
+        'img/work/signage/24.webp' => 'img/studies/oz-developers-bahria-sky-1.webp',
         'img/work/architectural-models/01.webp' => 'img/studies/oz-developers-1.webp',
         'img/work/architectural-models/02.webp' => 'img/studies/oz-developers-1.webp',
         'img/work/architectural-models/03.webp' => 'img/studies/oz-developers-1.webp',
@@ -372,6 +374,7 @@ function stateart_clients() {
 		}
 		if ( get_post_meta( $p->ID, 'sa_in_index', true ) ) {
 			$hover   = get_post_meta( $p->ID, 'sa_hover', true );
+			if ( 'OZ Developers (Bahria Sky)' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-bahria-sky-2.webp' ); }
 			if ( 'OZ Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-4.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );

@@ -36,6 +36,8 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'signage/24'=>['oz-developers-bahria-sky-1',1536,1024],
+        'signage/20'=>['oz-developers-bahria-sky-2',1536,1024],
         'portfolio/paccora-117'=>['paccora-4',1536,1024],
         'portfolio/paccora-115'=>['paccora-3',1536,1024],
         'portfolio/paccora-110'=>['paccora-2',1536,1024],
@@ -62,7 +64,9 @@ function stateart_services() {
         foreach($service['gallery']??[] as $shot){
             $src=$shot['src'];
             if (($shot['client'] ?? '') === 'OZ Developers (Lahore Sky)' && $src !== 'exhibition-stands/04') {
-                $oz_views = ['architectural-models/01'=>1, 'outdoor-advertising/01'=>2, 'outdoor-advertising/02'=>4, 'events-stages/01'=>3];
+                $oz_views = ['architectural-models/01'=>1, 'outdoor-advertising/01'=>2, 'outdoor-advertising/02'=>4, 'events-stages/01'=>3,
+                    'outdoor-advertising/12'=>5, 'outdoor-advertising/10'=>6,
+                    'events-stages/12'=>7, 'events-stages/13'=>8];
                 if (!isset($oz_views[$src])) continue;
                 $shot['case']='oz-developers';
                 $shot['artwork']='oz-developers-'.$oz_views[$src];
@@ -79,7 +83,10 @@ function stateart_services() {
             if(isset($artwork[$src])){
                 [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
                 $shot['concept']=true;
-                if (($shot['case'] ?? '') === 'islamabad-golf-city') {
+                if (in_array($src, ['signage/20','signage/24'], true)) {
+                    $shot['case']='oz-developers-bahria-sky';
+                    $shot['alt']='OZ Developers illuminated Bahria Sky roadside sign';
+                } elseif (($shot['case'] ?? '') === 'islamabad-golf-city') {
                     $shot['video']=false;
                 } elseif ($src==='portfolio/johny-and-jugnu-76') {
                     $shot['client']='Johnny & Jugnu';

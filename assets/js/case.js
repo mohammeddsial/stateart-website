@@ -51,7 +51,7 @@ $$('.card').forEach((c,i)=>{c.style.setProperty('--d',(i%2*100)+'ms');c.dataset.
 /* ---------- filters (case studies list) ---------- */
 $$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
  const f=b.dataset.filter;$$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- $$('.work .card').forEach(c=>{const show=f==='all'||c.dataset.group===f;c.hidden=!show;if(show){c.classList.add('in');const cap=$('.cap',c);if(cap)cap.classList.add('in')}});
+ $$('.work .card').forEach(c=>{const show=f==='all'||(c.dataset.group||'').split(' ').includes(f);c.hidden=!show;if(show){c.classList.add('in');const cap=$('.cap',c);if(cap)cap.classList.add('in')}});
 }));
 
 /* ---------- reveal on enter ---------- */

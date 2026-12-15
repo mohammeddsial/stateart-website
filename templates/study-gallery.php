@@ -16,7 +16,17 @@ $study = stateart_current_case()['study'];
 @media(max-width:760px){.sa-study article{grid-template-columns:1fr;padding:2rem 0}}
 </style>
 <section class="sa-study pad" aria-label="Project story">
-<?php foreach($study['items'] as $item):
+<?php
+$items = $study['items'];
+if ( 'oz-developers' === stateart_current_case()['slug'] ) {
+    $items = array_merge( array_slice( $items, 4 ), array_slice( $items, 0, 4 ) );
+}
+foreach ( $items as $item ):
+    if ( 'oz-developers-5.webp' === $item[0] ) {
+        echo '<h2 id="shahid-afridi" style="scroll-margin-top:110px">Shahid Afridi campaign</h2>';
+    } elseif ( 'oz-developers-1.webp' === $item[0] ) {
+        echo '<h2 id="lahore-sky" style="scroll-margin-top:110px">Lahore Sky model and displays</h2>';
+    }
 $url=stateart_asset('img/studies/'.$item[0]);
 ?>
 <article>

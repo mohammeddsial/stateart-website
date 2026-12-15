@@ -49,7 +49,28 @@ $img = $c['images'];
   <ul class="cs-tags" aria-label="<?php esc_attr_e( 'Tags', 'stateart' ); ?>"><?php foreach ( $c['tags'] as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?></ul>
 <?php endif; ?>
 </section>
-<?php if ( $c['cover'] ) : ?>
+<?php if ( 'oz-developers' === $c['slug'] ) : ?>
+<style>
+.oz-projects{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-block:2rem}
+.oz-projects a{border-top:1px solid currentColor;padding:1rem 0;font-size:clamp(17px,1.5vw,26px);line-height:1.25}
+.oz-projects a:hover,.oz-projects a:focus-visible{text-decoration:underline}
+.oz-projects img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1rem}
+.oz-projects strong{display:block;margin-bottom:.4rem}
+@media(max-width:800px){.oz-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav class="oz-projects pad" aria-label="OZ Developers projects">
+<?php foreach ( array(
+    array( '#shahid-afridi', 'Shahid Afridi', 'Ambassador campaign', 'oz-developers-6' ),
+    array( '#lahore-sky', 'Lahore Sky', 'Model and displays', 'oz-developers-1' ),
+    array( stateart_case_url( 'lahore-sky-exhibition' ), 'Lahore Sky', 'Exhibition stand', 'lahore-sky-exhibition-1' ),
+    array( stateart_case_url( 'oz-developers-bahria-sky' ), 'Bahria Sky', 'Roadside signage', 'oz-developers-bahria-sky-1' ),
+) as $project ) : ?>
+<a href="<?= esc_url( $project[0] ) ?>">
+<?php if ( $project[3] ) : ?><img src="<?= esc_url( stateart_asset( 'img/studies/' . $project[3] . '.webp' ) ) ?>" alt=""><?php endif; ?>
+<strong><?= esc_html( $project[1] ) ?></strong><?= esc_html( $project[2] ) ?> ↗</a>
+<?php endforeach; ?>
+</nav>
+<?php elseif ( $c['cover'] ) : ?>
 <section class="cs-cover" aria-label="<?php esc_attr_e( 'Cover image', 'stateart' ); ?>"><div class="cs-cover-in"><img src="<?php echo esc_url( $c['cover'] ); ?>" alt="<?php echo esc_attr( $c['name'] ); ?>"></div></section>
 <?php endif; ?>
 <?php if ( $c['statement'] || $c['lead'] ) : ?>

@@ -262,6 +262,10 @@ function stateart_cases() {
             $cache[$slug]['intro']='We also dressed the entrance with a festive arch, a red carpet and strings of lights. These four mockups draw on three photographs of the restaurant frontage.';
             $cache[$slug]['facts']=[['Client','Miraas'],['Industry','Restaurants'],['Scope of work','Signage, full interior fit-out, festive decor and kitchen equipment procurement and supply']];
         }
+        if ($slug === 'oz-developers-bahria-sky') {
+            $cache[$slug]['lead']='Two mockups show the illuminated Bahria Sky roadside sign from the front and from an angle.';
+            $cache[$slug]['intro']='The display paired the project emblem with the OZ Developers logo on a dark frame. The artwork reflects the original campaign.';
+        }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
         $cache[$slug]['gallery']=[];
