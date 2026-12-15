@@ -1196,6 +1196,32 @@
   ],
   "gallery": [
    {
+    "src": "studies/tower-model",
+    "artwork": "tower-model",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Contemporary Commercial Tower Model",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Contemporary Commercial Tower Model",
+    "description": "Dark vertical fins frame the stepped blocks. Illuminated bands of glazing trace each setback."
+   },
+   {
+    "src": "studies/avenue-model",
+    "artwork": "avenue-model",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Commercial Shopping Avenue Model",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Commercial Shopping Avenue Model",
+    "description": "A multistorey corner building marks the entrance. Beyond the gate, a palm-lined road runs between two rows of shops."
+   },
+   {
     "src": "architectural-models/01",
     "w": 960,
     "h": 1280,

@@ -632,6 +632,9 @@ function stateart_service_gallery( $s ) {
         }
 		$big  = $base . $g['src'] . '.webp';
 		$more = '';
+        if ( ! empty( $g['caption'] ) ) {
+            $more = '<div class="clip-caption"><strong>' . esc_html( $g['caption'] ) . '</strong><br>' . esc_html( $g['description'] ?? '' ) . '</div>';
+        }
 		if ( ( ! empty( $s['slug'] ) || $g['src']==='exhibition-stands/04' ) && ! empty( $g['case'] ) ) {
 			$more = '<a class="portfolio-link" href="' . esc_url( stateart_case_url( $g['case'] ) ) . '">' . esc_html( $g['client'] ) . ' · View project ↗</a>';
 		}
