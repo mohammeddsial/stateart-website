@@ -221,6 +221,7 @@ function stateart_cases() {
       'miraas'=>['From the Miraas entrance to the dining room','Restaurant interiors and signage','signage'],
       'muhafiz-city'=>['The Muhafiz City emblem on paper and at reception','Branding concept','build'],
       'munchie-chicken'=>['An illuminated sign at the order counter','Counter signage','signage'],
+      'ninety-flags'=>['Four outdoor flags for Ninety','Outdoor flag concepts','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

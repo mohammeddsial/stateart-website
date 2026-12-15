@@ -343,6 +343,10 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'portfolio/ninety-flags-64'=>['ninety-flags','ninety-flags-1',1536,1024],
+            'portfolio/ninety-flags-70'=>['ninety-flags','ninety-flags-2',1536,1024],
+            'portfolio/ninety-flags-71'=>['ninety-flags','ninety-flags-3',1536,1024],
+            'portfolio/ninety-flags-72'=>['ninety-flags','ninety-flags-4',1536,1024],
             'signage/16'=>['munchie-chicken','munchie-chicken-1',1536,1024],
             'festive-decor/09'=>['miraas','miraas-1',1536,1024],
             'signage/11'=>['miraas','miraas-2',1536,1024],
