@@ -265,6 +265,7 @@ function stateart_services() {
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $project_views = [
+            'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
             '9d-technologies' => [ 'interiors-fit-outs', '9D Technologies', 'A raised wall sign for the 9D boardroom' ],
