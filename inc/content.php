@@ -368,6 +368,7 @@ function stateart_clients() {
 			),
 			'index' => array_map(
 				function ( $c ) {
+					if ( 'Rogers' === $c['name'] ) { $c['image'] = 'img/studies/rogers-4.webp'; }
 					if ( 'OneAir' === $c['name'] ) { $c['image'] = 'img/studies/oneair-4.webp'; }
 					$c['image'] = stateart_asset( 'Krusteez' === $c['name'] ? 'img/studies/krusteez-1.webp' : $c['image'] );
 					return $c;
@@ -391,6 +392,7 @@ function stateart_clients() {
 			if ( 'OZ Developers (Bahria Sky)' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-bahria-sky-2.webp' ); }
 			if ( 'OZ Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-4.webp' ); }
 			if ( in_array( get_the_title( $p ), ['Government of Punjab','Punjab Government'], true ) ) { $hover = stateart_asset( 'img/studies/punjab-government-2.webp' ); }
+			if ( 'Rogers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/rogers-4.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );
 			$index[] = array(

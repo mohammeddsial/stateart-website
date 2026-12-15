@@ -235,6 +235,7 @@ function stateart_cases() {
       'pepsi'=>['Pepsi on a vertical display and a presentation box','Digital signage and packaging','signage'],
       'punjab-government'=>['Punjab Government roadside signs and Ramadan lighting','Outdoor signage and festive lighting','signage'],
       'reidius-technologies'=>['Reidius Technologies from business card to reception wall','Brand identity and signage','build'],
+      'rogers'=>['Rogers Spin to Win prize wheel','Interactive event display','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
