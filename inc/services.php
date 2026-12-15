@@ -36,6 +36,9 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/islamabad-golf-city-63'=>['islamabad-golf-city-4',1536,1024],
+        'portfolio/islamabad-golf-city-109'=>['islamabad-golf-city-3',1536,1024],
+        'portfolio/islamabad-golf-city-114'=>['islamabad-golf-city-2',1536,1024],
         'portfolio/hush-puppies-104'=>['hush-puppies-1',1536,1024],
         'portfolio/genseb-21'=>['genseb-1',1536,1024],
         'portfolio/fwo-26'=>['fwo-3',1536,1024],
@@ -60,7 +63,9 @@ function stateart_services() {
             if(isset($artwork[$src])){
                 [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
                 $shot['concept']=true;
-                if ($src==='portfolio/hush-puppies-104') {
+                if (($shot['case'] ?? '') === 'islamabad-golf-city') {
+                    $shot['video']=false;
+                } elseif ($src==='portfolio/hush-puppies-104') {
                     $shot['video']=false;
                     $shot['case']='hush-puppies';
                     $shot['alt']='Hush Puppies illuminated shop sign and digital sale screen';

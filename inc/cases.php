@@ -220,6 +220,7 @@ function stateart_cases() {
       'horwin'=>['Horwin on stage, from the front row to the back','Event stage and signage concept','events'],
       'hush-puppies'=>['A storefront sign and a changing sale screen','Retail signage and digital display','signage'],
       'hydro-water'=>['Water filters on display in two spaces','Display stand and showroom','build'],
+      'islamabad-golf-city'=>['Pennants and illuminated displays','Outdoor advertising','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -240,6 +241,9 @@ function stateart_cases() {
         }
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
+        }
+        if ($slug === 'islamabad-golf-city') {
+            $cache[$slug]['lead']='The sponsor name sits near the wide end of each pennant. On the floor display, a black header connects two different campaign designs.';
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
