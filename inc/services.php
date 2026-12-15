@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/pepsi-105'=>['pepsi-1',1536,1024],
         'signage/24'=>['oz-developers-bahria-sky-1',1536,1024],
         'signage/20'=>['oz-developers-bahria-sky-2',1536,1024],
         'portfolio/paccora-117'=>['paccora-4',1536,1024],
@@ -117,6 +118,10 @@ function stateart_services() {
                     $shot['video']=false;
                     $shot['case']='paccora';
                     $shot['alt']=['portfolio/paccora-108'=>'Paccora presentation box','portfolio/paccora-110'=>'Unfolded blue Paccora panels','portfolio/paccora-115'=>'Paccora gold lettering detail','portfolio/paccora-117'=>'Three Paccora boxes'][$src];
+                } elseif ($src==='portfolio/pepsi-105') {
+                    $shot['video']=false;
+                    $shot['case']='pepsi';
+                    $shot['alt']='Pepsi vertical digital display';
                 } elseif ($src==='portfolio/genseb-21') {
                     $shot['case']='genseb';
                     $shot['alt']='Genseb silk face mask packaging, front and back';
@@ -127,6 +132,13 @@ function stateart_services() {
                 }
             }
             $gallery[]=$shot;
+        }
+        if ( 'packaging' === $slug ) {
+            $gallery[] = [
+                'src'=>'studies/pepsi-3', 'artwork'=>'pepsi-3', 'w'=>1536, 'h'=>1024,
+                'client'=>'Pepsi', 'case'=>'pepsi', 'concept'=>true, 'video'=>false,
+                'alt'=>'Pepsi blue presentation box with printed lid',
+            ];
         }
         $all[$slug]['gallery']=$gallery;
     }

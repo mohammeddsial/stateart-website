@@ -230,6 +230,7 @@ function stateart_cases() {
       'park-and-drink'=>['Park and Drink roadside juice bar sign','Roadside signage','signage'],
       'huashu-chinatown'=>['Showroom groundbreaking and cooperation signing','Event branding','events'],
       'pearl-continental'=>['The Pearl-Continental monogram in four print treatments','Logo reproduction','build'],
+      'pepsi'=>['Pepsi on a vertical display and a presentation box','Digital signage and packaging','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
