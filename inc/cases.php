@@ -210,6 +210,7 @@ function stateart_cases() {
       'lahore-sky-exhibition'=>['An exhibition stand for Lahore Sky','Exhibition concept','events'],
       'gold-arena-jewellers'=>['Illuminated lettering above a jewellery window','Signage concept','signage'],
       'golden-kebab'=>['A restaurant identity from the street to the counter','Branding concept','build'],
+      'gree'=>['Screen supply for GREE Partner Prestige 2025','Event screen supply','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
