@@ -208,6 +208,7 @@ function stateart_cases() {
       'cdb-properties'=>['Three illuminated signs on one office frontage','Signage concept','signage'],
       'ceylon-city-mart'=>['Six departments on one roadside sign','Signage concept','signage'],
       'coca-cola'=>['A festive gateway above the street','Outdoor advertising concept','signage'],
+      'lahore-sky-exhibition'=>['An exhibition stand for Lahore Sky','Exhibition concept','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

@@ -318,6 +318,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'exhibition-stands/04'=>['lahore-sky-exhibition','lahore-sky-exhibition-1',1536,1024],
             'outdoor-advertising/04'=>['coca-cola','coca-cola-1',1536,1024],
             'signage/32'=>['ceylon-city-mart','ceylon-city-mart-1',1536,1024],
             'signage/12'=>['cdb-properties','cdb-properties-1',1536,1024],
@@ -330,7 +331,7 @@ function stateart_service_gallery( $s ) {
         }
 		$big  = $base . $g['src'] . '.webp';
 		$more = '';
-		if ( ! empty( $s['slug'] ) && ! empty( $g['case'] ) ) {
+		if ( ( ! empty( $s['slug'] ) || $g['src']==='exhibition-stands/04' ) && ! empty( $g['case'] ) ) {
 			$more = '<a class="portfolio-link" href="' . esc_url( stateart_case_url( $g['case'] ) ) . '">' . esc_html( $g['client'] ) . ' · View project ↗</a>';
 		}
 		if ( ! empty( $g['video'] ) ) {
