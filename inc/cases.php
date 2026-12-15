@@ -251,6 +251,7 @@ function stateart_cases() {
       'indus-logistics'=>['A thank-you for the Indus Logistics team','Staff appreciation kit','build'],
       'evee'=>['The evee 2026 desk set','Branded desk set','build'],
       'turkiye-republic-day'=>['29 October across the auditorium stage','Republic Day stage','events'],
+      'bop-family-gala'=>['The Season 4.0 cricket final under lights','Cricket final display','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
       'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
       'wise-market'=>['Wise Market on paper, packaging and a shop sign','Brand identity concepts','build'],

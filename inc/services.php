@@ -265,6 +265,7 @@ function stateart_services() {
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $project_views = [
+            'bop-family-gala' => [ 'events-stages', 'BOP Family Gala', 'The Season 4.0 cricket final under lights' ],
             'turkiye-republic-day' => [ 'events-stages', 'Türkiye Republic Day', '29 October across the auditorium stage' ],
             'evee' => [ 'corporate-gifts', 'evee', 'The evee 2026 desk set' ],
             'indus-logistics' => [ 'corporate-gifts', 'Indus Logistics', 'A thank-you for the Indus Logistics team' ],
