@@ -214,6 +214,7 @@ function stateart_cases() {
       'lahore-sialkot-motorway'=>['The Lahore Sialkot Motorway inauguration plaque','Inauguration plaque','events'],
       'lakedo'=>['An eight-sheet pack from shelf to opening','Dust sheet packaging','build'],
       'lujo-home'=>['Unboxing a mulberry silk pillowcase','Silk pillowcase packaging','build'],
+      'make-up-shake-up'=>['A yellow sign above a cosmetics shop window','Shopfront signage','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
