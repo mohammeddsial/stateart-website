@@ -192,6 +192,16 @@ function stateart_services() {
                     'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
             }
         }
+        $savour_views = [
+            'branding'=>[1=>'Savour wordmark in purple and white'],
+            'packaging'=>[2=>'Savour takeaway carton',3=>'Savour paper bag'],
+            'signage'=>[4=>'Savour illuminated projecting sign'],
+        ];
+        foreach ($savour_views[$slug] ?? [] as $i=>$alt) {
+            $gallery[]=['src'=>'studies/savour-foods-'.$i,'artwork'=>'savour-foods-'.$i,
+                'client'=>'Savour Foods','case'=>'savour-foods','alt'=>$alt,
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
         $all[$slug]['gallery']=$gallery;
     }
     return $all;

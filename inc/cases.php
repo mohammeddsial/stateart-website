@@ -237,6 +237,7 @@ function stateart_cases() {
       'reidius-technologies'=>['Reidius Technologies from business card to reception wall','Brand identity and signage','build'],
       'rogers'=>['Rogers Spin to Win prize wheel','Interactive event display','events'],
       'rounding-star'=>['Rounding Star silk pillowcase packaging','Folding carton design','build'],
+      'savour-foods'=>['Savour Foods from takeaway packaging to a street sign','Brand identity concepts','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

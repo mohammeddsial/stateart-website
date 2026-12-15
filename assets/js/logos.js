@@ -21,6 +21,7 @@
   if(!items.some(x=>x.name.toLowerCase()===item.name.toLowerCase())) items.splice(2+r*13,0,item);
  });
  const work=new Map([
+  ['Savour Foods','savour-foods'],
   ['Reidius Technologies','reidius-technologies'],
   ['String Knots','string-knots'],['Rumi Sultan','rumi-sultan'],
   ['OZ Developers','oz-developers'],['Lahore Sky','oz-developers'],
