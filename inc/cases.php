@@ -302,6 +302,10 @@ function stateart_cases() {
             $cache[$slug]['facts']=[['Client','Rounding Star'],['Product','Silk pillowcase'],['Scope','Carton artwork, folding study and print finishes']];
             $cache[$slug]['related_services']=['packaging'];
         }
+        if ($slug === 'string-knots') {
+            $cache[$slug]['lead']='Four loops appear above gold lettering on the photographed lid. A second lid carries the symbol alone, with a plain black tray inside.';
+            $cache[$slug]['intro']='These four mockups draw on the logo, two packaging photographs and a video of the open box.';
+        }
         if ($slug === 'shah-noor-developers') {
             $cache[$slug]['headline']='Shah Noor Developers brand identity and site helmets';
             $cache[$slug]['title']='a geometric logo and branded site helmets.';

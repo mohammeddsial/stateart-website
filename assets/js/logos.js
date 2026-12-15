@@ -9,7 +9,7 @@
  const items=logos.map(x=>({...x,name:labels[x.name]||x.name}));
  // Project artwork supplements the CMS until individual logo files are supplied.
  const additions=[
-  {name:'String Knots',src:asset('../img/work/portfolio/string-knots-2-s.webp')},
+  {name:'String Knots',src:asset('../img/studies/string-knots-1.webp')},
   {name:'Rumi Sultan',src:asset('../img/studies/rumi-sultan-1.webp')},
   {name:'Reidius Technologies',src:asset('../img/studies/reidius-technologies-2.webp')},
   {name:'H2O Water',src:asset('../img/work/portfolio/h2o-water-79-s.webp')},

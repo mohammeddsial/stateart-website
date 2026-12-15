@@ -31,6 +31,7 @@ function stateart_domain_email() {
 function stateart_asset( $path ) {
     if ($path === 'img/work/architectural-models/04.webp') $path='img/studies/sparco-tower-1.webp';
     if ($path === 'img/work/corporate-gifts/08.webp') $path='img/studies/starline-1.webp';
+    if ($path === 'img/work/portfolio/string-knots-29.webp') $path='img/studies/string-knots-2.webp';
     static $shah_noor_views = [
         'img/work/architectural-models/13.webp' => 1,
         'img/work/branding/03.webp' => 1,

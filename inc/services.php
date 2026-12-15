@@ -40,6 +40,10 @@ function stateart_services() {
         'architectural-models/04'=>['sparco-tower-2',1536,1024],
         'portfolio/sparco-tower-89'=>['sparco-tower-1',1536,1024],
         'corporate-gifts/08'=>['starline-1',1536,1024],
+        'portfolio/string-knots-2'=>['string-knots-1',1536,1024],
+        'portfolio/string-knots-29'=>['string-knots-2',1536,1024],
+        'portfolio/string-knots-31'=>['string-knots-3',1536,1024],
+        'portfolio/string-knots-98'=>['string-knots-4',1536,1024],
         'branding/03'=>['shah-noor-developers-1',1536,1024],
         'corporate-gifts/19'=>['shah-noor-developers-2',1536,1024],
         'portfolio/shah-noor-developers-93'=>['shah-noor-developers-3',1536,1024],
@@ -181,6 +185,11 @@ function stateart_services() {
                     $shot['case']='starline';
                     $shot['video']=false;
                     $shot['alt']='Starline corporate gift set';
+                } elseif (strpos($shot['artwork'],'string-knots-')===0) {
+                    $shot['client']='String Knots';
+                    $shot['case']='string-knots';
+                    $shot['video']=false;
+                    $shot['alt']=['string-knots-1'=>'String Knots logo','string-knots-2'=>'Gold lettering on the lid','string-knots-3'=>'String Knots box on bedding','string-knots-4'=>'Open box with a black tray'][$shot['artwork']];
                 } elseif ($src==='architectural-models/13') {
                     $shot['case']='amanah-noor-residence';
                     $shot['client']='Amanah Noor Residence';
