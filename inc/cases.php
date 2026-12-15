@@ -312,6 +312,11 @@ function stateart_cases() {
             $cache[$slug]['lead']='Four loops appear above gold lettering on the photographed lid. A second lid carries the symbol alone, with a plain black tray inside.';
             $cache[$slug]['intro']='These four mockups draw on the logo, two packaging photographs and a video of the open box.';
         }
+        if ($slug === 'wrx-premier-mark') {
+            $cache[$slug]['lead']='Green script follows the folds of black satin on the carton. A second design pairs a navy sleeve with white or gold lettering.';
+            $cache[$slug]['intro']='Four mockups draw on a flat packaging layout and two videos of the WRX Premier Mark pillowcase sleeves.';
+            $cache[$slug]['related_services']=['packaging'];
+        }
         if ($slug === 'shah-noor-developers') {
             $cache[$slug]['headline']='Shah Noor Developers brand identity and site helmets';
             $cache[$slug]['title']='a geometric logo and branded site helmets.';

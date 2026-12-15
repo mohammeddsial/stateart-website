@@ -37,6 +37,9 @@ function stateart_services() {
 	}
     $artwork=[
         'architectural-models/10'=>['the-pearl-mall-1',1536,1024],
+        'portfolio/wrx-premier-mark-4'=>['wrx-premier-mark-1',1536,1024],
+        'portfolio/wrx-premier-mark-100'=>['wrx-premier-mark-2',1536,1024],
+        'portfolio/wrx-premier-mark-101'=>['wrx-premier-mark-3',1536,1024],
         'architectural-models/13'=>['amanah-noor-residence-night',1536,1024],
         'architectural-models/04'=>['sparco-tower-2',1536,1024],
         'portfolio/sparco-tower-89'=>['sparco-tower-1',1536,1024],
@@ -197,6 +200,11 @@ function stateart_services() {
                     $shot['case']='the-pearl-mall';
                     $shot['video']=false;
                     $shot['alt']='The Pearl Mall and Residency architectural model in a glass display case';
+                } elseif (strpos($shot['artwork'],'wrx-premier-mark-')===0) {
+                    $shot['case']='wrx-premier-mark';
+                    $shot['client']='WRX Premier Mark';
+                    $shot['video']=false;
+                    $shot['alt']=['wrx-premier-mark-1'=>'WRX Premier Mark black and green pillowcase carton','wrx-premier-mark-2'=>'Front and reverse of the navy WRX pillowcase sleeve','wrx-premier-mark-3'=>'Gold lettering on navy WRX pillowcase packaging'][$shot['artwork']];
                 } elseif ($src==='architectural-models/13') {
                     $shot['case']='amanah-noor-residence';
                     $shot['client']='Amanah Noor Residence';
@@ -278,6 +286,11 @@ function stateart_services() {
             $gallery[]=['src'=>'studies/wise-market-'.$i,'artwork'=>'wise-market-'.$i,
                 'client'=>'Wise Market','case'=>'wise-market',
                 'alt'=>['','Wise Market logo on paper','White Wise Market mailer box','Blue Wise Market business card','Wise Market projecting shop sign'][$i],
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
+        if ($slug==='packaging') {
+            $gallery[]=['src'=>'studies/wrx-premier-mark-4','artwork'=>'wrx-premier-mark-4',
+                'client'=>'WRX Premier Mark','case'=>'wrx-premier-mark','alt'=>'Open WRX Premier Mark sleeve with a raised flap',
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
