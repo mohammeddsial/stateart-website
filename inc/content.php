@@ -30,6 +30,7 @@ function stateart_domain_email() {
 /** URL for a theme asset path such as img/door.webp; full URLs pass through. */
 function stateart_asset( $path ) {
     if ($path === 'img/work/architectural-models/04.webp') $path='img/studies/sparco-tower-1.webp';
+    if ($path === 'img/work/corporate-gifts/08.webp') $path='img/studies/starline-1.webp';
     static $shah_noor_views = [
         'img/work/architectural-models/13.webp' => 1,
         'img/work/branding/03.webp' => 1,
@@ -405,6 +406,7 @@ function stateart_clients() {
 			if ( 'OZ Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-4.webp' ); }
 			if ( in_array( get_the_title( $p ), ['Government of Punjab','Punjab Government'], true ) ) { $hover = stateart_asset( 'img/studies/punjab-government-2.webp' ); }
 			if ( 'Shah Noor Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/shah-noor-developers-1.webp' ); }
+			if ( 'Starline' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/starline-1.webp' ); }
 			if ( 'Rogers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/rogers-4.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );

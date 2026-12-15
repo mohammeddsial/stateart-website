@@ -39,6 +39,7 @@ function stateart_services() {
         'architectural-models/13'=>['amanah-noor-residence-night',1536,1024],
         'architectural-models/04'=>['sparco-tower-2',1536,1024],
         'portfolio/sparco-tower-89'=>['sparco-tower-1',1536,1024],
+        'corporate-gifts/08'=>['starline-1',1536,1024],
         'branding/03'=>['shah-noor-developers-1',1536,1024],
         'corporate-gifts/19'=>['shah-noor-developers-2',1536,1024],
         'portfolio/shah-noor-developers-93'=>['shah-noor-developers-3',1536,1024],
@@ -175,6 +176,11 @@ function stateart_services() {
                     $shot['case']='sparco-tower';
                     $shot['video']=false;
                     $shot['alt']='Sparco Tower architectural scale model';
+                } elseif (strpos($shot['artwork'],'starline-')===0) {
+                    $shot['client']='Starline';
+                    $shot['case']='starline';
+                    $shot['video']=false;
+                    $shot['alt']='Starline corporate gift set';
                 } elseif ($src==='architectural-models/13') {
                     $shot['case']='amanah-noor-residence';
                     $shot['client']='Amanah Noor Residence';
