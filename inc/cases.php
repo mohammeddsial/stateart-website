@@ -216,6 +216,7 @@ function stateart_cases() {
       'haier'=>['Leading Together at Haier Brand Seminar 2025','نتیجہ','events'],
       'hari-bhavanam'=>['Hari Bhavanam from roadside to restaurant','Signage and shopfront concepts','signage'],
       'hero'=>['HERO Special keyrings in red and white','Corporate gift concepts','build'],
+      'honda'=>['The Honda HR-V e:HEV reveal','Vehicle launch stage concept','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
