@@ -2012,5 +2012,58 @@
     "اس منظر میں پرنٹ کی حد اور اس کے اوپر دکان کے اندر رکھی مصنوعات ایک ساتھ دکھائی دیتی ہیں۔"
    ]
   ]
+ },
+ "marcu-bakery": {
+  "name": "Marcu Bakery",
+  "items": [
+   [
+    "marcu-bakery-1.webp",
+    "AI mockup",
+    "The bakery name in daylight",
+    "The roadside sign has two jobs. It introduces Marcu Bakery and points visitors to the left.",
+    "We used the daylight photograph to redraw the cream script and wheat ears on a brown panel, with a greeting above and the arrow below.",
+    "The front view keeps the name in the widest part of the sign and the direction clear beneath it.",
+    "دن کی روشنی میں بیکری کا نام",
+    "سڑک کنارے سائن پر بیکری کا نام دکھانا اور آنے والوں کو بائیں طرف کا راستہ بتانا مقصود تھا۔",
+    "دن کی تصویر سے بھورے پینل پر کریم رنگ کی تحریر اور گندم کی بالیاں دوبارہ بنائیں۔ اوپر خیرمقدمی عبارت اور نیچے تیر رکھا۔",
+    "سامنے سے سائن کے سب سے چوڑے حصے پر نام اور اس کے نیچے سمت واضح ہے۔"
+   ],
+   [
+    "marcu-bakery-2.webp",
+    "AI mockup",
+    "A lighting concept for dusk",
+    "The round bulbs in the reference suggested a way to outline the sign after sunset.",
+    "We gave the upper row and the arrow a warm glow and kept the brown background darker around the letters.",
+    "The night mockup shows how the two rows of lights could frame the name against a dark sky.",
+    "شام کی روشنی کا تصور",
+    "اصل تصویر کے گول بلبوں سے خیال آیا کہ غروب آفتاب کے بعد سائن کی شکل روشنی سے نمایاں کی جائے۔",
+    "اوپر کے بلبوں اور نیچے تیر کو گرم روشنی دی اور حروف کے گرد بھورا پس منظر گہرا رکھا۔",
+    "رات کا یہ مجوزہ منظر دکھاتا ہے کہ بلبوں کی دو قطاروں کے درمیان نام کیسے نظر آ سکتا ہے۔"
+   ],
+   [
+    "marcu-bakery-3.webp",
+    "AI mockup",
+    "The side profile",
+    "From an angle the three panels overlap on the pole.",
+    "We turned the view to the left to show the rounded edge of the main panel and the narrower greeting above it.",
+    "The side view shows the depth of each part and how the arrow curves out below the name.",
+    "پہلو سے سائن کی بناوٹ",
+    "ترچھے زاویے سے کھمبے پر لگے تینوں حصے ایک دوسرے کے آگے پیچھے نظر آتے ہیں۔",
+    "ہم نے بائیں طرف سے مرکزی پینل کا گول کنارہ اور اوپر کی نسبتاً پتلی پٹی دکھائی۔",
+    "اس رخ سے ہر حصے کی گہرائی اور نام کے نیچے سے مڑتا ہوا تیر دکھائی دیتا ہے۔"
+   ],
+   [
+    "marcu-bakery-4.webp",
+    "AI mockup",
+    "Following the arrow",
+    "The curve of the arrow carries the eye from the bakery name towards the turn.",
+    "We followed both edges with round bulbs and left a pale stripe between the rows.",
+    "The close view shows how the two lines of light come together at the left-facing tip.",
+    "تیر کا خم",
+    "تیر کی خم دار شکل نگاہ کو بیکری کے نام سے بائیں موڑ کی طرف لے جاتی ہے۔",
+    "ہم نے دونوں کناروں پر گول بلب دکھائے اور ان کے درمیان ہلکے رنگ کی پٹی رکھی۔",
+    "قریب سے نظر آتا ہے کہ روشنی کی دونوں قطاریں بائیں طرف تیر کی نوک پر کیسے ملتی ہیں۔"
+   ]
+  ]
  }
 }
