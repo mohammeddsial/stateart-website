@@ -57,6 +57,15 @@ function stateart_services() {
         $gallery=[];
         foreach($service['gallery']??[] as $shot){
             $src=$shot['src'];
+            if (($shot['client'] ?? '') === 'OZ Developers (Lahore Sky)' && $src !== 'exhibition-stands/04') {
+                $oz_views = ['architectural-models/01'=>1, 'outdoor-advertising/01'=>2, 'outdoor-advertising/02'=>4, 'events-stages/01'=>3];
+                if (!isset($oz_views[$src])) continue;
+                $shot['case']='oz-developers';
+                $shot['artwork']='oz-developers-'.$oz_views[$src];
+                $shot['w']=1536;
+                $shot['h']=1024;
+                $shot['concept']=true;
+            }
             if(in_array($src,['events-stages/04','events-stages/05','events-stages/07'],true))continue;
             if($src==='portfolio/ed-retreat-107'){
                 $shot['video']=false;

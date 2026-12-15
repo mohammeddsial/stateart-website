@@ -29,6 +29,26 @@ function stateart_domain_email() {
 
 /** URL for a theme asset path such as img/door.webp; full URLs pass through. */
 function stateart_asset( $path ) {
+    static $oz_images = [
+        'img/work/architectural-models/01.webp' => 'img/studies/oz-developers-1.webp',
+        'img/work/architectural-models/02.webp' => 'img/studies/oz-developers-1.webp',
+        'img/work/architectural-models/03.webp' => 'img/studies/oz-developers-1.webp',
+        'img/work/outdoor-advertising/01.webp' => 'img/studies/oz-developers-2.webp',
+        'img/work/outdoor-advertising/02.webp' => 'img/studies/oz-developers-4.webp',
+        'img/work/outdoor-advertising/09.webp' => 'img/studies/oz-developers-2.webp',
+        'img/work/outdoor-advertising/10.webp' => 'img/studies/oz-developers-2.webp',
+        'img/work/outdoor-advertising/11.webp' => 'img/studies/oz-developers-2.webp',
+        'img/work/outdoor-advertising/12.webp' => 'img/studies/oz-developers-2.webp',
+        'img/work/outdoor-advertising/14.webp' => 'img/studies/oz-developers-4.webp',
+        'img/work/outdoor-advertising/15.webp' => 'img/studies/oz-developers-2.webp',
+        'img/work/events-stages/01.webp' => 'img/studies/oz-developers-3.webp',
+        'img/work/events-stages/08.webp' => 'img/studies/oz-developers-3.webp',
+        'img/work/events-stages/09.webp' => 'img/studies/oz-developers-3.webp',
+        'img/work/events-stages/10.webp' => 'img/studies/oz-developers-3.webp',
+        'img/work/events-stages/12.webp' => 'img/studies/oz-developers-3.webp',
+        'img/work/events-stages/13.webp' => 'img/studies/oz-developers-3.webp',
+    ];
+    if (is_string($path) && isset($oz_images[$path])) $path = $oz_images[$path];
     if ($path==='img/work/festive-decor/04.webp') $path='img/studies/miraas-3.webp';
     if ($path==='img/work/festive-decor/09.webp') $path='img/studies/miraas-1.webp';
     if ($path==='img/work/signage/01.webp') $path='img/studies/hari-bhavanam-1.webp';
