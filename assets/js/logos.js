@@ -24,6 +24,7 @@
   ['Socioon','socioon'],
   ['Team 99','team-99'],
   ['Technoor','technoor'],
+  ['Victoria’s','victorias-coffee'],['Victoria’s Coffee','victorias-coffee'],
   ['Savour Foods','savour-foods'],
   ['Reidius Technologies','reidius-technologies'],
   ['String Knots','string-knots'],['Rumi Sultan','rumi-sultan'],

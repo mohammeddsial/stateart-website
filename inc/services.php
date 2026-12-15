@@ -249,6 +249,12 @@ function stateart_services() {
                 'client'=>'Technoor','case'=>'technoor','alt'=>['','Technoor logo','Technoor reception wall','Technoor business card','Technoor glass partition'][$i],
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
+        foreach (['branding'=>[1], 'packaging'=>[2,3], 'signage'=>[4]][$slug] ?? [] as $i) {
+            $gallery[]=['src'=>'studies/victorias-coffee-'.$i,'artwork'=>'victorias-coffee-'.$i,
+                'client'=>'Victoria’s Coffee','case'=>'victorias-coffee',
+                'alt'=>['','Victoria’s Coffee logo on paper','Victoria’s Coffee takeaway cup','Victoria’s Coffee pouch','Victoria’s Coffee illuminated round sign'][$i],
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
         foreach ($socioon_views[$slug] ?? [] as $i) {
             $gallery[]=['src'=>'studies/socioon-'.$i,'artwork'=>'socioon-'.$i,
