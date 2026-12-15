@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/genseb-21'=>['genseb-1',1536,1024],
         'portfolio/fwo-26'=>['fwo-3',1536,1024],
         'portfolio/fwo-62'=>['fwo-2',1536,1024],
         'portfolio/fwo-43'=>['fwo-4',1024,1536],
@@ -58,7 +59,10 @@ function stateart_services() {
             if(isset($artwork[$src])){
                 [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
                 $shot['concept']=true;
-                if (strpos($src,'portfolio/fwo-')===0) {
+                if ($src==='portfolio/genseb-21') {
+                    $shot['case']='genseb';
+                    $shot['alt']='Genseb silk face mask packaging, front and back';
+                } elseif (strpos($src,'portfolio/fwo-')===0) {
                     $shot['case']='fwo';
                 } else {
                     $shot['alt']=$shot['client'].' design presentation';
