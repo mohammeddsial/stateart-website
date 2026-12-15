@@ -217,6 +217,7 @@ function stateart_cases() {
       'make-up-shake-up'=>['A yellow sign above a cosmetics shop window','Shopfront signage','signage'],
       'marcu-bakery'=>['A roadside bakery sign with a left turn','Bakery signage','signage'],
       'maven'=>['A stage built around the Maven name','Event stage concept','events'],
+      'metco'=>['From cable catalogue to workwear','Print and workwear concepts','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
