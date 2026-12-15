@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the one-time setup again (it only adds what is missing). */
-define( 'STATEART_STRUCTURE_VER', '2' ); // 2: services added from the photo folders (1.14.0).
+define( 'STATEART_STRUCTURE_VER', '3' ); // Register the custom calligraphy service page.
 
 add_action(
 	'after_setup_theme',

@@ -63,6 +63,8 @@ get_header();
 	} ?>
     <li><?php if ( $surl ) : ?><a href="<?php echo esc_url( $surl ); ?>" data-cursor="<?php esc_attr_e( 'View', 'stateart' ); ?>" <?php else : ?><a href="#contact" data-brief data-service="<?php echo esc_attr( $brf ); ?>" data-cursor="<?php esc_attr_e( 'Brief us', 'stateart' ); ?>" <?php endif; ?>data-imgs="<?php echo esc_attr( implode( ',', array_map( 'esc_url', $imgs ) ) ); ?>"><?php echo esc_html( $t ); ?><?php if ( $c ) : ?><sup>(<?php echo esc_html( $c ); ?>)</sup><?php endif; ?></a></li>
 <?php endfor; ?>
+<?php $calligraphy = stateart_services()['custom-calligraphy']; ?>
+    <li><a href="<?php echo esc_url( $calligraphy['url'] ); ?>" data-cursor="View" data-imgs="<?php echo esc_attr( implode( ',', array_map( static function ( $shot ) { return stateart_asset( 'img/studies/' . $shot['artwork'] . '.webp' ); }, $calligraphy['gallery'] ) ) ); ?>"><?php echo esc_html( $calligraphy['name'] ); ?></a></li>
   </ul>
   <div class="svc-stack" aria-hidden="true"></div>
 </section>

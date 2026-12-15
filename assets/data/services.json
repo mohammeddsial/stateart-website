@@ -1754,5 +1754,84 @@
    }
   ],
   "group": "print"
+ },
+ {
+  "slug": "custom-calligraphy",
+  "name": "Custom Calligraphy",
+  "title_k": "Custom calligraphy",
+  "title": "for walls and interiors in Lahore",
+  "seo_title": "Custom Calligraphy in Lahore | Hand-Painted Murals | Stateart",
+  "desc": "Commission Urdu or Arabic calligraphy for a feature wall, shop or reception in Lahore. Send Stateart your wording, wall dimensions and a photo for a quote.",
+  "tags": [
+   "Urdu calligraphy",
+   "Arabic lettering",
+   "Wall murals",
+   "Ceiling details"
+  ],
+  "statement": "A line of lettering can turn a corner and carry the eye across a room.",
+  "lead": "We design and hand-paint custom Urdu and Arabic calligraphy for homes, shops and offices in Lahore. We plan the lettering around the doors, beams and sightlines of your space.",
+  "items": [
+   "Names and short quotations in Urdu or Arabic",
+   "Feature walls for reception areas, restaurants and homes",
+   "Continuous designs across columns, beams and ceilings",
+   "Abstract brushwork in your brand colours"
+  ],
+  "process": [
+   "Send the exact wording, a straight-on photo and the width and height of each surface.",
+   "We sketch the composition over your photo so you can review spacing, colour and spelling.",
+   "Once you approve the artwork, we mark out the design at full scale and paint the main strokes.",
+   "We check the joins from the entrance and up close, then finish the edges and fine details."
+  ],
+  "why": "A brushstroke that looks balanced on a flat sketch can disappear behind a beam. We use the main viewing position to decide where to turn a stroke, leave a gap or change its weight.",
+  "faq": [
+   [
+    "Can I supply my own Urdu or Arabic text?",
+    "Yes. Send the final text with the spelling and diacritics you want. You review the lettering before painting begins."
+   ],
+   [
+    "Can the design continue onto the ceiling?",
+    "Yes. Include photos of the adjoining surfaces and their heights so we can plan the transitions and access."
+   ],
+   [
+    "What do you need for a price and timeline?",
+    "Share your location, measurements, wall finish, wording and preferred date. Surface preparation, access and the level of detail affect the quote and schedule."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/custom-calligraphy-1",
+    "artwork": "custom-calligraphy-1",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Red and charcoal calligraphic mural flowing from the wall onto a ceiling beam",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/custom-calligraphy-2",
+    "artwork": "custom-calligraphy-2",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Brush applying a hand-painted stroke to the mural",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/custom-calligraphy-3",
+    "artwork": "custom-calligraphy-3",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Close view of the overlapping red, grey and charcoal brushwork",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
+  "group": "print"
  }
 ]
