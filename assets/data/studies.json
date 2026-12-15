@@ -675,5 +675,46 @@
     "یہ مجوزہ ابھار کا منظر ہے۔ تیاری کے لیے اصل پیمائش موقع پر لینا ہوگی۔"
    ]
   ]
+ },
+ "ceylon-city-mart": {
+  "name": "Ceylon City Mart",
+  "items": [
+   [
+    "ceylon-city-mart-1.webp",
+    "AI mockup",
+    "A directory at dusk",
+    "Shoppers need to see the store name before scanning the departments.",
+    "We placed a blue crown panel above six dark blades and kept one department line on each.",
+    "The frontal view shows the full sequence from supermarket to stationery.",
+    "شام کا منظر",
+    "خریدار پہلے دکان کا نام اور پھر شعبوں کی فہرست دیکھتے ہیں۔",
+    "نیلے تاج والے بورڈ کے نیچے چھ الگ پٹیوں پر شعبے درج کیے۔",
+    "سامنے سے سپر مارکیٹ سے اسٹیشنری تک پوری فہرست دکھائی دیتی ہے۔"
+   ],
+   [
+    "ceylon-city-mart-2.webp",
+    "AI mockup",
+    "Approaching the store",
+    "The longer names need room even when seen at an angle.",
+    "We compared the spacing around Fashion and Clothing with the shorter Household label in a daylight street setting.",
+    "The side view shows how the gaps keep neighbouring lines separate.",
+    "دکان کی طرف آتے ہوئے",
+    "ترچھے رخ سے بھی طویل ناموں کے لیے جگہ درکار ہے۔",
+    "دن کی روشنی میں لباس اور گھریلو سامان کے ناموں کے گرد خالی جگہ کا موازنہ کیا۔",
+    "پٹیوں کا فاصلہ ہر سطر کو الگ رکھتا ہے۔"
+   ],
+   [
+    "ceylon-city-mart-3.webp",
+    "AI mockup",
+    "Looking up",
+    "From below, the blue panel and the smaller signs overlap visually.",
+    "We lowered the viewpoint to inspect the edges of the panels and the contrast of the white type.",
+    "The low angle shows how much of the lettering remains visible near the pole.",
+    "نیچے سے منظر",
+    "قریب آنے پر اوپر کا بورڈ اور نیچے کی پٹیاں ایک دوسرے کے قریب دکھائی دیتی ہیں۔",
+    "نیچے سے سفید حروف اور پٹیوں کے کناروں کا جائزہ لیا۔",
+    "اس منظر میں کھمبے کے قریب سے حروف کی وضاحت دیکھی جا سکتی ہے۔"
+   ]
+  ]
  }
 }

@@ -206,6 +206,7 @@ function stateart_cases() {
       'genseb'=>['Silk face mask packaging in black and red','Packaging concept','build'],
       'getgroup'=>['From a business card to a reception wall','Branding concept','build'],
       'cdb-properties'=>['Three illuminated signs on one office frontage','Signage concept','signage'],
+      'ceylon-city-mart'=>['Six departments on one roadside sign','Signage concept','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

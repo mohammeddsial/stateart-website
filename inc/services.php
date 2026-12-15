@@ -318,6 +318,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'signage/32'=>['ceylon-city-mart','ceylon-city-mart-1',1536,1024],
             'signage/12'=>['cdb-properties','cdb-properties-1',1536,1024],
             'signage/13'=>['cdb-properties','cdb-properties-2',1536,1024],
         ];
