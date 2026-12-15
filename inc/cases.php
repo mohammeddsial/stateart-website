@@ -182,21 +182,6 @@ function stateart_cases() {
 			'image' => $cover, 'gallery' => $gallery, 'related_services' => array_keys( $services ),
 		);
 	}
-	// Logo-linked concept galleries yield to any matching project added in WordPress.
-	foreach ( array(
-		'krusteez' => array( 'Krusteez', 'Storefront and packaging concepts', 'The yellow K appears on the shop sign, takeaway boxes, cups and bags against a deep red background.', array( 'img/concepts/krusteez-brand.jpeg', 'img/concepts/krusteez-front.jpeg', 'img/work/branding/01.webp' ) ),
-	) as $slug => $project ) {
-		if ( isset( $cache[ $slug ] ) ) {
-			continue;
-		}
-		list( $name, $headline, $lead, $art ) = $project;
-		$cache[ $slug ] = array(
-			'slug' => $slug, 'name' => $name, 'short' => $name, 'headline' => $headline,
-			'lead' => $lead, 'label' => 'Branding concept', 'kind' => 'Branding', 'tags' => array( 'Branding', 'Signage' ),
-			'group' => 'build', 'size' => 'short', 'image' => stateart_asset( $art[0] ),
-			'cover' => stateart_asset( $art[0] ), 'concept_art' => array_map( 'stateart_asset', $art ),
-		);
-	}
     $studies = json_decode(file_get_contents(get_template_directory().'/assets/data/studies.json'), true);
     $titles = [
       'ebd-retreat'=>['Unwrapping silk, layer by layer','Packaging concept','build'],
@@ -224,6 +209,7 @@ function stateart_cases() {
       'johnny-and-jugnu'=>['Around the Johnny & Jugnu fries bucket','Round food packaging concept','build'],
       'kfc'=>['The KFC drive-thru sign from the road','Illuminated drive-thru signage','signage'],
       'kingdom-group'=>['A crown on paper and stone','Branding concept','build'],
+      'krusteez'=>['From the Krusteez shop sign to the takeaway bag','Restaurant branding concept','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

@@ -333,6 +333,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'branding/01'=>['krusteez','krusteez-1',1536,1024],
             'signage/18'=>['kfc','kfc-1',1536,1024],
             'signage/29'=>['kfc','kfc-2',1536,1024],
             'portfolio/kfc-94'=>['kfc','kfc-3',1536,1024],

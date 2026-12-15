@@ -321,7 +321,7 @@ function stateart_clients() {
 			),
 			'index' => array_map(
 				function ( $c ) {
-					$c['image'] = stateart_asset( $c['image'] );
+					$c['image'] = stateart_asset( 'Krusteez' === $c['name'] ? 'img/studies/krusteez-1.webp' : $c['image'] );
 					return $c;
 				},
 				$d['index']
@@ -346,7 +346,7 @@ function stateart_clients() {
 				'name'     => $short ? $short : get_the_title( $p ),
 				'sector'   => get_post_meta( $p->ID, 'sa_sector', true ),
 				'location' => get_post_meta( $p->ID, 'sa_location', true ),
-				'image'    => $hover ? $hover : $logo,
+				'image'    => 'Krusteez' === get_the_title( $p ) ? stateart_asset( 'img/studies/krusteez-1.webp' ) : ( $hover ? $hover : $logo ),
 			);
 		}
 	}
