@@ -21,7 +21,18 @@ $items = $study['items'];
 if ( 'oz-developers' === stateart_current_case()['slug'] ) {
     $items = array_merge( array_slice( $items, 4 ), array_slice( $items, 0, 4 ) );
 }
+if ( 'huashu-chinatown' === stateart_current_case()['slug'] ) : ?>
+<nav aria-label="Ceremonies" style="display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-bottom:3rem">
+    <a class="u" href="#groundbreaking">01 · Showroom groundbreaking ↓</a>
+    <a class="u" href="#signing">02 · Agreement signing ↓</a>
+</nav>
+<?php endif;
 foreach ( $items as $item ):
+    if ( 'huashu-chinatown-1.webp' === $item[0] ) {
+        echo '<h2 id="groundbreaking" style="scroll-margin-top:110px">01 · Showroom groundbreaking</h2>';
+    } elseif ( 'huashu-chinatown-3.webp' === $item[0] ) {
+        echo '<h2 id="signing" style="scroll-margin-top:110px">02 · Agreement signing</h2>';
+    }
     if ( 'oz-developers-5.webp' === $item[0] ) {
         echo '<h2 id="shahid-afridi" style="scroll-margin-top:110px">Shahid Afridi campaign</h2>';
     } elseif ( 'oz-developers-1.webp' === $item[0] ) {

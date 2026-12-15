@@ -26,13 +26,13 @@ $stateart_filters = array(
 <section class="work list-work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
   <div class="grid">
 <?php foreach ( stateart_cases() as $c ) :
-    if ( in_array( $c['slug'], array( 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ), true ) ) {
+    if ( ! empty( $c['parent_client'] ) || in_array( $c['slug'], array( 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ), true ) ) {
         continue;
     }
     if ( 'oz-developers' === $c['slug'] ) {
         $c['name'] = 'OZ Developers';
         $c['group'] = 'events signage build';
-        $c['label'] = 'Lahore Sky, Bahria Sky and the Shahid Afridi campaign';
+        $c['label'] = 'Lahore Sky, Bahria Sky, Huashu Chinatown and Shahid Afridi';
     }
 ?>
     <a class="card short" href="<?= esc_url( $c['url'] ) ?>" data-project="<?= esc_attr( $c['slug'] ) ?>" data-group="<?= esc_attr( $c['group'] ) ?>">

@@ -63,7 +63,16 @@ function stateart_services() {
         $gallery=[];
         foreach($service['gallery']??[] as $shot){
             $src=$shot['src'];
-            if (($shot['client'] ?? '') === 'OZ Developers (Lahore Sky)' && $src !== 'exhibition-stands/04') {
+            if ( in_array( $src, array( 'events-stages/08', 'events-stages/09' ), true ) ) {
+                $opening = 'events-stages/08' === $src;
+                $shot['client'] = 'OZ Developers (Huashu Chinatown)';
+                $shot['case'] = 'huashu-chinatown';
+                $shot['artwork'] = $opening ? 'huashu-chinatown-1' : 'huashu-chinatown-3';
+                $shot['alt'] = $opening ? 'Huashu Chinatown showroom groundbreaking' : 'Huashu Group and OZ Developers signing backdrop';
+                $shot['w'] = 1536;
+                $shot['h'] = 1024;
+                $shot['concept'] = true;
+            } elseif (($shot['client'] ?? '') === 'OZ Developers (Lahore Sky)' && $src !== 'exhibition-stands/04') {
                 $oz_views = ['architectural-models/01'=>1, 'outdoor-advertising/01'=>2, 'outdoor-advertising/02'=>4, 'events-stages/01'=>3,
                     'outdoor-advertising/12'=>5, 'outdoor-advertising/10'=>6,
                     'events-stages/12'=>7, 'events-stages/13'=>8];

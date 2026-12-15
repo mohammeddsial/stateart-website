@@ -51,15 +51,17 @@ $img = $c['images'];
 </section>
 <?php if ( 'oz-developers' === $c['slug'] ) : ?>
 <style>
-.oz-projects{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-block:2rem}
+.oz-projects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding-block:2rem}
 .oz-projects a{border-top:1px solid currentColor;padding:1rem 0;font-size:clamp(17px,1.5vw,26px);line-height:1.25}
 .oz-projects a:hover,.oz-projects a:focus-visible{text-decoration:underline}
 .oz-projects img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1rem}
 .oz-projects strong{display:block;margin-bottom:.4rem}
-@media(max-width:800px){.oz-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.oz-projects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.oz-projects{grid-template-columns:repeat(2,minmax(0,1fr))}.oz-projects a:first-child{grid-column:1/-1}.oz-projects a:first-child img{aspect-ratio:2/1}}
 </style>
 <nav class="oz-projects pad" aria-label="OZ Developers projects">
 <?php foreach ( array(
+    array( stateart_case_url( 'huashu-chinatown' ), 'Huashu Chinatown', 'Groundbreaking and signing', 'huashu-chinatown-1' ),
     array( '#shahid-afridi', 'Shahid Afridi', 'Ambassador campaign', 'oz-developers-6' ),
     array( '#lahore-sky', 'Lahore Sky', 'Model and displays', 'oz-developers-1' ),
     array( stateart_case_url( 'lahore-sky-exhibition' ), 'Lahore Sky', 'Exhibition stand', 'lahore-sky-exhibition-1' ),

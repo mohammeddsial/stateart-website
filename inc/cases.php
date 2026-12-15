@@ -228,6 +228,7 @@ function stateart_cases() {
       'oz-developers'=>['Lahore Sky across four display formats','Models and campaign displays','build'],
       'paccora'=>['Paccora presentation boxes','Packaging','build'],
       'park-and-drink'=>['Park and Drink roadside juice bar sign','Roadside signage','signage'],
+      'huashu-chinatown'=>['Showroom groundbreaking and cooperation signing','Event branding','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -266,6 +267,10 @@ function stateart_cases() {
         if ($slug === 'oz-developers-bahria-sky') {
             $cache[$slug]['lead']='Two mockups show the illuminated Bahria Sky roadside sign from the front and from an angle.';
             $cache[$slug]['intro']='The display paired the project emblem with the OZ Developers logo on a dark frame. The artwork reflects the original campaign.';
+        }
+        if ( 'huashu-chinatown' === $slug ) {
+            $cache[$slug]['parent_client'] = 'oz-developers';
+            $cache[$slug]['related_services'] = array( 'events-stages' );
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
@@ -403,6 +408,9 @@ function stateart_cta_section() {
 
 /** One portfolio card (home page and the case studies list). */
 function stateart_case_card( $c ) {
+    if ( ! empty( $c['parent_client'] ) ) {
+        return;
+    }
 	$size = in_array( $c['size'], array( 'short', 'tall', 'wide' ), true ) ? $c['size'] : 'short';
 	?>
     <a class="card <?php echo esc_attr( $size ); ?>" href="<?php echo esc_url( $c['url'] ); ?>" data-project="<?php echo esc_attr( $c['slug'] ); ?>" data-group="<?php echo esc_attr( $c['group'] ); ?>">
