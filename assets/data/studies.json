@@ -798,5 +798,46 @@
     "یہ نمائشی ڈیزائن کی تجویز ہے۔ ماڈل کی حتمی تیاری کے لیے منظور شدہ نقشے درکار ہوں گے۔"
    ]
   ]
+ },
+ "gold-arena-jewellers": {
+  "name": "Gold Arena Jewellers",
+  "items": [
+   [
+    "gold-arena-jewellers-1.webp",
+    "AI mockup",
+    "The shopfront",
+    "The name should be easy to find above the bright display window.",
+    "We retained a dark fascia and light letters, with a round gold motif at the left.",
+    "The wider view shows the relationship between the sign, the display window and the glass entrance.",
+    "دکان کا سامنے والا رخ",
+    "روشن شوکیس کے اوپر دکان کا نام آسانی سے پڑھا جانا چاہیے۔",
+    "سیاہ بورڈ پر روشن حروف اور بائیں جانب گول سنہری نشان رکھا۔",
+    "اس منظر میں بورڈ، شوکیس اور شیشے کے دروازے کی ترتیب نظر آتی ہے۔"
+   ],
+   [
+    "gold-arena-jewellers-2.webp",
+    "AI mockup",
+    "Along the arcade",
+    "Most visitors see the name at an angle as they walk towards the shop.",
+    "We studied the sign from the corridor and followed the line of the polished trim above the glass.",
+    "The view shows how the long name fits between the top and bottom edges of the fascia.",
+    "راہداری سے منظر",
+    "دکان کی طرف آتے ہوئے نام پہلے ترچھے رخ سے دکھائی دیتا ہے۔",
+    "راہداری سے بورڈ اور شیشے کے اوپر چمکتی پٹی کی سیدھ دیکھی۔",
+    "اس زاویے سے طویل نام اور بورڈ کے دونوں کناروں کے درمیان فاصلہ واضح ہے۔"
+   ],
+   [
+    "gold-arena-jewellers-3.webp",
+    "AI mockup",
+    "Light and depth",
+    "A small shadow under each letter helps show its shape.",
+    "We paired warm white faces with darker edges and compared the round motif with the original photograph.",
+    "The view previews the proposed lettering. The fine details of the emblem need approved artwork before fabrication.",
+    "روشنی اور گہرائی",
+    "ہر حرف کے نیچے ہلکا سا سایہ اس کی شکل نمایاں کرتا ہے۔",
+    "روشن سفید حروف کے کنارے گہرے رکھے اور گول نشان کو اصل تصویر سے ملایا۔",
+    "یہ حروف کی مجوزہ شکل ہے۔ نشان کی باریک تفصیل کے لیے تیاری سے پہلے منظور شدہ آرٹ ورک درکار ہے۔"
+   ]
+  ]
  }
 }

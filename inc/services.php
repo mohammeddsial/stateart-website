@@ -318,6 +318,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'signage/15'=>['gold-arena-jewellers','gold-arena-jewellers-1',1536,1024],
             'exhibition-stands/04'=>['lahore-sky-exhibition','lahore-sky-exhibition-1',1536,1024],
             'outdoor-advertising/04'=>['coca-cola','coca-cola-1',1536,1024],
             'signage/32'=>['ceylon-city-mart','ceylon-city-mart-1',1536,1024],
