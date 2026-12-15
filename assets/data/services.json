@@ -2191,6 +2191,72 @@
     "alt": "Triangular LED light tunnel",
     "w": 1536,
     "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-13",
+    "artwork": "punjab-government-13",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "Raising the Ramadan gateway at night",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-14",
+    "artwork": "punjab-government-14",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "A glowing crescent beside the Ramadan greeting",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-15",
+    "artwork": "punjab-government-15",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "Hands raised in prayer",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-16",
+    "artwork": "punjab-government-16",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "A roadside Ramadan greeting",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-17",
+    "artwork": "punjab-government-17",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "Coffee poured in light",
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/punjab-government-18",
+    "artwork": "punjab-government-18",
+    "client": "Punjab Government",
+    "case": "punjab-government",
+    "video": false,
+    "concept": true,
+    "alt": "A Ramadan silhouette in amber and white",
+    "w": 1536,
+    "h": 1024
    }
   ],
   "group": "build"

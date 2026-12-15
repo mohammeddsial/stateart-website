@@ -34,6 +34,7 @@ if ( 'punjab-government' === stateart_current_case()['slug'] ) :
         'punjab-government-3.webp'=>['ramadan','Ramadan gateways and decor'],
         'punjab-government-8.webp'=>['lighting','Decorative lighting'],
         'punjab-government-12.webp'=>['emblem','Emblem study'],
+        'punjab-government-13.webp'=>['ramadan-installations','Ramadan light installations'],
     ]; ?>
 <nav aria-label="Punjab Government projects" style="display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-bottom:3rem">
     <?php foreach ($sections as [$id,$heading]) : ?>

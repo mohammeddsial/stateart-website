@@ -307,11 +307,11 @@ function stateart_cases() {
             $cache[$slug]['title']='from the roadside to the Ramadan walkway.';
             $cache[$slug]['statement']='How do you design for a passing driver and a visitor on foot?';
             $cache[$slug]['lead']='In Gulberg, a single anniversary panel sits high above traffic. Inside the Ramadan walkway, pairs of illuminated crescents draw visitors through the hall.';
-            $cache[$slug]['intro']='These twelve AI mockups explore both viewing distances. The street displays rely on bold silhouettes. At walking pace, visitors can see the patterns cast by lanterns and the reflections in coloured glass. The settings and emblem are illustrative.';
+            $cache[$slug]['intro']='These AI mockups explore both viewing distances, from a crane lifting a Ramadan gateway above the road to the fine lettering beside a glowing crescent. The street displays rely on bold silhouettes. At walking pace, visitors can see the patterns cast by lanterns and the reflections in coloured glass. The settings and emblem are illustrative.';
             $cache[$slug]['facts']=[['Client','Punjab Government'],['Scope of work','Roadside displays, Ramadan gateways and decorative lighting']];
             $cache[$slug]['tags']=['Outdoor signage','Ramadan decor','Lighting'];
             $cache[$slug]['label']=$cache[$slug]['kind']='Outdoor signage and festive lighting';
-            $cache[$slug]['related_services']=['outdoor-advertising','festive-decor','events-stages'];
+            $cache[$slug]['related_services']=['outdoor-advertising','festive-decor','lights','events-stages'];
         }
         if ($slug === 'rounding-star') {
             $cache[$slug]['lead']='The black front names the pillowcase and its size. A window in the blue back panel reveals the fabric inside.';
