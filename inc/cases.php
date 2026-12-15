@@ -198,6 +198,31 @@ function stateart_cases() {
 			'cover' => stateart_asset( $art[0] ), 'concept_art' => array_map( 'stateart_asset', $art ),
 		);
 	}
+    $studies = json_decode(file_get_contents(get_template_directory().'/assets/data/studies.json'), true);
+    $titles = [
+      'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
+      'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
+      'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
+      'cresco'=>['From the gift bag to the company profile','Branding','build'],
+      'descon'=>['One identity across four corporate gifts','Corporate gifts','build']
+    ];
+    foreach($studies as $slug=>$study){
+        if(!isset($cache[$slug])){
+            if(!isset($titles[$slug])) continue;
+            [$headline,$label,$group]=$titles[$slug];
+            $cover=stateart_asset('img/studies/'.$study['items'][0][0]);
+            $cache[$slug]=[
+                'name'=>$study['name'],'short'=>$study['name'],'slug'=>$slug,
+                'headline'=>$headline,'lead'=>$study['items'][0][3],
+                'label'=>$label,'kind'=>$label,'tags'=>[$label],'group'=>$group,
+                'size'=>'short','cover'=>$cover,'image'=>$cover,'related_services'=>[]
+            ];
+        }
+        $cache[$slug]['study']=$study;
+        $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
+        $cache[$slug]['gallery']=[];
+        $cache[$slug]['images']=['','','',''];
+    }
 	foreach ( $cache as $slug => $c ) {
 		$cache[ $slug ]['url'] = stateart_case_url( $slug );
 	}
@@ -282,7 +307,7 @@ add_filter(
 		if ( get_query_var( 'sa_cases' ) ) {
 			return get_template_directory() . '/templates/case-list.php';
 		}
-		if ( ! empty( stateart_current_case()['related_services'] ) ) {
+		if ( ! empty( stateart_current_case()['related_services'] ) || ( isset(stateart_current_case()['study']) && !isset(stateart_current_case()['sections']) ) ) {
 			return get_template_directory() . '/templates/portfolio.php';
 		}
 		if ( ! empty( stateart_current_case()['concept_art'] ) ) {

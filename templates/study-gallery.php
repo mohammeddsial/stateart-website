@@ -1,0 +1,33 @@
+<?php
+defined('ABSPATH') || exit;
+$study = stateart_current_case()['study'];
+?>
+<style>
+.sa-study{padding-block:4vw;color:#182236;background:#f6f6f4}
+.sa-study article{display:grid;grid-template-columns:1.32fr 1fr;gap:4vw;align-items:center;padding:3rem 0;border-top:1px solid #ccd0d6}
+.sa-study img{width:100%;height:auto;max-height:85vh;object-fit:contain}
+.sa-study h2{font-size:clamp(25px,3vw,48px);line-height:1.12;margin:14px 0}
+.sa-study p,.sa-study summary{font:normal 17px/1.55 Arial,sans-serif;margin:12px 0}
+.sa-study small,.sa-study b{display:block;font:600 13px/1.6 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.sa-study summary{cursor:pointer;text-decoration:underline}
+.sa-study [lang=ur] *{font:normal 20px/2 "Noto Naskh Arabic",Tahoma,serif;letter-spacing:0}
+.sa-study [lang=ur] b{font-weight:bold}
+.sa-study aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+@media(max-width:760px){.sa-study article{grid-template-columns:1fr;padding:2rem 0}}
+</style>
+<section class="sa-study pad" aria-label="Project story">
+<?php foreach($study['items'] as $item):
+$url=stateart_asset('img/studies/'.$item[0]);
+?>
+<article>
+<a href="<?= esc_url($url) ?>"><img loading="lazy" src="<?= esc_url($url) ?>" alt="<?= esc_attr($study['name'].' · '.$item[2]) ?>"></a>
+<div><small><?= esc_html($item[1]) ?></small><h2><?= esc_html($item[2]) ?></h2>
+<?php foreach(['Design idea','Process','Outcome'] as $j=>$title): ?>
+<p><b><?= esc_html($title) ?></b><?= esc_html($item[3+$j]) ?></p>
+<?php endforeach; ?>
+<details lang="ur" dir="rtl"><summary>اردو میں پڑھیں</summary><h3><?= esc_html($item[6]) ?></h3>
+<?php foreach(['ڈیزائن کا خیال','تیاری کے مراحل','نتیجہ'] as $j=>$title): ?>
+<p><b><?= esc_html($title) ?></b><?= esc_html($item[7+$j]) ?></p>
+<?php endforeach; ?></details></div></article>
+<?php endforeach; ?>
+</section>

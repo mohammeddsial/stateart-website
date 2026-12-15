@@ -57,7 +57,9 @@ $img = $c['images'];
 <?php endif; ?>
 <?php
 $row( __( 'Introduction', 'stateart' ), $p( $c['intro'] ) . $dl( 'cs-facts', $c['facts'] ) );
-if ( ! empty( $c['gallery'] ) ) {
+if (isset($c['study'])) {
+    require __DIR__.'/study-gallery.php';
+} elseif ( ! empty( $c['gallery'] ) ) {
 	echo stateart_service_gallery( array( 'name' => $c['name'], 'gallery' => $c['gallery'] ) ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }
 $row( $s[0][0], $p( $s[0][1] ) );

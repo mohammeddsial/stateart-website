@@ -35,7 +35,27 @@ function stateart_services() {
 	foreach ( stateart_portfolio()['media'] as $item ) {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
-	return $all;
+    $artwork=[
+        'events-stages/06'=>['alfa-oz-sports-1',1122,1402],
+        'signage/19'=>['cbd-punjab-1',1536,1024],
+        'corporate-gifts/20'=>['descon-1',1536,1024],
+        'portfolio/amanah-noor-residence-91'=>['amanah-noor-residence-3',1122,1402],
+    ];
+    foreach($all as $slug=>$service){
+        $gallery=[];
+        foreach($service['gallery']??[] as $shot){
+            $src=$shot['src'];
+            if(in_array($src,['events-stages/04','events-stages/05','events-stages/07'],true))continue;
+            if(isset($artwork[$src])){
+                [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
+                $shot['concept']=true;
+                $shot['alt']=$shot['client'].' design presentation';
+            }
+            $gallery[]=$shot;
+        }
+        $all[$slug]['gallery']=$gallery;
+    }
+    return $all;
 }
 
 /** Address of the services list. */
@@ -290,6 +310,7 @@ function stateart_service_gallery( $s ) {
 			continue;
 		}
 		$small = $base . $g['src'] . '-s.webp';
+        if(isset($g['artwork'])) $small=$big=stateart_asset('img/studies/'.$g['artwork'].'.webp');
 		$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
 		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 		if ( ! empty( $g['concept'] ) ) {
