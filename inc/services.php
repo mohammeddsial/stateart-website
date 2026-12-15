@@ -317,6 +317,15 @@ function stateart_service_gallery( $s ) {
 		if ( ! empty( $g['concept'] ) ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
+        $portfolio_art = [
+            'signage/12'=>['cdb-properties','cdb-properties-1',1536,1024],
+            'signage/13'=>['cdb-properties','cdb-properties-2',1536,1024],
+        ];
+        if (isset($portfolio_art[$g['src']])) {
+            [$g['case'], $g['artwork'], $g['w'], $g['h']] = $portfolio_art[$g['src']];
+            $g['concept'] = true;
+            $alt .= ' (concept)';
+        }
 		$big  = $base . $g['src'] . '.webp';
 		$more = '';
 		if ( ! empty( $s['slug'] ) && ! empty( $g['case'] ) ) {
