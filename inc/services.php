@@ -265,6 +265,7 @@ function stateart_services() {
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $project_views = [
+            'martial-arts-award' => [ 'trophies', 'Martial Arts Award', 'Unifight Award of Excellence' ],
             'uet-lahore' => [ 'trophies', 'UET Lahore', 'A plate for the 32nd convocation' ],
         ];
         foreach ( $project_views as $case_slug => $view ) {

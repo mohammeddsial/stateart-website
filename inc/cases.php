@@ -246,6 +246,7 @@ function stateart_cases() {
       'technoor'=>['Technoor in print and across the office','Brand identity concepts','build'],
       'the-pearl-mall'=>['The Pearl Mall and Residency in miniature','Architectural model','build'],
       'uet-lahore'=>['A plate for the 32nd convocation','32nd convocation shield','build'],
+      'martial-arts-award'=>['Unifight Award of Excellence','Award of excellence','build'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
       'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
       'wise-market'=>['Wise Market on paper, packaging and a shop sign','Brand identity concepts','build'],
