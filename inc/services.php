@@ -343,6 +343,8 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'printing/01'=>['oneair','oneair-1',1536,1024],
+            'printing/02'=>['oneair','oneair-2',1536,1024],
             'printing/03'=>['noor-garden','noor-garden-1',1536,1024],
             'portfolio/noor-garden-75'=>['noor-garden','noor-garden-2',1536,1024],
             'portfolio/noor-garden-73'=>['noor-garden','noor-garden-3',1536,1024],

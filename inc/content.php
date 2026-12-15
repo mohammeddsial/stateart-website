@@ -331,6 +331,7 @@ function stateart_clients() {
 			),
 			'index' => array_map(
 				function ( $c ) {
+					if ( 'OneAir' === $c['name'] ) { $c['image'] = 'img/studies/oneair-4.webp'; }
 					$c['image'] = stateart_asset( 'Krusteez' === $c['name'] ? 'img/studies/krusteez-1.webp' : $c['image'] );
 					return $c;
 				},
@@ -350,6 +351,7 @@ function stateart_clients() {
 		}
 		if ( get_post_meta( $p->ID, 'sa_in_index', true ) ) {
 			$hover   = get_post_meta( $p->ID, 'sa_hover', true );
+			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );
 			$index[] = array(
 				'order'    => (int) get_post_meta( $p->ID, 'sa_index_order', true ),

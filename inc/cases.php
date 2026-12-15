@@ -223,6 +223,7 @@ function stateart_cases() {
       'munchie-chicken'=>['An illuminated sign at the order counter','Counter signage','signage'],
       'ninety-flags'=>['Four outdoor flags for Ninety','Outdoor flag concepts','signage'],
       'noor-garden'=>['Noor Garden from entry pass to illuminated display','Print and signage','build'],
+      'oneair'=>['OneAir desk calendar and memo organiser','Corporate stationery','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
