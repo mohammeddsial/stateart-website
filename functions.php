@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.20.0' );
+define( 'STATEART_VERSION', '1.20.1' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -23,6 +23,7 @@ require get_template_directory() . '/inc/ticker.php';
 require get_template_directory() . '/inc/structure.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/hardening.php';
 
 // Install once. Respect existing pages and subsequent editorial changes.
 add_action( 'init', function () {
