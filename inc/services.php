@@ -274,6 +274,12 @@ function stateart_services() {
                     'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
             }
         }
+        foreach (['branding'=>[1], 'packaging'=>[2], 'printing'=>[3], 'signage'=>[4]][$slug] ?? [] as $i) {
+            $gallery[]=['src'=>'studies/wise-market-'.$i,'artwork'=>'wise-market-'.$i,
+                'client'=>'Wise Market','case'=>'wise-market',
+                'alt'=>['','Wise Market logo on paper','White Wise Market mailer box','Blue Wise Market business card','Wise Market projecting shop sign'][$i],
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
         foreach ($socioon_views[$slug] ?? [] as $i) {
             $gallery[]=['src'=>'studies/socioon-'.$i,'artwork'=>'socioon-'.$i,
