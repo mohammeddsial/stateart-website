@@ -36,6 +36,10 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/paccora-117'=>['paccora-4',1536,1024],
+        'portfolio/paccora-115'=>['paccora-3',1536,1024],
+        'portfolio/paccora-110'=>['paccora-2',1536,1024],
+        'portfolio/paccora-108'=>['paccora-1',1536,1024],
         'portfolio/lujo-home-102'=>['lujo-home-1',1536,1024],
         'portfolio/lakedo-116'=>['lakedo-1',1536,1024],
         'portfolio/johny-and-jugnu-76'=>['johnny-and-jugnu-1',1536,1024],
@@ -93,6 +97,10 @@ function stateart_services() {
                     $shot['video']=false;
                     $shot['case']='lujo-home';
                     $shot['alt']='Lujo Home mulberry silk pillowcase presentation box';
+                } elseif (isset($artwork[$src]) && strpos($src, 'portfolio/paccora-') === 0) {
+                    $shot['video']=false;
+                    $shot['case']='paccora';
+                    $shot['alt']=['portfolio/paccora-108'=>'Paccora presentation box','portfolio/paccora-110'=>'Unfolded blue Paccora panels','portfolio/paccora-115'=>'Paccora gold lettering detail','portfolio/paccora-117'=>'Three Paccora boxes'][$src];
                 } elseif ($src==='portfolio/genseb-21') {
                     $shot['case']='genseb';
                     $shot['alt']='Genseb silk face mask packaging, front and back';

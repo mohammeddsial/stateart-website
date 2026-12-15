@@ -226,6 +226,7 @@ function stateart_cases() {
       'oneair'=>['OneAir desk calendar and memo organiser','Corporate stationery','build'],
       'onic'=>['Onic wordmark in colour, monochrome and letterpress','Logo reproduction','build'],
       'oz-developers'=>['Lahore Sky across four display formats','Models and campaign displays','build'],
+      'paccora'=>['Paccora presentation boxes','Packaging','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
