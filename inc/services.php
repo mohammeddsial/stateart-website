@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/johny-and-jugnu-76'=>['johnny-and-jugnu-1',1536,1024],
         'portfolio/islamabad-golf-city-63'=>['islamabad-golf-city-4',1536,1024],
         'portfolio/islamabad-golf-city-109'=>['islamabad-golf-city-3',1536,1024],
         'portfolio/islamabad-golf-city-114'=>['islamabad-golf-city-2',1536,1024],
@@ -65,6 +66,10 @@ function stateart_services() {
                 $shot['concept']=true;
                 if (($shot['case'] ?? '') === 'islamabad-golf-city') {
                     $shot['video']=false;
+                } elseif ($src==='portfolio/johny-and-jugnu-76') {
+                    $shot['client']='Johnny & Jugnu';
+                    $shot['case']='johnny-and-jugnu';
+                    $shot['alt']='Johnny & Jugnu round fries bucket';
                 } elseif ($src==='portfolio/hush-puppies-104') {
                     $shot['video']=false;
                     $shot['case']='hush-puppies';

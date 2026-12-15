@@ -221,6 +221,7 @@ function stateart_cases() {
       'hush-puppies'=>['A storefront sign and a changing sale screen','Retail signage and digital display','signage'],
       'hydro-water'=>['Water filters on display in two spaces','Display stand and showroom','build'],
       'islamabad-golf-city'=>['Pennants and illuminated displays','Outdoor advertising','signage'],
+      'johnny-and-jugnu'=>['Around the Johnny & Jugnu fries bucket','Round food packaging concept','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
