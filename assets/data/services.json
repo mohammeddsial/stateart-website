@@ -1112,6 +1112,32 @@
   ],
   "gallery": [
    {
+    "src": "studies/miraas-counter",
+    "artwork": "miraas-counter",
+    "case": "miraas",
+    "client": "Miraas",
+    "alt": "Miraas reception",
+    "caption": "Miraas reception",
+    "description": "Warm downlights follow the ceiling battens above the illuminated counter and olive arch.",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/miraas-dining",
+    "artwork": "miraas-dining",
+    "case": "miraas",
+    "client": "Miraas",
+    "alt": "Miraas dining room",
+    "caption": "Miraas dining room",
+    "description": "A view from the entrance imagines the table layout beneath a softly lit ceiling cove.",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024
+   },
+   {
     "src": "interiors-fit-outs/01",
     "w": 1024,
     "h": 768,
