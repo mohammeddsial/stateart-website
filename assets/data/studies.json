@@ -3091,16 +3091,16 @@
   "name": "Toppy",
   "items": [
    [
-    "toppy-structure.webp",
-    "From sketch to structure · Concept study",
-    "A pizza slice inside a red arrow",
-    "The pizza character breaks up the white lettering while the pointed end gives direction.",
-    "Using the project reference, we drew the red silhouette, edge lights and smaller panel on the same pole.",
-    "The colour view shows the sign in context. The smaller sketches explore possible connections, not verified construction details.",
-    "سرخ تیر میں پیزا کا ٹکڑا",
-    "سفید حروف کے درمیان پیزا کا کردار ہے اور تیر راستہ دکھاتا ہے۔",
-    "حوالہ تصویر کی مدد سے ہم نے یہ حصے الگ دکھائے۔ سرخ شکل، کنارے کی روشنیاں اور اسی پول پر چھوٹی تختی۔",
-    "رنگین منظر میں سائن اپنی جگہ پر دکھایا ہے۔ چھوٹے خاکوں میں جوڑوں کی ممکنہ صورت دکھائی گئی ہے۔ یہ تعمیر کے لیے منظور شدہ نقشے نہیں ہیں۔"
+    "toppy-3.webp",
+    "AI mockup",
+    "A game at the table",
+    "The tabletop gives guests something to do while they wait.",
+    "We carried the orange wall pattern onto the rounded tables and kept the centre open for a game of noughts and crosses.",
+    "The dining view shows how the game sits between two seats, with the mascot and name at the edge.",
+    "میز پر کھیل",
+    "کھانے کے انتظار میں مہمان میز پر ہی کھیل سکتے ہیں۔",
+    "ہم نے دیوار کا نارنجی نقش گول کناروں والی میزوں پر دہرایا اور درمیان میں ایکس او کھیلنے کے لیے خانے رکھے۔",
+    "کھانے کی جگہ کے اس منظر میں کھیل کے خانے دو نشستوں کے درمیان ہیں اور پیزا کا کردار اور نام کنارے پر ہیں۔"
    ],
    [
     "toppy-1.webp",
@@ -3127,16 +3127,28 @@
     "نیلے آسمان کے سامنے تیر کی نوک اور پیزا کا کردار ایک ساتھ نمایاں ہیں۔"
    ],
    [
-    "toppy-3.webp",
+    "toppy-8.webp",
     "AI mockup",
-    "A game at the table",
-    "The tabletop gives guests something to do while they wait.",
-    "We carried the orange wall pattern onto the rounded tables and kept the centre open for a game of noughts and crosses.",
-    "The dining view shows how the game sits between two seats, with the mascot and name at the edge.",
-    "میز پر کھیل",
-    "کھانے کے انتظار میں مہمان میز پر ہی کھیل سکتے ہیں۔",
-    "ہم نے دیوار کا نارنجی نقش گول کناروں والی میزوں پر دہرایا اور درمیان میں ایکس او کھیلنے کے لیے خانے رکھے۔",
-    "کھانے کی جگہ کے اس منظر میں کھیل کے خانے دو نشستوں کے درمیان ہیں اور پیزا کا کردار اور نام کنارے پر ہیں۔"
+    "The round sign above the kitchen",
+    "The final view brings the street identity inside the restaurant.",
+    "We used photographs and a video of the counter sign to position the red name panel across the yellow circle. Vertical wood strips frame the sign above the kitchen opening.",
+    "The front view shows how the bright disc marks the service point and leaves the opening below clear.",
+    "باورچی خانے کے اوپر گول سائن",
+    "آخری منظر میں باہر کے سائن کی پہچان ریستوران کے اندر بھی دکھائی دیتی ہے۔",
+    "کاؤنٹر کی تصویروں اور ویڈیو کی مدد سے ہم نے پیلے دائرے پر نام کی سرخ پٹی رکھی۔ باورچی خانے کے اوپر لکڑی کی عمودی پٹیاں سائن کا پس منظر بناتی ہیں۔",
+    "سامنے سے روشن دائرہ کاؤنٹر کی جگہ واضح کرتا ہے اور اس کے نیچے کھڑکی کھلی رہتی ہے۔"
+   ],
+   [
+    "toppy-structure.webp",
+    "From sketch to structure · Concept study",
+    "A pizza slice inside a red arrow",
+    "The pizza character breaks up the white lettering while the pointed end gives direction.",
+    "Using the project reference, we drew the red silhouette, edge lights and smaller panel on the same pole.",
+    "The colour view shows the sign in context. The smaller sketches explore possible connections, not verified construction details.",
+    "سرخ تیر میں پیزا کا ٹکڑا",
+    "سفید حروف کے درمیان پیزا کا کردار ہے اور تیر راستہ دکھاتا ہے۔",
+    "حوالہ تصویر کی مدد سے ہم نے یہ حصے الگ دکھائے۔ سرخ شکل، کنارے کی روشنیاں اور اسی پول پر چھوٹی تختی۔",
+    "رنگین منظر میں سائن اپنی جگہ پر دکھایا ہے۔ چھوٹے خاکوں میں جوڑوں کی ممکنہ صورت دکھائی گئی ہے۔ یہ تعمیر کے لیے منظور شدہ نقشے نہیں ہیں۔"
    ],
    [
     "toppy-4.webp",
@@ -3185,18 +3197,6 @@
     "باہر کا ڈسپلے راہگیروں اور بینچ پر بیٹھنے والوں دونوں کو دکھائی دینا چاہیے۔",
     "فراہم کردہ ڈیزائن کی مدد سے ہم نے چھت کے سامنے نام رکھا اور نیچے کے پینل پر پیزا کا کردار، فون اور کھانے کی تصویریں الگ الگ دکھائیں۔",
     "اس مجوزہ ڈیزائن میں سڑک سے نام واضح رہتا ہے اور چھوٹی تفصیلات آنکھوں کی سطح پر آ جاتی ہیں۔"
-   ],
-   [
-    "toppy-8.webp",
-    "AI mockup",
-    "The round sign above the kitchen",
-    "The final view brings the street identity inside the restaurant.",
-    "We used photographs and a video of the counter sign to position the red name panel across the yellow circle. Vertical wood strips frame the sign above the kitchen opening.",
-    "The front view shows how the bright disc marks the service point and leaves the opening below clear.",
-    "باورچی خانے کے اوپر گول سائن",
-    "آخری منظر میں باہر کے سائن کی پہچان ریستوران کے اندر بھی دکھائی دیتی ہے۔",
-    "کاؤنٹر کی تصویروں اور ویڈیو کی مدد سے ہم نے پیلے دائرے پر نام کی سرخ پٹی رکھی۔ باورچی خانے کے اوپر لکڑی کی عمودی پٹیاں سائن کا پس منظر بناتی ہیں۔",
-    "سامنے سے روشن دائرہ کاؤنٹر کی جگہ واضح کرتا ہے اور اس کے نیچے کھڑکی کھلی رہتی ہے۔"
    ]
   ]
  },

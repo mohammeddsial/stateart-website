@@ -319,8 +319,12 @@ function stateart_cases() {
             $cache[$slug]['related_services']=['branding','corporate-gifts'];
         }
         if ($slug === 'toppy') {
-            $cache[$slug]['intro']='The original sketch and eight AI mockups trace the Toppy restaurant from the street sign to the pickup counter. Project photos and videos informed the frontage, dining room, launch backdrop and timer game. The shelter and pickup counter are design studies.';
-            $cache[$slug]['related_services']=['signage','interiors-fit-outs','events-stages','printing','outdoor-advertising','project-execution'];
+            $cache[$slug]['headline']='Toppy restaurant interior, shopfront and signage';
+            $cache[$slug]['label']=$cache[$slug]['kind']='Interior, shopfront and signage';
+            $cache[$slug]['tags']=['Interior fit-out','Shopfront','Signage'];
+            $cache[$slug]['lead']='Stateart delivered the restaurant interior, shopfront and signage for Toppy.';
+            $cache[$slug]['intro']='The red shopfront and illuminated signs guide guests to the entrance. Inside, the colour continues across the dining area. The gallery includes a sign sketch and mockups based on site photos. The pickup counter, launch graphics, game and roadside shelter are presented as design studies.';
+            $cache[$slug]['related_services']=['interiors-fit-outs','signage','project-execution'];
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
