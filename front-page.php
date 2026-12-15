@@ -7,7 +7,6 @@
  * @package Stateart
  */
 get_header();
-$stateart_cases = stateart_cases();
 ?>
 <main id="main">
 <!-- 2. Full-screen hero -->
@@ -71,7 +70,7 @@ $stateart_cases = stateart_cases();
 <!-- 6–7. Portfolio cards -->
 <section class="work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
   <div class="grid">
-<?php foreach ( $stateart_cases as $c ) { if ( empty( $c['concept_art'] ) ) { stateart_case_card( $c ); } } ?>
+<?php foreach ( stateart_case_grid( true ) as $c ) { stateart_case_card( $c ); } ?>
   </div>
   <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">View all case studies <span aria-hidden="true">→</span></a></div>
 </section>

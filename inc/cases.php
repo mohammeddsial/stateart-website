@@ -432,15 +432,37 @@ function stateart_cta_section() {
 	<?php
 }
 
-/** One portfolio card (home page and the case studies list). */
+/**
+ * Show two pairs and one feature on home. Repeat the original seven slots on the full list.
+ * Project subpages do not occupy a slot in the grid.
+ */
+function stateart_case_grid( $home = false ) {
+	$pattern = $home
+		? array( 'tall', 'short', 'short', 'tall', 'wide' )
+		: array( 'tall', 'short', 'tall', 'short', 'short', 'tall', 'wide' );
+	$cards   = array();
+	foreach ( stateart_cases() as $c ) {
+		if ( ! empty( $c['parent_client'] ) || in_array( $c['slug'], array( 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ), true ) ) {
+			continue;
+		}
+		if ( $home && ! empty( $c['concept_art'] ) ) {
+			continue;
+		}
+		$c['size'] = $pattern[ count( $cards ) % count( $pattern ) ];
+		$cards[]   = $c;
+		if ( $home && count( $cards ) === count( $pattern ) ) {
+			break;
+		}
+	}
+	return $cards;
+}
+
+/** Render one home page card. */
 function stateart_case_card( $c ) {
     if ( 'oz-developers' === $c['slug'] ) {
         $c['name'] = 'OZ Developers';
         $c['label'] = 'Events, signage and models';
         $c['headline'] = 'Lahore Sky, Bahria Sky and Huashu Chinatown';
-    }
-    if ( ! empty( $c['parent_client'] ) || in_array( $c['slug'], [ 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ], true ) ) {
-        return;
     }
 	$size = in_array( $c['size'], array( 'short', 'tall', 'wide' ), true ) ? $c['size'] : 'short';
 	?>

@@ -49,9 +49,21 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(splitCaps,1
 $$('.card').forEach((c,i)=>{c.style.setProperty('--d',(i%2*100)+'ms');c.dataset.cursor=c.dataset.cursor||'View'});
 
 /* ---------- filters (case studies list) ---------- */
+const gridCards=$$('.list-work .grid > .card');
+// Reuse the server-rendered sequence after each filter, including All.
+const gridSizes=gridCards.map(card=>['short','tall','wide'].find(size=>card.classList.contains(size)));
 $$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
- const f=b.dataset.filter;$$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- $$('.work .card').forEach(c=>{const show=f==='all'||(c.dataset.group||'').split(' ').includes(f);c.hidden=!show;if(show){c.classList.add('in');const cap=$('.cap',c);if(cap)cap.classList.add('in')}});
+ const f=b.dataset.filter;
+ $$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ let slot=0;
+ gridCards.forEach(card=>{
+  card.hidden=f!=='all' && !(card.dataset.group||'').split(' ').includes(f);
+  if(card.hidden)return;
+  card.classList.remove('short','tall','wide');
+  card.classList.add(gridSizes[slot++],'in');
+  const cap=$('.cap',card);
+  if(cap)cap.classList.add('in');
+ });
 }));
 
 /* ---------- reveal on enter ---------- */

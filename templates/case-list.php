@@ -25,17 +25,14 @@ $stateart_filters = array(
 </section>
 <section class="work list-work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
   <div class="grid">
-<?php foreach ( stateart_cases() as $c ) :
-    if ( ! empty( $c['parent_client'] ) || in_array( $c['slug'], array( 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ), true ) ) {
-        continue;
-    }
+<?php foreach ( stateart_case_grid() as $c ) :
     if ( 'oz-developers' === $c['slug'] ) {
         $c['name'] = 'OZ Developers';
         $c['group'] = 'events signage build';
         $c['label'] = 'Lahore Sky, Bahria Sky, Huashu Chinatown and Shahid Afridi';
     }
 ?>
-    <a class="card short" href="<?= esc_url( $c['url'] ) ?>" data-project="<?= esc_attr( $c['slug'] ) ?>" data-group="<?= esc_attr( $c['group'] ) ?>">
+    <a class="card <?= esc_attr( $c['size'] ) ?>" href="<?= esc_url( $c['url'] ) ?>" data-project="<?= esc_attr( $c['slug'] ) ?>" data-group="<?= esc_attr( $c['group'] ) ?>">
       <div class="media">
         <?php if ( $c['image'] ) : ?><img src="<?= esc_url( $c['image'] ) ?>" alt="" loading="lazy"><?php else : ?><strong><?= esc_html( $c['name'] ) ?></strong><?php endif; ?>
       </div>
