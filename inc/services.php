@@ -264,6 +264,19 @@ function stateart_services() {
                 'alt'=>['','Victoria’s Coffee logo on paper','Victoria’s Coffee takeaway cup','Victoria’s Coffee pouch','Victoria’s Coffee illuminated round sign'][$i],
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
+        $project_views = [
+            'uet-lahore' => [ 'trophies', 'UET Lahore', 'A plate for the 32nd convocation' ],
+        ];
+        foreach ( $project_views as $case_slug => $view ) {
+            if ( $view[0] !== $slug ) {
+                continue;
+            }
+            $gallery[] = [
+                'src' => 'studies/' . $case_slug . '-1', 'artwork' => $case_slug . '-1',
+                'client' => $view[1], 'case' => $case_slug, 'alt' => $view[2],
+                'w' => 1536, 'h' => 1024, 'concept' => true, 'video' => false,
+            ];
+        }
         $toppy_views = [
             'signage'=>[1,2,8], 'events-stages'=>[5], 'interiors-fit-outs'=>[3,4],
             'printing'=>[6], 'outdoor-advertising'=>[7], 'project-execution'=>[2,8],

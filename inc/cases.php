@@ -245,6 +245,7 @@ function stateart_cases() {
       'team-99'=>['Team 99 from printed stationery to reception signage','Brand identity concepts','build'],
       'technoor'=>['Technoor in print and across the office','Brand identity concepts','build'],
       'the-pearl-mall'=>['The Pearl Mall and Residency in miniature','Architectural model','build'],
+      'uet-lahore'=>['A plate for the 32nd convocation','32nd convocation shield','build'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
       'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
       'wise-market'=>['Wise Market on paper, packaging and a shop sign','Brand identity concepts','build'],
