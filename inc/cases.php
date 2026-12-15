@@ -244,6 +244,7 @@ function stateart_cases() {
       'starline'=>['Starline Poly Packaging corporate gift set','Corporate gift set','build'],
       'team-99'=>['Team 99 from printed stationery to reception signage','Brand identity concepts','build'],
       'technoor'=>['Technoor in print and across the office','Brand identity concepts','build'],
+      'the-pearl-mall'=>['The Pearl Mall and Residency in miniature','Architectural model','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

@@ -32,6 +32,7 @@ function stateart_asset( $path ) {
     if ($path === 'img/work/architectural-models/04.webp') $path='img/studies/sparco-tower-1.webp';
     if ($path === 'img/work/corporate-gifts/08.webp') $path='img/studies/starline-1.webp';
     if ($path === 'img/work/portfolio/string-knots-29.webp') $path='img/studies/string-knots-2.webp';
+    if ($path === 'img/work/architectural-models/10.webp') $path='img/studies/the-pearl-mall-1.webp';
     static $shah_noor_views = [
         'img/work/architectural-models/13.webp' => 1,
         'img/work/branding/03.webp' => 1,
@@ -411,6 +412,7 @@ function stateart_clients() {
 			if ( in_array( get_the_title( $p ), ['Government of Punjab','Punjab Government'], true ) ) { $hover = stateart_asset( 'img/studies/punjab-government-2.webp' ); }
 			if ( 'Shah Noor Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/shah-noor-developers-1.webp' ); }
 			if ( 'Starline' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/starline-1.webp' ); }
+			if ( 'The Pearl Mall' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/the-pearl-mall-1.webp' ); }
 			if ( 'Rogers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/rogers-4.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );

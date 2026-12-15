@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'architectural-models/10'=>['the-pearl-mall-1',1536,1024],
         'architectural-models/13'=>['amanah-noor-residence-night',1536,1024],
         'architectural-models/04'=>['sparco-tower-2',1536,1024],
         'portfolio/sparco-tower-89'=>['sparco-tower-1',1536,1024],
@@ -190,6 +191,11 @@ function stateart_services() {
                     $shot['case']='string-knots';
                     $shot['video']=false;
                     $shot['alt']=['string-knots-1'=>'String Knots logo','string-knots-2'=>'Gold lettering on the lid','string-knots-3'=>'String Knots box on bedding','string-knots-4'=>'Open box with a black tray'][$shot['artwork']];
+                } elseif ($src==='architectural-models/10') {
+                    $shot['client']='The Pearl Mall';
+                    $shot['case']='the-pearl-mall';
+                    $shot['video']=false;
+                    $shot['alt']='The Pearl Mall and Residency architectural model in a glass display case';
                 } elseif ($src==='architectural-models/13') {
                     $shot['case']='amanah-noor-residence';
                     $shot['client']='Amanah Noor Residence';
