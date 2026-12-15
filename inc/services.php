@@ -553,7 +553,7 @@ function stateart_home_faq() {
 /**
  * Photo gallery of one service: real project photos bundled with the theme
  * (assets/img/work/<service>/NN.webp, small copy NN-s.webp). Photos marked "concept"
- * are designs or 3D views, labelled "Concept" until real photos are approved.
+ * are identified in the alternative text without covering the artwork.
  */
 function stateart_service_gallery( $s ) {
 	if ( empty( $s['gallery'] ) ) {
@@ -646,12 +646,6 @@ function stateart_service_gallery( $s ) {
         if(isset($g['artwork'])) $small=$big=stateart_asset('img/studies/'.$g['artwork'].'.webp');
 		$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
 		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
-		if ( ! empty( $g['concept'] ) ) {
-			$o .= '<span class="svc-tag">' . esc_html__( 'Concept', 'stateart' ) . '</span>';
-		}
-		if ( ! empty( $g['client'] ) ) {
-			$o .= '<span class="svc-cap">' . esc_html( $g['client'] ) . '</span>';
-		}
 		$o .= '</a>' . $more . '</li>';
 	}
 	return $o . '</ul></section>';
