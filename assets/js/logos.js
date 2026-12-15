@@ -23,6 +23,7 @@
  const work=new Map([
   ['Socioon','socioon'],
   ['Team 99','team-99'],
+  ['Technoor','technoor'],
   ['Savour Foods','savour-foods'],
   ['Reidius Technologies','reidius-technologies'],
   ['String Knots','string-knots'],['Rumi Sultan','rumi-sultan'],

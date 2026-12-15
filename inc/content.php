@@ -365,6 +365,7 @@ function stateart_client_artwork( $name, $fallback ) {
 		'Socioon' => 'socioon-1.webp',
 		'Team 99' => 'team-99-1.webp',
 		'Team 9' => 'team-99-1.webp',
+		'Technoor' => 'technoor-1.webp',
 		'Savour Foods' => 'savour-foods-1.webp',
 		'Pearl-Continental' => 'pearl-continental-1.webp',
 	);

@@ -238,6 +238,11 @@ function stateart_services() {
                 'client'=>'Team 99','case'=>'team-99','alt'=>['','Team 99 logo','Team 99 business card','Team 99 folder','Team 99 reception wall'][$i],
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
+        foreach (['branding'=>[1], 'printing'=>[3], 'signage'=>[2,4]][$slug] ?? [] as $i) {
+            $gallery[]=['src'=>'studies/technoor-'.$i,'artwork'=>'technoor-'.$i,
+                'client'=>'Technoor','case'=>'technoor','alt'=>['','Technoor logo','Technoor reception wall','Technoor business card','Technoor glass partition'][$i],
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
         foreach ($socioon_views[$slug] ?? [] as $i) {
             $gallery[]=['src'=>'studies/socioon-'.$i,'artwork'=>'socioon-'.$i,
