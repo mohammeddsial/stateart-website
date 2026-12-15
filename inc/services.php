@@ -648,7 +648,43 @@ function stateart_service_gallery( $s ) {
 		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 		$o .= '</a>' . $more . '</li>';
 	}
-	return $o . '</ul></section>';
+	$o .= '</ul>';
+	if ( 'branding' === ( $s['slug'] ?? '' ) ) {
+		$logos = array(
+			array( '21', 'AquaSafe', 101, 66 ),
+			array( '08', 'Bahria Sky', 51, 44 ),
+			array( '05', 'Client crest', 60, 61 ),
+			array( '20', 'Client crest', 54, 55 ),
+			array( '47', 'CompuMSTR', 178, 35 ),
+			array( '46', 'Cover Me', 183, 30 ),
+			array( '38', 'Flippin Pizza', 105, 78 ),
+			array( '57', 'GBA Group', 144, 65 ),
+			array( '45', 'Ginza', 109, 83 ),
+			array( '58', 'GlobBiz Avenue Gwadar', 89, 74 ),
+			array( '60', 'Gwadar CPEC Holding', 131, 55 ),
+			array( '07', 'Lahore Sky', 73, 57 ),
+			array( '56', 'Lahore crest', 66, 66 ),
+			array( '54', 'Master Plastic Pack', 84, 40 ),
+			array( '61', 'Smart Green Farms', 164, 56 ),
+			array( '29', 'Stoon', 90, 58 ),
+			array( '43', 'Studio 5D', 123, 33 ),
+			array( '26', 'Tech Work', 43, 61 ),
+			array( '59', 'The Grand City', 110, 62 ),
+			array( '28', 'Time Machine', 63, 78 ),
+			array( '55', 'Wise Pakistan', 62, 62 ),
+			array( '09', 'Wise Wheels', 73, 27 ),
+		);
+		$o .= '<h3 id="brand-logos" style="margin:3rem 0 1.5rem">' . esc_html__( 'Logos', 'stateart' ) . '</h3>';
+		$o .= '<ul aria-labelledby="brand-logos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:#eee;padding:0;list-style:none">';
+		foreach ( $logos as list( $id, $name, $width, $height ) ) {
+			$file = '/uploads/2026/12/stateart-img-logos-' . $id . '.webp';
+			$url  = file_exists( WP_CONTENT_DIR . $file ) ? content_url( $file ) : get_template_directory_uri() . '/assets/img/logos/' . $id . '.webp';
+			$o .= '<li style="display:grid;place-items:center;background:white;min-height:136px;padding:14px">';
+			$o .= '<img loading="lazy" style="max-width:100%;height:auto" src="' . esc_url( $url ) . '" width="' . $width . '" height="' . $height . '" alt="' . esc_attr( $name ) . '"></li>';
+		}
+		$o .= '</ul>';
+	}
+	return $o . '</section>';
 }
 
 add_action(
