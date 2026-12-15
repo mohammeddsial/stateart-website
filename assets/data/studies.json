@@ -2277,5 +2277,58 @@
     "اس موک اپ میں ہر حرف کے نیچے سایہ اور سفید ہلال کا ابھار نظر آتا ہے۔"
    ]
   ]
+ },
+ "munchie-chicken": {
+  "name": "Munchie Chicken",
+  "items": [
+   [
+    "munchie-chicken-1.webp",
+    "AI mockup",
+    "The counter from the front",
+    "The sign sits below the serving window, right where customers place their orders.",
+    "We rebuilt the orange ridges and aligned the two lines of white lettering beneath the opening. The checked tiles repeat the colours above the counter.",
+    "The front view shows how the logo fits between the payment terminal and the planter.",
+    "کاؤنٹر کا سامنے سے منظر",
+    "سائن کھڑکی کے نیچے اسی جگہ ہے جہاں گاہک آرڈر دیتے ہیں۔",
+    "ہم نے نارنجی سطح کی عمودی دھاریاں دوبارہ بنائیں اور کھڑکی کے نیچے سفید حروف کو دو سطروں میں رکھا۔ اوپر ٹائلوں پر بھی یہی رنگ دکھائے۔",
+    "سامنے سے ادائیگی کی مشین اور گملے کے درمیان لوگو کی جگہ واضح ہے۔"
+   ],
+   [
+    "munchie-chicken-2.webp",
+    "AI mockup",
+    "The outline of the logo",
+    "The rounded letters give the sign its shape. A small chicken silhouette rises above the name.",
+    "We traced the outside edge around both words and left an orange border around the illuminated white forms.",
+    "The close view shows how the border separates the letters from the ridged background.",
+    "لوگو کا بیرونی خاکہ",
+    "گولائی والے حروف سے سائن کی شکل بنتی ہے۔ نام کے اوپر مرغی کا چھوٹا سا نشان ہے۔",
+    "ہم نے دونوں لفظوں کے گرد خاکہ بنایا اور روشن سفید حروف کے کنارے پر نارنجی پٹی رکھی۔",
+    "قریب سے یہ پٹی حروف کو پس منظر کی دھاریوں سے الگ دکھاتی ہے۔"
+   ],
+   [
+    "munchie-chicken-3.webp",
+    "AI mockup",
+    "Approaching from the side",
+    "A customer walking towards the payment terminal sees the sign at an angle.",
+    "We moved the viewpoint to one side and used the shadow on the counter to show how far the sign projects in the mockup.",
+    "The side view brings the edge of the sign and the folds of the orange surface into the same frame.",
+    "پہلو سے کاؤنٹر کا منظر",
+    "ادائیگی کی مشین کی طرف آتے ہوئے گاہک کو سائن ترچھے زاویے سے دکھائی دیتا ہے۔",
+    "ہم نے ایک طرف سے منظر بنایا اور کاؤنٹر پر پڑنے والے سائے سے سائن کا ابھار دکھایا۔",
+    "اس زاویے سے سائن کا کنارہ اور نارنجی سطح کی تہیں ایک ساتھ نظر آتی ہیں۔"
+   ],
+   [
+    "munchie-chicken-4.webp",
+    "AI mockup",
+    "An evening view",
+    "How would the sign look from further back, with menu screens above the counter?",
+    "We extended the scene beyond the reference photograph and balanced the warm overhead lights against the white lettering.",
+    "This proposed setting shows the sign and the menu together. The surrounding walkway and screens are illustrative.",
+    "شام کا مجوزہ منظر",
+    "کچھ فاصلے سے اوپر لگی مینیو اسکرینوں کے ساتھ سائن کیسا دکھائی دے گا؟",
+    "ہم نے اصل تصویر سے آگے کا ماحول تصور کر کے بنایا اور اوپر کی گرم روشنی کو سفید حروف کے مطابق رکھا۔",
+    "اس مجوزہ منظر میں سائن اور مینیو ایک ساتھ نظر آتے ہیں۔ اطراف کا راستہ اور اسکرینیں تصوراتی ہیں۔"
+   ]
+  ]
  }
 }

@@ -343,6 +343,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'signage/16'=>['munchie-chicken','munchie-chicken-1',1536,1024],
             'festive-decor/09'=>['miraas','miraas-1',1536,1024],
             'signage/11'=>['miraas','miraas-2',1536,1024],
             'festive-decor/04'=>['miraas','miraas-3',1536,1024],
