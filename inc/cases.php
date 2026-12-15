@@ -216,6 +216,7 @@ function stateart_cases() {
       'lujo-home'=>['Unboxing a mulberry silk pillowcase','Silk pillowcase packaging','build'],
       'make-up-shake-up'=>['A yellow sign above a cosmetics shop window','Shopfront signage','signage'],
       'marcu-bakery'=>['A roadside bakery sign with a left turn','Bakery signage','signage'],
+      'maven'=>['A stage built around the Maven name','Event stage concept','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
