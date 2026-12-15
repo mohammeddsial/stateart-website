@@ -29,6 +29,7 @@ function stateart_domain_email() {
 
 /** URL for a theme asset path such as img/door.webp; full URLs pass through. */
 function stateart_asset( $path ) {
+    if ($path === 'img/work/architectural-models/04.webp') $path='img/studies/sparco-tower-1.webp';
     static $shah_noor_views = [
         'img/work/architectural-models/13.webp' => 1,
         'img/work/branding/03.webp' => 1,
