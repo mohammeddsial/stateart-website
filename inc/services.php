@@ -333,6 +333,8 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'portfolio/instagram-display-19'=>['ucp','ucp-1',1536,1024],
+            'portfolio/instagram-display-22'=>['ucp','ucp-2',1536,1024],
             'branding/01'=>['krusteez','krusteez-1',1536,1024],
             'signage/18'=>['kfc','kfc-1',1536,1024],
             'signage/29'=>['kfc','kfc-2',1536,1024],
@@ -353,6 +355,10 @@ function stateart_service_gallery( $s ) {
         ];
         if (isset($portfolio_art[$g['src']])) {
             [$g['case'], $g['artwork'], $g['w'], $g['h']] = $portfolio_art[$g['src']];
+            if ('ucp' === $g['case']) {
+                $g['client'] = 'UCP';
+                $alt = 'ucp-1' === $g['artwork'] ? 'UCP Instagram swing photo booth' : 'UCP Instagram cloud photo booth';
+            }
             $g['concept'] = true;
             $alt .= ' (concept)';
         }
