@@ -326,7 +326,7 @@ function stateart_cases() {
             $cache[$slug]['related_services']=['branding','corporate-gifts'];
         }
         if ($slug === 'toppy') {
-            $cache[$slug]['headline']='Toppy restaurant interior, shopfront and signage';
+            $cache[$slug]['headline']='Restaurant interior, shopfront and signage';
             $cache[$slug]['label']=$cache[$slug]['kind']='Interior, shopfront and signage';
             $cache[$slug]['tags']=['Interior fit-out','Shopfront','Signage'];
             $cache[$slug]['lead']='Stateart delivered the restaurant interior, shopfront and signage for Toppy.';
