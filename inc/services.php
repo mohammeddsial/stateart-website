@@ -36,6 +36,9 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/fwo-26'=>['fwo-3',1536,1024],
+        'portfolio/fwo-62'=>['fwo-2',1536,1024],
+        'portfolio/fwo-43'=>['fwo-4',1024,1536],
         'portfolio/ed-retreat-107'=>['ebd-retreat-1',1536,1024],
         'events-stages/06'=>['alfa-oz-sports-1',1122,1402],
         'signage/19'=>['cbd-punjab-1',1536,1024],
@@ -55,7 +58,11 @@ function stateart_services() {
             if(isset($artwork[$src])){
                 [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
                 $shot['concept']=true;
-                $shot['alt']=$shot['client'].' design presentation';
+                if (strpos($src,'portfolio/fwo-')===0) {
+                    $shot['case']='fwo';
+                } else {
+                    $shot['alt']=$shot['client'].' design presentation';
+                }
             }
             $gallery[]=$shot;
         }
