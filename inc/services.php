@@ -323,6 +323,8 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'exhibition-stands/01'=>['hydro-water','hydro-water-1',1536,1024],
+            'interiors-fit-outs/01'=>['hydro-water','hydro-water-2',1536,1024],
             'events-stages/31'=>['horwin','horwin-1',1536,1024],
             'signage/01'=>['hari-bhavanam','hari-bhavanam-1',1536,1024],
             'events-stages/32'=>['haier','haier-1',1536,1024],
