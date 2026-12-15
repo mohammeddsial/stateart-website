@@ -213,6 +213,7 @@ function stateart_cases() {
       'gree'=>['Screen and LED lighting for GREE Partner Prestige 2025','Screen, LED lighting and panel','events'],
       'gsk'=>['Two product displays on one GSK stand','Exhibition stand concept','events'],
       'h2o-water'=>['From a blue logo to a bottle label','Branding and packaging concept','branding'],
+      'haier'=>['Leading Together at Haier Brand Seminar 2025','Seminar stage and lighting concept','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
