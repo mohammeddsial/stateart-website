@@ -253,6 +253,7 @@ function stateart_cases() {
       'turkiye-republic-day'=>['29 October across the auditorium stage','Republic Day stage','events'],
       'bop-family-gala'=>['The Season 4.0 cricket final under lights','Cricket final display','events'],
       '9d-technologies'=>['A raised wall sign for the 9D boardroom','Boardroom wall sign','signage'],
+      'zn-tower-1'=>['Street corner at Faisal Hills','Illuminated scale model','build'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
       'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
       'wise-market'=>['Wise Market on paper, packaging and a shop sign','Brand identity concepts','build'],

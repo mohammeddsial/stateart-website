@@ -265,6 +265,7 @@ function stateart_services() {
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $project_views = [
+            'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
             '9d-technologies' => [ 'interiors-fit-outs', '9D Technologies', 'A raised wall sign for the 9D boardroom' ],
             'bop-family-gala' => [ 'events-stages', 'BOP Family Gala', 'The Season 4.0 cricket final under lights' ],
             'turkiye-republic-day' => [ 'events-stages', 'Türkiye Republic Day', '29 October across the auditorium stage' ],
