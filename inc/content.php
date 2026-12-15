@@ -315,7 +315,7 @@ function stateart_clients() {
 		return array(
 			'logos' => array_map(
 				function ( $c ) {
-					return array( 'src' => stateart_asset( $c['logo'] ), 'name' => $c['name'] );
+					return array( 'src' => stateart_asset( 'Kingdom Group' === $c['name'] ? 'img/studies/kingdom-group-1.webp' : $c['logo'] ), 'name' => $c['name'] );
 				},
 				$d['clients']
 			),
@@ -332,6 +332,9 @@ function stateart_clients() {
 	$index = array();
 	foreach ( $posts as $p ) {
 		$logo = (string) get_the_post_thumbnail_url( $p, 'medium' );
+		if ( 'Kingdom Group' === get_the_title( $p ) ) {
+			$logo = stateart_asset( 'img/studies/kingdom-group-1.webp' );
+		}
 		if ( $logo ) {
 			$logos[] = array( 'src' => $logo, 'name' => get_the_title( $p ) );
 		}

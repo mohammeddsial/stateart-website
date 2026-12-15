@@ -223,6 +223,7 @@ function stateart_cases() {
       'islamabad-golf-city'=>['Pennants and illuminated displays','Outdoor advertising','signage'],
       'johnny-and-jugnu'=>['Around the Johnny & Jugnu fries bucket','Round food packaging concept','build'],
       'kfc'=>['The KFC drive-thru sign from the road','Illuminated drive-thru signage','signage'],
+      'kingdom-group'=>['A crown on paper and stone','Branding concept','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
