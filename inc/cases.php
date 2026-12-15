@@ -212,6 +212,7 @@ function stateart_cases() {
       'krusteez'=>['From the Krusteez shop sign to the takeaway bag','Restaurant branding concept','build'],
       'ucp'=>['An Instagram swing and cloud photo booth for UCP','Instagram event display','events'],
       'lahore-sialkot-motorway'=>['The Lahore Sialkot Motorway inauguration plaque','Inauguration plaque','events'],
+      'lakedo'=>['An eight-sheet pack from shelf to opening','Dust sheet packaging','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/lakedo-116'=>['lakedo-1',1536,1024],
         'portfolio/johny-and-jugnu-76'=>['johnny-and-jugnu-1',1536,1024],
         'portfolio/islamabad-golf-city-63'=>['islamabad-golf-city-4',1536,1024],
         'portfolio/islamabad-golf-city-109'=>['islamabad-golf-city-3',1536,1024],
@@ -74,6 +75,10 @@ function stateart_services() {
                     $shot['video']=false;
                     $shot['case']='hush-puppies';
                     $shot['alt']='Hush Puppies illuminated shop sign and digital sale screen';
+                } elseif ($src==='portfolio/lakedo-116') {
+                    $shot['video']=false;
+                    $shot['case']='lakedo';
+                    $shot['alt']='Lakedo dust sheet carton with the eight-sheet count';
                 } elseif ($src==='portfolio/genseb-21') {
                     $shot['case']='genseb';
                     $shot['alt']='Genseb silk face mask packaging, front and back';
