@@ -228,6 +228,7 @@ function stateart_cases() {
       'oz-developers'=>['Lahore Sky across four display formats','Models and campaign displays','build'],
       'paccora'=>['Paccora presentation boxes','Packaging','build'],
       'rumi-sultan'=>['Rumi Sultan outdoor sign','Outdoor signage','signage'],
+      'toppy'=>['Toppy outdoor sign','Outdoor signage','signage'],
       'park-and-drink'=>['Park and Drink roadside juice bar sign','Roadside signage','signage'],
       'huashu-chinatown'=>['Showroom groundbreaking and cooperation signing','Event branding','events'],
       'pearl-continental'=>['The Pearl-Continental monogram in four print treatments','Logo reproduction','build'],
