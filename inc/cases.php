@@ -185,7 +185,6 @@ function stateart_cases() {
 	// Logo-linked concept galleries yield to any matching project added in WordPress.
 	foreach ( array(
 		'krusteez' => array( 'Krusteez', 'Storefront and packaging concepts', 'The yellow K appears on the shop sign, takeaway boxes, cups and bags against a deep red background.', array( 'img/concepts/krusteez-brand.jpeg', 'img/concepts/krusteez-front.jpeg', 'img/work/branding/01.webp' ) ),
-		'golden-kebab' => array( 'Golden Kebab', 'Restaurant signage and logo concepts', 'Four colour treatments show how the chef’s hat and wordmark work on light and dark backgrounds. The corner storefront pairs a yellow fascia with a black wordmark.', array( 'img/concepts/golden-kebab-front.jpeg', 'js/golden-kebab.jpeg' ) ),
 	) as $slug => $project ) {
 		if ( isset( $cache[ $slug ] ) ) {
 			continue;
@@ -210,6 +209,7 @@ function stateart_cases() {
       'coca-cola'=>['A festive gateway above the street','Outdoor advertising concept','signage'],
       'lahore-sky-exhibition'=>['An exhibition stand for Lahore Sky','Exhibition concept','events'],
       'gold-arena-jewellers'=>['Illuminated lettering above a jewellery window','Signage concept','signage'],
+      'golden-kebab'=>['A restaurant identity from the street to the counter','Branding concept','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

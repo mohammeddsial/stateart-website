@@ -15,7 +15,7 @@
   {name:'H2O Water',src:asset('../img/work/portfolio/h2o-water-79-s.webp')},
   {name:'Krusteez',src:asset('../img/work/branding/01-s.webp')},
   {name:'Shah Noor Developers',src:asset('../img/work/branding/03-s.webp')},
-  {name:'Golden Kebab',src:asset('golden-kebab.jpeg'),sheet:true}
+  {name:'Golden Kebab',src:asset('../img/studies/golden-kebab-2.webp'),sheet:true}
  ];
  additions.forEach((item,r)=>{
   if(!items.some(x=>x.name.toLowerCase()===item.name.toLowerCase())) items.splice(2+r*13,0,item);
@@ -45,7 +45,7 @@
   img.style.cssText='max-width:min(140px,100%);object-fit:contain';
   if(item.name==='Shah Noor Developers')img.style.maxHeight='90px';
   if(item.sheet){
-   // Display the white upper-right variant from the original four-colour sheet.
+   // Display the white upper-right variant from the four-colour sheet.
    const frame=document.createElement('span');
    frame.style.cssText='display:block;width:94px;aspect-ratio:1.53;overflow:hidden';
    img.style.cssText+=';width:204%;max-width:none;max-height:none;transform:translate(-50%,0)';
