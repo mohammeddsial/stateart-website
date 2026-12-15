@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/hush-puppies-104'=>['hush-puppies-1',1536,1024],
         'portfolio/genseb-21'=>['genseb-1',1536,1024],
         'portfolio/fwo-26'=>['fwo-3',1536,1024],
         'portfolio/fwo-62'=>['fwo-2',1536,1024],
@@ -59,7 +60,11 @@ function stateart_services() {
             if(isset($artwork[$src])){
                 [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
                 $shot['concept']=true;
-                if ($src==='portfolio/genseb-21') {
+                if ($src==='portfolio/hush-puppies-104') {
+                    $shot['video']=false;
+                    $shot['case']='hush-puppies';
+                    $shot['alt']='Hush Puppies illuminated shop sign and digital sale screen';
+                } elseif ($src==='portfolio/genseb-21') {
                     $shot['case']='genseb';
                     $shot['alt']='Genseb silk face mask packaging, front and back';
                 } elseif (strpos($src,'portfolio/fwo-')===0) {
