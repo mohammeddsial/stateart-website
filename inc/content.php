@@ -372,6 +372,7 @@ function stateart_clients() {
 		}
 		if ( get_post_meta( $p->ID, 'sa_in_index', true ) ) {
 			$hover   = get_post_meta( $p->ID, 'sa_hover', true );
+			if ( 'OZ Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-4.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );
 			$index[] = array(
