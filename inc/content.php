@@ -310,6 +310,14 @@ function stateart_projects() {
 }
 
 /** Client logos and the big client index. */
+function stateart_client_artwork( $name, $fallback ) {
+	$logos = array(
+		'Kingdom Group' => 'kingdom-group-1.webp',
+		'Muhafiz City' => 'muhafiz-city-1.webp',
+	);
+	return isset( $logos[ $name ] ) ? 'img/studies/' . $logos[ $name ] : $fallback;
+}
+
 function stateart_clients() {
 	$posts = stateart_posts( 'sa_client' );
 	$d     = stateart_defaults();
@@ -317,7 +325,7 @@ function stateart_clients() {
 		return array(
 			'logos' => array_map(
 				function ( $c ) {
-					return array( 'src' => stateart_asset( 'Kingdom Group' === $c['name'] ? 'img/studies/kingdom-group-1.webp' : $c['logo'] ), 'name' => $c['name'] );
+					return array( 'src' => stateart_asset( stateart_client_artwork( $c['name'], $c['logo'] ) ), 'name' => $c['name'] );
 				},
 				$d['clients']
 			),
@@ -334,8 +342,8 @@ function stateart_clients() {
 	$index = array();
 	foreach ( $posts as $p ) {
 		$logo = (string) get_the_post_thumbnail_url( $p, 'medium' );
-		if ( 'Kingdom Group' === get_the_title( $p ) ) {
-			$logo = stateart_asset( 'img/studies/kingdom-group-1.webp' );
+		if ( $art = stateart_client_artwork( get_the_title( $p ), '' ) ) {
+			$logo = stateart_asset( $art );
 		}
 		if ( $logo ) {
 			$logos[] = array( 'src' => $logo, 'name' => get_the_title( $p ) );

@@ -219,6 +219,7 @@ function stateart_cases() {
       'maven'=>['A stage built around the Maven name','Event stage concept','events'],
       'metco'=>['From cable catalogue to workwear','Print and workwear concepts','build'],
       'miraas'=>['From the Miraas entrance to the dining room','Restaurant interiors and signage','signage'],
+      'muhafiz-city'=>['The Muhafiz City emblem on paper and at reception','Branding concept','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
