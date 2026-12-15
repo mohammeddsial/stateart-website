@@ -212,6 +212,7 @@ function stateart_cases() {
       'golden-kebab'=>['A restaurant identity from the street to the counter','Branding concept','build'],
       'gree'=>['Screen and LED lighting for GREE Partner Prestige 2025','Screen, LED lighting and panel','events'],
       'gsk'=>['Two product displays on one GSK stand','Exhibition stand concept','events'],
+      'h2o-water'=>['From a blue logo to a bottle label','Branding and packaging concept','branding'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
