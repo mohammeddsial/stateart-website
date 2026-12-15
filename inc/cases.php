@@ -248,6 +248,7 @@ function stateart_cases() {
       'uet-lahore'=>['A plate for the 32nd convocation','32nd convocation shield','build'],
       'martial-arts-award'=>['Unifight Award of Excellence','Award of excellence','build'],
       'forks-n-knives'=>['One lunch deal on two Bahria Town lightboxes','Roadside lightboxes','signage'],
+      'indus-logistics'=>['A thank-you for the Indus Logistics team','Staff appreciation kit','build'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
       'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
       'wise-market'=>['Wise Market on paper, packaging and a shop sign','Brand identity concepts','build'],

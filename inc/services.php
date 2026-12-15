@@ -265,6 +265,7 @@ function stateart_services() {
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $project_views = [
+            'indus-logistics' => [ 'corporate-gifts', 'Indus Logistics', 'A thank-you for the Indus Logistics team' ],
             'forks-n-knives' => [ 'outdoor-advertising', 'Forks n Knives', 'One lunch deal on two Bahria Town lightboxes' ],
             'martial-arts-award' => [ 'trophies', 'Martial Arts Award', 'Unifight Award of Excellence' ],
             'uet-lahore' => [ 'trophies', 'UET Lahore', 'A plate for the 32nd convocation' ],
