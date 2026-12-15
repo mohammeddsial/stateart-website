@@ -200,6 +200,7 @@ function stateart_cases() {
 	}
     $studies = json_decode(file_get_contents(get_template_directory().'/assets/data/studies.json'), true);
     $titles = [
+      'ebd-retreat'=>['Unwrapping silk, layer by layer','Packaging concept','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

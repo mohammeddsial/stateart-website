@@ -36,6 +36,7 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'portfolio/ed-retreat-107'=>['ebd-retreat-1',1536,1024],
         'events-stages/06'=>['alfa-oz-sports-1',1122,1402],
         'signage/19'=>['cbd-punjab-1',1536,1024],
         'corporate-gifts/20'=>['descon-1',1536,1024],
@@ -46,6 +47,11 @@ function stateart_services() {
         foreach($service['gallery']??[] as $shot){
             $src=$shot['src'];
             if(in_array($src,['events-stages/04','events-stages/05','events-stages/07'],true))continue;
+            if($src==='portfolio/ed-retreat-107'){
+                $shot['video']=false;
+                $shot['case']='ebd-retreat';
+                $shot['client']='EBD Retreat';
+            }
             if(isset($artwork[$src])){
                 [$shot['artwork'],$shot['w'],$shot['h']]=$artwork[$src];
                 $shot['concept']=true;
