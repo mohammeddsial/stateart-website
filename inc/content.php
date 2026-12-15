@@ -359,6 +359,7 @@ function stateart_client_artwork( $name, $fallback ) {
 		'Muhafiz City' => 'muhafiz-city-1.webp',
 		'Onic' => 'onic-1.webp',
 		'Government of Punjab' => 'punjab-government-12.webp',
+		'Socioon' => 'socioon-1.webp',
 		'Savour Foods' => 'savour-foods-1.webp',
 		'Pearl-Continental' => 'pearl-continental-1.webp',
 	);

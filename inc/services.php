@@ -211,6 +211,12 @@ function stateart_services() {
                     'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
             }
         }
+        $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
+        foreach ($socioon_views[$slug] ?? [] as $i) {
+            $gallery[]=['src'=>'studies/socioon-'.$i,'artwork'=>'socioon-'.$i,
+                'client'=>'Socioon','case'=>'socioon','alt'=>['','Socioon wordmark','Socioon business card','Socioon folder','Socioon reception wall'][$i],
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
         $savour_views = [
             'branding'=>[1=>'Savour Foods logo in pink and white'],
             'packaging'=>[2=>'Savour takeaway carton',3=>'Savour paper bag'],
