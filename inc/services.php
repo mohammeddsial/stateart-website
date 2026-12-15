@@ -427,6 +427,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'portfolio/reidius-technologies-82'=>['reidius-technologies','reidius-technologies-1',1536,1024],
             'signage/30'=>['park-and-drink','park-and-drink-1',1536,1024],
             'printing/01'=>['oneair','oneair-1',1536,1024],
             'printing/02'=>['oneair','oneair-2',1536,1024],
