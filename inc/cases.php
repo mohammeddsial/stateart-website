@@ -217,6 +217,7 @@ function stateart_cases() {
       'hari-bhavanam'=>['Hari Bhavanam from roadside to restaurant','Signage and shopfront concepts','signage'],
       'hero'=>['HERO Special keyrings in red and white','Corporate gift concepts','build'],
       'honda'=>['The Honda HR-V e:HEV reveal','Vehicle launch stage concept','events'],
+      'horwin'=>['Horwin on stage, from the front row to the back','Event stage and signage concept','events'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
