@@ -1112,6 +1112,32 @@
   ],
   "gallery": [
    {
+    "src": "studies/toppy-dining",
+    "artwork": "toppy-dining",
+    "case": "toppy",
+    "client": "Toppy",
+    "alt": "Toppy dining room",
+    "caption": "Toppy dining room",
+    "description": "Red light traces the curves of the booths. Yellow columns and chairs pick up the colour of the ceiling lights.",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024
+   },
+   {
+    "src": "studies/toppy-booth",
+    "artwork": "toppy-booth",
+    "case": "toppy",
+    "client": "Toppy",
+    "alt": "Toppy booth detail",
+    "caption": "Toppy booth detail",
+    "description": "A patterned wall, raised lettering and a thin line of light frame the bench and table.",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024
+   },
+   {
     "src": "studies/miraas-counter",
     "artwork": "miraas-counter",
     "case": "miraas",

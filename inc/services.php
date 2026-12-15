@@ -95,7 +95,7 @@ function stateart_services() {
     foreach($all as $slug=>$service){
         $gallery=[];
         foreach($service['gallery']??[] as $shot){
-            if (($shot['client'] ?? '') === 'Toppy') continue;
+            if (($shot['client'] ?? '') === 'Toppy' && empty($shot['artwork'])) continue;
             $src=$shot['src'];
             if (isset($punjab_views[$src])) {
                 $view = $punjab_views[$src];
