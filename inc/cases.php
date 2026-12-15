@@ -238,6 +238,7 @@ function stateart_cases() {
       'rogers'=>['Rogers Spin to Win prize wheel','Interactive event display','events'],
       'rounding-star'=>['Rounding Star silk pillowcase packaging','Folding carton design','build'],
       'savour-foods'=>['Savour Foods from takeaway packaging to a street sign','Brand identity concepts','build'],
+      'shah-noor-developers'=>['Shah Noor Developers brand identity and site helmets','Branding and site helmets','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -297,6 +298,14 @@ function stateart_cases() {
             $cache[$slug]['intro']='Four AI mockups combine the supplied colour artwork with the folding sample shown in the workshop video. The blue pillowcase and the sheen of the spot UV lines are illustrative.';
             $cache[$slug]['facts']=[['Client','Rounding Star'],['Product','Silk pillowcase'],['Scope','Carton artwork, folding study and print finishes']];
             $cache[$slug]['related_services']=['packaging'];
+        }
+        if ($slug === 'shah-noor-developers') {
+            $cache[$slug]['headline']='Shah Noor Developers brand identity and site helmets';
+            $cache[$slug]['title']='a geometric logo and branded site helmets.';
+            $cache[$slug]['label']='Branding and site helmets';
+            $cache[$slug]['lead']='Four AI mockups explore the Shah Noor Developers logo on white and olive green, then show how the fine lines read on white and yellow hard hats.';
+            $cache[$slug]['tags']=['Branding','Site helmets'];
+            $cache[$slug]['related_services']=['branding','corporate-gifts'];
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);

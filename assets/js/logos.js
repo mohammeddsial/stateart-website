@@ -14,7 +14,7 @@
   {name:'Reidius Technologies',src:asset('../img/studies/reidius-technologies-2.webp')},
   {name:'H2O Water',src:asset('../img/work/portfolio/h2o-water-79-s.webp')},
   {name:'Krusteez',src:asset('../img/work/branding/01-s.webp')},
-  {name:'Shah Noor Developers',src:asset('../img/work/branding/03-s.webp')},
+  {name:'Shah Noor Developers',src:asset('../img/studies/shah-noor-developers-1.webp')},
   {name:'Golden Kebab',src:asset('../img/studies/golden-kebab-2.webp'),sheet:true}
  ];
  additions.forEach((item,r)=>{

@@ -36,6 +36,11 @@ function stateart_services() {
 		$all[ $item['service'] ]['gallery'][] = $item;
 	}
     $artwork=[
+        'architectural-models/13'=>['amanah-noor-residence-night',1536,1024],
+        'branding/03'=>['shah-noor-developers-1',1536,1024],
+        'corporate-gifts/19'=>['shah-noor-developers-2',1536,1024],
+        'portfolio/shah-noor-developers-93'=>['shah-noor-developers-3',1536,1024],
+        'portfolio/shah-noor-developers-96'=>['shah-noor-developers-4',1536,1024],
         'portfolio/pepsi-105'=>['pepsi-1',1536,1024],
         'signage/24'=>['oz-developers-bahria-sky-1',1536,1024],
         'signage/20'=>['oz-developers-bahria-sky-2',1536,1024],
@@ -163,6 +168,20 @@ function stateart_services() {
                     $shot['case']='rounding-star';
                     $shot['video']=false;
                     $shot['alt']=$src==='portfolio/rounding-star-55' ? 'Rounding Star silk pillowcase carton, front and back' : 'Open Rounding Star carton with a folded silk pillowcase';
+                } elseif ($src==='architectural-models/13') {
+                    $shot['case']='amanah-noor-residence';
+                    $shot['client']='Amanah Noor Residence';
+                    $shot['alt']='Illuminated scale model of Amanah Noor Residence at night';
+                    $shot['video']=false;
+                } elseif (strpos($shot['artwork'],'shah-noor-developers-')===0) {
+                    $shot['case']='shah-noor-developers';
+                    $shot['video']=false;
+                    $shot['alt']=[
+                        'branding/03'=>'Shah Noor Developers logo on a light background',
+                        'corporate-gifts/19'=>'White hard hat with the Shah Noor Developers logo',
+                        'portfolio/shah-noor-developers-93'=>'Shah Noor Developers logo on dark green',
+                        'portfolio/shah-noor-developers-96'=>'Yellow hard hat with the Shah Noor Developers logo',
+                    ][$src];
                 } elseif (strpos($src,'portfolio/rumi-sultan-')===0) {
                     $shot['case']='rumi-sultan';
                     $shot['video']=false;
