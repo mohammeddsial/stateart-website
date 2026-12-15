@@ -2037,26 +2037,48 @@
   ],
   "gallery": [
    {
-    "src": "studies/trophies-1",
-    "artwork": "trophies-1",
+    "src": "studies/trophies-photo-champions",
+    "artwork": "trophies-photo-champions",
     "client": "",
     "case": "",
     "video": false,
-    "concept": true,
-    "alt": "Silver-tone championship trophy with a polished sphere above five star cutouts",
-    "w": 1536,
-    "h": 1024
+    "concept": false,
+    "alt": "Two silver IGC KPL Season 2 championship trophies",
+    "w": 1000,
+    "h": 1000
    },
    {
-    "src": "studies/trophies-2",
-    "artwork": "trophies-2",
+    "src": "studies/trophies-photo-kpl",
+    "artwork": "trophies-photo-kpl",
     "client": "",
     "case": "",
     "video": false,
-    "concept": true,
-    "alt": "Gold-tone cricket bat, ball and stumps on a stepped black trophy base",
-    "w": 1536,
-    "h": 1024
+    "concept": false,
+    "alt": "KPL Season 2 Champions trophy with a silver cricket ball",
+    "w": 1000,
+    "h": 1000
+   },
+   {
+    "src": "studies/trophies-photo-stars",
+    "artwork": "trophies-photo-stars",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Gold and silver cups with star tops and black bases",
+    "w": 1000,
+    "h": 1000
+   },
+   {
+    "src": "studies/trophies-photo-cricket",
+    "artwork": "trophies-photo-cricket",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Gold cricket bat, ball and wickets trophy on a black base",
+    "w": 1000,
+    "h": 1000
    }
   ],
   "group": "print"
