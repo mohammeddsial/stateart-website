@@ -1879,26 +1879,48 @@
   ],
   "gallery": [
    {
-    "src": "studies/medals-1",
-    "artwork": "medals-1",
+    "src": "studies/medals-photo-hospital",
+    "artwork": "medals-photo-hospital",
     "client": "",
     "case": "",
     "video": false,
-    "concept": true,
-    "alt": "Gold-tone first-place medal with raised laurel branches and a dark green ribbon",
-    "w": 1536,
-    "h": 1024
+    "concept": false,
+    "alt": "Oval Pakistan Field Hospital 2 medallion with raised landmarks",
+    "w": 1000,
+    "h": 1000
    },
    {
-    "src": "studies/medals-2",
-    "artwork": "medals-2",
+    "src": "studies/medals-photo-toofaan",
+    "artwork": "medals-photo-toofaan",
     "client": "",
     "case": "",
     "video": false,
-    "concept": true,
-    "alt": "Bronze-tone medallion with a raised mosque design on a curved desktop stand",
-    "w": 1536,
-    "h": 1024
+    "concept": false,
+    "alt": "Round XXIII Toofaan commemorative medallion",
+    "w": 1000,
+    "h": 1000
+   },
+   {
+    "src": "studies/medals-photo-raising-day",
+    "artwork": "medals-photo-raising-day",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "56th Raising Day medallion on a curved brass stand",
+    "w": 1000,
+    "h": 1000
+   },
+   {
+    "src": "studies/medals-photo-punjab",
+    "artwork": "medals-photo-punjab",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "38th Battalion commemorative medallion with a curved stand",
+    "w": 1000,
+    "h": 1000
    }
   ],
   "group": "print"
