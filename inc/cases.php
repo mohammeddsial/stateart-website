@@ -218,6 +218,7 @@ function stateart_cases() {
       'marcu-bakery'=>['A roadside bakery sign with a left turn','Bakery signage','signage'],
       'maven'=>['A stage built around the Maven name','Event stage concept','events'],
       'metco'=>['From cable catalogue to workwear','Print and workwear concepts','build'],
+      'miraas'=>['From the Miraas entrance to the dining room','Restaurant interiors and signage','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -244,6 +245,14 @@ function stateart_cases() {
         }
         if ($slug === 'kfc') {
             $cache[$slug]['intro'] = 'Four mockups based on three project photographs show the KFC drive-thru sign from the road, up close and during installation. The surroundings and installation details are illustrative.';
+        }
+        if ($slug === 'miraas') {
+            $cache[$slug]['headline']='Miraas restaurant interiors, signage and festive lighting';
+            $cache[$slug]['title']='from the entrance to the dining room.';
+            $cache[$slug]['statement']='A restaurant project spanning the illuminated sign, full interior and kitchen equipment supply.';
+            $cache[$slug]['lead']='We made the Miraas sign, completed the full restaurant interior and purchased and supplied the kitchen equipment.';
+            $cache[$slug]['intro']='We also dressed the entrance with a festive arch, a red carpet and strings of lights. These four mockups draw on three photographs of the restaurant frontage.';
+            $cache[$slug]['facts']=[['Client','Miraas'],['Industry','Restaurants'],['Scope of work','Signage, full interior fit-out, festive decor and kitchen equipment procurement and supply']];
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
