@@ -367,6 +367,7 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'signage/30'=>['park-and-drink','park-and-drink-1',1536,1024],
             'printing/01'=>['oneair','oneair-1',1536,1024],
             'printing/02'=>['oneair','oneair-2',1536,1024],
             'printing/03'=>['noor-garden','noor-garden-1',1536,1024],

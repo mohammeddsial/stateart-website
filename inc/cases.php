@@ -227,6 +227,7 @@ function stateart_cases() {
       'onic'=>['Onic wordmark in colour, monochrome and letterpress','Logo reproduction','build'],
       'oz-developers'=>['Lahore Sky across four display formats','Models and campaign displays','build'],
       'paccora'=>['Paccora presentation boxes','Packaging','build'],
+      'park-and-drink'=>['Park and Drink roadside juice bar sign','Roadside signage','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],

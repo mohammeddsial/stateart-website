@@ -2725,5 +2725,58 @@
     "اس زاویے سے حروف کی موٹائی اور پیچھے لگی پٹیوں سے ان کا فاصلہ دکھائی دیتا ہے۔"
    ]
   ]
+ },
+ "park-and-drink": {
+  "name": "Park and Drink",
+  "items": [
+   [
+    "park-and-drink-1.webp",
+    "AI mockup",
+    "A juice bar at a glance",
+    "A driver approaching Park and Drink sees the name first. A yellow band tells them what the business serves.",
+    "We rebuilt the two panels from a single daytime photograph, keeping the raised letters and the fruit pattern together on the upper sign.",
+    "The angled view shows how the black cabinets sit on one pole, with a gap between the name and the smaller service panel.",
+    "سڑک سے جوس بار کی پہچان",
+    "سڑک سے گزرتے ہوئے پہلے پارک اینڈ ڈرنک کا نام نظر آتا ہے۔ نیچے پیلی پٹی پر جوس بار لکھا ہے۔",
+    "دن کی ایک تصویر کی مدد سے دونوں پینل دوبارہ بنائے۔ اوپر والے حصے میں ابھرے حروف اور پھلوں کا نقش برقرار رکھا۔",
+    "ترچھے رخ سے ایک ہی کھمبے پر لگے دونوں سیاہ بورڈ اور ان کے درمیان کا فاصلہ واضح ہے۔"
+   ],
+   [
+    "park-and-drink-2.webp",
+    "AI mockup",
+    "The two panels from the front",
+    "The lower panel answers a practical question for customers deciding whether to stop. Can they sit down or take their juice away?",
+    "We set the service line above five green symbols and aligned the panel beneath the yellow strip.",
+    "From the front, customers can scan the symbols for facilities such as parking and Wi-Fi without searching through the main lettering.",
+    "دونوں پینل سامنے سے",
+    "گاہک کو رکنے سے پہلے معلوم ہو جائے کہ وہ جوس وہیں پی سکتا ہے یا ساتھ لے جا سکتا ہے۔",
+    "چھوٹے پینل پر پانچ سبز نشانات کے اوپر دونوں سہولتوں کا ذکر رکھا۔",
+    "سامنے سے پارکنگ اور وائی فائی جیسے نشانات الگ قطار میں دکھائی دیتے ہیں۔"
+   ],
+   [
+    "park-and-drink-3.webp",
+    "AI mockup",
+    "A glass inside the name",
+    "A green glass takes the place of the letter I in DRINK. A citrus slice fits inside the D.",
+    "We brought the viewpoint close to the right edge so the letters cast short shadows on the black surface.",
+    "The close-up shows the depth of the letters and how the glass fits between the R and N.",
+    "نام میں جوس کا گلاس",
+    "لفظ ڈرنک میں انگریزی حرف آئی کی جگہ سبز گلاس اور ڈی کے اندر ترش پھل کی قاش ہے۔",
+    "دائیں جانب سے حروف کو قریب سے دکھایا تاکہ سیاہ سطح پر ان کے سائے نظر آئیں۔",
+    "اس منظر میں حروف کا ابھار اور دو حروف کے درمیان گلاس کی جگہ صاف دکھائی دیتی ہے۔"
+   ],
+   [
+    "park-and-drink-4.webp",
+    "AI mockup",
+    "After dark, a lighting study",
+    "How might the same colour scheme read after sunset?",
+    "We simulated light across the orange and red lettering, the yellow strip and the green service icons against a dark blue sky.",
+    "This night mockup explores a possible lighting treatment. The available project photograph shows the sign in daylight.",
+    "رات کی روشنی کا تصور",
+    "غروب آفتاب کے بعد یہی رنگ کیسے دکھائی دیں گے؟",
+    "گہرے نیلے آسمان کے سامنے نارنجی اور سرخ حروف، پیلی پٹی اور سبز نشانات پر روشنی کا اثر بنایا۔",
+    "رات کا یہ موک اپ روشنی کی ایک ممکنہ صورت دکھاتا ہے۔ دستیاب اصل تصویر دن کے وقت کی ہے۔"
+   ]
+  ]
  }
 }
