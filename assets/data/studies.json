@@ -1588,5 +1588,58 @@
     "یہ سامنے کے ڈیزائن کا تصویری نمونہ ہے۔ چھپائی کے لیے بکٹ کی اصل پیمائش اور سپلائر کا کٹنگ سانچہ درکار ہوگا۔"
    ]
   ]
+ },
+ "kfc": {
+  "name": "KFC",
+  "items": [
+   [
+    "kfc-1.webp",
+    "AI mockup",
+    "The illuminated face",
+    "At night, the portrait needs to stand out before a driver reads the smaller panel.",
+    "We used the night photograph to redraw the two red bands and adjusted the glow around the glasses and bow tie.",
+    "The front view keeps the black lines distinct against the white face, with DRIVE THRU on a separate red panel.",
+    "رات کو روشن سائن",
+    "مقصد یہ تھا کہ ڈرائیور کو چھوٹا بورڈ پڑھنے سے پہلے ہی کے ایف سی کا نشان پہچان میں آ جائے۔",
+    "ہم نے رات کی تصویر سے دونوں سرخ پٹیاں دوبارہ بنائیں اور چشمے اور بو ٹائی کے گرد روشنی کم کی۔",
+    "سامنے سے سفید پس منظر پر سیاہ لکیریں نمایاں ہیں اور نیچے الگ سرخ بورڈ پر ڈرائیو تھرو لکھا ہے۔"
+   ],
+   [
+    "kfc-2.webp",
+    "AI mockup",
+    "From across the road",
+    "The tall sign and the restaurant entrance should be easy to connect at a glance.",
+    "We used the wider night photograph to place the building on the left and the pole on the right, above the line of streetlights.",
+    "The wide mockup shows how the portrait on the building repeats the one above the road.",
+    "سڑک کے دوسری طرف سے منظر",
+    "دور سے دیکھنے والے کو اونچے سائن اور ریسٹورنٹ کے داخلی دروازے کا تعلق فوراً سمجھ آنا چاہیے۔",
+    "رات کی دوسری تصویر دیکھ کر ہم نے عمارت بائیں طرف اور کھمبا دائیں طرف رکھا، جہاں سائن سڑک کی بتیوں سے اونچا نظر آتا ہے۔",
+    "اس منظر میں عمارت پر وہی نشان نظر آتا ہے جو سڑک کے کنارے اونچے سائن پر ہے۔"
+   ],
+   [
+    "kfc-3.webp",
+    "AI mockup",
+    "The cabinet in daylight",
+    "A side view explains how the two panels sit on the same pole.",
+    "We followed the dark outer edge in the installation photo and turned the mockup to show the right side in daylight.",
+    "The angle reveals the depth of each cabinet and the small gap between them.",
+    "دن کی روشنی میں سائیڈ کا منظر",
+    "ایک ہی کھمبے پر دونوں بورڈ کیسے لگے ہیں، یہ بات ترچھے زاویے سے زیادہ واضح ہوتی ہے۔",
+    "تنصیب کی تصویر میں نظر آنے والے گہرے رنگ کے کنارے کو بنیاد بنا کر ہم نے دن کی روشنی میں دایاں رخ دکھایا۔",
+    "اس زاویے سے دونوں بورڈز کی گہرائی اور ان کے درمیان کا فاصلہ نظر آتا ہے۔"
+   ],
+   [
+    "kfc-4.webp",
+    "AI mockup",
+    "Installation at height",
+    "The lift gives a sense of the scale of the sign.",
+    "We used the installation photograph to recreate the raised basket beside the lower panel, keeping the portrait in view.",
+    "This illustration shows the working position of the crew in relation to the two panels.",
+    "اونچائی پر تنصیب",
+    "لفٹ کو سائن کے ساتھ دکھانے سے بورڈ کے سائز کا اندازہ ہوتا ہے۔",
+    "تنصیب کی تصویر کی مدد سے ہم نے لفٹ کی ٹوکری کو نچلے بورڈ کے قریب دکھایا اور اوپر والا نشان واضح رکھا۔",
+    "اس خاکے میں دیکھا جا سکتا ہے کہ دونوں بورڈز کے مقابلے میں ٹیم کس جگہ کام کر رہی ہے۔"
+   ]
+  ]
  }
 }

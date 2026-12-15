@@ -222,6 +222,7 @@ function stateart_cases() {
       'hydro-water'=>['Water filters on display in two spaces','Display stand and showroom','build'],
       'islamabad-golf-city'=>['Pennants and illuminated displays','Outdoor advertising','signage'],
       'johnny-and-jugnu'=>['Around the Johnny & Jugnu fries bucket','Round food packaging concept','build'],
+      'kfc'=>['The KFC drive-thru sign from the road','Illuminated drive-thru signage','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -245,6 +246,9 @@ function stateart_cases() {
         }
         if ($slug === 'islamabad-golf-city') {
             $cache[$slug]['lead']='The sponsor name sits near the wide end of each pennant. On the floor display, a black header connects two different campaign designs.';
+        }
+        if ($slug === 'kfc') {
+            $cache[$slug]['intro'] = 'Four mockups based on three project photographs show the KFC drive-thru sign from the road, up close and during installation. The surroundings and installation details are illustrative.';
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);

@@ -333,6 +333,9 @@ function stateart_service_gallery( $s ) {
 			$alt .= ' (' . __( 'concept', 'stateart' ) . ')';
 		}
         $portfolio_art = [
+            'signage/18'=>['kfc','kfc-1',1536,1024],
+            'signage/29'=>['kfc','kfc-2',1536,1024],
+            'portfolio/kfc-94'=>['kfc','kfc-3',1536,1024],
             'exhibition-stands/01'=>['hydro-water','hydro-water-1',1536,1024],
             'interiors-fit-outs/01'=>['hydro-water','hydro-water-2',1536,1024],
             'events-stages/31'=>['horwin','horwin-1',1536,1024],
