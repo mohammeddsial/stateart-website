@@ -2232,26 +2232,81 @@
   ],
   "gallery": [
    {
-    "src": "studies/flags-1",
-    "artwork": "flags-1",
+    "src": "studies/flags-original-1",
+    "artwork": "flags-original-1",
     "client": "",
     "case": "",
     "video": false,
-    "concept": true,
-    "alt": "Handheld printed fabric flag with a white sleeve and flowing green, navy and orange bands",
-    "w": 1536,
-    "h": 1024
+    "concept": false,
+    "alt": "Ninety Homes handheld flag in navy",
+    "w": 1024,
+    "h": 682
    },
    {
-    "src": "studies/flags-2",
-    "artwork": "flags-2",
+    "src": "studies/flags-original-2",
+    "artwork": "flags-original-2",
     "client": "",
     "case": "",
     "video": false,
-    "concept": true,
-    "alt": "Outdoor printed flag with sweeping colours on a white pole above the Lahore skyline",
-    "w": 1536,
-    "h": 1024
+    "concept": false,
+    "alt": "Ninety Housing handheld flag in maroon",
+    "w": 1024,
+    "h": 682
+   },
+   {
+    "src": "studies/flags-original-3",
+    "artwork": "flags-original-3",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Ninety Farms handheld flag in green",
+    "w": 1024,
+    "h": 682
+   },
+   {
+    "src": "studies/flags-original-4",
+    "artwork": "flags-original-4",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Ninety Tower handheld flag in blue",
+    "w": 1024,
+    "h": 682
+   },
+   {
+    "src": "studies/flags-original-5",
+    "artwork": "flags-original-5",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Pakistan flag on a tall outdoor pole",
+    "w": 950,
+    "h": 1280
+   },
+   {
+    "src": "studies/flags-original-6",
+    "artwork": "flags-original-6",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Pakistan fabric flag with white crescent and star",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "studies/flags-original-7",
+    "artwork": "flags-original-7",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": false,
+    "alt": "Tigers cricket team flag with two illustrated tigers",
+    "w": 1600,
+    "h": 900
    }
   ],
   "group": "print"
