@@ -29,6 +29,7 @@ function stateart_domain_email() {
 
 /** URL for a theme asset path such as img/door.webp; full URLs pass through. */
 function stateart_asset( $path ) {
+    if ($path==='img/work/outdoor-advertising/04.webp') $path='img/studies/coca-cola-1.webp';
 	if ( ! $path ) {
 		return '';
 	}
