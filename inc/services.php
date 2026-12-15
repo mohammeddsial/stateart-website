@@ -233,6 +233,11 @@ function stateart_services() {
                     'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
             }
         }
+        foreach (['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]][$slug] ?? [] as $i) {
+            $gallery[]=['src'=>'studies/team-99-'.$i,'artwork'=>'team-99-'.$i,
+                'client'=>'Team 99','case'=>'team-99','alt'=>['','Team 99 logo','Team 99 business card','Team 99 folder','Team 99 reception wall'][$i],
+                'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+        }
         $socioon_views = ['branding'=>[1], 'printing'=>[2,3], 'signage'=>[4]];
         foreach ($socioon_views[$slug] ?? [] as $i) {
             $gallery[]=['src'=>'studies/socioon-'.$i,'artwork'=>'socioon-'.$i,

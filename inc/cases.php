@@ -242,6 +242,7 @@ function stateart_cases() {
       'socioon'=>['The Socioon wordmark from business card to reception wall','Brand identity concepts','build'],
       'sparco-tower'=>['Sparco Tower from street level to the terrace','Architectural scale model','build'],
       'starline'=>['Starline Poly Packaging corporate gift set','Corporate gift set','build'],
+      'team-99'=>['Team 99 from printed stationery to reception signage','Brand identity concepts','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
