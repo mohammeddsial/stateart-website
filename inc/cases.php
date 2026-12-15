@@ -233,6 +233,7 @@ function stateart_cases() {
       'huashu-chinatown'=>['Showroom groundbreaking and cooperation signing','Event branding','events'],
       'pearl-continental'=>['The Pearl-Continental monogram in four print treatments','Logo reproduction','build'],
       'pepsi'=>['Pepsi on a vertical display and a presentation box','Digital signage and packaging','signage'],
+      'punjab-government'=>['Punjab Government roadside signs and Ramadan lighting','Outdoor signage and festive lighting','signage'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -275,6 +276,17 @@ function stateart_cases() {
         if ( 'huashu-chinatown' === $slug ) {
             $cache[$slug]['parent_client'] = 'oz-developers';
             $cache[$slug]['related_services'] = array( 'events-stages' );
+        }
+        if ($slug === 'punjab-government') {
+            $cache[$slug]['headline']='Punjab Government roadside signs and Ramadan lighting';
+            $cache[$slug]['title']='from the roadside to the Ramadan walkway.';
+            $cache[$slug]['statement']='How do you design for a passing driver and a visitor on foot?';
+            $cache[$slug]['lead']='In Gulberg, a single anniversary panel sits high above traffic. Inside the Ramadan walkway, pairs of illuminated crescents draw visitors through the hall.';
+            $cache[$slug]['intro']='These twelve AI mockups explore both viewing distances. The street displays rely on bold silhouettes. At walking pace, visitors can see the patterns cast by lanterns and the reflections in coloured glass. The settings and emblem are illustrative.';
+            $cache[$slug]['facts']=[['Client','Punjab Government'],['Scope of work','Roadside displays, Ramadan gateways and decorative lighting']];
+            $cache[$slug]['tags']=['Outdoor signage','Ramadan decor','Lighting'];
+            $cache[$slug]['label']=$cache[$slug]['kind']='Outdoor signage and festive lighting';
+            $cache[$slug]['related_services']=['outdoor-advertising','festive-decor','events-stages'];
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);

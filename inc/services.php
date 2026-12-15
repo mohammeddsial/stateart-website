@@ -60,10 +60,42 @@ function stateart_services() {
         'corporate-gifts/20'=>['descon-1',1536,1024],
         'portfolio/amanah-noor-residence-91'=>['amanah-noor-residence-3',1122,1402],
     ];
+    $punjab_views = [
+        'outdoor-advertising/05' => 1,
+        'outdoor-advertising/03' => 2,
+        'festive-decor/01' => 5,
+        'festive-decor/02' => 6,
+        'festive-decor/03' => 7,
+        'events-stages/19' => 8,
+        'events-stages/22' => 9,
+        'events-stages/23' => 10,
+        'events-stages/24' => 11,
+    ];
     foreach($all as $slug=>$service){
         $gallery=[];
         foreach($service['gallery']??[] as $shot){
             $src=$shot['src'];
+            if (isset($punjab_views[$src])) {
+                $view = $punjab_views[$src];
+                $shot['case']='punjab-government';
+                $shot['client']='Punjab Government';
+                $shot['artwork']='punjab-government-'.$view;
+                $shot['concept']=true;
+                $shot['video']=false;
+                $shot['w']=1536;
+                $shot['h']=1024;
+                $shot['alt'] = [
+                    1=>'Gulberg at sunset',
+                    2=>'An illuminated roadside cutout',
+                    5=>'A corridor of crescents',
+                    6=>'A lantern at human scale',
+                    7=>'Three arches for photographs',
+                    8=>'A wall of coloured glass',
+                    9=>'A triangular light tunnel',
+                    10=>'A pyramid of arches',
+                    11=>'Rings along a garden path',
+                ][$view];
+            }
             if ( in_array( $src, array( 'events-stages/08', 'events-stages/09' ), true ) ) {
                 $opening = 'events-stages/08' === $src;
                 $shot['client'] = 'OZ Developers (Huashu Chinatown)';
@@ -139,6 +171,13 @@ function stateart_services() {
                 'client'=>'Pepsi', 'case'=>'pepsi', 'concept'=>true, 'video'=>false,
                 'alt'=>'Pepsi blue presentation box with printed lid',
             ];
+        }
+        if ($slug === 'festive-decor') {
+            foreach ([3=>'Rectangular Ramadan gateway',4=>'Curved Ramadan gateway'] as $i=>$alt) {
+                $gallery[]=['src'=>'studies/punjab-government-'.$i,'artwork'=>'punjab-government-'.$i,
+                    'client'=>'Punjab Government','case'=>'punjab-government','alt'=>$alt,
+                    'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
+            }
         }
         $all[$slug]['gallery']=$gallery;
     }

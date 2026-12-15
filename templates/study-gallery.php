@@ -27,7 +27,25 @@ if ( 'huashu-chinatown' === stateart_current_case()['slug'] ) : ?>
     <a class="u" href="#signing">02 · Agreement signing ↓</a>
 </nav>
 <?php endif;
+$sections = [];
+if ( 'punjab-government' === stateart_current_case()['slug'] ) :
+    $sections = [
+        'punjab-government-1.webp'=>['roadside','Roadside displays'],
+        'punjab-government-3.webp'=>['ramadan','Ramadan gateways and decor'],
+        'punjab-government-8.webp'=>['lighting','Decorative lighting'],
+        'punjab-government-12.webp'=>['emblem','Emblem study'],
+    ]; ?>
+<nav aria-label="Punjab Government projects" style="display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-bottom:3rem">
+    <?php foreach ($sections as [$id,$heading]) : ?>
+        <a class="u" href="#<?php echo esc_attr($id); ?>"><?php echo esc_html($heading); ?> ↓</a>
+    <?php endforeach; ?>
+</nav>
+<?php endif;
 foreach ( $items as $item ):
+    if (isset($sections[$item[0]])) {
+        [$id,$heading] = $sections[$item[0]];
+        printf('<h2 id="%s" style="scroll-margin-top:110px">%s</h2>',esc_attr($id),esc_html($heading));
+    }
     if ( 'huashu-chinatown-1.webp' === $item[0] ) {
         echo '<h2 id="groundbreaking" style="scroll-margin-top:110px">01 · Showroom groundbreaking</h2>';
     } elseif ( 'huashu-chinatown-3.webp' === $item[0] ) {

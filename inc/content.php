@@ -29,6 +29,18 @@ function stateart_domain_email() {
 
 /** URL for a theme asset path such as img/door.webp; full URLs pass through. */
 function stateart_asset( $path ) {
+    static $punjab_images = [
+        'img/work/outdoor-advertising/05.webp' => 'img/studies/punjab-government-1.webp',
+        'img/work/outdoor-advertising/03.webp' => 'img/studies/punjab-government-2.webp',
+        'img/work/festive-decor/01.webp' => 'img/studies/punjab-government-5.webp',
+        'img/work/festive-decor/02.webp' => 'img/studies/punjab-government-6.webp',
+        'img/work/festive-decor/03.webp' => 'img/studies/punjab-government-7.webp',
+        'img/work/events-stages/19.webp' => 'img/studies/punjab-government-8.webp',
+        'img/work/events-stages/22.webp' => 'img/studies/punjab-government-9.webp',
+        'img/work/events-stages/23.webp' => 'img/studies/punjab-government-10.webp',
+        'img/work/events-stages/24.webp' => 'img/studies/punjab-government-11.webp',
+    ];
+    if (is_string($path) && isset($punjab_images[$path])) $path=$punjab_images[$path];
     static $oz_images = [
         'img/work/signage/20.webp' => 'img/studies/oz-developers-bahria-sky-2.webp',
         'img/work/signage/24.webp' => 'img/studies/oz-developers-bahria-sky-1.webp',
@@ -337,6 +349,7 @@ function stateart_client_artwork( $name, $fallback ) {
 		'Kingdom Group' => 'kingdom-group-1.webp',
 		'Muhafiz City' => 'muhafiz-city-1.webp',
 		'Onic' => 'onic-1.webp',
+		'Government of Punjab' => 'punjab-government-12.webp',
 		'Pearl-Continental' => 'pearl-continental-1.webp',
 	);
 	return isset( $logos[ $name ] ) ? 'img/studies/' . $logos[ $name ] : $fallback;
@@ -377,6 +390,7 @@ function stateart_clients() {
 			$hover   = get_post_meta( $p->ID, 'sa_hover', true );
 			if ( 'OZ Developers (Bahria Sky)' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-bahria-sky-2.webp' ); }
 			if ( 'OZ Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-4.webp' ); }
+			if ( in_array( get_the_title( $p ), ['Government of Punjab','Punjab Government'], true ) ) { $hover = stateart_asset( 'img/studies/punjab-government-2.webp' ); }
 			if ( 'OneAir' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oneair-4.webp' ); }
 			$short   = get_post_meta( $p->ID, 'sa_index_name', true );
 			$index[] = array(
