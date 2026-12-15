@@ -50,6 +50,8 @@ function stateart_services() {
         'portfolio/islamabad-golf-city-109'=>['islamabad-golf-city-3',1536,1024],
         'portfolio/islamabad-golf-city-114'=>['islamabad-golf-city-2',1536,1024],
         'portfolio/hush-puppies-104'=>['hush-puppies-1',1536,1024],
+        'portfolio/rounding-star-55'=>['rounding-star-1',1536,1024],
+        'portfolio/rounding-star-119'=>['rounding-star-3',1536,1024],
         'portfolio/genseb-21'=>['genseb-1',1536,1024],
         'portfolio/fwo-26'=>['fwo-3',1536,1024],
         'portfolio/fwo-62'=>['fwo-2',1536,1024],
@@ -154,6 +156,10 @@ function stateart_services() {
                     $shot['video']=false;
                     $shot['case']='pepsi';
                     $shot['alt']='Pepsi vertical digital display';
+                } elseif (in_array($src,['portfolio/rounding-star-55','portfolio/rounding-star-119'],true)) {
+                    $shot['case']='rounding-star';
+                    $shot['video']=false;
+                    $shot['alt']=$src==='portfolio/rounding-star-55' ? 'Rounding Star silk pillowcase carton, front and back' : 'Open Rounding Star carton with a folded silk pillowcase';
                 } elseif ($src==='portfolio/genseb-21') {
                     $shot['case']='genseb';
                     $shot['alt']='Genseb silk face mask packaging, front and back';

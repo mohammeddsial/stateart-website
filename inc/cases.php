@@ -236,6 +236,7 @@ function stateart_cases() {
       'punjab-government'=>['Punjab Government roadside signs and Ramadan lighting','Outdoor signage and festive lighting','signage'],
       'reidius-technologies'=>['Reidius Technologies from business card to reception wall','Brand identity and signage','build'],
       'rogers'=>['Rogers Spin to Win prize wheel','Interactive event display','events'],
+      'rounding-star'=>['Rounding Star silk pillowcase packaging','Folding carton design','build'],
       'dior'=>['A drawer box that reveals three silver bands','Packaging concept','build'],
       'al-asal-developers'=>['A gold arch in three finishes','Branding','build'],
       'cbd-punjab'=>['A directional sign for CBD Punjab','Signage','signage'],
@@ -289,6 +290,12 @@ function stateart_cases() {
             $cache[$slug]['tags']=['Outdoor signage','Ramadan decor','Lighting'];
             $cache[$slug]['label']=$cache[$slug]['kind']='Outdoor signage and festive lighting';
             $cache[$slug]['related_services']=['outdoor-advertising','festive-decor','events-stages'];
+        }
+        if ($slug === 'rounding-star') {
+            $cache[$slug]['lead']='The black front names the pillowcase and its size. A window in the blue back panel reveals the fabric inside.';
+            $cache[$slug]['intro']='Four AI mockups combine the supplied colour artwork with the folding sample shown in the workshop video. The blue pillowcase and the sheen of the spot UV lines are illustrative.';
+            $cache[$slug]['facts']=[['Client','Rounding Star'],['Product','Silk pillowcase'],['Scope','Carton artwork, folding study and print finishes']];
+            $cache[$slug]['related_services']=['packaging'];
         }
         $cache[$slug]['study']=$study;
         $cache[$slug]['image']=$cache[$slug]['cover']=stateart_asset('img/studies/'.$study['items'][0][0]);
