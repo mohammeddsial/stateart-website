@@ -41,6 +41,7 @@ function stateart_asset( $path ) {
         'img/work/events-stages/24.webp' => 'img/studies/punjab-government-11.webp',
     ];
     if (is_string($path) && isset($punjab_images[$path])) $path=$punjab_images[$path];
+    if ($path === 'img/work/portfolio/rumi-sultan-41.webp') $path='img/studies/rumi-sultan-2.webp';
     static $oz_images = [
         'img/work/signage/20.webp' => 'img/studies/oz-developers-bahria-sky-2.webp',
         'img/work/signage/24.webp' => 'img/studies/oz-developers-bahria-sky-1.webp',

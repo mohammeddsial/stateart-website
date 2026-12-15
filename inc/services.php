@@ -50,6 +50,9 @@ function stateart_services() {
         'portfolio/islamabad-golf-city-109'=>['islamabad-golf-city-3',1536,1024],
         'portfolio/islamabad-golf-city-114'=>['islamabad-golf-city-2',1536,1024],
         'portfolio/hush-puppies-104'=>['hush-puppies-1',1536,1024],
+        'portfolio/rumi-sultan-39'=>['rumi-sultan-1',1536,1024],
+        'portfolio/rumi-sultan-41'=>['rumi-sultan-2',1536,1024],
+        'portfolio/rumi-sultan-112'=>['rumi-sultan-3',1536,1024],
         'portfolio/rounding-star-55'=>['rounding-star-1',1536,1024],
         'portfolio/rounding-star-119'=>['rounding-star-3',1536,1024],
         'portfolio/genseb-21'=>['genseb-1',1536,1024],
@@ -160,6 +163,10 @@ function stateart_services() {
                     $shot['case']='rounding-star';
                     $shot['video']=false;
                     $shot['alt']=$src==='portfolio/rounding-star-55' ? 'Rounding Star silk pillowcase carton, front and back' : 'Open Rounding Star carton with a folded silk pillowcase';
+                } elseif (strpos($src,'portfolio/rumi-sultan-')===0) {
+                    $shot['case']='rumi-sultan';
+                    $shot['video']=false;
+                    $shot['alt']=['portfolio/rumi-sultan-39'=>'Rumi Sultan gold arch logo','portfolio/rumi-sultan-41'=>'Rumi Sultan circular Urdu sign','portfolio/rumi-sultan-112'=>'Rumi Sultan illuminated storefront'][$src];
                 } elseif ($src==='portfolio/genseb-21') {
                     $shot['case']='genseb';
                     $shot['alt']='Genseb silk face mask packaging, front and back';
