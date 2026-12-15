@@ -433,7 +433,12 @@ function stateart_cta_section() {
 
 /** One portfolio card (home page and the case studies list). */
 function stateart_case_card( $c ) {
-    if ( ! empty( $c['parent_client'] ) ) {
+    if ( 'oz-developers' === $c['slug'] ) {
+        $c['name'] = 'OZ Developers';
+        $c['label'] = 'Events, signage and models';
+        $c['headline'] = 'Lahore Sky, Bahria Sky and Huashu Chinatown';
+    }
+    if ( ! empty( $c['parent_client'] ) || in_array( $c['slug'], [ 'oz-developers-bahria-sky', 'lahore-sky-exhibition' ], true ) ) {
         return;
     }
 	$size = in_array( $c['size'], array( 'short', 'tall', 'wide' ), true ) ? $c['size'] : 'short';
