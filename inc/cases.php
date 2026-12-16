@@ -255,6 +255,7 @@ function stateart_cases() {
       '9d-technologies'=>['A raised wall sign for the 9D boardroom','Boardroom wall sign','signage'],
       'zn-tower-1'=>['Street corner at Faisal Hills','Illuminated scale model','build'],
       'himalaya-national-park'=>['An outdoor plaque unveiling','Inauguration plaque','events'],
+      'wagah-border'=>['Pakistan Heritage Sculptures & Monuments','Sculptures & Monuments','build'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -277,6 +278,12 @@ function stateart_cases() {
                 'label'=>$label,'kind'=>$label,'tags'=>[$label],'group'=>$group,
                 'size'=>'short','cover'=>$cover,'image'=>$cover,'related_services'=>[]
             ];
+        }
+        if ($slug === 'wagah-border') {
+            $cache[$slug]['lead']='At Wagah Border, a locomotive, two carts and a series of portraits tell stories of travel and remembrance.';
+            $cache[$slug]['intro']='Six AI mockups revisit the sculptures at Wagah Border using six photographs and five videos. Faces, inscriptions and the surrounding grounds are illustrative.';
+            $cache[$slug]['facts']=[['Location','Wagah Border'],['Display','Heritage sculptures and monuments']];
+            $cache[$slug]['related_services']=['sculptures-monuments'];
         }
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
