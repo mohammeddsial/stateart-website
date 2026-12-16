@@ -278,6 +278,7 @@ function stateart_services() {
             'illuminated-rooftop-signs' => [ 'events-stages', 'Illuminated Rooftop Signs', 'A red marquee sign after dark' ],
             'green-lahore-initiative' => [ 'events-stages', 'Green Lahore Initiative', 'Green Lahore Initiative street sign' ],
             'kips-school' => [ 'outdoor-advertising', 'KIPS School', 'KIPS School roadside sign near Clock Tower' ],
+            'mr-consultants' => [ 'corporate-gifts', 'M.R. Consultants', 'M.R. Consultants five-piece gift set' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
