@@ -265,6 +265,7 @@ function stateart_services() {
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
         $project_views = [
+            'digital-event-displays' => [ 'events-stages', 'Digital Event Displays', 'Freestanding digital displays' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
