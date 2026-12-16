@@ -202,5 +202,77 @@
         "They depend on the box style, size, material, finishing and sample approval. Share your quantity and required date so we can confirm a feasible specification and schedule in the quotation."
       ]
     ]
+  },
+  "outdoor-advertising": {
+    "comparison_title": "Choose the outdoor format for your campaign",
+    "options": [
+      [
+        "Billboards and hoardings",
+        "A large fixed face suits a clear campaign message seen from a road or an open approach. Compare the site, approach direction, dimensions, lighting and booking period before choosing the creative."
+      ],
+      [
+        "Streamers, pole signs and campaign displays",
+        "Repeated smaller displays can carry an identity along a route or around an event. Keep artwork readable at the intended distance and confirm the permitted positions, quantity and installation dates."
+      ],
+      [
+        "Vehicle and retail branding",
+        "Vehicle graphics move with the vehicle; retail graphics work at a shop, mall or product display. Match the material, artwork and fitting method to the surface, viewing distance and period of use."
+      ]
+    ],
+    "price_factors": [
+      "Target locations, display format, dimensions, quantity and campaign duration.",
+      "Any media-space rental or booking cost, quoted separately from artwork and production.",
+      "Print material, lighting or fabrication requirements, and the number of artwork adaptations.",
+      "Site access, installation, transport, maintenance and removal on the agreed dates."
+    ],
+    "quote_checklist": [
+      "The product or offer, campaign goal, target audience and preferred Lahore areas or routes.",
+      "Start and end dates, available budget, preferred formats and the number or size of displays.",
+      "Logo and approved campaign artwork, or a request for design; include site photos or location references when available."
+    ],
+    "quote_note": "Ask for media booking, design, printing, installation and removal to be identified separately in the quotation. Confirm each location, display dimensions, availability, access arrangements and responsibility for permissions before approval. Agree the installation-photo record and any maintenance checks. Site availability and placement arrangements are confirmed for the individual campaign.",
+    "projects": [
+      [
+        "oz-developers",
+        "OZ Developers campaign displays",
+        "Explore the Lahore Sky outdoor campaign, roadside displays and event presentations. The story identifies project references and illustrative views."
+      ],
+      [
+        "punjab-government",
+        "Punjab Government roadside signage",
+        "Review roadside sign and public-campaign presentations alongside the seasonal lighting work, with mockups identified in the story."
+      ],
+      [
+        "islamabad-golf-city",
+        "Islamabad Golf City promotional displays",
+        "Explore pennant and illuminated-display layouts showing a consistent project identity across different promotional formats."
+      ]
+    ],
+    "faq": [
+      [
+        "How do I start an outdoor campaign?",
+        "Share your product, campaign goal, target areas, budget, dates and preferred formats. Include the size or quantity and any available site references. We can then discuss creative, production, placement and installation as an agreed scope."
+      ],
+      [
+        "Will I see proof that the ads went up?",
+        "Yes. We share installation photos. Agree which locations, dates and views are required in the campaign handover record, and whether maintenance checks and removal are included."
+      ],
+      [
+        "What changes an outdoor advertising quotation?",
+        "Location, media-space booking, display size, quantity, campaign duration, print or fabrication specification and installation access all affect cost. Ask for media rental, creative, production, installation and removal to be separated so you can compare the same scope."
+      ],
+      [
+        "Should I choose a billboard, streamers or vehicle branding?",
+        "Start with the audience, location, viewing distance, campaign period and budget. Billboards offer a large fixed message, repeated smaller displays can support a route or event, and vehicle graphics follow a moving asset. Confirm the actual sites and surfaces before adapting artwork."
+      ],
+      [
+        "What should I check before approving an outdoor placement?",
+        "Confirm the exact location, dimensions, approach direction, lighting, booking dates and availability. Agree site access, permission responsibilities, artwork approval and the evidence of installation in writing before production or placement."
+      ],
+      [
+        "Can one design be used on every outdoor format?",
+        "The campaign identity can stay consistent, but the layout needs adapting to each format. Letter size, crop, reading distance and the available display area change between a billboard, pole display and vehicle panel."
+      ]
+    ]
   }
 }

@@ -1,5 +1,11 @@
 # Stateart WordPress theme
 
+## Search sitemaps
+
+The canonical sitemap index is `https://stateart.pk/wp-sitemap.xml`; `/sitemap.xml` resolves to it. It contains the public WordPress pages and the theme's case-study sitemap provider. Submit the XML index to Search Console rather than individual case-study URLs.
+
+The theme does not publish `/sitemap.rss`. Remove obsolete submissions of that retired feed from Search Console; a 404 there does not indicate a failure of the working XML sitemap.
+
 ## Install
 1. WordPress admin > Appearance > Themes > Add New > Upload Theme > choose `stateart.zip` > Install > Activate.
 2. A blue notice appears: click **Import Stateart content**. This copies all projects, client logos and packages into the admin so you can edit them.
