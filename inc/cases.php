@@ -478,6 +478,22 @@ add_action(
 	}
 );
 
+/* Case pages have no WP posts behind them. Skip WordPress's own 404 handling so it does not
+   send no-cache headers; a missing case is still turned into a 404 below. */
+add_filter(
+	'pre_handle_404',
+	function ( $handled, $q ) {
+		if ( $q->is_main_query() && ( $q->get( 'sa_cases' ) || '' !== (string) $q->get( 'sa_case' ) ) ) {
+			if ( '' === (string) $q->get( 'sa_case' ) || stateart_current_case() ) {
+				return true;
+			}
+		}
+		return $handled;
+	},
+	10,
+	2
+);
+
 /* With a static front page, never redirect these addresses to the home page. */
 add_filter(
 	'redirect_canonical',
@@ -493,6 +509,7 @@ add_action(
 			global $wp_query;
 			$wp_query->set_404();
 			status_header( 404 );
+			nocache_headers();
 		} elseif ( stateart_is_case_page() ) {
 			status_header( 200 );
 		}
