@@ -5082,5 +5082,22 @@
     "موک اپ میں پروں کی باریکیاں اور دو سطروں کا نام واضح ہیں۔"
    ]
   ]
+ },
+ "khans-shack": {
+  "name": "Khan’s Shack",
+  "items": [
+   [
+    "khans-shack-1.webp",
+    "AI mockup",
+    "Khan’s Shack after dark",
+    "The red script needs a clear outline above a striped shopfront.",
+    "We separated the glow of the letters from the yellow accent and aligned the sign with the rails above the fascia.",
+    "The night mockup shows how the name holds its shape above the green and yellow stripes.",
+    "رات میں خانز شیک کا سائن",
+    "دھاری دار دکان کے اوپر سرخ تحریر کی شکل واضح رکھنا مقصود تھا۔",
+    "حروف کی روشنی کو پیلے نشان سے الگ رکھا اور سائن کو سامنے کی ریلنگ کے ساتھ سیدھا کیا۔",
+    "رات کے موک اپ میں سبز اور پیلی دھاریوں کے اوپر نام صاف پڑھا جاتا ہے۔"
+   ]
+  ]
  }
 }
