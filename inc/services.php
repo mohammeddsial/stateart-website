@@ -697,7 +697,11 @@ function stateart_service_gallery( $s ) {
 		}
 		$small = $base . $g['src'] . '-s.webp';
         if(isset($g['artwork'])) $small=$big=stateart_asset('img/studies/'.$g['artwork'].'.webp');
-		$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
+		if ( ! empty( $s['slug'] ) && ! empty( $g['case'] ) ) {
+			$o .= '<li class="svc-shot"><a href="' . esc_url( stateart_case_url( $g['case'] ) ) . '" aria-label="' . esc_attr( sprintf( __( 'View project: %s', 'stateart' ), $alt ) ) . '">';
+		} else {
+			$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
+		}
 		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 		$o .= '</a>' . $more . '</li>';
 	}
