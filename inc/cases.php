@@ -279,6 +279,7 @@ function stateart_cases() {
       'racing-logo'=>['Racing script on a white helmet','Branding','branding'],
       'refresh-logo'=>['A red and black mark on a white can','Branding','branding'],
       'gates-logo'=>['Raised lettering on concrete','Branding','branding'],
+      'route-logo'=>['A courier envelope for Route','Branding','branding'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -337,6 +338,7 @@ function stateart_cases() {
         if ($slug === 'racing-logo') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'refresh-logo') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'gates-logo') $cache[$slug]['related_services']=['branding'];
+        if ($slug === 'route-logo') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
         }
