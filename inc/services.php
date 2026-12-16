@@ -293,6 +293,7 @@ function stateart_services() {
             'halka-phulka' => [ 'branding', 'Halka Phulka', 'Halka Phulka food truck wrap' ],
             'kartarpur-welcome-balloon' => [ 'events-stages', 'Kartarpur', 'A welcome balloon above the courtyard' ],
             'gear-logo' => [ 'branding', 'Gear', 'A gear emblem on a parts carton' ],
+            'racing-logo' => [ 'branding', 'Racing', 'Racing script on a white helmet' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
