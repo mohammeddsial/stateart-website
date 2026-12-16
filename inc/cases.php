@@ -261,6 +261,7 @@ function stateart_cases() {
       'changan-the-next-leap'=>['Changan on stage for The Next Leap','Events & Stages','events'],
       'furniture-showroom-display'=>['A scalloped canopy for a furniture display','Events & Stages','events'],
       'indoor-event-stage'=>['A crescent and star across the ballroom stage','Events & Stages','events'],
+      'commercial-boulevard-model'=>['A boulevard in miniature','Events & Stages','events'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -299,6 +300,7 @@ function stateart_cases() {
         if ($slug === 'changan-the-next-leap') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'furniture-showroom-display') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'indoor-event-stage') $cache[$slug]['related_services']=['events-stages'];
+        if ($slug === 'commercial-boulevard-model') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
         }
