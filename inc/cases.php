@@ -271,6 +271,7 @@ function stateart_cases() {
       'green-lahore-initiative'=>['Green Lahore Initiative street sign','Events & Stages','events'],
       'kips-school'=>['KIPS School roadside sign near Clock Tower','Outdoor advertising','signage'],
       'mr-consultants'=>['M.R. Consultants five-piece gift set','Corporate gifts','build'],
+      'halka-phulka'=>['Halka Phulka food truck wrap','Vehicle branding','build'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -319,6 +320,7 @@ function stateart_cases() {
         if ($slug === 'green-lahore-initiative') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'kips-school') $cache[$slug]['related_services']=['outdoor-advertising'];
         if ($slug === 'mr-consultants') $cache[$slug]['related_services']=['corporate-gifts'];
+        if ($slug === 'halka-phulka') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
         }
