@@ -20,6 +20,21 @@ $stateart_logos = stateart_clients()['logos'];
   <img class="intro-storefront" width="1280" height="853" src="<?php echo esc_url( get_template_directory_uri() . '/assets/css/stateart-storefront.jpeg' ); ?>" alt="Stateart shopfront with colourful window graphics and a pavement sign">
 </section>
 <?php stateart_page_body(); ?>
+<section class="cs-row pad about-teams" aria-labelledby="about-teams-title">
+  <h2 id="about-teams-title" class="rv"><?php esc_html_e( 'Our teams', 'stateart' ); ?></h2>
+  <div class="cs-body rv"><p><?php esc_html_e( 'Every part of your project is handled by our own people, not passed on to outside suppliers.', 'stateart' ); ?></p><ul class="sv-list">
+<?php foreach ( array(
+	array( __( 'In-house design team', 'stateart' ), __( 'Branding, artwork, 3D visuals and production drawings, made in our Lahore studio.', 'stateart' ) ),
+	array( __( 'Our own print facility', 'stateart' ), __( 'Stateart owns its print facility. We do not send your job to a third-party press, so quality and timelines stay in our hands.', 'stateart' ) ),
+	array( __( 'On-site fabrication team', 'stateart' ), __( 'Our crew builds, installs, wires and tests signs, stages and fit-outs on site, in Lahore and other cities.', 'stateart' ) ),
+	array( __( 'Sales and marketing team', 'stateart' ), __( 'Your first point of contact for briefs, quotes and campaign planning.', 'stateart' ) ),
+	array( __( 'IT development team', 'stateart' ), __( 'Websites, digital displays and the screen content that runs on them.', 'stateart' ) ),
+	array( __( 'Construction and real estate team', 'stateart' ), __( 'Civil work, structures and project support for developers, from sales centres to site branding.', 'stateart' ) ),
+) as $stateart_team ) : ?>
+    <li><strong><?php echo esc_html( $stateart_team[0] ); ?></strong><br><?php echo esc_html( $stateart_team[1] ); ?></li>
+<?php endforeach; ?>
+  </ul></div>
+</section>
 <?php stateart_proof_section( array( 2, 3 ) ); ?>
 <?php if ( $stateart_logos ) : ?>
 <section class="page-logos pad" aria-label="<?php esc_attr_e( 'Clients', 'stateart' ); ?>">
