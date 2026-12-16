@@ -15,7 +15,7 @@ get_header();
 <?php $hero_video = stateart_mod( 'hero_video' ); if ( $hero_video ) : ?>
     <video class="hero-video" src="<?php echo esc_url( $hero_video ); ?>" poster="<?php echo esc_url( stateart_mod( 'hero_img_1' ) ); ?>" muted loop playsinline preload="metadata"></video>
 <?php else : for ( $i = 1; $i <= 8; $i++ ) : $src = stateart_mod( "hero_img_$i" ); if ( $src ) : ?>
-    <img src="<?php echo esc_url( $src ); ?>" alt="">
+    <img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( get_post_meta( attachment_url_to_postid( $src ), '_wp_attachment_image_alt', true ) ?: stateart_mod( 'hero_title' ) ); ?>">
 <?php endif; endfor; endif; ?>
   </div>
   <div class="hero-shade"></div>
@@ -90,7 +90,7 @@ get_header();
 <section class="index pad" aria-label="<?php esc_attr_e( 'Client index', 'stateart' ); ?>">
   <div class="index-rule"></div>
   <ul class="names" id="names"></ul>
-  <div class="index-peek" aria-hidden="true"><img alt=""></div>
+  <div class="index-peek" aria-hidden="true"></div>
 </section>
 
 <!-- 9. How we work (dark) -->
@@ -100,7 +100,7 @@ get_header();
 <?php for ( $i = 1; $i <= 3; $i++ ) : $items = stateart_pairs( stateart_mod( "proof_{$i}_items" ) ); if ( ! $items ) { continue; } $img = stateart_mod( "proof_{$i}_img" ); ?>
     <?php if ( in_array( (int) $i, array( 1, 2, 3 ), true ) ) { stateart_proof_feature( $i, $items, $img ); continue; } ?>
     <article class="row">
-      <div class="row-img"><?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"><?php endif; ?></div>
+      <div class="row-img"><?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( stateart_mod( "proof_{$i}_title" ) ); ?>" loading="lazy"><?php endif; ?></div>
       <h3><?php echo esc_html( stateart_mod( "proof_{$i}_title" ) ); ?></h3>
       <ul>
 <?php foreach ( $items as $it ) : ?>

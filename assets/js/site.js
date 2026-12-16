@@ -123,7 +123,7 @@ function trail(link){
  if(!link||!svcLayer||!link.dataset.imgs)return;
  const srcs=link.dataset.imgs.split(',').filter(Boolean).sort(()=>Math.random()-.5);
  srcs.forEach((src,i)=>trailTimers.push(setTimeout(()=>{
-  const im=new Image();im.alt='';im.src=src;svcLayer.append(im);
+  const im=new Image();im.alt=link.firstChild.textContent.trim()+' project by Stateart';im.src=src;svcLayer.append(im);
   const w=im.offsetWidth||380,h=im.offsetHeight||280;
   im.style.left=Math.round(Math.random()*Math.max(0,innerWidth-w))+'px';im.style.top=Math.round(Math.random()*Math.max(0,innerHeight-h))+'px';im.style.zIndex=1+i;
  },i*750)));
@@ -133,7 +133,7 @@ let lastSvcGlobal=null;
 /* ---------- cursor, hover stacks, index peek ---------- */
 if(fine){
  const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="cursor-ball"><span></span></div>';document.body.append(c);
- const lab=$('span',c),peek=$('.index-peek'),peekImg=$('img',peek);
+ const lab=$('span',c),peek=$('.index-peek'),peekImg=new Image();
  let mx=0,my=0,cx=0,cy=0,sx=0,sy=0,px=0,py=0,lastSvc=null,lastName=null;
  addEventListener('pointermove',e=>{
   mx=e.clientX;my=e.clientY;const t=e.target.closest?e.target:document.body;
@@ -141,7 +141,7 @@ if(fine){
   const s=t.closest('.svc a');
   if(s!==lastSvc){lastSvc=s;lastSvcGlobal=s;trail(s)}
   const n=t.closest('.names li');
-  if(n!==lastName){lastName=n;if(n){peekImg.src=n.dataset.img;peek.classList.toggle('logo',n.dataset.img.includes('/logos/'));peek.classList.add('on')}else peek.classList.remove('on')}
+  if(n!==lastName){lastName=n;if(n){if(!peekImg.isConnected)peek.append(peekImg);peekImg.alt=n.querySelector('.n').textContent.trim()+' work by Stateart';peekImg.src=n.dataset.img;peek.classList.toggle('logo',n.dataset.img.includes('/logos/'));peek.classList.add('on')}else peek.classList.remove('on')}
  },{passive:true});
  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;px+=(mx-px)*.14;py+=(my-py)*.14;
   c.style.transform=`translate3d(${cx}px,${cy}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;requestAnimationFrame(loop)})();

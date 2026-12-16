@@ -47,7 +47,7 @@
   cell.className='logo-tile';
   if(duplicate)cell.setAttribute('aria-hidden','true');
   const img=new Image();
-  img.alt=duplicate?'':item.name;
+  img.alt=item.name;
   img.loading='lazy';
   img.style.cssText='max-width:min(140px,100%);object-fit:contain';
   if(item.name==='Shah Noor Developers')img.style.maxHeight='90px';
