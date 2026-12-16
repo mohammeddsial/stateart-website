@@ -1,6 +1,13 @@
 /* A single plate is separated into subtractive colour channels by CSS. */
 window.stateartGlass = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.getElementById('nav');
+  if (nav) {
+    const syncNav = () => nav.classList.toggle('sa-scrolled', scrollY > 8);
+    syncNav();
+    addEventListener('scroll',syncNav,{passive:true});
+    addEventListener('pageshow',syncNav);
+  }
   const introKey = 'stateart.intro.v1';
   const transitionKey = 'stateart.destination';
   // Separate the cyan, magenta and yellow ink channels, then remove paper white.
@@ -121,9 +128,9 @@ window.stateartGlass = (() => {
     function begin() {
       if (started || abort.signal.aborted) return;
       started = true;
-      loader.prepend(plate(false));
-      setTimeout(() => loader.classList.add('lit'),1090);
-      setTimeout(finish,2750);
+      loader.prepend(plate(false,true));
+      loader.classList.add('lit');
+      setTimeout(finish,4150);
     }
     art.decode().then(begin,begin);
     setTimeout(begin,450);

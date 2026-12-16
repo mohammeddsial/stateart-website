@@ -344,7 +344,7 @@ body:not(.home) .nav{mix-blend-mode:normal;color:var(--ink);background:#fff}
 .logo-svg{display:block;height:auto;overflow:visible}
 .loader-word .logo-svg{width:clamp(220px,24vw,340px)}
 .nav-logo .logo-svg{width:132px}
-.nav-logo .lg-bar{display:none}
+.nav-logo .lg-bar{display:inline}
 body:not(.home) .nav-logo .lg-bar{display:inline}
 .hero-word{color:#fff;font-size:0;letter-spacing:0;padding-bottom:0;top:36px}
 @media (max-width:900px){.hero-word{top:84px}}
@@ -876,7 +876,7 @@ html:not(.sa-first) .home #loader {display:none}
 
 .sa-plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-22%);width:min(96vw,133vh);height:auto;pointer-events:none}
 .home #loader .loader-word,#loader .loader-tag{color:white}
-.home #loader.lit .logo-svg path{animation:saType .76s steps(1,end) both}
+.home #loader.lit .logo-svg path{animation:saType .86s 2.3s steps(1,end) both}
 @keyframes saType{
   0%{clip-path:inset(0 100% 0 0)}
   10%{clip-path:inset(0 89% 0 0)}
@@ -888,10 +888,16 @@ html:not(.sa-first) .home #loader {display:none}
   87%{clip-path:inset(0 10% 0 0)}
   100%{clip-path:inset(0)}
 }
-.home #loader.lit .loader-tag{animation:tagRise .3s .78s var(--out) both}
-.home #loader.lit .lg-bar rect{animation-duration:.28s;animation-delay:1.05s}
-.home #loader.lit .lg-bar rect:nth-child(2){animation-delay:1.15s}
-.home #loader.lit .lg-bar rect:nth-child(3){animation-delay:1.25s}
+.home #loader.lit .loader-word{transition:none;opacity:1;transform:none}
+.home #loader.lit .lg-bar rect:nth-child(n){animation:saFlyIn .59s cubic-bezier(.19,.76,.25,1) var(--late) both}
+#loader .lg-bar rect:first-child{--origin:translateX(-300vw);--late:0s}
+#loader .lg-bar rect:nth-child(2){--origin:translateY(430vh);--late:.44s}
+#loader .lg-bar rect:last-child{--origin:translateX(300vw);--late:.88s}
+@keyframes saFlyIn{from{transform:var(--origin)}to{transform:none}}
+.home #loader.lit .sa-plate{animation:saGlassRise .72s 1.53s ease-out both}
+@keyframes saGlassRise{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+.home #loader.lit .loader-tag{animation:tagRise .42s 3.21s var(--out) both}
+.home #loader.lit.out .loader-word{opacity:0;transition:opacity .35s}
 .home #loader.out .sa-plate{opacity:0;transition:opacity .45s}
 @keyframes saFailsafe {to{visibility:hidden}}
 .sa-cross {position:fixed;inset:0;z-index:10002;background:#0a1230;overflow:hidden;pointer-events:none}
@@ -901,3 +907,14 @@ html:not(.sa-first) .home #loader {display:none}
 @keyframes saCover {from{clip-path:ellipse(0 100% at 100% 50%)}to{clip-path:ellipse(125% 110% at 100% 50%)}}
 @keyframes saUncover {from{clip-path:ellipse(125% 110% at 0 50%)}to{clip-path:ellipse(0 100% at 0 50%)}}
 @media(prefers-reduced-motion:reduce){.sa-cross,.home #loader{display:none!important}}
+
+/* Use the SVG's own bars so the mark moves as one piece. */
+.home .nav-cmy{display:none}
+body .nav.sa-scrolled,body.home .nav.show-logo {
+  mix-blend-mode:normal;
+  color:var(--ink);
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+  backdrop-filter:blur(16px) saturate(125%);
+  box-shadow:0 1px 0 rgba(10,18,48,.07);
+}
