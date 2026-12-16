@@ -297,6 +297,7 @@ function stateart_services() {
             'refresh-logo' => [ 'branding', 'Refresh', 'A red and black mark on a white can' ],
             'gates-logo' => [ 'branding', 'Gates', 'Raised lettering on concrete' ],
             'route-logo' => [ 'branding', 'Route', 'A courier envelope for Route' ],
+            'silver-fox-logo' => [ 'branding', 'Silver Fox', 'A geometric fox on a garment tag' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
