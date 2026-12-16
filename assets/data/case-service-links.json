@@ -133,5 +133,9 @@
   ],
   "marcu-bakery": [
     "signage"
+  ],
+  "maven": [
+    "events-stages",
+    "lights"
   ]
 }
