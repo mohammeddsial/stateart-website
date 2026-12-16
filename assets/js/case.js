@@ -11,21 +11,8 @@ const siteEmail=(form&&form.dataset.fallback)||((/(^|\.)stateart\.pk$/.test(site
 $$('a[href^="mailto:info@stateart.pk"]').forEach(a=>{a.href='mailto:'+siteEmail;if(a.textContent.includes('@'))a.textContent=siteEmail});
 const yr=$('#year');if(yr)yr.textContent=new Date().getFullYear();
 
-/* ---------- page transition: colour wipe out, colour wipe in ---------- */
-const wipe=document.createElement('div');wipe.className='wipe';wipe.setAttribute('aria-hidden','true');wipe.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.body.append(wipe);
-let arrived=false;try{arrived=sessionStorage.getItem('saWipe')==='1';sessionStorage.removeItem('saWipe')}catch(e){}
-if(arrived&&!reduced){wipe.className='wipe cover instant';requestAnimationFrame(()=>requestAnimationFrame(()=>{wipe.className='wipe cover uncover';setTimeout(()=>wipe.className='wipe',900)}))}
-addEventListener('pageshow',e=>{if(e.persisted)wipe.className='wipe'});
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href]');
- if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.hasAttribute('data-brief'))return;
- const u=new URL(a.getAttribute('href'),location.href);
- if(!/^https?:|^file:/.test(u.protocol)||u.origin!==location.origin)return;
- if(u.pathname===location.pathname){if(u.hash){const el=u.hash.length>1&&document.getElementById(decodeURIComponent(u.hash.slice(1)));if(el){e.preventDefault();jump(el.getBoundingClientRect().top+scrollY-80)}}return}
- if(reduced)return;
- e.preventDefault();try{sessionStorage.setItem('saWipe','1')}catch(x){}
- wipe.className='wipe cover';setTimeout(()=>{location.href=u.href},700);
-});
+const arrived = window.stateartGlass?.arrived;
+window.stateartGlass?.links(jump);
 
 /* ---------- title: words rise one by one ---------- */
 function splitWords(el,cls){const words=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement('span');s.className=cls;if(cls==='wm'){const i=document.createElement('span');i.textContent=p;s.append(i);words.push(i)}else{s.textContent=p;words.push(s)}f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el);return words}

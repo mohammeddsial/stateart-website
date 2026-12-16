@@ -866,3 +866,38 @@ a.logo-tile:focus-visible img{filter:none;opacity:1}
 .drawer .field-hint{display:block;font-size:13px;line-height:1.5;color:#555;margin:8px 0 0}
 .drawer textarea{margin-top:0}
 @media(max-width:760px){.cs-hero.list{min-height:0;justify-content:flex-start;gap:28px;padding-bottom:28px}.cs-hero.list .cs-lead{margin:0}}
+
+/* Glass intro and internal navigation */
+html:not(.sa-first) .home #loader {display:none}
+.home #loader {background:#0a1230;animation:saFailsafe 0s 6s forwards}
+.home #loader .loader-word {position:absolute;bottom:calc(50% + min(10vw,17vh));color:white;--lw:clamp(210px,25vw,410px)}
+#loader .loader-tag {color:white}
+#loader .logo-svg {width:var(--lw)}
+
+.sa-plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-22%);width:min(96vw,133vh);height:auto;pointer-events:none}
+.home #loader .loader-word,#loader .loader-tag{color:white}
+.home #loader.lit .logo-svg path{animation:saType .76s steps(1,end) both}
+@keyframes saType{
+  0%{clip-path:inset(0 100% 0 0)}
+  10%{clip-path:inset(0 89% 0 0)}
+  22%{clip-path:inset(0 77% 0 0)}
+  35%{clip-path:inset(0 62% 0 0)}
+  48%{clip-path:inset(0 50% 0 0)}
+  61%{clip-path:inset(0 38% 0 0)}
+  74%{clip-path:inset(0 23% 0 0)}
+  87%{clip-path:inset(0 10% 0 0)}
+  100%{clip-path:inset(0)}
+}
+.home #loader.lit .loader-tag{animation:tagRise .3s .78s var(--out) both}
+.home #loader.lit .lg-bar rect{animation-duration:.28s;animation-delay:1.05s}
+.home #loader.lit .lg-bar rect:nth-child(2){animation-delay:1.15s}
+.home #loader.lit .lg-bar rect:nth-child(3){animation-delay:1.25s}
+.home #loader.out .sa-plate{opacity:0;transition:opacity .45s}
+@keyframes saFailsafe {to{visibility:hidden}}
+.sa-cross {position:fixed;inset:0;z-index:10002;background:#0a1230;overflow:hidden;pointer-events:none}
+.sa-cross .sa-plate {width:min(106vw,212vh);transform:translate(-50%,-50%)}
+.sa-cover {animation:saCover .23s ease both}
+.sa-uncover {animation:saUncover .41s ease both}
+@keyframes saCover {from{clip-path:ellipse(0 100% at 100% 50%)}to{clip-path:ellipse(125% 110% at 100% 50%)}}
+@keyframes saUncover {from{clip-path:ellipse(125% 110% at 0 50%)}to{clip-path:ellipse(0 100% at 0 50%)}}
+@media(prefers-reduced-motion:reduce){.sa-cross,.home #loader{display:none!important}}

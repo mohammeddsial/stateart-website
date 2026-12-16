@@ -84,13 +84,9 @@ if(reduced){
 }else{
 
 /* ---------- 1. loader ---------- */
-let arrived=false;try{arrived=sessionStorage.getItem('saWipe')==='1';sessionStorage.removeItem('saWipe')}catch(x){}
-const loader=$('#loader');if(arrived){loader.remove();root.classList.add('ready')}else{document.body.classList.add('locked');
-requestAnimationFrame(()=>loader.classList.add('lit'));
-let left=false;const t0=performance.now();
-function leave(){if(left)return;const wait=Math.max(0,1400-(performance.now()-t0));left=true;setTimeout(()=>{loader.classList.add('out');document.body.classList.remove('locked');root.classList.add('ready');setTimeout(()=>loader.remove(),1300)},wait)}
-['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,leave,{once:true,passive:true}));
-setTimeout(leave,3400);}
+const readyHome=()=>{if(deferHero)play(true);root.classList.add('ready')};
+if(window.stateartGlass) stateartGlass.intro($('#loader'),readyHome);
+else { $('#loader')?.remove(); readyHome(); }
 
 /* ---------- smooth scroll ---------- */
 let target=scrollY,curY=scrollY,anim=false;
@@ -110,18 +106,7 @@ if(fine){
 }
 const jump=y=>{anim=false;target=curY=y;scrollTo(0,y)};
 
-/* ---------- wipe on in-page links ---------- */
-const wipe=document.createElement('div');wipe.className='wipe';wipe.setAttribute('aria-hidden','true');wipe.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.body.append(wipe);
-let wiping=false;
-if(arrived){wipe.className='wipe cover instant';requestAnimationFrame(()=>requestAnimationFrame(()=>{wipe.className='wipe cover uncover';setTimeout(()=>{wipe.className='wipe'},900)}))}
-addEventListener('pageshow',e=>{if(e.persisted){wipe.className='wipe';wiping=false}});
-/* leaving for another page (case studies): colour wipe, then go */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.hasAttribute('data-brief'))return;const h=a.getAttribute('href');if(h.startsWith('#'))return;const u=new URL(h,location.href);if(!/^https?:|^file:/.test(u.protocol)||u.origin!==location.origin||u.pathname===location.pathname)return;e.preventDefault();try{sessionStorage.setItem('saWipe','1')}catch(x){}wipe.className='wipe cover';setTimeout(()=>{location.href=u.href},700)});
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');if(id.length<2)return;const el=$(id);if(!el)return;
- e.preventDefault();if(wiping)return;wiping=true;wipe.className='wipe cover';
- setTimeout(()=>{jump(id==='#home'?0:el.getBoundingClientRect().top+scrollY-(id==='#intro'?0:80));history.replaceState(null,'',id);if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true});wipe.className='wipe cover uncover';setTimeout(()=>{wipe.className='wipe';wiping=false},760)},720);
-});
+window.stateartGlass?.links(jump);
 
 /* ---------- service hover: images appear one by one at random spots (Widehue style) ---------- */
 const svcLayer=$('.svc-stack'),svcList=$('.svc');let trailTimers=[];
