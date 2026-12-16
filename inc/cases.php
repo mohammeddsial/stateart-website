@@ -256,6 +256,7 @@ function stateart_cases() {
       'zn-tower-1'=>['Street corner at Faisal Hills','Illuminated scale model','build'],
       'himalaya-national-park'=>['An outdoor plaque unveiling','Inauguration plaque','events'],
       'wagah-border'=>['Pakistan Heritage Sculptures & Monuments','Sculptures & Monuments','build'],
+      'oz-champions-trophy-2025'=>['OZ Champions Trophy 2025','Cricket trophies','events'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -284,6 +285,11 @@ function stateart_cases() {
             $cache[$slug]['intro']='Six AI mockups revisit the sculptures at Wagah Border using six photographs and five videos. Faces, inscriptions and the surrounding grounds are illustrative.';
             $cache[$slug]['facts']=[['Location','Wagah Border'],['Display','Heritage sculptures and monuments']];
             $cache[$slug]['related_services']=['sculptures-monuments'];
+        }
+        if ($slug === 'oz-champions-trophy-2025') {
+            $cache[$slug]['parent_client']='oz-developers';
+            $cache[$slug]['lead']='Two team trophies and four individual awards shared one table under the floodlights. Stateart’s project notes place the Lahore Sky event at Bahria Cricket Stadium and list Shahid Afridi as a guest. These six mockups omit marks that were unclear in the photographs.';
+            $cache[$slug]['related_services']=['trophies'];
         }
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
