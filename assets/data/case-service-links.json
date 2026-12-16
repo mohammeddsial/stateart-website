@@ -243,5 +243,9 @@
   "indus-logistics": [
     "trophies",
     "corporate-gifts"
+  ],
+  "evee": [
+    "corporate-gifts",
+    "printing"
   ]
 }
