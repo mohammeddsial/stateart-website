@@ -276,6 +276,7 @@ function stateart_services() {
             'blissy-pillowcase-packaging' => [ 'events-stages', 'Blissy Pillowcase Packaging', 'Blissy pillowcase packaging' ],
             'my-home-store-boxes' => [ 'events-stages', 'MY Home Store Packaging', 'MY home STORE rigid boxes' ],
             'illuminated-rooftop-signs' => [ 'events-stages', 'Illuminated Rooftop Signs', 'A red marquee sign after dark' ],
+            'green-lahore-initiative' => [ 'events-stages', 'Green Lahore Initiative', 'Green Lahore Initiative street sign' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
