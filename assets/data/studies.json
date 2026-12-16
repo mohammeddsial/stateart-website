@@ -4747,5 +4747,22 @@
     "سامنے کی سڑک سے نظر نیلے تالاب کے ساتھ ساتھ عقب کی سرخ عمارتوں تک جاتی ہے۔"
    ]
   ]
+ },
+ "bala-hisar-fort-model": {
+  "name": "The Magnificent Bala Hisar",
+  "items": [
+   [
+    "bala-hisar-fort-model-1.webp",
+    "AI mockup",
+    "A fort seen from above",
+    "Let visitors follow the outer wall and see the courtyards it encloses.",
+    "We used an elevated viewpoint to separate the round bastions from the inner walls, lawns and low buildings.",
+    "The curve of the road traces the perimeter while the raised view reveals the paths inside.",
+    "قلعے کا بالائی منظر",
+    "ہم چاہتے تھے کہ دیکھنے والے بیرونی فصیل کے ساتھ اندر کے صحن بھی دیکھ سکیں۔",
+    "ہم نے ماڈل کو اتنی بلندی سے دکھایا کہ گول برج، اندرونی دیواریں، سبزہ اور چھوٹی عمارتیں الگ الگ نظر آئیں۔",
+    "سڑک کا خم قلعے کی بیرونی حد واضح کرتا ہے اور اوپر سے اندرونی راستے بھی دکھائی دیتے ہیں۔"
+   ]
+  ]
  }
 }
