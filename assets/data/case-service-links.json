@@ -137,5 +137,9 @@
   "maven": [
     "events-stages",
     "lights"
+  ],
+  "metco": [
+    "printing",
+    "corporate-gifts"
   ]
 }
