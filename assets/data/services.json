@@ -672,13 +672,6 @@
     "concept": false
    },
    {
-    "src": "project-execution/07",
-    "w": 1400,
-    "h": 1050,
-    "client": "",
-    "concept": false
-   },
-   {
     "src": "project-execution/08",
     "w": 1280,
     "h": 719,
@@ -1181,13 +1174,6 @@
     "src": "interiors-fit-outs/09",
     "w": 1280,
     "h": 720,
-    "client": "",
-    "concept": false
-   },
-   {
-    "src": "interiors-fit-outs/12",
-    "w": 1400,
-    "h": 1050,
     "client": "",
     "concept": false
    },
