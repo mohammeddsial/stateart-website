@@ -207,9 +207,10 @@ function stateart_fields() {
 	$f['office']      = array( 'footer', __( 'Office address', 'stateart' ), 'textarea', $d['contact']['office'] );
 	$f['production']  = array( 'footer', __( 'Production address', 'stateart' ), 'textarea', $d['contact']['production'] );
 	$f['form_id']     = array( 'footer', __( 'Formspree form ID (leave empty: the form uses Contact Form 7, or the built-in sender)', 'stateart' ), 'text', $d['contact']['form_id'] );
-	$f['person_name']  = array( 'footer', __( 'Brief form: contact person name', 'stateart' ), 'text', $d['contact']['person_name'] );
+	$f['person_name']  = array( 'footer', __( 'Brief form: contact card name (a person or a team, e.g. Stateart Client Servicing)', 'stateart' ), 'text', $d['contact']['person_name'] );
 	$f['person_role']  = array( 'footer', __( 'Brief form: contact person role', 'stateart' ), 'text', $d['contact']['person_role'] );
-	$f['person_photo'] = array( 'footer', __( 'Brief form: contact person photo (square)', 'stateart' ), 'image', '' );
+	$f['person_line']  = array( 'footer', __( 'Brief form: short line on the contact card (empty = hidden)', 'stateart' ), 'text', $d['contact']['person_line'] ?? '' );
+	$f['person_photo'] = array( 'footer', __( 'Brief form: contact card photo (square). Empty = Stateart A mark on navy', 'stateart' ), 'image', '' );
 	$f['person_whatsapp'] = array( 'footer', __( 'Brief form: WhatsApp number with country code, e.g. +92 300 1234567 (empty = no WhatsApp button)', 'stateart' ), 'text', '' );
 	$f['person_whatsapp_text'] = array( 'footer', __( 'WhatsApp: first message the client sees typed', 'stateart' ), 'text', 'Hi Stateart, I would like to discuss a project.' );
 	$f['booking_url'] = array( 'footer', __( 'Book a call: booking link (Cal.com, Calendly or Google Calendar appointment page). Empty = no Book a call buttons', 'stateart' ), 'text', '' );
