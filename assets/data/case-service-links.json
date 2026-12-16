@@ -105,5 +105,8 @@
   ],
   "ucp": [
     "events-stages"
+  ],
+  "johnny-and-jugnu": [
+    "packaging"
   ]
 }
