@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/service-guides.php';
+
 function stateart_portfolio() {
 	static $data;
 	if ( ! isset( $data ) ) {
@@ -29,6 +31,7 @@ function stateart_services() {
 	$raw  = file_get_contents( get_template_directory() . '/assets/data/services.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$list = json_decode( (string) $raw, true );
 	foreach ( (array) $list as $s ) {
+		$s = stateart_service_enrich( $s );
 		$s['url']          = stateart_service_url( $s['slug'] );
 		$all[ $s['slug'] ] = $s;
 	}

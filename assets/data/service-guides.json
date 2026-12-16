@@ -1,0 +1,206 @@
+{
+  "signage": {
+    "comparison_title": "Choose materials and lighting for your sign",
+    "options": [
+      [
+        "Acrylic or metal letters",
+        "Acrylic can carry colour and transmit light; metal can give a solid face and a brushed, polished or painted appearance. Choose the material with the letter size, exposure and intended finish in mind."
+      ],
+      [
+        "Front-lit or halo-lit",
+        "Front-lit letters illuminate the face. Halo-lit letters cast light onto the wall behind an opaque face, so wall colour, texture and clearance affect the result. Compare both on the actual frontage."
+      ],
+      [
+        "Letters, lightbox or pylon",
+        "Individual letters suit a clear brand name; a lightbox can carry more graphics. A pylon or pole sign is a separate structure whose position, support and access need a site assessment."
+      ]
+    ],
+    "price_factors": [
+      "Overall dimensions, letter height, number of letters and logo detail.",
+      "Acrylic or metal specification, finish, LED arrangement and power supplies.",
+      "Condition of the wall, fixing method, electrical access and installation height.",
+      "Removal of an old sign, access equipment, transport and any separately agreed site work."
+    ],
+    "quote_checklist": [
+      "Exact wording or logo, available width and height, and a straight-on photo of the frontage.",
+      "Site address, indoor or outdoor position, and whether the sign needs to be readable after dark.",
+      "Required date, access restrictions and whether installation or removal of an existing sign is needed."
+    ],
+    "quote_note": "Ask for a written scope showing materials, lighting, installation, electrical work and exclusions. Photographs help the first discussion; final fabrication dimensions and fixing details need confirmation. Any warranty or maintenance cover should be stated in the quotation.",
+    "projects": [
+      [
+        "kfc",
+        "KFC pylon signage",
+        "Explore the sign layout, night views and an installation study. The case study labels reconstructed and illustrative details."
+      ],
+      [
+        "toppy",
+        "Toppy restaurant signs",
+        "See how shopfront, pole and counter-sign presentations carry the same restaurant identity across different viewing positions."
+      ],
+      [
+        "hush-puppies",
+        "Hush Puppies shopfront",
+        "Compare the illuminated store name with the window display in the project presentation."
+      ]
+    ],
+    "faq": [
+      [
+        "How do I get a signage quote?",
+        "Send your wording or logo, rough width and height, a straight-on site photo, location and deadline. Tell us whether lighting, installation and old-sign removal are needed. We confirm the survey and written scope before fabrication."
+      ],
+      [
+        "How do acrylic and metal sign letters differ?",
+        "Acrylic can transmit light and carry colour. Metal can provide an opaque face and different surface finishes. The right choice depends on the design, letter size, exposure and lighting; a sign may combine both materials."
+      ],
+      [
+        "Should I choose front-lit or halo-lit letters?",
+        "Front-lit letters light the face; halo-lit letters cast light onto the wall behind them. Wall texture, colour, spacing and the viewing distance affect the choice. Review the intended effect on your site before approval."
+      ],
+      [
+        "What affects the cost of a shop sign in Lahore?",
+        "Dimensions, letter count, material, finish, lighting, power and installation access affect the quote. Compare the same specification and check whether removal, transport and electrical work are included."
+      ],
+      [
+        "Can a site photo replace final measurements?",
+        "A photo and rough dimensions help us discuss options and prepare an initial scope. Final measurements, fixing positions and access must be confirmed before fabrication."
+      ]
+    ]
+  },
+  "printing": {
+    "comparison_title": "Choose the print process and finish",
+    "options": [
+      [
+        "Digital or offset",
+        "Digital usually suits short runs, prototypes and artwork that changes between copies. Offset has a setup stage and can reduce unit cost for larger runs of one design. Compare both using your quantity, stock and finish."
+      ],
+      [
+        "Paper, card or large-format material",
+        "Business cards, brochures and packaging need different stocks. Banners and vinyl graphics need a material matched to the display surface, lighting and intended use."
+      ],
+      [
+        "Finishing and proof approval",
+        "Lamination changes surface appearance and handling; foil and embossing add separate finishing steps. Review a proof for wording, size and layout, and agree how colour and finish will be checked."
+      ]
+    ],
+    "price_factors": [
+      "Finished size, quantity, page count and the number of printed sides.",
+      "Paper or board type, weight, colour requirements and the chosen print process.",
+      "Lamination, foil, binding, die-cutting and other finishing steps.",
+      "Artwork preparation, proof or sample requirements, delivery and the required date."
+    ],
+    "quote_checklist": [
+      "The printed item, finished dimensions, quantity and number of sides or pages.",
+      "Preferred paper or material, colours and finishing; ask for options if you are unsure.",
+      "Artwork availability, delivery location and deadline. Flag any personalised or versioned copies."
+    ],
+    "quote_note": "Before production, confirm the finished size, bleed and safe area, image quality, fonts and colour setup with the print team. A screen preview does not establish the exact appearance of ink on the chosen stock. Ask which proof is included and what delivery covers.",
+    "projects": [
+      [
+        "oneair",
+        "OneAir desk stationery",
+        "Review calendar, memo-pad and desk-organiser presentations, including the layout decisions described in the English and Urdu story."
+      ],
+      [
+        "metco",
+        "Metco print applications",
+        "Explore how the supplied identity is presented on printed items; mockup and finish proposals are identified in the case study."
+      ],
+      [
+        "team-99",
+        "Team 99 stationery",
+        "See business-card and folder presentations showing how one identity moves between different print formats."
+      ]
+    ],
+    "faq": [
+      [
+        "How do I get a printing quote?",
+        "Share the item, finished size, quantity, sides or pages, preferred stock, finish, artwork status and deadline. Include the delivery location so we can compare like-for-like options and state what is included."
+      ],
+      [
+        "When should I choose digital instead of offset printing?",
+        "Digital usually suits short runs, prototypes and variable artwork. Offset can be economical for larger quantities of the same design. The crossover depends on stock, quantity, colours and finishing, so ask for a comparison on your actual job."
+      ],
+      [
+        "What artwork checks happen before printing?",
+        "Confirm the final dimensions, bleed and safe area, image quality, fonts, colours and any separate finishing layers. The print team checks the file against the agreed job specification before you approve production."
+      ],
+      [
+        "Will a screen preview match the final print exactly?",
+        "A screen and a printed sheet reproduce colour differently, and stock and finishing also affect appearance. Agree whether a digital proof, printed proof or material sample is appropriate for the job before production."
+      ],
+      [
+        "What affects the price of brochure or business-card printing?",
+        "Size, quantity, stock, printed sides or pages, print process and finishing all affect price. Ask for the same specification at different quantities and check artwork, proof and delivery charges separately."
+      ]
+    ]
+  },
+  "packaging": {
+    "comparison_title": "Choose a box around the product",
+    "options": [
+      [
+        "Folding carton or rigid gift box",
+        "A folding carton is cut and creased from board. A rigid box uses a more substantial structure and can suit a presentation or gifting brief. Compare handling, assembly, storage and shipping requirements as well as appearance."
+      ],
+      [
+        "Sleeve, bag or mailer",
+        "A sleeve can carry branding around an existing pack; a paper bag suits carrying products. A mailer needs its size and construction matched to the product and delivery method. Confirm protection requirements before choosing a style."
+      ],
+      [
+        "Inserts and finishes",
+        "An insert can hold the product in place, but it needs the real product measurements. Lamination, foil and embossing change the appearance and production steps; confirm the combination on an appropriate sample."
+      ]
+    ],
+    "price_factors": [
+      "Product dimensions, box style, quantity and material specification.",
+      "Printing, inserts, closures and any foil, embossing or other finishing.",
+      "Dieline preparation, sample construction and assembly requirements.",
+      "Whether packs are delivered flat or assembled, delivery volume and the required date."
+    ],
+    "quote_checklist": [
+      "Product dimensions, weight and a product photo or reference sample.",
+      "Preferred box style, quantity, insert or protection needs and how the product will be shipped.",
+      "Logo or artwork, desired finish, delivery location and launch date."
+    ],
+    "quote_note": "Approve the dieline and a suitable fit sample before the full order. Check that the product fits, the closure works and the artwork clears folds and cut lines. A visual mockup shows appearance; it does not verify physical fit or shipping protection. Confirm sample costs, minimum quantity and lead time for your specification.",
+    "projects": [
+      [
+        "string-knots",
+        "String Knots gift packaging",
+        "Explore the identity and textile presentation-box studies, with proposed settings distinguished from the supplied references."
+      ],
+      [
+        "paccora",
+        "Paccora presentation boxes",
+        "Follow the box presentation from printed panels and folding references to the finished-pack mockups."
+      ],
+      [
+        "wrx-premier-mark",
+        "WRX Premier Mark sleeves",
+        "Compare sleeve layouts, care-panel placement, finish details and the opening sequence in the packaging story."
+      ]
+    ],
+    "faq": [
+      [
+        "Can you make a sample before the full order?",
+        "Yes. We can prepare a sample or mockup for approval. Confirm whether you need a visual presentation, a structural fit sample or a printed sample, because these check different things and may have different costs."
+      ],
+      [
+        "How do I choose between a folding carton and a rigid box?",
+        "Start with the product, presentation goal, handling and delivery method. Compare material, assembly, storage space and total cost. A sample helps confirm the fit and opening experience before you approve the order."
+      ],
+      [
+        "What do you need to quote custom packaging in Lahore?",
+        "Send product dimensions and weight, quantity, preferred style, artwork status, inserts, finishing, delivery location and deadline. If the style is undecided, include a product photo and explain how it will be carried or shipped."
+      ],
+      [
+        "Does a packaging mockup confirm the product will fit?",
+        "No. A visual mockup communicates the design. Product fit, closure, insert clearance and protection need checks against real measurements and an appropriate physical sample."
+      ],
+      [
+        "What are the minimum quantity and lead time?",
+        "They depend on the box style, size, material, finishing and sample approval. Share your quantity and required date so we can confirm a feasible specification and schedule in the quotation."
+      ]
+    ]
+  }
+}

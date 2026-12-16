@@ -1,0 +1,49 @@
+<?php
+/** Buyer guidance shared by the service page and its FAQ structured data. */
+defined( 'ABSPATH' ) || exit;
+
+function stateart_service_enrich( $service ) {
+	static $guides = null;
+	if ( null === $guides ) {
+		$guides = json_decode( file_get_contents( get_template_directory() . '/assets/data/service-guides.json' ), true );
+	}
+	$guide = $guides[ $service['slug'] ] ?? null;
+	if ( ! is_array( $guide ) ) {
+		return $service;
+	}
+	$service['guide'] = $guide;
+	$faq = array();
+	foreach ( array_merge( $service['faq'] ?? array(), $guide['faq'] ?? array() ) as $pair ) {
+		$faq[ $pair[0] ] = $pair;
+	}
+	$service['faq'] = array_values( $faq );
+	return $service;
+}
+
+/** Render text guidance using the theme's existing responsive service rows. */
+function stateart_service_guide_html( $service ) {
+	$guide = $service['guide'] ?? null;
+	if ( ! $guide ) {
+		return '';
+	}
+	ob_start();
+	?>
+<section class="cs-row pad service-guide" aria-labelledby="service-options-title">
+  <h2 id="service-options-title"><?php echo esc_html( $guide['comparison_title'] ); ?></h2>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['options'] as $option ) : ?><li><strong><?php echo esc_html( $option[0] ); ?></strong><br><?php echo esc_html( $option[1] ); ?></li><?php endforeach; ?></ul></div>
+</section>
+<section class="cs-row pad service-guide" aria-labelledby="service-cost-title">
+  <h2 id="service-cost-title"><?php esc_html_e( 'What affects the price?', 'stateart' ); ?></h2>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['price_factors'] as $factor ) : ?><li><?php echo esc_html( $factor ); ?></li><?php endforeach; ?></ul></div>
+</section>
+<section class="cs-row pad service-guide" aria-labelledby="service-quote-title">
+  <h2 id="service-quote-title"><?php esc_html_e( 'What to send for a quote', 'stateart' ); ?></h2>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['quote_checklist'] as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?><li><?php echo esc_html( $guide['quote_note'] ); ?></li><li><button class="u" type="button" data-brief data-service="<?php echo esc_attr( $service['name'] ); ?>"><?php esc_html_e( 'Send your project brief', 'stateart' ); ?> ↗</button></li></ul></div>
+</section>
+<section class="cs-row pad service-guide" aria-labelledby="service-projects-title">
+  <h2 id="service-projects-title"><?php esc_html_e( 'Related case studies', 'stateart' ); ?></h2>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Case studies identify project references, AI mockups and proposed details. A visualisation is not proof of a particular material, finish or construction method.', 'stateart' ); ?></li></ul></div>
+</section>
+	<?php
+	return ob_get_clean();
+}

@@ -15,6 +15,7 @@ get_header();
 </section>
 <?php if ( is_singular() && has_post_thumbnail() ) : ?><figure class="cs-cover svc-cover"><?php the_post_thumbnail( 'full', array( 'loading' => 'eager' ) ); ?></figure><?php endif; ?>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $s['statement'] ); ?></h2><p class="cs-lead rv"><?php echo esc_html( $s['lead'] ); ?></p></section>
+<?php echo stateart_service_guide_html( $s ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <?php echo stateart_service_gallery( $s ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'What we do', 'stateart' ); ?></h3><div class="cs-body"><ul class="sv-list rv"><?php foreach ( $s['items'] as $it ) : ?><li><?php echo esc_html( $it ); ?></li><?php endforeach; ?></ul></div></section>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'How it works', 'stateart' ); ?></h3><div class="cs-body"><ol class="sv-steps rv"><?php foreach ( $s['process'] as $it ) : ?><li><?php echo esc_html( $it ); ?></li><?php endforeach; ?></ol></div></section>
