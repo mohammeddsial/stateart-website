@@ -299,6 +299,7 @@ function stateart_services() {
             'route-logo' => [ 'branding', 'Route', 'A courier envelope for Route' ],
             'silver-fox-logo' => [ 'branding', 'Silver Fox', 'A geometric fox on a garment tag' ],
             'cover-up-logo' => [ 'branding', 'Cover Up', 'Black ink and gold foil on a card' ],
+            'continental-parts-logo' => [ 'branding', 'Continental Parts', 'A winged crest on a parts box' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],

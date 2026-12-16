@@ -282,6 +282,7 @@ function stateart_cases() {
       'route-logo'=>['A courier envelope for Route','Branding','branding'],
       'silver-fox-logo'=>['A geometric fox on a garment tag','Branding','branding'],
       'cover-up-logo'=>['Black ink and gold foil on a card','Branding','branding'],
+      'continental-parts-logo'=>['A winged crest on a parts box','Branding','branding'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -343,6 +344,7 @@ function stateart_cases() {
         if ($slug === 'route-logo') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'silver-fox-logo') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'cover-up-logo') $cache[$slug]['related_services']=['branding'];
+        if ($slug === 'continental-parts-logo') $cache[$slug]['related_services']=['branding'];
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
         }
