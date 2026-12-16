@@ -544,3 +544,15 @@ function stateart_case_card( $c ) {
     </a>
 	<?php
 }
+
+// Preserve incoming links to the former project attribution.
+add_action(
+	'template_redirect',
+	function () {
+		if ( 'bahria-town' === get_query_var( 'sa_case' ) || is_page( 'bahria-town' ) ) {
+			wp_safe_redirect( stateart_case_url( 'oz-developers-bahria-sky' ), 301 );
+			exit;
+		}
+	},
+	-10
+);
