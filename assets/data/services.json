@@ -482,24 +482,6 @@
     "h": 960,
     "client": "OZ Developers (Lahore Sky)",
     "concept": false
-   },
-   {
-    "src": "outdoor-advertising/16",
-    "w": 1280,
-    "h": 935,
-    "client": "Pakistan Army, Gujranwala Cantt",
-    "concept": false,
-    "case": "pakistan-army-gujranwala-cantt",
-    "alt": "Crane lifting a roadside sign frame at Gujranwala Cantt for the Pakistan Army"
-   },
-   {
-    "src": "outdoor-advertising/18",
-    "w": 1280,
-    "h": 935,
-    "client": "Pakistan Army, Gujranwala Cantt",
-    "concept": false,
-    "case": "pakistan-army-gujranwala-cantt",
-    "alt": "Completed roadside sign viewed from behind in daylight at Gujranwala Cantt"
    }
   ],
   "group": "print"
