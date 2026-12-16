@@ -510,8 +510,10 @@
     "src": "outdoor-advertising/18",
     "w": 1280,
     "h": 935,
-    "client": "",
-    "concept": false
+    "client": "Pakistan Army, Gujranwala Cantt",
+    "concept": false,
+    "case": "pakistan-army-gujranwala-cantt",
+    "alt": "Completed roadside sign viewed from behind in daylight at Gujranwala Cantt"
    }
   ],
   "group": "print"
