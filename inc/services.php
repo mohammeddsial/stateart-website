@@ -273,6 +273,7 @@ function stateart_services() {
             'bala-hisar-fort-model' => [ 'events-stages', 'The Magnificent Bala Hisar', 'A fort seen from above' ],
             'blue-lit-display-model' => [ 'events-stages', 'Blue Illuminated Display Model', 'A dome drawn in blue light' ],
             'pakistan-china-gateway' => [ 'events-stages', 'Pakistan–China Gateway', 'Flags along the approach to the gateway' ],
+            'blissy-pillowcase-packaging' => [ 'events-stages', 'Blissy Pillowcase Packaging', 'Blissy pillowcase packaging' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
