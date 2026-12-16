@@ -358,6 +358,10 @@ function stateart_services() {
                 'client'=>'Savour Foods','case'=>'savour-foods','alt'=>$alt,
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
+        if ( 'interiors-fit-outs' === $slug ) {
+            $stories = json_decode( file_get_contents( get_template_directory() . '/assets/data/interior-stories.json' ), true );
+            $gallery = array_merge( $gallery, $stories ?: [] );
+        }
         $all[$slug]['gallery']=$gallery;
     }
     return $all;
@@ -658,6 +662,18 @@ function stateart_service_gallery( $s ) {
         }
 		$big  = $base . $g['src'] . '.webp';
 		$more = '';
+        if ( ! empty( $g['story'] ) ) {
+            $story = array_map( 'esc_html', $g['story'] );
+            $more = '<div class="clip-caption"><strong>' . $story[0] . '</strong>';
+            foreach ( [1 => 'Design idea', 2 => 'Process', 3 => 'Output'] as $k => $label ) {
+                $more .= '<p><b>' . $label . '</b> ' . $story[$k] . '</p>';
+            }
+            $more .= '<details lang="ur" dir="rtl"><summary>اردو ترجمہ</summary><strong>' . $story[4] . '</strong>';
+            foreach ( [5 => 'ڈیزائن کا خیال', 6 => 'تیاری کے مراحل', 7 => 'نتیجہ'] as $k => $label ) {
+                $more .= '<p><b>' . $label . '</b> ' . $story[$k] . '</p>';
+            }
+            $more .= '</details></div>';
+        }
         if ( ! empty( $g['caption'] ) ) {
             $more = '<div class="clip-caption"><strong>' . esc_html( $g['caption'] ) . '</strong><br>' . esc_html( $g['description'] ?? '' ) . '</div>';
         }
