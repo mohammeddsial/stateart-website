@@ -301,6 +301,7 @@ function stateart_services() {
             'cover-up-logo' => [ 'branding', 'Cover Up', 'Black ink and gold foil on a card' ],
             'continental-parts-logo' => [ 'branding', 'Continental Parts', 'A winged crest on a parts box' ],
             'khans-shack' => [ 'signage', 'Khan’s Shack', 'Khan’s Shack after dark' ],
+            'unveiling-curtain-stand' => [ 'events-stages', 'Unveiling Curtain Stand', 'A freestanding curtain for a plaque reveal' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
