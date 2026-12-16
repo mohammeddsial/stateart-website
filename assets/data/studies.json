@@ -4696,5 +4696,22 @@
     "سامنے سے دی نیکسٹ لیپ کے اوپر چنگان کا نام اور سیڑھیوں پر پھیلی روشنی دکھائی دیتی ہے۔"
    ]
   ]
+ },
+ "furniture-showroom-display": {
+  "name": "Furniture Showroom Display",
+  "items": [
+   [
+    "furniture-showroom-display-1.webp",
+    "AI mockup",
+    "A scalloped canopy for a furniture display",
+    "A curved canopy frames the furniture like a shop window opening onto a room.",
+    "We followed the canopy ribs to shape its scalloped edge, then used cool blue light around the arch and warm lamps inside.",
+    "The open entrance reveals the seating, low table and chandelier between two groups of palms.",
+    "فرنیچر کی نمائش کے لیے لہردار سائبان",
+    "گولائی میں بنا سائبان فرنیچر کو یوں نمایاں کرتا ہے جیسے دکان کی کھڑکی سے ایک کمرہ دکھائی دے رہا ہو۔",
+    "ہم نے سائبان کی کمانیوں کے مطابق اس کا کنارہ لہردار رکھا۔ محراب کے گرد نیلی روشنی اور اندر گرم رنگ کی روشنیاں لگائیں۔",
+    "داخلی راستے کے دونوں جانب پودوں کے درمیان سے نشستیں، نیچی میز اور فانوس نظر آتے ہیں۔"
+   ]
+  ]
  }
 }
