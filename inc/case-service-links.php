@@ -25,6 +25,26 @@ function stateart_case_service_links_html( $project ) {
 		return '';
 	}
 	ob_start();
+	$logo_studies = array(
+	    'gear-logo' => 'Gear parts carton',
+	    'racing-logo' => 'Racing helmet',
+	    'refresh-logo' => 'Refresh can',
+	    'gates-logo' => 'Gates wall lettering',
+	    'route-logo' => 'Route courier envelope',
+	    'silver-fox-logo' => 'Silver Fox garment tag',
+	    'cover-up-logo' => 'Cover Up foil card',
+	    'continental-parts-logo' => 'Continental Parts box',
+	);
+	if ( isset( $logo_studies[ $project['slug'] ] ) ) {
+	    $keys = array_keys( $logo_studies );
+	    $pos = array_search( $project['slug'], $keys, true );
+	    $links = '';
+	    foreach ( array( 1, count( $keys ) - 1 ) as $step ) {
+	        $key = $keys[ ( $pos + $step ) % count( $keys ) ];
+	        $links .= '<li><a class="u" href="' . esc_url( stateart_case_url( $key ) ) . '">' . esc_html( $logo_studies[ $key ] ) . ' ↗</a></li>';
+	    }
+	    echo '<section class="cs-row pad case-service-links"><h2>' . esc_html__( 'More logo mockups', 'stateart' ) . '</h2><div class="cs-body"><ul class="sv-list">' . $links . '</ul></div></section>';
+	}
 	?>
 <section class="cs-row pad case-service-links" aria-labelledby="case-services-title">
   <h2 id="case-services-title"><?php esc_html_e( 'Related services', 'stateart' ); ?></h2>
