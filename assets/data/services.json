@@ -668,8 +668,10 @@
     "src": "project-execution/06",
     "w": 1280,
     "h": 720,
-    "client": "",
-    "concept": false
+    "client": "9D Technologies",
+    "concept": false,
+    "case": "9d-technologies",
+    "alt": "9D Technologies boardroom with raised lettering on the yellow feature wall"
    },
    {
     "src": "project-execution/08",
@@ -1174,8 +1176,10 @@
     "src": "interiors-fit-outs/09",
     "w": 1280,
     "h": 720,
-    "client": "",
-    "concept": false
+    "client": "9D Technologies",
+    "concept": false,
+    "case": "9d-technologies",
+    "alt": "9D Technologies boardroom with raised lettering on the yellow feature wall"
    },
    {
     "src": "interiors-fit-outs/16",
