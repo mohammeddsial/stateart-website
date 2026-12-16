@@ -291,6 +291,7 @@ function stateart_services() {
             'kips-school' => [ 'outdoor-advertising', 'KIPS School', 'KIPS School roadside sign near Clock Tower' ],
             'mr-consultants' => [ 'corporate-gifts', 'M.R. Consultants', 'M.R. Consultants five-piece gift set' ],
             'halka-phulka' => [ 'branding', 'Halka Phulka', 'Halka Phulka food truck wrap' ],
+            'kartarpur-welcome-balloon' => [ 'events-stages', 'Kartarpur', 'A welcome balloon above the courtyard' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],
