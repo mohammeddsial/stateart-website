@@ -211,7 +211,7 @@ function stateart_cases() {
       'kingdom-group'=>['A crown on paper and stone','Branding concept','build'],
       'krusteez'=>['From the Krusteez shop sign to the takeaway bag','Restaurant branding concept','build'],
       'ucp'=>['An Instagram swing and cloud photo booth for UCP','Instagram event display','events'],
-      'lahore-sialkot-motorway'=>['The Lahore Sialkot Motorway inauguration plaque','Inauguration plaque','events'],
+      'lahore-sialkot-motorway'=>['Lahore Sialkot Motorway plaque and toll plaza decor','Plaque and event decor','events'],
       'lakedo'=>['An eight-sheet pack from shelf to opening','Dust sheet packaging','build'],
       'lujo-home'=>['Unboxing a mulberry silk pillowcase','Silk pillowcase packaging','build'],
       'make-up-shake-up'=>['A yellow sign above a cosmetics shop window','Shopfront signage','signage'],
@@ -321,6 +321,10 @@ function stateart_cases() {
         if ($slug === 'kips-school') $cache[$slug]['related_services']=['outdoor-advertising'];
         if ($slug === 'mr-consultants') $cache[$slug]['related_services']=['corporate-gifts'];
         if ($slug === 'halka-phulka') $cache[$slug]['related_services']=['branding'];
+        if ($slug === 'lahore-sialkot-motorway') {
+            $cache[$slug]['lead']='The engraved inauguration plaque and the green and white balloon garlands show two ways of marking an occasion on the Lahore Sialkot Motorway.';
+            $cache[$slug]['related_services']=['events-stages'];
+        }
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
         }

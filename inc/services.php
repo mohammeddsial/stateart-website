@@ -264,6 +264,14 @@ function stateart_services() {
                 'alt'=>['','Victoria’s Coffee logo on paper','Victoria’s Coffee takeaway cup','Victoria’s Coffee pouch','Victoria’s Coffee illuminated round sign'][$i],
                 'concept'=>true,'video'=>false,'w'=>1536,'h'=>1024];
         }
+        if ( 'events-stages' === $slug ) {
+            $gallery[] = [
+                'src'=>'studies/lahore-sialkot-motorway-5', 'artwork'=>'lahore-sialkot-motorway-5',
+                'client'=>'Lahore Sialkot Motorway', 'case'=>'lahore-sialkot-motorway',
+                'alt'=>'Green and white balloon garlands at the toll plaza',
+                'w'=>1536, 'h'=>1024, 'concept'=>true, 'video'=>false,
+            ];
+        }
         $project_views = [
             'digital-event-displays' => [ 'events-stages', 'Digital Event Displays', 'Freestanding digital displays' ],
             'changan-the-next-leap' => [ 'events-stages', 'Changan Motors — The Next Leap', 'Changan on stage for The Next Leap' ],
