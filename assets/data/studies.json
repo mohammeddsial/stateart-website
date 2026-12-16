@@ -4946,5 +4946,22 @@
     "موک اپ میں داخلی راستے سے پیغام اور گنبد دونوں دکھائی دیتے ہیں۔"
    ]
   ]
+ },
+ "gear-logo": {
+  "name": "Gear",
+  "items": [
+   [
+    "gear-logo-1.webp",
+    "AI mockup",
+    "A gear emblem on a parts carton",
+    "The red gear gives the striped shield a clear focal point.",
+    "We set the shield on the broad face of the carton and left space between the stripes and the folds.",
+    "The box mockup shows how the red teeth stand out against the black lines.",
+    "پرزوں کے ڈبے پر گیئر کا نشان",
+    "سرخ گیئر کو دھاری دار ڈھال کا مرکزی حصہ بنایا۔",
+    "ڈبے کے سامنے ڈھال رکھی اور دھاریوں کو تہوں سے دور رکھا۔",
+    "موک اپ میں سیاہ لکیروں کے ساتھ سرخ دندانے نمایاں ہیں۔"
+   ]
+  ]
  }
 }
