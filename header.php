@@ -17,13 +17,10 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <?php if ( is_front_page() ) : ?>
-<!-- First visit glass intro -->
+<!-- Home page glass intro -->
 <script>
-try {
- if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('stateart.intro.v1'))
-  document.documentElement.classList.add('sa-first');
-} catch (_) {
- if (!document.cookie.includes('saIntro=1')) document.documentElement.classList.add('sa-first');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ document.documentElement.classList.add('sa-first');
 }
 </script>
 <div class="loader" id="loader" aria-hidden="true">

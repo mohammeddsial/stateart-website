@@ -8,7 +8,8 @@ window.stateartGlass = (() => {
     addEventListener('scroll',syncNav,{passive:true});
     addEventListener('pageshow',syncNav);
   }
-  const introKey = 'stateart.intro.v1';
+  const homeTemplate = document.getElementById('loader')?.cloneNode(true);
+  const homeTarget = url => url.pathname === '/' && (!url.hash || url.hash === '#home');
   const transitionKey = 'stateart.destination';
   // Separate the cyan, magenta and yellow ink channels, then remove paper white.
   let channels;
@@ -96,20 +97,25 @@ window.stateartGlass = (() => {
     overlay.className = 'sa-cross sa-uncover';
     timer = setTimeout(clear, 440);
   }
-  if (arrived && !reduce.matches) {
+  if (arrived && !reduce.matches && !(homeTemplate && homeTarget(location))) {
     show('sa-arrival');
     timer = setTimeout(uncover, 65);
   }
-  addEventListener('pageshow', e => { if (e.persisted) clear(); });
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    clear();
+    if (!homeTemplate || reduce.matches || document.getElementById('loader')) return;
+    const loader = homeTemplate.cloneNode(true);
+    document.documentElement.classList.add('sa-first');
+    document.body.prepend(loader);
+    intro(loader, () => {});
+  });
   function intro(loader, ready) {
     const root = document.documentElement;
     const done = () => { loader?.remove(); root.classList.remove('sa-first'); ready(); };
-    if (!loader || !root.classList.contains('sa-first') || arrived || reduce.matches) {
+    if (!loader || !root.classList.contains('sa-first') || (arrived && !homeTarget(location)) || reduce.matches) {
       done();
       return;
-    }
-    try { localStorage.setItem(introKey,'1'); } catch {
-      document.cookie = 'saIntro=1; Max-Age=31536000; Path=/; SameSite=Lax';
     }
     document.body.classList.add('locked');
     const abort = new AbortController();
@@ -169,6 +175,8 @@ window.stateartGlass = (() => {
           el.focus({preventScroll:true});
         });
       } else {
+        // Home supplies its own full intro. Avoid a second transition on departure.
+        if (homeTarget(u)) return;
         e.preventDefault();
         move(() => location.assign(u.href),u);
       }
