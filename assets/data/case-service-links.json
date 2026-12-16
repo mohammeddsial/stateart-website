@@ -174,5 +174,8 @@
     "outdoor-advertising",
     "architectural-models",
     "events-stages"
+  ],
+  "park-and-drink": [
+    "signage"
   ]
 }
