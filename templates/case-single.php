@@ -106,6 +106,7 @@ if ( $c['stats'] ) {
 	$stats .= '</ul>';
 }
 $row( __( 'Outcome', 'stateart' ), $p( $c['outcome'] ) . $stats . $dl( 'cs-credits', $c['credits'] ), 'cs-row cs-outcome' );
+echo stateart_case_service_links_html( $c ); // phpcs:ignore WordPress.Security.EscapeOutput
 stateart_cta_section();
 ?>
 <?php if ( $next ) : ?>

@@ -10,6 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/case-service-links.php';
+
 /** Address of the case studies list. */
 function stateart_cases_url() {
 	return get_option( 'permalink_structure' ) ? home_url( '/case-studies/' ) : add_query_arg( 'sa_cases', '1', home_url( '/' ) );
