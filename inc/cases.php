@@ -255,6 +255,7 @@ function stateart_cases() {
       '9d-technologies'=>['A raised wall sign for the 9D boardroom','Boardroom wall sign','signage'],
       'zn-tower-1'=>['Street corner at Faisal Hills','Illuminated scale model','build'],
       'himalaya-national-park'=>['An outdoor plaque unveiling','Inauguration plaque','events'],
+      'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
       'made-com'=>['MADE.COM illuminated letters','Illuminated signage','signage'],
