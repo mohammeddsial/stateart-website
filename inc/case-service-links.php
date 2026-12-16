@@ -6,7 +6,7 @@ function stateart_case_service_links( $project ) {
 	static $map = null;
 	if ( null === $map ) {
 		$file = get_template_directory() . '/assets/data/case-service-links.json';
-		$map = is_readable( $file ) ? json_decode( file_get_contents( $file ), true ) : array();
+		$map = (array) json_decode( file_get_contents( $file ), true );
 	}
 	$keys = array_unique( array_merge( $project['related_services'] ?? array(), $map[ $project['slug'] ] ?? array() ) );
 	$services = stateart_services();
