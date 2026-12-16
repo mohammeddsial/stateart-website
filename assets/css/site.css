@@ -958,3 +958,12 @@ body .nav.sa-scrolled,body.home .nav.show-logo {
 .social svg{width:18px;height:18px}
 .foot-social{margin:0}
 @media (max-width:700px){.foot-bar .foot-social{order:3;width:100%}}
+/* 901-1180px: hero logo sits on the same line as the menu, left-aligned, so the links never cover it */
+@media (min-width:901px) and (max-width:1180px){
+ .hero-word{--lw:340px;top:22px;align-items:flex-start}
+ .hero-word .logo-svg{width:180px}
+ .hero-tag{width:auto;text-align:left;text-indent:0;font-size:12px;margin-top:8px}
+}
+/* Service list: a long name and its count wrap instead of running off the screen */
+.svc a{max-width:100%;white-space:normal}
+.svc sup{flex:none}
