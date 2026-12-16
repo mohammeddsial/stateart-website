@@ -439,11 +439,14 @@
     "concept": false
    },
    {
-    "src": "outdoor-advertising/08",
-    "w": 720,
-    "h": 1280,
-    "client": "",
-    "concept": false
+    "src": "studies/miraas-5",
+    "artwork": "miraas-5",
+    "w": 1536,
+    "h": 1024,
+    "client": "Miraas",
+    "case": "miraas",
+    "alt": "Miraas seafood lightbox in Bahria Town",
+    "concept": true
    },
    {
     "src": "outdoor-advertising/09",
