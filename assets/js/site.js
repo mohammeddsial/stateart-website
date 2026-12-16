@@ -17,7 +17,8 @@ const ico={
  c:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="32" height="32" rx="16"/><rect x="14" y="14" width="16" height="16"/></svg>'
 };
 /* ---------- render ---------- */
-$('#names').innerHTML=index.map(x=>`<li data-img="${esc(x.image)}"><span class="t">${esc(x.sector)}</span><span class="n"><span>${esc(x.name)}</span></span><span class="l">${esc(x.location)}</span></li>`).join('');
+$('#names').innerHTML=index.map(x=>{const inner=`<span class="t">${esc(x.sector)}</span><span class="n"><span>${esc(x.name)}</span></span><span class="l">${esc(x.location)}</span>`;return `<li data-img="${esc(x.image)}">${x.url?`<a class="names-a" href="${esc(x.url)}" aria-label="${esc(x.name)}: view project">${inner}<span class="go" aria-hidden="true">View project ↗</span></a>`:inner}</li>`}).join('');
+index.forEach(x=>{if(x.image){const i=new Image();i.decoding='async';i.src=x.image}});
 $('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
 function renderPacks(key,animate){
  const box=$('#packs');

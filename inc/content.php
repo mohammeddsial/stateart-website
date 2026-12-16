@@ -405,6 +405,12 @@ function stateart_client_artwork( $name, $fallback ) {
 	return isset( $logos[ $name ] ) ? 'img/studies/' . $logos[ $name ] : $fallback;
 }
 
+/** Case study URL for a client name, or '' when no case study exists. */
+function stateart_client_case_url( $name ) {
+	$slug = sanitize_title( in_array( $name, array( 'Government of Punjab' ), true ) ? 'Punjab Government' : $name );
+	return stateart_case( $slug ) ? stateart_case_url( $slug ) : '';
+}
+
 function stateart_clients() {
 	$posts = stateart_posts( 'sa_client' );
 	$d     = stateart_defaults();
@@ -421,6 +427,7 @@ function stateart_clients() {
 					if ( 'Rogers' === $c['name'] ) { $c['image'] = 'img/studies/rogers-4.webp'; }
 					if ( 'OneAir' === $c['name'] ) { $c['image'] = 'img/studies/oneair-4.webp'; }
 					$c['image'] = stateart_asset( 'Krusteez' === $c['name'] ? 'img/studies/krusteez-1.webp' : $c['image'] );
+					$c['url']   = stateart_client_case_url( $c['name'] );
 					return $c;
 				},
 				$d['index']
@@ -456,6 +463,7 @@ function stateart_clients() {
 				'sector'   => 'Shah Noor Developers' === get_the_title( $p ) ? 'Branding and site helmets' : get_post_meta( $p->ID, 'sa_sector', true ),
 				'location' => get_post_meta( $p->ID, 'sa_location', true ),
 				'image'    => 'Krusteez' === get_the_title( $p ) ? stateart_asset( 'img/studies/krusteez-1.webp' ) : ( $hover ? $hover : $logo ),
+				'url'      => stateart_client_case_url( get_the_title( $p ) ),
 			);
 		}
 	}
