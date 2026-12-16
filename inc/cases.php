@@ -523,10 +523,10 @@ add_filter(
 	'pre_get_document_title',
 	function ( $title ) {
 		if ( get_query_var( 'sa_cases' ) ) {
-			return __( 'Case studies', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
+			return __( 'Case studies: Print, Signage & Events in Lahore', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
 		}
 		$c = stateart_current_case();
-		return $c ? $c['name'] . ': ' . rtrim( $c['headline'], '.' ) . ' | ' . get_bloginfo( 'name' ) : $title;
+		return $c ? stateart_case_title( $c ) : $title;
 	}
 );
 
@@ -620,3 +620,17 @@ add_action(
 	},
 	-10
 );
+
+/** Search title for a case study: no repeated client name, about 65 letters at most. */
+function stateart_case_title( $c ) {
+	$brand = ' | ' . get_bloginfo( 'name' );
+	$head  = trim( rtrim( (string) $c['headline'], '.' ) );
+	$name  = trim( (string) $c['name'] );
+	$base  = preg_replace( '/\s*\(.*\)$/', '', $name );
+	$t     = ( '' === $head ) ? $name : ( ( '' !== $base && false !== mb_stripos( $head, $base ) ) ? $head : $name . ': ' . $head );
+	$max   = 65 - mb_strlen( $brand );
+	if ( mb_strlen( $t ) > $max ) {
+		$t = mb_strlen( $head ) <= $max && '' !== $head && false !== mb_stripos( $head, $base ) ? $head : stateart_seo_cut( $t, $max );
+	}
+	return $t . $brand;
+}

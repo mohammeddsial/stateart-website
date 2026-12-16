@@ -145,7 +145,19 @@ add_filter(
 		if ( is_page( 'faq' ) && ! stateart_seo_plugin() ) {
 			return 'Printing, Signage and Advertising FAQs in Lahore | Stateart';
 		}
-		if ( stateart_seo_plugin() || ! is_front_page() ) {
+		if ( stateart_seo_plugin() ) {
+			return $title;
+		}
+		/* Plain pages (About, Contact, How we work, FAQ): add what and where. */
+		if ( ! is_front_page() && is_page() && ! $title ) {
+			$t    = single_post_title( '', false );
+			$tail = ' | ' . __( 'Print & Signage in Lahore', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
+			if ( $t && false === mb_stripos( $t, 'Lahore' ) && mb_strlen( $t . $tail ) <= 65 ) {
+				return $t . $tail;
+			}
+			return $title;
+		}
+		if ( ! is_front_page() ) {
 			return $title;
 		}
 		$t = trim( (string) stateart_mod( 'seo_title' ) );
