@@ -422,7 +422,7 @@ function stateart_footer_column( $location, $title ) {
 function stateart_page_hero( $dark, $grey, $lead = '' ) {
 	?>
 <section class="cs-hero page-hero pad">
-  <h1 class="cs-title"><span class="k"><?php echo esc_html( $dark ); ?></span> <?php echo esc_html( $grey ); ?></h1>
+  <h1 class="cs-title"><?php if ( '' !== (string) $dark ) : ?><span class="k"><?php echo esc_html( $dark ); ?></span> <?php endif; ?><?php echo esc_html( $grey ); ?></h1>
 	<?php if ( $lead ) : ?><p class="cs-lead rv"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 </section>
 	<?php
