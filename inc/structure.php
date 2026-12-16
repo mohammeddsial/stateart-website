@@ -349,6 +349,15 @@ function stateart_menu_attrs( $n ) {
 /** Desktop header links (with a dropdown for items that have children). */
 function stateart_primary_links() {
 	$links = stateart_menu_tree( 'primary' );
+	// The main Services link opens the homepage section; dropdown links keep their service pages.
+	$services_urls = array_map( 'untrailingslashit', array( stateart_services_url(), stateart_page_url( 'services', stateart_services_url() ) ) );
+	foreach ( $links as &$link ) {
+		if ( in_array( untrailingslashit( $link['url'] ), $services_urls, true ) ) {
+			$link['url'] = stateart_home() . '#services';
+			$link['current'] = false;
+		}
+	}
+	unset( $link );
 	$url = stateart_faq_url();
 	if ( $url && ! in_array( untrailingslashit( $url ), array_map( 'untrailingslashit', array_column( $links, 'url' ) ), true ) ) {
 		$position = array_search( 'Contact', array_column( $links, 'title' ), true );
@@ -453,9 +462,9 @@ function stateart_proof_feature( $i, $items, $img ) {
  ?>
  <article class="proof-feature <?php echo $portfolio ? 'proof-portfolio' : 'proof-values'; ?>">
    <div class="proof-feature-head">
-     <p class="proof-eyebrow"><?php echo $portfolio ? '01 / Our work in perspective' : '02 / What we stand for'; ?></p>
+     <p class="proof-eyebrow"><?php echo $portfolio ? '01 / From design to delivery' : '02 / What we stand for'; ?></p>
      <h3><?php echo esc_html( rtrim( stateart_mod( "proof_{$i}_title" ), ':' ) ); ?><span>.</span></h3>
-     <p class="proof-summary"><?php echo $portfolio ? 'Different disciplines. One team to bring it all together.' : 'Good work starts with the way we work together.'; ?></p>
+     <p class="proof-summary"><?php echo $portfolio ? 'Design, print, fabrication and installation with one team.' : 'Good work starts with the way we work together.'; ?></p>
      <a class="proof-link" href="<?php echo esc_url( $portfolio ? stateart_cases_url() : stateart_page_url( 'contact', '#contact' ) ); ?>"><?php echo $portfolio ? 'Explore our work' : 'Start a conversation'; ?> <span aria-hidden="true">↗</span></a>
    </div>
    <?php if ( $portfolio ) : ?>

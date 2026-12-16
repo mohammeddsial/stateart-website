@@ -1,6 +1,6 @@
 {
  "hero": {
-  "title": "Stateart is the print, signage\n& advertising company in Lahore",
+  "title": "Print, signage & built environments.\nFrom concept to concrete.",
   "link": "Scroll down",
   "images": [
    "img/work/signage/31.webp",
@@ -14,13 +14,13 @@
   ]
  },
  "ticker": [
-  "Stateart is the print, signage & advertising company in Lahore",
+  "Design. Print. Fabricate. Install.",
   "From concept to concrete"
  ],
  "intro": {
   "kicker": "About us",
-  "title": "We help brands get seen, trusted and remembered.",
-  "text": "Stateart Pakistan is a Lahore-based print, signage and advertising company.\nWe design, print, fabricate and install, from the first idea to the final installation, all under one roof."
+  "title": "We bring brands to life in print, signage and spaces.",
+  "text": "Stateart is a branding, production and installation company based in Lahore, serving projects across Pakistan.\nFrom design and printing to fabrication and installation, one team takes your project from brief to handover."
  },
  "services": [
   {
@@ -335,16 +335,16 @@
     ],
     "sections": [
      {
-      "h": "",
-      "p": ""
+      "h": "Outdoor presence",
+      "p": "The work includes roadside standees, illuminated campaign signs and ambassador panels for OZ Developers."
      },
      {
-      "h": "",
-      "p": ""
+      "h": "Event environments",
+      "p": "MOU signing and ground-breaking ceremonies brought together stages, backdrops and media walls. An exhibition stand added another setting for the development."
      },
      {
-      "h": "",
-      "p": ""
+      "h": "Architectural presentation",
+      "p": "Illuminated scale models present the Lahore Sky development in a physical format alongside the outdoor and event work."
      },
      {
       "h": "",
@@ -853,12 +853,12 @@
     ],
     "sections": [
      {
-      "h": "",
-      "p": ""
+      "h": "Project scope",
+      "p": "Our work on this KFC drive-thru focused on an illuminated pylon sign."
      },
      {
-      "h": "",
-      "p": ""
+      "h": "Signage in context",
+      "p": "The project photographs show the sign above the drive-thru at night, with the KFC identity illuminated against the surrounding streetscape."
      },
      {
       "h": "",
@@ -895,39 +895,39 @@
    }
   },
   {
-   "headline": "Roadside landmark signs for Bahria Town Peshawar.",
+   "headline": "Bahria Sky roadside display for OZ Developers.",
    "size": "tall",
    "image": "img/work/signage/24.webp",
    "label": "Signage",
-   "name": "Bahria Town",
+   "name": "OZ Developers (Bahria Sky)",
    "kind": "Real estate",
-   "popup_title": "Bahria Town",
-   "description": "We worked on the roadside signs at the Bahria Town Peshawar landmark.",
-   "slug": "bahria-town",
+   "popup_title": "OZ Developers (Bahria Sky)",
+   "description": "Stateart worked on the Bahria Sky roadside display for OZ Developers, shown to the right of the red Urdu sign at the roundabout.",
+   "slug": "oz-developers-bahria-sky",
    "group": "signage",
    "case": {
-    "short": "Bahria Town",
-    "title_k": "Bahria Town,",
-    "title": "roadside landmark signs in Peshawar.",
+    "short": "Bahria Sky",
+    "title_k": "OZ Developers,",
+    "title": "Bahria Sky roadside display.",
     "tags": [
      "Signage"
     ],
     "cover": "img/work/signage/24.webp",
-    "statement": "Large roadside signs at the Bahria Town Peshawar landmark.",
-    "lead": "We worked on the roadside signs at the Bahria Town Peshawar landmark.",
-    "intro": "These photos show the Bahria Town Peshawar signs on the roundabout in front of the landmark arches.",
+    "statement": "Three details in one roadside display: the project, the offer and the developer.",
+    "lead": "Stateart worked on the Bahria Sky roadside display for OZ Developers, shown to the right of the red Urdu sign at the roundabout.",
+    "intro": "The marked photograph identifies the space beside the arches. The closer view shows the installed display in that same space. The large red sign on the left is a landmark for comparison.",
     "facts": [
      [
       "Client",
-      "Bahria Town"
+      "OZ Developers"
+     ],
+     [
+      "Project",
+      "Bahria Sky"
      ],
      [
       "Industry",
       "Real estate"
-     ],
-     [
-      "Location",
-      "Peshawar"
      ],
      [
       "Scope of work",
@@ -936,12 +936,12 @@
     ],
     "sections": [
      {
-      "h": "",
-      "p": ""
+      "h": "The site",
+      "p": "In the wider photograph, the purple outline marks the intended position. The display had to stand out against the stone arches and remain distinct from the neighbouring sign."
      },
      {
-      "h": "",
-      "p": ""
+      "h": "The finished display",
+      "p": "The green Bahria Sky symbol sits on the left of the display. A large red 1% draws attention to the campaign message in the centre, with the OZ Developers logo and contact number on the right. The offer shown belongs to the photographed campaign."
      },
      {
       "h": "",
@@ -966,13 +966,13 @@
       "src": "signage/24",
       "w": 1280,
       "h": 719,
-      "client": "Signage"
+      "client": "Bahria Sky display"
      },
      {
       "src": "signage/20",
       "w": 1280,
       "h": 960,
-      "client": "Signage"
+      "client": "Marked display location"
      }
     ]
    }
@@ -1252,10 +1252,10 @@
    "image": "img/work/signage/29.webp"
   },
   {
-   "name": "Bahria Town",
+   "name": "OZ Developers (Bahria Sky)",
    "sector": "Signage",
-   "location": "Peshawar",
-   "image": "img/work/signage/20.webp"
+   "location": "Bahria Sky",
+   "image": "img/work/signage/24.webp"
   },
   {
    "name": "Hydro Water",
@@ -1345,14 +1345,14 @@
     "items": "01 Brief | Goal, budget, timeline\n02 Site survey and measurement | On location\n03 Design and approval | Concept to sign-off\n04 Production and printing | Quality checked\n05 Installation and handover | On time, on site"
    },
    {
-    "title": "Our portfolio:",
+    "title": "Our delivery capabilities:",
     "image": "img/work/signage/26.webp",
-    "items": "Services under one roof | 13\nProject photos on this site | 150+\nClients in these photos | 40+\nHome base | Lahore"
+    "items": "Design to installation | One team\nPrint & fabrication | In-house\nProject coverage | Pakistan\nStudio & production | Lahore"
    },
    {
     "title": "Our values:",
     "image": "img/work/events-stages/12.webp",
-    "items": "Embracing authenticity | Honesty\nFostering client-centricity | Your goals first\nEncouraging innovation | New thinking\nCultivating agility | Fast to adapt\nUpholding social responsibility | Positive change"
+    "items": "Clear scope before production | Clarity\nYour brief guides the work | Your goals first\nDesign approval before production | Care in the details\nOne team from brief to handover | Accountability\nSite survey through final installation | Practical delivery"
    }
   ],
   "industries_title": "Industries we’ve worked with."
@@ -1377,37 +1377,37 @@
  ],
  "clients_section": {
   "title": "Some of the brands we have worked with:",
-  "score": "40+",
-  "score_label": "clients in our project photos"
+  "score": "13",
+  "score_label": "services from design to installation"
  },
  "statements": [
   {
-   "quote": "We work without limits to fulfil our clients’ demands, and give every brand a strong footing from concept to concrete.",
-   "title": "About us",
-   "sub": "Stateart studio"
+   "quote": "One team takes your project from the first brief through design, production and installation.",
+   "title": "One team, start to finish",
+   "sub": "How Stateart works"
   },
   {
-   "quote": "There ought to be a tremendous sense of pride and love for what you do. That commitment shows in everything we make for a client.",
-   "title": "Our passion",
-   "sub": "Stateart studio"
+   "quote": "Our Lahore studio and production unit connect design with the work that gets made.",
+   "title": "Design meets production",
+   "sub": "How Stateart works"
   },
   {
-   "quote": "To bring vastly effective advertising and printing, and the best outcomes of the work done for our valued clients.",
-   "title": "Our vision",
-   "sub": "Stateart studio"
+   "quote": "Explore completed work across signage, outdoor advertising, events, packaging and architectural models.",
+   "title": "See the work",
+   "sub": "How Stateart works"
   },
   {
-   "quote": "To promote the standards of advertising and innovative services, with shared ownership of every project under our care.",
-   "title": "Our mission",
-   "sub": "Stateart studio"
+   "quote": "Tell us what you need, where it needs to go and your deadline. We will help define the scope.",
+   "title": "Start with your brief",
+   "sub": "How Stateart works"
   }
  ],
  "solutions": {
-  "title": "Thirteen services.\nOne team from idea to install.",
+  "title": "Three ways to build your brand.\nOne team to deliver.",
   "tabs": {
-   "print": "Print & signage",
-   "events": "Events & displays",
-   "build": "Build & brand"
+   "print": "Print & Packaging",
+   "events": "Signage & Outdoor",
+   "build": "Events & Built Environments"
   }
  },
  "packages": [],

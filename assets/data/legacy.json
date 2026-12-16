@@ -24,10 +24,12 @@
   "img/hands.webp"
  ],
  "intro_title": [
-  "Since 2007, we have helped brands get seen, trusted and remembered."
+  "Since 2007, we have helped brands get seen, trusted and remembered.",
+  "We help brands get seen, trusted and remembered."
  ],
  "intro_text": [
-  "Stateart Pakistan is a Lahore-based print, signage and advertising company.\n16+ years, 100+ brands, 25+ industries. From the first idea to the final installation, all under one roof."
+  "Stateart Pakistan is a Lahore-based print, signage and advertising company.\n16+ years, 100+ brands, 25+ industries. From the first idea to the final installation, all under one roof.",
+  "Stateart Pakistan is a Lahore-based print, signage and advertising company.\nWe design, print, fabricate and install, from the first idea to the final installation, all under one roof."
  ],
  "svc_1_title": [
   "Brand experience"
@@ -195,13 +197,15 @@
   "img/profile.webp"
  ],
  "proof_2_title": [
-  "By the numbers:"
+  "By the numbers:",
+  "Our portfolio:"
  ],
  "proof_2_img": [
   "img/hand-gold.webp"
  ],
  "proof_2_items": [
-  "Years building brands | 16+\nBrands we have worked with | 100+\nIndustries served | 25+\nCountries | 3+"
+  "Years building brands | 16+\nBrands we have worked with | 100+\nIndustries served | 25+\nCountries | 3+",
+  "Services under one roof | 13\nProject photos on this site | 150+\nClients in these photos | 40+\nHome base | Lahore"
  ],
  "proof_3_img": [
   "img/hands.webp"
@@ -213,13 +217,16 @@
   "We’ve helped over 100 brands, including:"
  ],
  "score": [
-  "100+"
+  "100+",
+  "40+"
  ],
  "score_label": [
-  "brands trust Stateart"
+  "brands trust Stateart",
+  "clients in our project photos"
  ],
  "st_1_sub": [
-  "Two decades in advertising, printing and media"
+  "Two decades in advertising, printing and media",
+  "Stateart studio"
  ],
  "unit_1_name": [
   "brand"
@@ -250,5 +257,59 @@
  ],
  "person_role": [
   "Your Stateart project contact"
+ ],
+ "hero_title": [
+  "Stateart is the print, signage\n& advertising company in Lahore"
+ ],
+ "ticker_1": [
+  "Stateart is the print, signage & advertising company in Lahore"
+ ],
+ "proof_3_items": [
+  "Embracing authenticity | Honesty\nFostering client-centricity | Your goals first\nEncouraging innovation | New thinking\nCultivating agility | Fast to adapt\nUpholding social responsibility | Positive change"
+ ],
+ "solutions_title": [
+  "Thirteen services.\nOne team from idea to install."
+ ],
+ "tab_print": [
+  "Print & signage"
+ ],
+ "tab_events": [
+  "Events & displays"
+ ],
+ "tab_build": [
+  "Build & brand"
+ ],
+ "st_1_quote": [
+  "We work without limits to fulfil our clients’ demands, and give every brand a strong footing from concept to concrete."
+ ],
+ "st_1_title": [
+  "About us"
+ ],
+ "st_2_quote": [
+  "There ought to be a tremendous sense of pride and love for what you do. That commitment shows in everything we make for a client."
+ ],
+ "st_2_title": [
+  "Our passion"
+ ],
+ "st_2_sub": [
+  "Stateart studio"
+ ],
+ "st_3_quote": [
+  "To bring vastly effective advertising and printing, and the best outcomes of the work done for our valued clients."
+ ],
+ "st_3_title": [
+  "Our vision"
+ ],
+ "st_3_sub": [
+  "Stateart studio"
+ ],
+ "st_4_quote": [
+  "To promote the standards of advertising and innovative services, with shared ownership of every project under our care."
+ ],
+ "st_4_title": [
+  "Our mission"
+ ],
+ "st_4_sub": [
+  "Stateart studio"
  ]
 }

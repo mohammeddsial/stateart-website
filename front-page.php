@@ -14,6 +14,11 @@ get_header();
   <div class="hero-media" id="hero-media" aria-hidden="true">
 <?php $hero_video = stateart_mod( 'hero_video' ); if ( $hero_video ) : ?>
     <video class="hero-video" src="<?php echo esc_url( $hero_video ); ?>" poster="<?php echo esc_url( stateart_mod( 'hero_img_1' ) ); ?>" muted loop playsinline preload="metadata"></video>
+<?php elseif ( is_file( get_template_directory() . '/assets/video/Stateart-Hero19-desktop.mp4' ) ) : ?>
+    <video class="hero-video" poster="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero19-desktop.webp" data-mobile-poster="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero19-mobile.webp" muted loop playsinline preload="none">
+      <source media="(orientation: portrait)" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero19-mobile.mp4" type="video/mp4">
+      <source src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero19-desktop.mp4" type="video/mp4">
+    </video>
 <?php else : for ( $i = 1; $i <= 8; $i++ ) : $src = stateart_mod( "hero_img_$i" ); if ( $src ) : ?>
     <img src="<?php echo esc_url( $src ); ?>" alt="">
 <?php endif; endfor; endif; ?>
@@ -76,6 +81,7 @@ get_header();
 <?php endforeach; ?>
   </ul>
   <div class="svc-stack" aria-hidden="true"></div>
+  <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_services_url() ); ?>">View all services <span aria-hidden="true">→</span></a></div>
 </section>
 
 <!-- 6–7. Portfolio cards -->

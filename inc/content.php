@@ -105,6 +105,10 @@ function stateart_asset( $path ) {
     if ($path==='img/work/signage/01.webp') $path='img/studies/hari-bhavanam-1.webp';
     if ($path==='img/work/exhibition-stands/04.webp') $path='img/studies/lahore-sky-exhibition-1.webp';
     if ($path==='img/work/outdoor-advertising/04.webp') $path='img/studies/coca-cola-1.webp';
+    if (is_string($path) && preg_match('~img/work/events-stages/0[4-7](-s)?\.webp$~',$path)) {
+        $path='img/studies/alfa-oz-sports-1.webp';
+    }
+    if ($path==='img/work/corporate-gifts/20.webp') $path='img/studies/descon-1.webp';
 	if ( ! $path ) {
 		return '';
 	}
@@ -149,7 +153,7 @@ function stateart_fields() {
 		/* translators: %d: service number */
 		$f[ "svc_{$k}_count" ] = array( 'services', sprintf( __( 'Service %d small number', 'stateart' ), $k ), 'text', $s['count'] );
 		/* translators: %d: service number */
-		$f[ "svc_{$k}_brief" ] = array( 'services', sprintf( __( 'Service %d: options ticked in the brief form when clicked (comma separated: Brand, Campaign, Media & digital, Design & print, Production, PR)', 'stateart' ), $k ), 'text', $s['brief'] ?? '' );
+		$f[ "svc_{$k}_brief" ] = array( 'services', sprintf( __( 'Service %d: options ticked in the brief form when clicked (comma separated service names, e.g. Printing, Signage, Events & stages)', 'stateart' ), $k ), 'text', $s['brief'] ?? '' );
 		for ( $j = 1; $j <= 6; $j++ ) {
 			/* translators: 1: service number, 2: image number */
 			$f[ "svc_{$k}_img_$j" ] = array( 'services', sprintf( __( 'Service %1$d hover image %2$d', 'stateart' ), $k, $j ), 'image', stateart_asset( $s['images'][ $j - 1 ] ?? '' ) );
@@ -238,7 +242,7 @@ function stateart_fields() {
 		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',
-		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Our clients include Toppy, OZ Developers, KFC, Bahria Town and the Government of Punjab.',
+		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.',
 		'Do you work outside Lahore? | Yes. We are based in Lahore and deliver and install print, signage and branding in other cities of Pakistan too.',
 		'How do I get a quote? | Send a brief through the form on this site with what you need, the quantity or size, the location and your deadline. Our client servicing team replies with a quote.',
 	) ) );
@@ -255,7 +259,7 @@ function stateart_mod( $key ) {
 		'intro_title' => array( 'Unlock the potential of your brand. We build brands people trust.' ),
 		'intro_text'  => array( "Strategy-first branding, creative, media and production.\nFrom the first idea to the final print, all under one roof." ),
 		'proof_title' => array( "Built with values.\nTrusted for 16+ years." ),
-		'faq'         => array( str_replace( 'Our clients include Toppy, OZ Developers, KFC, Bahria Town and the Government of Punjab.', 'Over 16 years we have worked with 100+ brands across 25+ industries.', $f['faq'][3] ) ),
+		'faq'         => array( str_replace( 'Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.', 'Over 16 years we have worked with 100+ brands across 25+ industries.', $f['faq'][3] ) ),
 		'ticker_1'    => array( 'Stateart is the brand, creative & media studio in Lahore' ),
 		'solutions_title' => array( "Full suite of brand\nand creative solutions" ),
 	);
@@ -370,7 +374,7 @@ function stateart_projects() {
 		$out[] = array(
 			'headline'    => get_the_title( $p ),
 			'size'        => get_post_meta( $p->ID, 'sa_size', true ) ? get_post_meta( $p->ID, 'sa_size', true ) : 'short',
-			'image'       => (string) get_the_post_thumbnail_url( $p, 'large' ),
+			'image'       => $name === 'Alfa OZ Sports' ? stateart_asset('img/studies/alfa-oz-sports-1.webp') : (string) get_the_post_thumbnail_url( $p, 'large' ),
 			'label'       => get_post_meta( $p->ID, 'sa_label', true ),
 			'name'        => $name,
 			'kind'        => get_post_meta( $p->ID, 'sa_kind', true ),
@@ -439,6 +443,7 @@ function stateart_clients() {
 			if ( 'OZ Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/oz-developers-4.webp' ); }
 			if ( in_array( get_the_title( $p ), ['Government of Punjab','Punjab Government'], true ) ) { $hover = stateart_asset( 'img/studies/punjab-government-2.webp' ); }
 			if ( 'Shah Noor Developers' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/shah-noor-developers-1.webp' ); }
+			if ( 'Sparco Tower' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/sparco-tower-1.webp' ); }
 			if ( 'Starline' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/starline-1.webp' ); }
 			if ( 'The Pearl Mall' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/the-pearl-mall-1.webp' ); }
 			if ( 'Toppy' === get_the_title( $p ) ) { $hover = stateart_asset( 'img/studies/toppy-2.webp' ); }
