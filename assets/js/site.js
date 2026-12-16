@@ -57,9 +57,16 @@ if(slidesImg[0])slidesImg[0].classList.add('on');
 const nextSlide=()=>{if(slidesImg.length<2)return;slidesImg[si].classList.remove('on');si=(si+1)%slidesImg.length;slidesImg[si].classList.add('on')};
 const pauseBtn=$('#hero-pause');
 const heroVideo=$('#hero-media video');
-function play(on){clearInterval(heroTimer);if(heroVideo){if(on)heroVideo.play().catch(()=>{});else heroVideo.pause()}else if(on)heroTimer=setInterval(nextSlide,2600);const what=heroVideo?'video':'slideshow';pauseBtn.setAttribute('aria-pressed',String(!on));pauseBtn.setAttribute('aria-label',on?'Pause '+what:'Play '+what);pauseBtn.textContent=on?'Ⅱ':'▷'}
+function play(on){clearInterval(heroTimer);if(heroVideo){if(on)heroVideo.play().catch(()=>{if(heroVideo.paused)play(false)});else heroVideo.pause()}else if(on)heroTimer=setInterval(nextSlide,2600);const what=heroVideo?'video':'slideshow';pauseBtn.setAttribute('aria-pressed',String(!on));pauseBtn.setAttribute('aria-label',on?'Pause '+what:'Play '+what);pauseBtn.textContent=on?'Ⅱ':'▷'}
 pauseBtn.addEventListener('click',()=>play(pauseBtn.getAttribute('aria-pressed')==='true'));
-if(!reduced)play(true);else play(false);
+if(heroVideo){
+ if(heroVideo.dataset.mobilePoster && matchMedia('(orientation: portrait)').matches)heroVideo.poster=heroVideo.dataset.mobilePoster;
+ heroVideo.addEventListener('error',()=>{pauseBtn.hidden=true});
+}
+const autoHero=!reduced && !navigator.connection?.saveData;
+const deferHero=heroVideo && autoHero && document.querySelector('#loader');
+if(!deferHero)play(autoHero);
+else heroVideo.preload='metadata';
 
 /* ---------- statement slider ---------- */
 const sl=$$('.slide'),dots=$('#dots');let cur=0,slTimer;
