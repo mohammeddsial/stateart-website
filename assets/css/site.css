@@ -867,6 +867,24 @@ a.logo-tile:focus-visible img{filter:none;opacity:1}
 .drawer textarea{margin-top:0}
 @media(max-width:760px){.cs-hero.list{min-height:0;justify-content:flex-start;gap:28px;padding-bottom:28px}.cs-hero.list .cs-lead{margin:0}}
 
+/* Home opening sequence */
+.home .loader{transition:transform .88s cubic-bezier(.78,0,.16,1)}
+.home .loader-hint{display:none}
+.home .loader-word{transition:opacity .2s,transform .65s var(--out)}
+.home .loader.lit .lg-bar rect{transform-box:fill-box;transform-origin:left;animation:inkBar .5s var(--out) both}
+.home .loader.lit .lg-bar rect:nth-child(2){animation-delay:.12s}
+.home .loader.lit .lg-bar rect:nth-child(3){animation-delay:.24s}
+.home .loader.lit .logo-svg path{animation:wordReveal .86s .18s var(--out) both}
+.home .loader.lit .loader-tag{animation:tagRise .55s .65s var(--out) both}
+.home .loader.out .loader-word{transform:translateY(-5vh) scale(.94);opacity:0}
+@keyframes inkBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wordReveal{from{clip-path:inset(0 100% 0 0);transform:translateY(20px)}to{clip-path:inset(0);transform:none}}
+@keyframes tagRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .home .hero-video{transform:scale(1.12);transition:transform 1.6s var(--out)}
+ .ready .home .hero-video{transform:none}
+}
+
 /* Glass intro and internal navigation */
 html:not(.sa-first) .home #loader {display:none}
 .home #loader {background:#0a1230;animation:saFailsafe 0s 6s forwards}
@@ -918,3 +936,13 @@ body .nav.sa-scrolled,body.home .nav.show-logo {
   backdrop-filter:blur(16px) saturate(125%);
   box-shadow:0 1px 0 rgba(10,18,48,.07);
 }
+
+/* 1.20.2 contact card: team mark */
+.cp-mark{width:70%;height:70%;margin-top:-4px}
+.cp-card small.cp-line{color:#555;margin-top:6px;line-height:1.35}
+.social{display:flex;gap:10px;list-style:none;margin:8px 0 0;padding:0}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:inherit;transition:background .2s,color .2s}
+.social a:hover,.social a:focus-visible{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.social svg{width:18px;height:18px}
+.foot-social{margin:0}
+@media (max-width:700px){.foot-bar .foot-social{order:3;width:100%}}

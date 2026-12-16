@@ -27,6 +27,7 @@ $stateart_phone = trim( (string) stateart_mod( 'seo_phone' ) );
     <div><p class="foot-h"><?php esc_html_e( 'Production', 'stateart' ); ?></p><address><?php echo stateart_br( stateart_mod( 'production' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></address></div>
     <div><p class="foot-h"><?php esc_html_e( 'Email', 'stateart' ); ?></p><a class="u" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
     <?php if ( $stateart_phone ) : ?><p class="foot-h"><?php esc_html_e( 'Phone', 'stateart' ); ?></p><a class="u" href="tel:<?php echo esc_attr( preg_replace( '/[^\d+]/', '', $stateart_phone ) ); ?>"><?php echo esc_html( $stateart_phone ); ?></a><?php endif; ?></div>
+    <?php $stateart_social = stateart_social_links( 'social' ); if ( $stateart_social ) : ?><div><p class="foot-h"><?php esc_html_e( 'Follow us', 'stateart' ); ?></p><?php echo $stateart_social; // phpcs:ignore WordPress.Security.EscapeOutput ?></div><?php endif; ?>
   </div>
 </section>
 <?php stateart_page_body(); ?>
