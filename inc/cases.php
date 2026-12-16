@@ -200,7 +200,7 @@ function stateart_cases() {
       'gree'=>['Screen and LED lighting for GREE Partner Prestige 2025','Screen, LED lighting and panel','events'],
       'gsk'=>['Two product displays on one GSK stand','Exhibition stand concept','events'],
       'h2o-water'=>['From a blue logo to a bottle label','Branding and packaging concept','branding'],
-      'haier'=>['Leading Together at Haier Brand Seminar 2025','نتیجہ','events'],
+      'haier'=>['Leading Together at Haier Brand Seminar 2025','Event stage and screens','events'],
       'hari-bhavanam'=>['Hari Bhavanam from roadside to restaurant','Signage and shopfront concepts','signage'],
       'hero'=>['HERO Special keyrings in red and white','Corporate gift concepts','build'],
       'honda'=>['The Honda HR-V e:HEV reveal','Vehicle launch stage concept','events'],
@@ -226,14 +226,14 @@ function stateart_cases() {
       'ninety-flags'=>['Four outdoor flags for Ninety','Outdoor flag concepts','signage'],
       'noor-garden'=>['Noor Garden from entry pass to illuminated display','Print and signage','build'],
       'oneair'=>['OneAir desk calendar and memo organiser','Corporate stationery','build'],
-      'onic'=>['Onic wordmark in colour, monochrome and letterpress','Logo reproduction','build'],
+      'onic'=>['Onic wordmark in colour, monochrome and letterpress','Wordmark in print','build'],
       'oz-developers'=>['Lahore Sky across four display formats','Models and campaign displays','build'],
       'paccora'=>['Paccora presentation boxes','Packaging','build'],
       'rumi-sultan'=>['Rumi Sultan outdoor sign','Outdoor signage','signage'],
       'toppy'=>['Toppy outdoor sign','Outdoor signage','signage'],
       'park-and-drink'=>['Park and Drink roadside juice bar sign','Roadside signage','signage'],
       'huashu-chinatown'=>['Showroom groundbreaking and cooperation signing','Event branding','events'],
-      'pearl-continental'=>['The Pearl-Continental monogram in four print treatments','Logo reproduction','build'],
+      'pearl-continental'=>['The Pearl-Continental monogram in four print treatments','Monogram in print','build'],
       'pepsi'=>['Pepsi on a vertical display and a presentation box','Digital signage and packaging','signage'],
       'punjab-government'=>['Punjab Government roadside signs and Ramadan lighting','Outdoor signage and festive lighting','signage'],
       'reidius-technologies'=>['Reidius Technologies from business card to reception wall','Brand identity and signage','build'],
@@ -259,18 +259,18 @@ function stateart_cases() {
       'himalaya-national-park'=>['An outdoor plaque unveiling','Inauguration plaque','events'],
       'wagah-border'=>['Pakistan Heritage Sculptures & Monuments','Sculptures & Monuments','build'],
       'oz-champions-trophy-2025'=>['OZ Champions Trophy 2025','Cricket trophies','events'],
-      'digital-event-displays'=>['Freestanding digital displays','Events & Stages','events'],
-      'changan-the-next-leap'=>['Changan on stage for The Next Leap','Events & Stages','events'],
-      'furniture-showroom-display'=>['A scalloped canopy for a furniture display','Events & Stages','events'],
-      'indoor-event-stage'=>['A crescent and star across the ballroom stage','Events & Stages','events'],
-      'commercial-boulevard-model'=>['A boulevard in miniature','Events & Stages','events'],
-      'bala-hisar-fort-model'=>['A fort seen from above','Events & Stages','events'],
-      'blue-lit-display-model'=>['A dome drawn in blue light','Events & Stages','events'],
-      'pakistan-china-gateway'=>['Flags along the approach to the gateway','Events & Stages','events'],
-      'blissy-pillowcase-packaging'=>['Blissy pillowcase packaging','Events & Stages','events'],
-      'my-home-store-boxes'=>['MY home STORE rigid boxes','Events & Stages','events'],
-      'illuminated-rooftop-signs'=>['A red marquee sign after dark','Events & Stages','events'],
-      'green-lahore-initiative'=>['Green Lahore Initiative street sign','Events & Stages','events'],
+      'digital-event-displays'=>['Freestanding digital displays','Events & stages','events'],
+      'changan-the-next-leap'=>['Changan on stage for The Next Leap','Events & stages','events'],
+      'furniture-showroom-display'=>['A scalloped canopy for a furniture display','Events & stages','events'],
+      'indoor-event-stage'=>['A crescent and star across the ballroom stage','Events & stages','events'],
+      'commercial-boulevard-model'=>['A boulevard in miniature','Architectural model','build'],
+      'bala-hisar-fort-model'=>['A fort seen from above','Architectural model','build'],
+      'blue-lit-display-model'=>['A dome drawn in blue light','Architectural model','build'],
+      'pakistan-china-gateway'=>['Flags along the approach to the gateway','Events & stages','events'],
+      'blissy-pillowcase-packaging'=>['Blissy pillowcase packaging','Packaging','build'],
+      'my-home-store-boxes'=>['MY home STORE rigid boxes','Packaging','build'],
+      'illuminated-rooftop-signs'=>['A red marquee sign after dark','Signage','signage'],
+      'green-lahore-initiative'=>['Green Lahore Initiative street sign','Signage','signage'],
       'kips-school'=>['KIPS School roadside sign near Clock Tower','Outdoor advertising','signage'],
       'mr-consultants'=>['M.R. Consultants five-piece gift set','Corporate gifts','build'],
       'halka-phulka'=>['Halka Phulka food truck wrap','Vehicle branding','build'],
@@ -310,27 +310,27 @@ function stateart_cases() {
         }
         if ($slug === 'wagah-border') {
             $cache[$slug]['lead']='At Wagah Border, a locomotive, two carts and a series of portraits tell stories of travel and remembrance.';
-            $cache[$slug]['intro']='Six AI mockups revisit the sculptures at Wagah Border using six photographs and five videos. Faces, inscriptions and the surrounding grounds are illustrative.';
+            $cache[$slug]['intro']='Heritage sculptures at Wagah Border: a locomotive, two carts and a row of portrait busts that tell stories of Partition, travel and remembrance.'.' Images marked AI mockup are visualisations based on our project photos. Faces and inscriptions in them are approximate.';
             $cache[$slug]['facts']=[['Location','Wagah Border'],['Display','Heritage sculptures and monuments']];
             $cache[$slug]['related_services']=['sculptures-monuments'];
         }
         if ($slug === 'oz-champions-trophy-2025') {
             $cache[$slug]['parent_client']='oz-developers';
-            $cache[$slug]['lead']='Two team trophies and four individual awards shared one table under the floodlights. Stateart’s project notes place the Lahore Sky event at Bahria Cricket Stadium and list Shahid Afridi as a guest. These six mockups omit marks that were unclear in the photographs.';
+            $cache[$slug]['lead']='Two team trophies and four individual awards shared one table under the floodlights. Stateart’s project notes place the Lahore Sky event at Bahria Cricket Stadium and list Shahid Afridi as a guest. We made two team trophies and four individual awards for the event.';
             $cache[$slug]['related_services']=['trophies'];
         }
         if ($slug === 'digital-event-displays') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'changan-the-next-leap') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'furniture-showroom-display') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'indoor-event-stage') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'commercial-boulevard-model') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'bala-hisar-fort-model') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'blue-lit-display-model') $cache[$slug]['related_services']=['events-stages'];
+        if ($slug === 'commercial-boulevard-model') $cache[$slug]['related_services']=['architectural-models'];
+        if ($slug === 'bala-hisar-fort-model') $cache[$slug]['related_services']=['architectural-models'];
+        if ($slug === 'blue-lit-display-model') $cache[$slug]['related_services']=['architectural-models'];
         if ($slug === 'pakistan-china-gateway') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'blissy-pillowcase-packaging') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'my-home-store-boxes') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'illuminated-rooftop-signs') $cache[$slug]['related_services']=['events-stages'];
-        if ($slug === 'green-lahore-initiative') $cache[$slug]['related_services']=['events-stages'];
+        if ($slug === 'blissy-pillowcase-packaging') $cache[$slug]['related_services']=['packaging'];
+        if ($slug === 'my-home-store-boxes') $cache[$slug]['related_services']=['packaging'];
+        if ($slug === 'illuminated-rooftop-signs') $cache[$slug]['related_services']=['signage'];
+        if ($slug === 'green-lahore-initiative') $cache[$slug]['related_services']=['signage'];
         if ($slug === 'kips-school') $cache[$slug]['related_services']=['outdoor-advertising'];
         if ($slug === 'mr-consultants') $cache[$slug]['related_services']=['corporate-gifts'];
         if ($slug === 'halka-phulka') $cache[$slug]['related_services']=['branding'];
@@ -350,25 +350,25 @@ function stateart_cases() {
         if ($slug === 'khans-shack') $cache[$slug]['related_services']=['signage'];
         if ($slug === 'unveiling-curtain-stand') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'hydro-water') {
-            $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
+            $cache[$slug]['intro'] = 'We built a mall display stand and fitted out a showroom for Hydro Water, with lit shelving that puts the water filters front and centre.'.' Images marked AI mockup are visualisations based on our project photos.';
         }
         if ($slug === 'islamabad-golf-city') {
             $cache[$slug]['lead']='The sponsor name sits near the wide end of each pennant. On the floor display, a black header connects two different campaign designs.';
         }
         if ($slug === 'kfc') {
-            $cache[$slug]['intro'] = 'Four mockups based on three project photographs show the KFC drive-thru sign from the road, up close and during installation. The surroundings and installation details are illustrative.';
+            $cache[$slug]['intro'] = 'We fabricated and installed a double-cabinet pylon sign for a KFC drive-thru, lit so drivers spot it from far down the road. Our crew fixed both cabinets at height with a lift and wired them on site.'.' Images marked AI mockup are visualisations based on our project photos.';
         }
         if ($slug === 'miraas') {
             $cache[$slug]['headline']='Miraas restaurant interiors, signage and festive lighting';
             $cache[$slug]['title']='from the entrance to the dining room.';
             $cache[$slug]['statement']='A restaurant project spanning the illuminated sign, full interior and kitchen equipment supply.';
             $cache[$slug]['lead']='We made the Miraas sign, completed the full restaurant interior and purchased and supplied the kitchen equipment.';
-            $cache[$slug]['intro']='We also dressed the entrance with a festive arch, a red carpet and strings of lights. These four mockups draw on three photographs of the restaurant frontage.';
+            $cache[$slug]['intro']='We also dressed the entrance with a festive arch, a red carpet and strings of lights for the opening season.'.' Images marked AI mockup are visualisations based on our project photos.';
             $cache[$slug]['facts']=[['Client','Miraas'],['Industry','Restaurants'],['Scope of work','Signage, full interior fit-out, festive decor and kitchen equipment procurement and supply']];
         }
         if ($slug === 'oz-developers-bahria-sky') {
-            $cache[$slug]['lead']='Two mockups show the illuminated Bahria Sky roadside sign from the front and from an angle.';
-            $cache[$slug]['intro']='The display paired the project emblem with the OZ Developers logo on a dark frame. The artwork reflects the original campaign.';
+            $cache[$slug]['lead']='An illuminated roadside sign for Bahria Sky, a project by OZ Developers.';
+            $cache[$slug]['intro']='The sign pairs the Bahria Sky emblem with the OZ Developers logo on a dark frame, lit to read clearly at night.'.' Images marked AI mockup are visualisations based on our project photos.';
         }
         if ( 'huashu-chinatown' === $slug ) {
             $cache[$slug]['parent_client'] = 'oz-developers';
@@ -379,7 +379,7 @@ function stateart_cases() {
             $cache[$slug]['title']='from the roadside to the Ramadan walkway.';
             $cache[$slug]['statement']='How do you design for a passing driver and a visitor on foot?';
             $cache[$slug]['lead']='In Gulberg, a single anniversary panel sits high above traffic. Inside the Ramadan walkway, pairs of illuminated crescents draw visitors through the hall.';
-            $cache[$slug]['intro']='These AI mockups explore both viewing distances, from a crane lifting a Ramadan gateway above the road to the fine lettering beside a glowing crescent. The street displays rely on bold silhouettes. At walking pace, visitors can see the patterns cast by lanterns and the reflections in coloured glass. The settings and emblem are illustrative.';
+            $cache[$slug]['intro']='For the Government of Punjab we produced and installed roadside displays, Ramadan gateways and decorative lighting in Lahore. Street displays use bold shapes that a passing driver reads in a second; inside the walkway, lanterns and coloured glass reward visitors on foot.'.' Images marked AI mockup are visualisations based on our project photos.';
             $cache[$slug]['facts']=[['Client','Punjab Government'],['Scope of work','Roadside displays, Ramadan gateways and decorative lighting']];
             $cache[$slug]['tags']=['Outdoor signage','Ramadan decor','Lighting'];
             $cache[$slug]['label']=$cache[$slug]['kind']='Outdoor signage and festive lighting';
@@ -387,24 +387,24 @@ function stateart_cases() {
         }
         if ($slug === 'rounding-star') {
             $cache[$slug]['lead']='The black front names the pillowcase and its size. A window in the blue back panel reveals the fabric inside.';
-            $cache[$slug]['intro']='Four AI mockups combine the supplied colour artwork with the folding sample shown in the workshop video. The blue pillowcase and the sheen of the spot UV lines are illustrative.';
+            $cache[$slug]['intro']='We developed the carton artwork, folding structure and print finishes, including spot UV lines, for a silk pillowcase box.'.' Images marked AI mockup are visualisations based on our project photos.';
             $cache[$slug]['facts']=[['Client','Rounding Star'],['Product','Silk pillowcase'],['Scope','Carton artwork, folding study and print finishes']];
             $cache[$slug]['related_services']=['packaging'];
         }
         if ($slug === 'string-knots') {
             $cache[$slug]['lead']='Four loops appear above gold lettering on the photographed lid. A second lid carries the symbol alone, with a plain black tray inside.';
-            $cache[$slug]['intro']='These four mockups draw on the logo, two packaging photographs and a video of the open box.';
+            $cache[$slug]['intro']='Gift boxes for String Knots: gold lettering and the four-loop symbol on the lid, with a plain black tray inside.'.' Images marked AI mockup are visualisations based on our project photos.';
         }
         if ($slug === 'wrx-premier-mark') {
             $cache[$slug]['lead']='Green script follows the folds of black satin on the carton. A second design pairs a navy sleeve with white or gold lettering.';
-            $cache[$slug]['intro']='Four mockups draw on a flat packaging layout and two videos of the WRX Premier Mark pillowcase sleeves.';
+            $cache[$slug]['intro']='Cartons and sleeves for WRX Premier Mark pillowcases, from the flat layout to the finished pack.'.' Images marked AI mockup are visualisations based on our project photos.';
             $cache[$slug]['related_services']=['packaging'];
         }
         if ($slug === 'shah-noor-developers') {
             $cache[$slug]['headline']='Shah Noor Developers brand identity and site helmets';
             $cache[$slug]['title']='a geometric logo and branded site helmets.';
             $cache[$slug]['label']='Branding and site helmets';
-            $cache[$slug]['lead']='Four AI mockups explore the Shah Noor Developers logo on white and olive green, then show how the fine lines read on white and yellow hard hats.';
+            $cache[$slug]['lead']='A geometric logo for Shah Noor Developers, applied on white and olive green and on branded white and yellow site helmets.';
             $cache[$slug]['tags']=['Branding','Site helmets'];
             $cache[$slug]['related_services']=['branding','corporate-gifts'];
         }
@@ -413,7 +413,7 @@ function stateart_cases() {
             $cache[$slug]['label']=$cache[$slug]['kind']='Interior, shopfront and signage';
             $cache[$slug]['tags']=['Interior fit-out','Shopfront','Signage'];
             $cache[$slug]['lead']='Stateart delivered the restaurant interior, shopfront and signage for Toppy.';
-            $cache[$slug]['intro']='The red shopfront and illuminated signs guide guests to the entrance. Inside, the colour continues across the dining area. The gallery includes a sign sketch and mockups based on site photos. The pickup counter, launch graphics, game and roadside shelter are presented as design studies.';
+            $cache[$slug]['intro']='The red shopfront and illuminated signs guide guests to the entrance. Inside, the colour continues across the dining area. Images marked AI mockup or concept are visualisations and design studies based on our site photos.';
             $cache[$slug]['related_services']=['interiors-fit-outs','signage','project-execution'];
         }
         $cache[$slug]['study']=$study;

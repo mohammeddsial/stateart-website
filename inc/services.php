@@ -280,14 +280,14 @@ function stateart_services() {
             'changan-the-next-leap' => [ 'events-stages', 'Changan Motors — The Next Leap', 'Changan on stage for The Next Leap' ],
             'furniture-showroom-display' => [ 'events-stages', 'Furniture Showroom Display', 'A scalloped canopy for a furniture display' ],
             'indoor-event-stage' => [ 'events-stages', 'Indoor Event Stage', 'A crescent and star across the ballroom stage' ],
-            'commercial-boulevard-model' => [ 'events-stages', 'Commercial Boulevard Model', 'A boulevard in miniature' ],
-            'bala-hisar-fort-model' => [ 'events-stages', 'The Magnificent Bala Hisar', 'A fort seen from above' ],
-            'blue-lit-display-model' => [ 'events-stages', 'Blue Illuminated Display Model', 'A dome drawn in blue light' ],
+            'commercial-boulevard-model' => [ 'architectural-models', 'Commercial Boulevard Model', 'A boulevard in miniature' ],
+            'bala-hisar-fort-model' => [ 'architectural-models', 'The Magnificent Bala Hisar', 'A fort seen from above' ],
+            'blue-lit-display-model' => [ 'architectural-models', 'Blue Illuminated Display Model', 'A dome drawn in blue light' ],
             'pakistan-china-gateway' => [ 'events-stages', 'Pakistan–China Gateway', 'Flags along the approach to the gateway' ],
-            'blissy-pillowcase-packaging' => [ 'events-stages', 'Blissy Pillowcase Packaging', 'Blissy pillowcase packaging' ],
-            'my-home-store-boxes' => [ 'events-stages', 'MY Home Store Packaging', 'MY home STORE rigid boxes' ],
-            'illuminated-rooftop-signs' => [ 'events-stages', 'Illuminated Rooftop Signs', 'A red marquee sign after dark' ],
-            'green-lahore-initiative' => [ 'events-stages', 'Green Lahore Initiative', 'Green Lahore Initiative street sign' ],
+            'blissy-pillowcase-packaging' => [ 'packaging', 'Blissy Pillowcase Packaging', 'Blissy pillowcase packaging' ],
+            'my-home-store-boxes' => [ 'packaging', 'MY Home Store Packaging', 'MY home STORE rigid boxes' ],
+            'illuminated-rooftop-signs' => [ 'signage', 'Illuminated Rooftop Signs', 'A red marquee sign after dark' ],
+            'green-lahore-initiative' => [ 'signage', 'Green Lahore Initiative', 'Green Lahore Initiative street sign' ],
             'kips-school' => [ 'outdoor-advertising', 'KIPS School', 'KIPS School roadside sign near Clock Tower' ],
             'mr-consultants' => [ 'corporate-gifts', 'M.R. Consultants', 'M.R. Consultants five-piece gift set' ],
             'halka-phulka' => [ 'branding', 'Halka Phulka', 'Halka Phulka food truck wrap' ],
@@ -323,6 +323,17 @@ function stateart_services() {
                 'client' => $view[1], 'case' => $case_slug, 'alt' => $view[2],
                 'w' => 1536, 'h' => 1024, 'concept' => true, 'video' => false,
             ];
+        }
+        if ( 'project-execution' === $slug ) {
+            foreach ( [
+                [ 'kfc-4', 'KFC', 'kfc', 'KFC drive-thru pylon sign being installed from a lift' ],
+                [ 'miraas-4', 'Miraas', 'miraas', 'Miraas restaurant interior and kitchen fit-out' ],
+                [ 'hydro-water-1', 'Hydro Water', 'hydro-water', 'Hydro Water filter display stand in a mall' ],
+                [ 'punjab-government-3', 'Punjab Government', 'punjab-government', 'Ramadan gateway installed over a Lahore road' ],
+                [ 'oz-developers-1', 'OZ Developers (Lahore Sky)', 'oz-developers', 'Illuminated Lahore Sky architectural model' ],
+            ] as $pe ) {
+                $gallery[] = [ 'src' => 'studies/' . $pe[0], 'artwork' => $pe[0], 'client' => $pe[1], 'case' => $pe[2], 'alt' => $pe[3], 'w' => 1536, 'h' => 1024, 'concept' => true, 'video' => false ];
+            }
         }
         $toppy_views = [
             'signage'=>[1,2,8], 'events-stages'=>[5], 'interiors-fit-outs'=>[3,4],
@@ -549,7 +560,6 @@ function stateart_faq_groups() {
 		'printing' => array(
 			array( 'What affects the price of flex printing in Lahore?', 'Start with the finished banner size. A 6 ft by 3 ft banner covers 18 square feet. To compare quotes, ask for the same material, quantity and finishing, and check whether delivery and installation are included.' ),
 			array( 'How much does it cost to print 500 or 1,000 visiting cards in Lahore?', 'The price depends on the paper, finish, number of printed sides and quantity. For a business card printing quote, send the artwork and ask for both quantities on the same paper so you can compare the cost per card.' ),
-			array( 'Should I choose digital or offset printing?', 'Digital printing usually suits small orders and designs that change between copies. Offset printing can cost less per copy on larger runs of the same design. Share your quantity and deadline so we can compare the two.' ),
 		),
 		'signage' => array(
 			array( 'How much does a 3D sign board cost in Lahore?', 'The price depends on letter height, material, lighting and installation access. Send a straight-on photo of the shopfront, the available width and height, your logo and the location. We can then quote for acrylic or metal letters with or without LEDs.' ),
@@ -612,8 +622,9 @@ function stateart_service_gallery( $s ) {
 	}
 	$o    = '<section class="svc-work pad" id="work" aria-labelledby="work-h"><div class="svc-work-head"><h2 id="work-h" class="rv">' . esc_html__( 'Our work', 'stateart' ) . '</h2><p class="rv">' . esc_html( implode( ' · ', $counts ) ) . '</p></div><ul class="svc-grid">';
 	foreach ( $s['gallery'] as $i => $g ) {
-		$alt = $s['name'];
-		if ( ! empty( $g['client'] ) ) {
+		/* translators: 1: service name, 2: photo number */
+		$alt = sprintf( __( '%1$s project by Stateart, photo %2$d', 'stateart' ), $s['name'], $i + 1 );
+		if ( ! empty( $g['client'] ) && $g['client'] !== $s['name'] ) {
 			$alt = $g['client'] . ': ' . $s['name'];
 		}
 		$alt = $g['alt'] ?? $alt;

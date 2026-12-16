@@ -218,11 +218,13 @@
  ],
  "score": [
   "100+",
-  "40+"
+  "40+",
+  "13"
  ],
  "score_label": [
   "brands trust Stateart",
-  "clients in our project photos"
+  "clients in our project photos",
+  "services from design to installation"
  ],
  "st_1_sub": [
   "Two decades in advertising, printing and media",
@@ -250,7 +252,8 @@
   "Work that works,"
  ],
  "cases_title": [
-  "with real outcomes."
+  "with real outcomes.",
+  "for real clients."
  ],
  "person_name": [
   "Client servicing"
@@ -259,7 +262,8 @@
   "Your Stateart project contact"
  ],
  "hero_title": [
-  "Stateart is the print, signage\n& advertising company in Lahore"
+  "Stateart is the print, signage\n& advertising company in Lahore",
+  "Print, signage & built environments.\nFrom concept to concrete."
  ],
  "ticker_1": [
   "Stateart is the print, signage & advertising company in Lahore"
@@ -311,5 +315,11 @@
  ],
  "st_4_sub": [
   "Stateart studio"
+ ],
+ "hero_link": [
+  "Scroll down"
+ ],
+ "cta_button": [
+  "Brief us"
  ]
 }

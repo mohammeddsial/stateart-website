@@ -435,7 +435,7 @@ function stateart_clients() {
 			$logo = stateart_asset( $art );
 		}
 		if ( $logo ) {
-			$logos[] = array( 'src' => $logo, 'name' => get_the_title( $p ) );
+			$logos[] = array( 'src' => $logo, 'name' => 'Team 9' === get_the_title( $p ) ? 'Team 99' : get_the_title( $p ) );
 		}
 		if ( get_post_meta( $p->ID, 'sa_in_index', true ) ) {
 			$hover   = get_post_meta( $p->ID, 'sa_hover', true );
@@ -527,7 +527,7 @@ function stateart_booking_link( $class = 'u', $inner = '' ) {
 }
 
 function stateart_brief_button() {
-	echo '<button class="nav-brief" data-brief><span class="u">' . esc_html__( 'Brief us', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<button class="nav-brief" data-brief><span class="u">' . esc_html__( 'Get a quote', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 

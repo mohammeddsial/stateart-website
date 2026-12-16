@@ -1,7 +1,7 @@
 {
  "hero": {
-  "title": "Print, signage & built environments.\nFrom concept to concrete.",
-  "link": "Scroll down",
+  "title": "Print, signage & installation.\nFrom concept to concrete.",
+  "link": "See what we do",
   "images": [
    "img/work/signage/31.webp",
    "img/work/architectural-models/02.webp",
@@ -1128,7 +1128,7 @@
    "logo": "img/logos/v2/39.webp"
   },
   {
-   "name": "Team 9",
+   "name": "Team 99",
    "logo": "img/logos/v2/40.webp"
   },
   {
@@ -1377,8 +1377,8 @@
  ],
  "clients_section": {
   "title": "Some of the brands we have worked with:",
-  "score": "13",
-  "score_label": "services from design to installation"
+  "score": "19",
+  "score_label": "services, one team from design to installation"
  },
  "statements": [
   {
@@ -1413,7 +1413,7 @@
  "packages": [],
  "cta": {
   "title": "Got a project in mind?\nLet’s talk.",
-  "button": "Brief us"
+  "button": "Get a quote"
  },
  "footer": {
   "units": [
@@ -1445,6 +1445,6 @@
  },
  "cases": {
   "title_k": "Our work,",
-  "title": "for real clients."
+  "title": "for clients across Pakistan."
  }
 }

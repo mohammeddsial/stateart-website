@@ -42,7 +42,7 @@ function stateart_service_guide_html( $service ) {
 </section>
 <section class="cs-row pad service-guide" aria-labelledby="service-projects-title">
   <h2 id="service-projects-title"><?php esc_html_e( 'Related case studies', 'stateart' ); ?></h2>
-  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Case studies identify project references, AI mockups and proposed details. A visualisation is not proof of a particular material, finish or construction method.', 'stateart' ); ?></li></ul></div>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Pictures marked AI mockup are visualisations made from our project photos.', 'stateart' ); ?></li></ul></div>
 </section>
 	<?php
 	return ob_get_clean();

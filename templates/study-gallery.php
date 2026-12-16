@@ -10,6 +10,7 @@ $study = stateart_current_case()['study'];
 .sa-study p,.sa-study summary{font:normal 17px/1.55 Arial,sans-serif;margin:12px 0}
 .sa-study small,.sa-study b{display:block;font:600 13px/1.6 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .sa-study summary{cursor:pointer;text-decoration:underline}
+.sa-study .sa-img-note{font-size:14px;line-height:1.5;color:#5a6272;border-left:2px solid #ccd0d6;padding-left:12px}
 .sa-study [lang=ur] *{font:normal 20px/2 "Noto Naskh Arabic",Tahoma,serif;letter-spacing:0}
 .sa-study [lang=ur] b{font-weight:bold}
 .sa-study aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
@@ -60,14 +61,15 @@ foreach ( $items as $item ):
 $url=stateart_asset('img/studies/'.$item[0]);
 ?>
 <article>
-<a href="<?= esc_url($url) ?>"><img loading="lazy" src="<?= esc_url($url) ?>" alt="<?= esc_attr($study['name'].' · '.$item[2]) ?>"></a>
+<a href="<?= esc_url($url) ?>"><img loading="lazy" src="<?= esc_url($url) ?>" alt="<?= esc_attr($study['name'].': '.$item[2].( false !== stripos( $item[1], 'mockup' ) ? ' (AI mockup)' : ( false !== stripos( $item[1], 'concept' ) ? ' (concept study)' : '' ) )) ?>"></a>
 <div><small><?= esc_html($item[1]) ?></small><h2><?= esc_html($item[2]) ?></h2>
-<?php foreach(['Design idea','Process','Outcome'] as $j=>$title): ?>
-<p><b><?= esc_html($title) ?></b><?= esc_html($item[3+$j]) ?></p>
-<?php endforeach; ?>
+<?php $sa_lead = (string) ( stateart_current_case()['lead'] ?? '' ); ?>
+<?php if ( trim( $item[3] ) !== trim( $sa_lead ) ) : ?><p><b><?= esc_html__( 'Design idea', 'stateart' ) ?></b><?= esc_html($item[3]) ?></p><?php endif; ?>
+<p><b><?= esc_html__( 'Outcome', 'stateart' ) ?></b><?= esc_html($item[5]) ?></p>
+<p class="sa-img-note"><?= esc_html__( 'About this image:', 'stateart' ) ?> <?= esc_html($item[4]) ?></p>
 <details lang="ur" dir="rtl"><summary>اردو میں پڑھیں</summary><h3><?= esc_html($item[6]) ?></h3>
-<?php foreach(['ڈیزائن کا خیال','تیاری کے مراحل','نتیجہ'] as $j=>$title): ?>
-<p><b><?= esc_html($title) ?></b><?= esc_html($item[7+$j]) ?></p>
+<?php foreach([0=>'ڈیزائن کا خیال',2=>'نتیجہ',1=>'تیاری کے مراحل'] as $j=>$title): ?>
+<p<?= 1===$j ? ' class="sa-img-note"' : '' ?>><b><?= esc_html($title) ?></b><?= esc_html($item[7+$j]) ?></p>
 <?php endforeach; ?></details></div></article>
 <?php endforeach; ?>
 </section>

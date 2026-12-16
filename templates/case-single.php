@@ -44,7 +44,8 @@ $img = $c['images'];
 ?>
 <main id="main">
 <section class="cs-hero pad">
-  <h1 class="cs-title"><span class="k"><?php echo esc_html( $c['title_k'] ); ?></span> <?php echo esc_html( $c['title'] ); ?></h1>
+<?php $stateart_k = trim( (string) $c['title_k'], " ,\t" ); $stateart_dup = '' !== $stateart_k && false !== stripos( (string) $c['title'], $stateart_k ); ?>
+  <h1 class="cs-title"><?php if ( ! $stateart_dup ) : ?><span class="k"><?php echo esc_html( $c['title_k'] ); ?></span> <?php endif; ?><?php echo esc_html( $stateart_dup ? ucfirst( (string) $c['title'] ) : $c['title'] ); ?></h1>
 <?php if ( $c['tags'] ) : ?>
   <ul class="cs-tags" aria-label="<?php esc_attr_e( 'Tags', 'stateart' ); ?>"><?php foreach ( $c['tags'] as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?></ul>
 <?php endif; ?>

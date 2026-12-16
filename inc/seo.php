@@ -95,7 +95,7 @@ function stateart_seo_page() {
 			'type'  => 'case',
 			'case'  => $c,
 			'title' => wp_get_document_title(),
-			'desc'  => stateart_seo_cut( rtrim( $c['headline'], '.' ) . '. ' . $text ),
+			'desc'  => stateart_seo_cut( $c['name'] . ': ' . lcfirst( (string) ( $c['label'] ? $c['label'] : $c['headline'] ) ) . ' by Stateart, Lahore. ' . $text ),
 			'url'   => $c['url'],
 			'image' => $c['cover'] ? $c['cover'] : ( $c['image'] ? $c['image'] : $img ),
 		);

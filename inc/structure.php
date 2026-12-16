@@ -465,7 +465,7 @@ function stateart_proof_feature( $i, $items, $img ) {
      <p class="proof-eyebrow"><?php echo $portfolio ? '01 / From design to delivery' : '02 / What we stand for'; ?></p>
      <h3><?php echo esc_html( rtrim( stateart_mod( "proof_{$i}_title" ), ':' ) ); ?><span>.</span></h3>
      <p class="proof-summary"><?php echo $portfolio ? 'Design, print, fabrication and installation with one team.' : 'Good work starts with the way we work together.'; ?></p>
-     <a class="proof-link" href="<?php echo esc_url( $portfolio ? stateart_cases_url() : stateart_page_url( 'contact', '#contact' ) ); ?>"><?php echo $portfolio ? 'Explore our work' : 'Start a conversation'; ?> <span aria-hidden="true">↗</span></a>
+     <a class="proof-link" href="<?php echo esc_url( $portfolio ? stateart_cases_url() : stateart_page_url( 'contact', '#contact' ) ); ?>"><?php echo $portfolio ? 'See our work' : 'Get a quote'; ?> <span aria-hidden="true">↗</span></a>
    </div>
    <?php if ( $portfolio ) : ?>
    <dl class="proof-metrics">
