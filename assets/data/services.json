@@ -498,8 +498,10 @@
     "src": "outdoor-advertising/16",
     "w": 1280,
     "h": 935,
-    "client": "",
-    "concept": false
+    "client": "Pakistan Army, Gujranwala Cantt",
+    "concept": false,
+    "case": "pakistan-army-gujranwala-cantt",
+    "alt": "Crane lifting a roadside sign frame at Gujranwala Cantt for the Pakistan Army"
    },
    {
     "src": "outdoor-advertising/18",
@@ -661,8 +663,10 @@
     "src": "project-execution/05",
     "w": 1280,
     "h": 935,
-    "client": "",
-    "concept": false
+    "client": "Pakistan Army, Gujranwala Cantt",
+    "concept": false,
+    "case": "pakistan-army-gujranwala-cantt",
+    "alt": "Crane lifting a roadside sign frame at Gujranwala Cantt for the Pakistan Army"
    },
    {
     "src": "project-execution/06",

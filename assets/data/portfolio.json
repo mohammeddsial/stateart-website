@@ -512,6 +512,27 @@
       "alt": "BASF Drive to Glory illuminated event display",
       "service": "events-stages",
       "concept": false
+    },
+    "120": {
+      "src": "outdoor-advertising/16",
+      "w": 1280,
+      "h": 935,
+      "video": false,
+      "client": "Pakistan Army",
+      "alt": "Night installation of a roadside sign frame at Gujranwala Cantt",
+      "service": "outdoor-advertising",
+      "concept": false,
+      "case": "pakistan-army-gujranwala-cantt",
+      "story": [
+        "Gujranwala Cantt, Pakistan Army",
+        "Two posts carry the wide rectangular panel above the roadside planting.",
+        "The crew used a crane to raise the frame at night. The view from behind shows the grid that supports the face.",
+        "The raised frame spans both posts, with the front panel facing the road.",
+        "پاکستان آرمی، گوجرانوالہ کینٹ",
+        "سڑک کنارے پودوں کے اوپر چوڑے مستطیل بورڈ کے لیے دو ستون رکھے گئے۔",
+        "ٹیم نے رات کے وقت کرین کی مدد سے فریم اٹھایا۔ عقب سے بورڈ کی پشت پر لگی جالی دکھائی دیتی ہے۔",
+        "دونوں ستونوں پر اٹھے ہوئے فریم کا سامنے والا رخ سڑک کی جانب ہے۔"
+      ]
     }
   },
   "stories": {
@@ -589,6 +610,15 @@
       "group": "build",
       "media": [
         91
+      ]
+    },
+    "pakistan-army-gujranwala-cantt": {
+      "name": "Pakistan Army",
+      "headline": "Roadside sign installation at Gujranwala Cantt",
+      "lead": "A night lift at Gujranwala Cantt shows how the sign frame sits across its two supports.",
+      "group": "signage",
+      "media": [
+        120
       ]
     }
   }
