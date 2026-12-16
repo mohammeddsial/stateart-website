@@ -290,7 +290,11 @@ dialog legend{font-size:13px;color:#666}
  .pack{padding:22px}
  .pack-cols{grid-template-columns:1fr}
  .names li{grid-template-columns:1fr;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
- .names .t,.names .l{display:none}
+ .names li{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'n n' 't l';column-gap:10px;row-gap:6px}
+ .names .n{grid-area:n}
+ .names .t{grid-area:t;font-size:13px;color:#5f6675}
+ .names .l{grid-area:l;font-size:13px;color:#5f6675;text-align:left}
+ .names .l::before{content:'· ';}
  .names .n{text-align:left}
  .foot-top{grid-template-columns:1fr}
  .intro-foot{margin-top:90px}
