@@ -271,6 +271,7 @@ function stateart_services() {
             'indoor-event-stage' => [ 'events-stages', 'Indoor Event Stage', 'A crescent and star across the ballroom stage' ],
             'commercial-boulevard-model' => [ 'events-stages', 'Commercial Boulevard Model', 'A boulevard in miniature' ],
             'bala-hisar-fort-model' => [ 'events-stages', 'The Magnificent Bala Hisar', 'A fort seen from above' ],
+            'blue-lit-display-model' => [ 'events-stages', 'Blue Illuminated Display Model', 'A dome drawn in blue light' ],
             'netpac' => [ 'events-stages', 'Netpac', 'Netpac Road Show 2025 stage' ],
             'himalaya-national-park' => [ 'signage', 'Himalaya National Park', 'An outdoor plaque unveiling' ],
             'zn-tower-1' => [ 'architectural-models', 'ZN Tower 1', 'Street corner at Faisal Hills' ],

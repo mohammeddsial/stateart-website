@@ -263,6 +263,7 @@ function stateart_cases() {
       'indoor-event-stage'=>['A crescent and star across the ballroom stage','Events & Stages','events'],
       'commercial-boulevard-model'=>['A boulevard in miniature','Events & Stages','events'],
       'bala-hisar-fort-model'=>['A fort seen from above','Events & Stages','events'],
+      'blue-lit-display-model'=>['A dome drawn in blue light','Events & Stages','events'],
       'basf'=>['Arrive to GLORY at the BASF photo booth','Event photo booth','events'],
       'netpac'=>['Netpac Road Show 2025 stage','Road Show 2025','events'],
       'victorias-coffee'=>['Victoria’s Coffee from the takeaway cup to the café sign','Café branding concepts','build'],
@@ -303,6 +304,7 @@ function stateart_cases() {
         if ($slug === 'indoor-event-stage') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'commercial-boulevard-model') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'bala-hisar-fort-model') $cache[$slug]['related_services']=['events-stages'];
+        if ($slug === 'blue-lit-display-model') $cache[$slug]['related_services']=['events-stages'];
         if ($slug === 'hydro-water') {
             $cache[$slug]['intro'] = 'These four mockups revisit the mall display and showroom using two project photographs. The wider views show the layouts, while the close views focus on lighting and product placement.';
         }
