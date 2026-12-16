@@ -39,19 +39,36 @@ $$('.card').forEach((c,i)=>{c.style.setProperty('--d',(i%2*100)+'ms');c.dataset.
 const gridCards=$$('.list-work .grid > .card');
 // Reuse the server-rendered sequence after each filter, including All.
 const gridSizes=gridCards.map(card=>['short','tall','wide'].find(size=>card.classList.contains(size)));
-$$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
- const f=b.dataset.filter;
- $$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- let slot=0;
+// Show 12 at a time; "Load more" adds the next 12 of the current filter.
+const moreBox=$('.cs-more'),moreBtn=moreBox&&$('.cs-more-btn',moreBox),per=moreBtn?(+moreBtn.dataset.per||12):Infinity;
+let curFilter='all',limit=per;
+const inFilter=card=>curFilter==='all'||(card.dataset.group||'').split(' ').includes(curFilter);
+const renderGrid=focusFrom=>{
+ let slot=0,firstNew=null;
  gridCards.forEach(card=>{
-  card.hidden=f!=='all' && !(card.dataset.group||'').split(' ').includes(f);
-  if(card.hidden)return;
+  const show=inFilter(card)&&slot<limit;
+  const wasHidden=card.hidden;
+  card.hidden=!show;
+  if(!show)return;
   card.classList.remove('short','tall','wide');
-  card.classList.add(gridSizes[slot++],'in');
-  const cap=$('.cap',card);
-  if(cap)cap.classList.add('in');
+  card.classList.add(gridSizes[slot]||'short');
+  if(wasHidden){card.classList.add('in');const cap=$('.cap',card);if(cap)cap.classList.add('in');if(focusFrom!==undefined&&slot>=focusFrom&&!firstNew)firstNew=card}
+  slot++;
  });
+ if(moreBox){
+  const total=gridCards.filter(inFilter).length;
+  $('[data-shown]',moreBox).textContent=Math.min(limit,total);
+  $('[data-total]',moreBox).textContent=total;
+  moreBtn.hidden=limit>=total;
+ }
+ if(firstNew)firstNew.focus({preventScroll:true});
+};
+$$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
+ curFilter=b.dataset.filter;limit=per;
+ $$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ renderGrid();
 }));
+if(moreBtn)moreBtn.addEventListener('click',()=>{const from=limit;limit+=per;renderGrid(from)});
 
 /* ---------- reveal on enter ---------- */
 const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,suf=el.dataset.suffix||'';if(reduced){el.textContent=end+suf;return}const t=performance.now();(function st(n){const p=clamp((n-t)/1500,0,1);el.textContent=Math.round(end*(1-Math.pow(1-p,4)))+suf;if(p<1)requestAnimationFrame(st)})(t)};

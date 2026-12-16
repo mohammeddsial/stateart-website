@@ -604,6 +604,53 @@ function stateart_case_grid( $home = false ) {
 	return $cards;
 }
 
+/** Filter chips for the case studies list: key => label. */
+function stateart_case_filter_defs() {
+	return array(
+		'signage'   => array( __( 'Signage & outdoor', 'stateart' ), '\\bsign|shopfront|lightbox|outdoor|billboard|flag' ),
+		'events'    => array( __( 'Events & stages', 'stateart' ), 'event|stage|exhibition|launch|display|booth|road show|gala|unveil|balloon|decor|screen|lighting' ),
+		'models'    => array( __( 'Models & sculptures', 'stateart' ), 'model|sculpture|monument' ),
+		'branding'  => array( __( 'Branding & print', 'stateart' ), 'brand|identity|logo|wordmark|monogram|stationery|print|helmet|workwear' ),
+		'packaging' => array( __( 'Packaging', 'stateart' ), 'packaging|\\bboxes' ),
+		'gifts'     => array( __( 'Gifts & awards', 'stateart' ), 'gift|award|shield|plaque|kit|desk set' ),
+	);
+}
+
+/** Space-separated filter keys for one case card, from its label and group. */
+function stateart_case_filter_keys( $c ) {
+	$text = strtolower( ( isset( $c['label'] ) ? $c['label'] : '' ) . ' ' . ( isset( $c['headline'] ) ? $c['headline'] : '' ) );
+	$keys = array();
+	foreach ( stateart_case_filter_defs() as $k => $def ) {
+		if ( preg_match( '/' . $def[1] . '/', $text ) ) {
+			$keys[] = $k;
+		}
+	}
+	foreach ( preg_split( '/\s+/', (string) ( isset( $c['group'] ) ? $c['group'] : '' ) ) as $g ) {
+		if ( in_array( $g, array( 'signage', 'events', 'branding' ), true ) ) {
+			$keys[] = $g;
+		}
+	}
+	return implode( ' ', array_unique( $keys ) );
+}
+
+/**
+ * Card image with an 800px version for phones and small tablets, when one exists
+ * next to the original (name-800.webp).
+ */
+function stateart_card_img( $url, $alt = '' ) {
+	$img = '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+	$base = trailingslashit( get_template_directory_uri() );
+	if ( 0 !== strpos( $url, $base ) || ! preg_match( '/\.webp$/', $url ) ) {
+		return $img;
+	}
+	$rel   = substr( $url, strlen( $base ) );
+	$small = preg_replace( '/\.webp$/', '-800.webp', $rel );
+	if ( ! file_exists( get_template_directory() . '/' . $small ) ) {
+		return $img;
+	}
+	return '<picture><source media="(max-width:900px)" srcset="' . esc_url( $base . $small ) . '" type="image/webp">' . $img . '</picture>';
+}
+
 /** Render one home page card. */
 function stateart_case_card( $c ) {
     if ( 'oz-developers' === $c['slug'] ) {
@@ -616,7 +663,7 @@ function stateart_case_card( $c ) {
     <a class="card <?php echo esc_attr( $size ); ?>" href="<?php echo esc_url( $c['url'] ); ?>" data-project="<?php echo esc_attr( $c['slug'] ); ?>" data-group="<?php echo esc_attr( $c['group'] ); ?>">
       <div class="media<?php echo $c['image'] ? '' : ' type-card'; ?>">
 <?php if ( $c['image'] ) : ?>
-        <img src="<?php echo esc_url( $c['image'] ); ?>" alt="<?php echo esc_attr( $c['name'] ); ?>" loading="lazy">
+        <?php echo stateart_card_img( $c['image'], $c['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <?php else : ?>
         <span><?php echo esc_html( $c['kind'] ); ?></span><strong><?php echo esc_html( $c['name'] ); ?></strong><span><?php echo esc_html( $c['label'] ); ?></span>
 <?php endif; ?>

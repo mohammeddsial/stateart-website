@@ -967,3 +967,25 @@ body .nav.sa-scrolled,body.home .nav.show-logo {
 /* Service list: a long name and its count wrap instead of running off the screen */
 .svc a{max-width:100%;white-space:normal}
 .svc sup{flex:none}
+/* Case studies list: 12 at a time with "Load more" */
+.card[hidden]{display:none!important}
+.cs-more{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:90px;text-align:center}
+.cs-more-count{margin:0;font-size:14px;color:#5f6675}
+.cs-more-btn{background:var(--ink);color:#fff;border:0;border-radius:30px;padding:16px 34px;min-height:48px;font:inherit;font-size:15px;cursor:pointer;transition:background .3s}
+.cs-more-btn:hover{background:var(--navy,#1a2a5e)}
+.cs-more-btn:focus-visible,.list-work .card:focus-visible{outline:2px solid var(--magenta);outline-offset:4px}
+.cs-more-btn[hidden]{display:none}
+.list-work .cap p .go{color:inherit;margin:0}
+/* Phones: one picture, the name and one line per card */
+@media (max-width:900px){
+ .list-work .grid{row-gap:44px}
+ .list-work .card .media img{aspect-ratio:4/3;height:auto;object-fit:cover}
+ .list-work .cap h3{font-size:22px;margin:14px 0 6px;max-width:none}
+ .list-work .cap p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:#5f6675}
+ .list-work .cap p .go{display:none}
+ .list-work .cap .circle{display:none}
+ .cs-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+ .cs-filter::-webkit-scrollbar{display:none}
+ .cs-filter button{white-space:nowrap;flex:none;min-height:44px}
+ .cs-more{padding-top:56px}
+}
