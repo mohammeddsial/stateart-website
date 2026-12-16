@@ -204,7 +204,7 @@ function stateart_fields() {
 	}
 	$f['footer_copy'] = array( 'footer', __( 'Copyright line', 'stateart' ), 'text', $d['footer']['copy'] );
 	$f['email']       = array( 'footer', __( 'Contact email (empty = info@ your domain)', 'stateart' ), 'email', stateart_domain_email() );
-	$f['brief_thanks'] = array( 'footer', __( 'Message after a brief is sent', 'stateart' ), 'text', 'Our Client Servicing team will contact you within the next 120 minutes.' );
+	$f['brief_thanks'] = array( 'footer', __( 'Message after a brief is sent', 'stateart' ), 'text', 'Our Client Servicing team will call you back within 120 minutes with an estimated quote based on your brief.' );
 	$f['turnstile_site']   = array( 'footer', __( 'CAPTCHA: Cloudflare Turnstile site key (empty = CAPTCHA off)', 'stateart' ), 'text', '0x4AAAAAAGpvVSvS0DRh8kFt' );
 	$f['turnstile_secret'] = array( 'footer', __( 'CAPTCHA: Cloudflare Turnstile secret key', 'stateart' ), 'text', '' );
 	$f['notify_email'] = array( 'footer', __( 'Send brief form emails to (not shown on the site)', 'stateart' ), 'email', 'stateartpakistan@gmail.com' );
@@ -244,7 +244,7 @@ function stateart_fields() {
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',
 		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.',
 		'Do you work outside Lahore? | Yes. We are based in Lahore and deliver and install print, signage and branding in other cities of Pakistan too.',
-		'How do I get a quote? | Send a brief through the form on this site with what you need, the quantity or size, the location and your deadline. Our client servicing team replies with a quote.',
+		'How do I get a quote? | Send a brief through the form on this site with what you need, the quantity or size, the location and your deadline. Our Client Servicing team calls you back within 120 minutes with an estimated quote based on your brief.',
 	) ) );
 	$f['seo_llms_extra']  = array( 'seo', __( 'Extra facts for AI assistants (llms.txt), e.g. questions and answers', 'stateart' ), 'textarea', '' );
 	return $f;
@@ -259,7 +259,7 @@ function stateart_mod( $key ) {
 		'intro_title' => array( 'Unlock the potential of your brand. We build brands people trust.' ),
 		'intro_text'  => array( "Strategy-first branding, creative, media and production.\nFrom the first idea to the final print, all under one roof." ),
 		'proof_title' => array( "Built with values.\nTrusted for 16+ years." ),
-		'faq'         => array( str_replace( 'Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.', 'Over 16 years we have worked with 100+ brands across 25+ industries.', $f['faq'][3] ) ),
+		'faq'         => array( str_replace( 'Our Client Servicing team calls you back within 120 minutes with an estimated quote based on your brief.', 'Our client servicing team replies with a quote.', $f['faq'][3] ), str_replace( 'Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.', 'Over 16 years we have worked with 100+ brands across 25+ industries.', $f['faq'][3] ) ),
 		'ticker_1'    => array( 'Stateart is the brand, creative & media studio in Lahore' ),
 		'solutions_title' => array( "Full suite of brand\nand creative solutions" ),
 	);
