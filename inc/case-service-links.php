@@ -27,6 +27,7 @@ function stateart_case_service_links_html( $project ) {
 	ob_start();
 	$related_work = array(
 		'alfa-oz-sports' => array( 'oz-champions-trophy-2025', 'OZ Champions Trophy 2025' ),
+		'oz-champions-trophy-2025' => array( 'alfa-oz-sports', 'Alfa OZ Sports' ),
 	);
 	if ( isset( $related_work[ $project['slug'] ] ) ) {
 		list( $slug, $title ) = $related_work[ $project['slug'] ];
