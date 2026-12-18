@@ -35,6 +35,10 @@ $stateart_phone = trim( (string) stateart_mod( 'seo_phone' ) );
   </div>
 </section>
 <?php stateart_page_body(); ?>
+<section class="cs-row pad" id="royal-park-press">
+  <h2 class="rv">Printing press</h2>
+  <div class="cs-body"><p class="rv"><?php echo stateart_press_link(); ?><br>Office F14, 1st Floor, City Tower<br><a href="tel:+923314214942">0331 4214942</a></p></div>
+</section>
 </main>
 <?php
 get_footer();
