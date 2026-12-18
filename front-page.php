@@ -6,6 +6,17 @@
  *
  * @package Stateart
  */
+// The opening animation and video controls must run before the first interaction.
+add_filter(
+    'script_loader_tag',
+    static function ( $tag, $handle ) {
+        if ( 'stateart' === $handle || 0 === strpos( $handle, 'stateart-' ) ) {
+            return str_replace( '<script ', '<script data-no-defer="1" data-no-optimize="1" ', $tag );
+        }
+        return $tag;
+    },
+    20, 2
+);
 get_header();
 ?>
 <main id="main">
@@ -19,7 +30,7 @@ get_header();
       <source media="(orientation: portrait)" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile.mp4" type="video/mp4">
       <source src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-desktop.mp4" type="video/mp4">
     </video>
-    <script defer src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/hero-reel-r5.js"></script>
+    <script data-no-defer="1" data-no-optimize="1" defer src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/hero-reel-r5.js"></script>
 <?php else : for ( $i = 1; $i <= 8; $i++ ) : $src = stateart_mod( "hero_img_$i" ); if ( $src ) : ?>
     <img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( get_post_meta( attachment_url_to_postid( $src ), '_wp_attachment_image_alt', true ) ?: stateart_mod( 'hero_title' ) ); ?>">
 <?php endif; endfor; endif; ?>
