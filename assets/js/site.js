@@ -18,7 +18,8 @@ const ico={
 };
 /* ---------- render ---------- */
 $('#names').innerHTML=index.map(x=>{const inner=`<span class="t">${esc(x.sector)}</span><span class="n"><span>${esc(x.name)}</span></span><span class="l">${esc(x.location)}</span>`;return `<li data-img="${esc(x.image)}">${x.url?`<a class="names-a" href="${esc(x.url)}" aria-label="${esc(x.name)}: view project">${inner}<span class="go" aria-hidden="true">View project ↗</span></a>`:inner}</li>`}).join('');
-index.forEach(x=>{if(x.image){const i=new Image();i.decoding='async';i.src=x.image}});
+/* preload client hover images only on hover devices, once the list is close to view (not on every page load) */
+{const pre=()=>index.forEach(x=>{if(x.image){const i=new Image();i.decoding='async';i.src=x.image}});const ul=$('#names');if(ul&&matchMedia('(hover:hover) and (pointer:fine)').matches){if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();pre()}},{rootMargin:'900px'});o.observe(ul)}else pre()}}
 $('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
 function renderPacks(key,animate){
  const box=$('#packs');
@@ -63,6 +64,8 @@ pauseBtn.addEventListener('click',()=>play(pauseBtn.getAttribute('aria-pressed')
 if(heroVideo){
  if(heroVideo.dataset.mobilePoster && matchMedia('(orientation: portrait)').matches)heroVideo.poster=heroVideo.dataset.mobilePoster;
  heroVideo.addEventListener('error',()=>{pauseBtn.hidden=true});
+ /* background tabs: stop the hero video, carry on when the tab is shown again */
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!heroVideo.paused){heroVideo.pause();heroVideo.dataset.bg='1'}}else if(heroVideo.dataset.bg){delete heroVideo.dataset.bg;heroVideo.play().catch(()=>{})}});
 }
 const autoHero=!reduced && !navigator.connection?.saveData;
 const deferHero=heroVideo && autoHero && document.querySelector('#loader');
@@ -144,8 +147,10 @@ if(fine){
   const n=t.closest('.names li');
   if(n!==lastName){lastName=n;if(n){peekImg.src=n.dataset.img;peek.classList.toggle('logo',n.dataset.img.includes('/logos/'));peek.classList.add('on')}else peek.classList.remove('on')}
  },{passive:true});
- (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;px+=(mx-px)*.14;py+=(my-py)*.14;
-  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;requestAnimationFrame(loop)})();
+ /* the follow loop sleeps once the cursor has settled, so idle tabs use no CPU */
+ let looping=false;function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;px+=(mx-px)*.14;py+=(my-py)*.14;
+  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;if(Math.abs(mx-cx)+Math.abs(my-cy)+Math.abs(mx-px)+Math.abs(my-py)>.3)requestAnimationFrame(loop);else looping=false}
+ addEventListener('pointermove',()=>{if(!looping){looping=true;requestAnimationFrame(loop)}},{passive:true});
 }
 
 /* ---------- reveal on enter ---------- */
@@ -226,7 +231,9 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  f.addEventListener('change',e=>{if(e.target.name==='service'&&touched.has('service'))setErr('service',!checks.service())});
  const key=f.dataset.turnstile;if(key){const box=document.createElement('div');box.className='ts-box';f.querySelector('.submit').before(box);
   window.saTurnstile=()=>{window.saTsId=window.turnstile.render(box,{sitekey:key,action:'brief',theme:'light',callback:()=>setErr('captcha',false)})};
-  const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=saTurnstile&render=explicit';s.async=true;s.defer=true;document.head.appendChild(s)}
+  let tsOn=false;const tsLoad=()=>{if(tsOn)return;tsOn=true;io&&io.disconnect();const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=saTurnstile&render=explicit';s.async=true;s.defer=true;document.head.appendChild(s)};
+  /* load the CAPTCHA only when the form is used or shown, not on every page load */
+  const io='IntersectionObserver' in window?new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))tsLoad()},{rootMargin:'200px'}):null;io?io.observe(f):tsLoad();['focusin','pointerdown'].forEach(t=>f.addEventListener(t,tsLoad,{once:true}))}
 })();
 
 /* Contact links open the brief form full page */

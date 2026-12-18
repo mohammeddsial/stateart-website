@@ -192,7 +192,9 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  f.addEventListener('change',e=>{if(e.target.name==='service'&&touched.has('service'))setErr('service',!checks.service())});
  const key=f.dataset.turnstile;if(key){const box=document.createElement('div');box.className='ts-box';f.querySelector('.submit').before(box);
   window.saTurnstile=()=>{window.saTsId=window.turnstile.render(box,{sitekey:key,action:'brief',theme:'light',callback:()=>setErr('captcha',false)})};
-  const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=saTurnstile&render=explicit';s.async=true;s.defer=true;document.head.appendChild(s)}
+  let tsOn=false;const tsLoad=()=>{if(tsOn)return;tsOn=true;io&&io.disconnect();const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=saTurnstile&render=explicit';s.async=true;s.defer=true;document.head.appendChild(s)};
+  /* load the CAPTCHA only when the form is used or shown, not on every page load */
+  const io='IntersectionObserver' in window?new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))tsLoad()},{rootMargin:'200px'}):null;io?io.observe(f):tsLoad();['focusin','pointerdown'].forEach(t=>f.addEventListener(t,tsLoad,{once:true}))}
 })();
 
 /* Contact links open the brief form full page */

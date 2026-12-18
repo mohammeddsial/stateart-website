@@ -19,7 +19,10 @@
 <?php if ( is_front_page() ) : ?>
 <!-- Home page glass intro -->
 <script>
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+/* Full intro once per visit. Extra tabs and repeat visits in the same session open straight to the page. */
+var saSeen = false;
+try { saSeen = !!sessionStorage.getItem('sa-intro') || !!localStorage.getItem('sa-intro-at') && Date.now() - localStorage.getItem('sa-intro-at') < 1800000; localStorage.setItem('sa-intro-at', Date.now()); sessionStorage.setItem('sa-intro', '1'); } catch (e) {}
+if (!saSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
  document.documentElement.classList.add('sa-first');
 }
 </script>
