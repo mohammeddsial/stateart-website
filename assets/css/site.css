@@ -990,3 +990,18 @@ body .nav.sa-scrolled,body.home .nav.show-logo {
  .cs-filter button{white-space:nowrap;flex:none;min-height:44px}
  .cs-more{padding-top:56px}
 }
+
+/* Keep fixed navigation aligned with the page on wide displays. */
+:root{--site-width:1920px}
+body,.nav,.menu,.loader,.wipe,.sa-cross,.svc-stack,.lb{
+  max-width:var(--site-width);
+  margin-inline:auto;
+}
+@media (min-width:1921px){
+  html{background:#eef0f3}
+  dialog.drawer{right:calc((100% - var(--site-width))/2)}
+  .skip{left:calc((100% - var(--site-width))/2 + 10px)}
+}
+@media (orientation:landscape){
+  .hero-media video[data-stateart-reel]{object-fit:cover!important}
+}
