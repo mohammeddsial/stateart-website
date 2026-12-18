@@ -43,11 +43,24 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
  update();
 })();
 </script>
+<?php if ( ! empty( $topic['buying'] ) ) : ?>
+<section class="cs-row pad service-guide" id="pricing">
+<h2><?php echo esc_html( $topic['buying'][0] ); ?></h2>
+<div class="cs-body"><ul class="sv-list">
+<?php foreach ( $topic['buying'][1] as $detail ) : ?>
+<li><strong><?php echo esc_html( $detail[0] ); ?></strong><br><?php echo esc_html( $detail[1] ); ?></li>
+<?php endforeach; ?>
+</ul></div>
+</section>
+<?php endif; ?>
 <section class="cs-row pad service-guide"><h2>Before you order</h2><div class="cs-body"><ul class="sv-list">
 <?php foreach ( $topic['steps'] as $step ) : ?>
 <li><strong><?php echo esc_html( $step[0] ); ?></strong><br><?php echo esc_html( $step[1] ); ?></li>
 <?php endforeach; ?>
 <li><a class="u" href="<?php echo esc_url( home_url( '/services/' . $parent . '/' ) ); ?>">Explore <?php echo esc_html( str_replace( '-', ' ', $parent ) ); ?> services ↗</a></li>
+<?php if ( ! empty( $topic['related'] ) ) : ?>
+<li><a class="u" href="<?php echo esc_url( home_url( '/services/' . $topic['related'][0] . '/' ) ); ?>"><?php echo esc_html( $topic['related'][1] ); ?> ↗</a></li>
+<?php endif; ?>
 <?php if ( 'signage' === $parent ) : ?>
 <li><a class="u" href="<?php echo esc_url( home_url( '/3d-sign-board-price-lahore/' ) ); ?>">3D sign board pricing guide ↗</a></li>
 <?php endif; ?>

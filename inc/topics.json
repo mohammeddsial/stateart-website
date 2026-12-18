@@ -45,8 +45,8 @@
     "parent": "signage",
     "title": "3D sign boards in Lahore",
     "cover": "toppy-2",
-    "lead": "Plan a shop sign with raised letters. Compare acrylic faces, LED lighting and mounting options for the space above your entrance.",
-    "heading": "What to ask 3D sign board makers in Lahore",
+    "lead": "Compare an acrylic sign board with raised 3D letters for your Lahore shop. Check LED lighting, fascia size and installation costs before you order.",
+    "heading": "Which shop sign board suits your storefront?",
     "steps": [
       [
         "Check the lettering at street level",
@@ -77,6 +77,28 @@
       "kfc",
       "KFC pylon signage",
       "Compare the sign layout and night views in the installation study."
+    ],
+    "seo_title": "3D Sign Boards in Lahore | Acrylic & LED Shop Signs",
+    "buying": [
+      "What changes a 3D sign board quote?",
+      [
+        [
+          "One acrylic sign board",
+          "A printed face can carry a detailed logo and several colours on one panel. Confirm the acrylic thickness, frame and lighting, then ask whether you can replace the face when the artwork changes."
+        ],
+        [
+          "Individual 3D letters",
+          "Two shops can have the same fascia width and very different quotes. A longer name needs more letters to cut, finish, wire and fit. Ask the sign maker to show letter height and return depth on the drawing."
+        ],
+        [
+          "LED lighting and access",
+          "For a fair comparison, ask both suppliers to quote the same lighting style and mounting height. Check whether access equipment and the power supply are included."
+        ]
+      ]
+    ],
+    "related": [
+      "retail-branding",
+      "Coordinate the shop sign with window graphics"
     ]
   },
   "billboard-advertising": {
@@ -159,8 +181,8 @@
     "parent": "outdoor-advertising",
     "title": "Vehicle branding in Lahore",
     "cover": "oz-developers-6",
-    "lead": "Plan graphics for one van or a mixed fleet. Estimate rectangular panel coverage and organise artwork by vehicle model.",
-    "heading": "From fleet list to fitted graphics",
+    "lead": "Plan car branding or a fleet rollout in Lahore. Compare door logos, printed vinyl panels and full wraps, then estimate the area for a vehicle branding quote.",
+    "heading": "How much of the vehicle should carry your message?",
     "steps": [
       [
         "Map each body style",
@@ -191,6 +213,28 @@
       "oz-developers",
       "OZ Developers mobile display",
       "Explore the scale model and branding on a campaign vehicle."
+    ],
+    "seo_title": "Vehicle Branding in Lahore | Car & Fleet Graphics",
+    "buying": [
+      "Car branding options and costs",
+      [
+        [
+          "Door logos for a company car",
+          "A pair of cut vinyl logos can be enough when the name is short. Measure the flat part of each door and leave room around the handle. Ask for the cost of replacing a single logo if a door is repaired."
+        ],
+        [
+          "Partial graphics for a delivery van",
+          "Reserve a side panel for the product and the rear doors for a short contact line. Ask for a price per van, including fitting, so you can compare the cost of branding different models."
+        ],
+        [
+          "Full wraps for a campaign",
+          "A wrap follows curved panels and needs more material than the flat dimensions suggest. Request separate costs for surface preparation, vinyl, lamination, fitting and removal at the end of the campaign."
+        ]
+      ]
+    ],
+    "related": [
+      "printing",
+      "Compare vinyl printing and finishing options"
     ]
   },
   "retail-branding": {
@@ -230,8 +274,8 @@
     "parent": "events-stages",
     "title": "SMD screen rental, sales & installation in Lahore",
     "cover": "changan-the-next-leap-1",
-    "lead": "Rent an SMD LED screen for a Lahore event or plan a permanent display. Compare pixel pitch, calculate screen area and request an installation quote.",
-    "heading": "How far will the front row sit from the screen?",
+    "lead": "Compare SMD screen rental and purchase costs in Lahore. Calculate the display area, choose a pixel pitch and check what the installation quote includes.",
+    "heading": "What affects the price of an SMD screen?",
     "steps": [
       [
         "Renting for a stage or exhibition",
@@ -266,6 +310,28 @@
       "netpac",
       "Netpac Road Show",
       "See the central screen and stage branding from the audience viewpoint."
+    ],
+    "seo_title": "SMD Screen Price in Lahore | Rental & Installation",
+    "buying": [
+      "How to compare SMD screen prices in Pakistan",
+      [
+        [
+          "For an event",
+          "Ask for a rental price for the full booking, including rehearsal. A one-day rate can leave out the previous evening’s setup, the operator and transport back from the venue."
+        ],
+        [
+          "For a permanent display",
+          "Compare the installed price per square metre at the same pixel pitch and brightness. Check whether each offer includes the video processor, mounting frame, power connections and maintenance access."
+        ],
+        [
+          "A quick check on two quotes",
+          "For a 9 m² display, divide each installed total by nine. If one supplier quotes only the panels, add the missing equipment and labour before comparing the two figures."
+        ]
+      ]
+    ],
+    "related": [
+      "exhibition-stall-fabrication",
+      "Plan the space for an exhibition screen"
     ]
   }
 }
