@@ -1,6 +1,7 @@
 <?php
 /** Buyer guidance shared by the service page and its FAQ structured data. */
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/topics.php';
 
 function stateart_service_enrich( $service ) {
 	if ( 'trophies' === $service['slug'] ) {
@@ -68,7 +69,7 @@ function stateart_service_guide_html( $service ) {
     <li><a class="u" href="tel:<?php echo esc_attr( $service['phone'] ); ?>"><?php echo esc_html( $guide['office']['phone'] ); ?></a> · <a class="u" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact our Gulberg office ↗</a><br>
       <?php echo esc_html( $guide['office']['address'] ); ?><br><?php echo esc_html( $guide['office']['hours'] ); ?></li>
     <?php endif; ?>
-  </ul></div>
+  <?php stateart_topic_links( $service['slug'] ); ?></ul></div>
 </section>
 <section class="cs-row pad service-guide" aria-labelledby="service-projects-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="projects"<?php endif; ?>>
   <h2 id="service-projects-title"><?php echo esc_html( $guide['projects_title'] ?? __( 'Related case studies', 'stateart' ) ); ?></h2>
