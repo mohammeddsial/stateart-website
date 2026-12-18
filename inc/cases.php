@@ -677,7 +677,7 @@ function stateart_case_card( $c ) {
 add_action(
 	'template_redirect',
 	function () {
-		if ( 'bahria-town' === get_query_var( 'sa_case' ) || is_page( 'bahria-town' ) ) {
+		if ( 'bahria-town' === get_query_var( 'sa_case' ) || ( is_page( 'bahria-town' ) && ! stateart_current_area() ) ) {
 			wp_safe_redirect( stateart_case_url( 'oz-developers-bahria-sky' ), 301 );
 			exit;
 		}

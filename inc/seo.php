@@ -59,6 +59,10 @@ function stateart_seo_page() {
 	$home = home_url( '/' );
 	$img  = stateart_mod( 'seo_image' );
 	$desc = stateart_mod( 'seo_description' );
+	$journal = stateart_journal_seo_page();
+	if ( $journal ) {
+		return $journal;
+	}
 	if ( get_query_var( 'sa_cases' ) ) {
 		return array(
 			'type'  => 'cases',
@@ -178,13 +182,13 @@ add_action(
 			echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">' . "\n";
 		}
 		/* WordPress writes the canonical link on normal pages; case pages need their own. */
-		if ( in_array( $p['type'], array( 'cases', 'case', 'services', 'service' ), true ) && ! is_singular() ) {
+		if ( in_array( $p['type'], array( 'cases', 'case', 'services', 'service', 'blog' ), true ) && ! is_singular() ) {
 			echo '<link rel="canonical" href="' . esc_url( $p['url'] ) . '">' . "\n";
 		}
 		$og = array(
-			'og:type'        => 'case' === $p['type'] ? 'article' : 'website',
+			'og:type'        => in_array( $p['type'], array( 'case', 'post' ), true ) ? 'article' : 'website',
 			'og:site_name'   => get_bloginfo( 'name' ),
-			'og:locale'      => str_replace( '-', '_', get_bloginfo( 'language' ) ),
+			'og:locale'      => 'urdu' === $p['type'] ? 'ur_PK' : str_replace( '-', '_', get_bloginfo( 'language' ) ),
 			'og:title'       => $p['title'],
 			'og:description' => $p['desc'],
 			'og:url'         => $p['url'],
@@ -299,7 +303,7 @@ function stateart_schema( $p ) {
 			'description' => $p['desc'],
 			'isPartOf'    => array( '@id' => $home . '#website' ),
 			'about'       => array( '@id' => $org ),
-			'inLanguage'  => get_bloginfo( 'language' ),
+			'inLanguage'  => 'urdu' === $p['type'] ? 'ur' : get_bloginfo( 'language' ),
 		);
 		if ( $p['image'] ) {
 			$page['primaryImageOfPage'] = array( '@type' => 'ImageObject', 'url' => $p['image'] );
@@ -417,6 +421,8 @@ function stateart_schema( $p ) {
 		}
 		$graph[] = array( '@type' => 'ItemList', 'name' => __( 'Case studies', 'stateart' ), 'itemListElement' => $items );
 	}
+
+	$graph = array_merge( $graph, stateart_journal_schema( $p ) );
 
 	return array( '@context' => 'https://schema.org', '@graph' => $graph );
 }
@@ -575,6 +581,20 @@ function stateart_llms_txt() {
 	$o .= "\n## Services\n\n";
 	foreach ( stateart_services() as $sv ) {
 		$o .= '- [' . $sv['name'] . '](' . $sv['url'] . '): ' . $sv['desc'] . "\n";
+	}
+	$areas = stateart_area_links();
+	if ( $areas ) {
+		$o .= "\n## Areas in Lahore\n\n";
+		foreach ( $areas as $a ) {
+			$o .= '- [' . $a[0] . '](' . $a[1] . ")\n";
+		}
+	}
+	$guides = get_posts( array( 'numberposts' => 20 ) );
+	if ( $guides ) {
+		$o .= "\n## Guides\n\n";
+		foreach ( $guides as $guide ) {
+			$o .= '- [' . $plain( $guide->post_title ) . '](' . get_permalink( $guide ) . ")\n";
+		}
 	}
 	$topics = stateart_seo_topics();
 	if ( $topics ) {

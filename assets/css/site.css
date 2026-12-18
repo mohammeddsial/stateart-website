@@ -628,6 +628,7 @@ dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 .menu nav a[aria-current] span{color:var(--yellow)}
 .foot-top{grid-template-columns:1.1fr 1fr 1.2fr}
 .foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.foot-cols{grid-template-rows:auto 1fr}.foot-cols>:first-child{grid-row:span 2}.foot-areas{grid-column:2}
 .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
 .foot-col a{color:#ddd}
 .foot-col a:hover{color:#fff}

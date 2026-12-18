@@ -22,6 +22,7 @@ get_header();
 <section class="cs-row pad"><h3 class="rv"><?php echo esc_html( sprintf( __( 'Why %s', 'stateart' ), get_bloginfo( 'name' ) ) ); ?></h3><div class="cs-body"><p class="rv"><?php echo esc_html( $s['why'] ); ?></p></div></section>
 <?php stateart_page_body(); ?>
 <section class="cs-row pad faq" id="faq"><h2 class="faq-h rv"><?php esc_html_e( 'Questions', 'stateart' ); ?></h2><div class="cs-body"><?php echo stateart_faq_html( $s['faq'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></section>
+<?php echo stateart_journal_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Other services', 'stateart' ); ?></h3><div class="cs-body rv"><?php echo stateart_service_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><p class="sv-more"><a class="u" href="<?php echo esc_url( stateart_cases_url() ); ?>"><?php esc_html_e( 'See our case studies', 'stateart' ); ?></a></p></div></section>
 <?php stateart_cta_section(); ?>
 </main>

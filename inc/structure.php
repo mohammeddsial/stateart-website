@@ -397,6 +397,9 @@ function stateart_nav_mobile() {
 			echo '</ul>';
 		}
 	}
+	if ( stateart_blog_url() ) {
+		echo '<a href="' . esc_url( stateart_blog_url() ) . '"' . ( is_home() ? ' aria-current="page"' : '' ) . '><span>Blog</span></a>';
+	}
 }
 
 /** A footer column: heading and its links. */
@@ -414,6 +417,9 @@ function stateart_footer_column( $location, $title ) {
 	}
 	if ( 'footer_company' === $location && stateart_faq_url() && ! in_array( stateart_faq_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_faq_url() ) . '">FAQs</a></li>';
+	}
+	if ( 'footer_company' === $location && stateart_blog_url() && ! in_array( stateart_blog_url(), array_column( $tree, 'url' ), true ) ) {
+		echo '<li><a class="u" href="' . esc_url( stateart_blog_url() ) . '">Blog</a></li>';
 	}
 	echo '</ul></nav>';
 }

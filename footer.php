@@ -22,6 +22,7 @@
     <div class="foot-cols">
       <?php stateart_footer_column( 'footer_services', __( 'Services', 'stateart' ) ); ?>
       <?php stateart_footer_column( 'footer_company', __( 'Company', 'stateart' ) ); ?>
+      <?php stateart_areas_footer(); ?>
     </div>
   </div>
   <div class="foot-bar">
