@@ -13,6 +13,13 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 </section>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $topic['heading'] ); ?></h2>
 <p class="cs-lead"><?php echo esc_html( $topic['lead'] ); ?></p></section></div>
+<?php if ( ! empty( $topic['project'] ) ) : ?>
+<section class="cs-row pad service-guide">
+<h2>Project reference</h2>
+<div class="cs-body"><a class="u" href="<?php echo esc_url( home_url( '/case-studies/' . $topic['project'][0] . '/' ) ); ?>"><?php echo esc_html( $topic['project'][1] ); ?> ↗</a>
+<p><?php echo esc_html( $topic['project'][2] ); ?></p></div>
+</section>
+<?php endif; ?>
 <section class="cs-row pad service-guide" id="estimate"><h2>Quantity calculator</h2>
 <div class="cs-body">
 <form id="quantity" style="display:grid;gap:1rem;margin-bottom:2rem">

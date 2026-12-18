@@ -1,11 +1,15 @@
 {
   "flex-printing": {
     "parent": "printing",
-    "title": "Flex printing in Lahore",
+    "title": "Flex & panaflex printing in Lahore",
     "cover": "metco-1",
-    "lead": "Calculate the printed area of your banners and compare flex printing rates per square foot before requesting a quote.",
-    "heading": "Which finish will hold up on display?",
+    "lead": "Plan panaflex printing in Lahore for shop signs, backlit displays and event banners. Calculate square feet and compare print and fitting costs.",
+    "heading": "Will the print hang freely or sit inside a lit frame?",
     "steps": [
+      [
+        "Frontlit or backlit panaflex?",
+        "Choose frontlit flex for a banner viewed in daylight or under lights aimed at the sign. For a lightbox, request backlit material and check a colour proof with the light switched on. Send a photo of the frame so the printer can allow for the edges."
+      ],
       [
         "For a shop opening",
         "Measure the clear space between the fixing points. Tell us where the ropes will run so the eyelets and folded edges stay clear of your logo."
@@ -30,6 +34,11 @@
       6,
       3,
       5
+    ],
+    "project": [
+      "metco",
+      "Metco print applications",
+      "See how the brand carries across printed materials."
     ]
   },
   "3d-sign-boards": {
@@ -63,6 +72,11 @@
       12,
       3,
       1
+    ],
+    "project": [
+      "kfc",
+      "KFC pylon signage",
+      "Compare the sign layout and night views in the installation study."
     ]
   },
   "billboard-advertising": {
@@ -96,6 +110,11 @@
       30,
       10,
       2
+    ],
+    "project": [
+      "oz-developers",
+      "OZ Developers outdoor campaign",
+      "See how the same campaign identity works on roadside panels and a mobile display."
     ]
   },
   "exhibition-stall-fabrication": {
@@ -129,6 +148,11 @@
       6,
       3,
       1
+    ],
+    "project": [
+      "gsk",
+      "GSK exhibition concept",
+      "See how visitors can spot two product ranges from the aisle."
     ]
   },
   "vehicle-branding": {
@@ -162,6 +186,11 @@
       6,
       2,
       8
+    ],
+    "project": [
+      "oz-developers",
+      "OZ Developers mobile display",
+      "Explore the scale model and branding on a campaign vehicle."
     ]
   },
   "retail-branding": {
@@ -195,6 +224,48 @@
       12,
       4,
       3
+    ]
+  },
+  "smd-screens": {
+    "parent": "events-stages",
+    "title": "SMD screen rental, sales & installation in Lahore",
+    "cover": "changan-the-next-leap-1",
+    "lead": "Rent an SMD LED screen for a Lahore event or plan a permanent display. Compare pixel pitch, calculate screen area and request an installation quote.",
+    "heading": "How far will the front row sit from the screen?",
+    "steps": [
+      [
+        "Renting for a stage or exhibition",
+        "Send the venue, event dates, rehearsal time and a photo from the nearest seat. Ask for transport, setup, playback support and dismantling to be listed separately. Confirm whether an operator will be present during the event."
+      ],
+      [
+        "Buying an indoor or outdoor display",
+        "For a permanent screen, share the mounting location, hours of use and the direction of sunlight. Compare brightness under the actual lighting, front or rear access for maintenance, spare modules and warranty coverage."
+      ],
+      [
+        "Pixel pitch and artwork",
+        "Pixel pitch is the distance between neighbouring pixel centres. A 4 m wide display at 2.5 mm pitch has about 1,600 pixels across. Ask for the final pixel dimensions before exporting slides or video so small text stays legible."
+      ],
+      [
+        "Installation and handover",
+        "Arrange a site survey with the venue team to check support, access and power. Test the presentation, camera feed and backup input before the audience arrives. For permanent screens, agree who will maintain the controller and modules."
+      ]
+    ],
+    "labels": [
+      "Screen width (m)",
+      "Screen height (m)",
+      "Equal screens"
+    ],
+    "units": "m² of LED display",
+    "example": "A 4 m × 2.25 m screen covers 9 m² and matches a 16:9 video. Cabinet dimensions determine the closest available build size. Ask for the confirmed size and resolution with your quote.",
+    "values": [
+      4,
+      2.25,
+      1
+    ],
+    "project": [
+      "netpac",
+      "Netpac Road Show",
+      "See the central screen and stage branding from the audience viewpoint."
     ]
   }
 }
