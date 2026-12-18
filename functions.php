@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.24.3' );
+define( 'STATEART_VERSION', '1.25.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -24,6 +24,9 @@ require get_template_directory() . '/inc/structure.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/journal.php';
+require get_template_directory() . '/inc/terms.php';
+require get_template_directory() . '/inc/mcp.php';
+require get_template_directory() . '/inc/markdown.php';
 
 // Install once. Respect existing pages and subsequent editorial changes.
 add_action( 'init', function () {

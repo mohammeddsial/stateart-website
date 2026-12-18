@@ -6,6 +6,13 @@ The canonical sitemap index is `https://stateart.pk/wp-sitemap.xml`; `/sitemap.x
 
 The theme does not publish `/sitemap.rss`. Remove obsolete submissions of that retired feed from Search Console; a 404 there does not indicate a failure of the working XML sitemap.
 
+## For AI agents
+
+- `/llms.txt`, and Markdown for any page requested with `Accept: text/markdown` (`inc/markdown.php`; it adds one rule to `.htaccess` so LiteSpeed does not answer with cached HTML).
+- Read-only MCP server at `/wp-json/stateart/v1/mcp`, described by `/.well-known/mcp/server-card.json` (`inc/mcp.php`). `assets/js/webmcp.js` registers the same tools in the browser, plus `request_quote`, which fills in the form but never sends it.
+- `robots.txt` states content use in `STATEART_CONTENT_SIGNAL` (`inc/seo.php`).
+- `/terms/` text is in `inc/terms.php`; text written in the page editor replaces it.
+
 ## Install
 1. WordPress admin > Appearance > Themes > Add New > Upload Theme > choose `stateart.zip` > Install > Activate.
 2. A blue notice appears: click **Import Stateart content**. This copies all projects, client logos and packages into the admin so you can edit them.

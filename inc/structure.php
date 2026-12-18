@@ -421,6 +421,9 @@ function stateart_footer_column( $location, $title ) {
 	if ( 'footer_company' === $location && stateart_blog_url() && ! in_array( stateart_blog_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_blog_url() ) . '">Blog</a></li>';
 	}
+	if ( 'footer_company' === $location && stateart_terms_url() && ! in_array( stateart_terms_url(), array_column( $tree, 'url' ), true ) ) {
+		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">Terms</a></li>';
+	}
 	echo '</ul></nav>';
 }
 

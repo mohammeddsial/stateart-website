@@ -50,6 +50,7 @@ function stateart_page_summary( $page ) {
 		'how-we-work' => 'See how Stateart takes your project from brief and site survey through design, approval, production and installation in Lahore.',
 		'services' => 'Explore Stateart services in Lahore: printing, signage, outdoor advertising, branding, event setups, exhibition stands, packaging and fit-outs.',
 		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
+		'terms' => 'Terms for using the Stateart website: quotes and prices, project images, copyright, the details you send us and how to contact our Lahore office.',
 	);
 	return $summaries[ $page ] ?? '';
 }
@@ -427,6 +428,61 @@ function stateart_schema( $p ) {
 	return array( '@context' => 'https://schema.org', '@graph' => $graph );
 }
 
+/** Date given to case studies first seen by this code: their text and photos were last revised then. */
+define( 'STATEART_CASES_SINCE', '2026-12-17T00:00:00+00:00' );
+
+/**
+ * Last change of each case study, by slug. Most case studies live in theme files and have no
+ * date of their own, so a fingerprint of each one is kept and its date moves when the content does.
+ */
+function stateart_case_dates() {
+	static $dates = null;
+	if ( null !== $dates ) {
+		return $dates;
+	}
+	$old   = get_option( 'stateart_case_dates', array() );
+	$old   = is_array( $old ) ? $old : array();
+	$known = array();
+	foreach ( stateart_cases() as $slug => $c ) {
+		$mark = md5( (string) wp_json_encode( $c ) );
+		if ( isset( $old[ $slug ] ) && $old[ $slug ][0] === $mark ) {
+			$known[ $slug ] = $old[ $slug ];
+		} else {
+			$known[ $slug ] = array( $mark, $old ? gmdate( 'c' ) : STATEART_CASES_SINCE );
+		}
+	}
+	if ( $known !== $old ) {
+		update_option( 'stateart_case_dates', $known, false );
+	}
+	$dates = array_map(
+		function ( $row ) {
+			return $row[1];
+		},
+		$known
+	);
+	return $dates;
+}
+
+/** Last change of any case study. */
+function stateart_cases_latest() {
+	$dates = stateart_case_dates();
+	return $dates ? max( $dates ) : STATEART_CASES_SINCE;
+}
+
+/* The sitemap index also says when each part last changed. */
+add_filter(
+	'wp_sitemaps_index_entry',
+	function ( $entry, $type, $subtype ) {
+		if ( 'casestudies' === $type ) {
+			return $entry + array( 'lastmod' => stateart_cases_latest() );
+		}
+		$latest = 'post' === $type ? get_posts( array( 'post_type' => $subtype, 'numberposts' => 1, 'orderby' => 'modified', 'order' => 'DESC' ) ) : array();
+		return $latest ? $entry + array( 'lastmod' => get_post_modified_time( 'c', true, $latest[0] ) ) : $entry;
+	},
+	10,
+	3
+);
+
 /* Case study pages in wp-sitemap.xml. */
 add_action(
 	'init',
@@ -449,9 +505,10 @@ add_action(
 							$urls[] = array( 'loc' => $sv['url'] );
 						}
 					}
-					$urls[] = array( 'loc' => stateart_cases_url() );
-					foreach ( stateart_cases() as $c ) {
-						$urls[] = array( 'loc' => $c['url'] );
+					$urls[] = array( 'loc' => stateart_cases_url(), 'lastmod' => stateart_cases_latest() );
+					$dates = stateart_case_dates();
+					foreach ( stateart_cases() as $slug => $c ) {
+						$urls[] = array( 'loc' => $c['url'], 'lastmod' => $dates[ $slug ] );
 					}
 					return $urls;
 				}
@@ -474,7 +531,10 @@ add_filter(
 	2
 );
 
-/* robots.txt: sitemap address, and search and AI answer crawlers welcome. */
+/** How automated systems may use the content (contentsignals.org): found and quoted in answers, not used to train models. */
+define( 'STATEART_CONTENT_SIGNAL', 'Content-Signal: search=yes, ai-input=yes, ai-train=no' );
+
+/* robots.txt: sitemap address, content signals, and search and AI answer crawlers welcome. */
 add_filter(
 	'robots_txt',
 	function ( $output, $public ) {
@@ -482,9 +542,11 @@ add_filter(
 			return $output;
 		}
 		$bots = array( 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot' );
-		$out  = rtrim( $output ) . "\n\n# Search engines and AI answer engines are welcome.\n";
+		// A crawler reads only the group that names it, so every group carries the signal.
+		$output = preg_replace( '/^User-agent: \*[ \t]*$/mi', "$0\n" . STATEART_CONTENT_SIGNAL, $output );
+		$out    = rtrim( $output ) . "\n\n# Search engines and AI answer engines are welcome.\n";
 		foreach ( $bots as $b ) {
-			$out .= "User-agent: {$b}\nAllow: /\nDisallow: /wp-admin/\n\n";
+			$out .= "User-agent: {$b}\n" . STATEART_CONTENT_SIGNAL . "\nAllow: /\nDisallow: /wp-admin/\n\n";
 		}
 		if ( false === stripos( $output, 'Sitemap:' ) && get_option( 'permalink_structure' ) ) {
 			$out .= 'Sitemap: ' . home_url( '/wp-sitemap.xml' ) . "\n";
@@ -576,6 +638,10 @@ function stateart_llms_txt() {
 	}
 	if ( stateart_mod( 'seo_hours' ) ) {
 		$o .= '- Hours: ' . stateart_mod( 'seo_hours' ) . "\n";
+	}
+	$o .= '- MCP server for AI agents (read-only): ' . stateart_mcp_url() . "\n";
+	if ( stateart_terms_url() ) {
+		$o .= '- Terms of use: ' . stateart_terms_url() . "\n";
 	}
 	$o .= '- How to start a project: send a brief at ' . home_url( '/#contact' ) . "\n";
 	$o .= "\n## Services\n\n";

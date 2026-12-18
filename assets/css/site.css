@@ -475,7 +475,10 @@ dialog.drawer.closing::backdrop{opacity:0;transition:opacity .43s}
 .cs-statement h2{font-size:clamp(40px,5.56vw,80px);line-height:1.02;letter-spacing:-.035em;max-width:17ch}
 .cs-lead{max-width:32ch;font-size:clamp(18px,1.55vw,22px);line-height:1.38;margin:150px 0 0}
 .cs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;padding-top:70px;padding-bottom:70px}
-.cs-row h3{font-size:20px;font-weight:500;letter-spacing:-.015em;margin:0}
+.cs-row h3,.terms-row h2{font-size:20px;font-weight:500;letter-spacing:-.015em;margin:0}
+.cs-row.terms-row{padding-top:22px;padding-bottom:22px}
+.terms-row .page-content{max-width:760px}
+.terms-row .page-content p{margin:0 0 14px}
 .cs-body>p{font-size:clamp(19px,1.75vw,25px);line-height:1.38;margin:0;max-width:760px}
 .cs-facts,.cs-credits{margin:110px 0 0;border-top:1px solid var(--line)}
 .cs-facts div,.cs-credits div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
