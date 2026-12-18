@@ -56,7 +56,7 @@ get_header();
 <?php if ( 'outdoor-advertising' === $s['slug'] && function_exists( 'stateart_journal_links' ) ) : ?>
 <?php echo stateart_journal_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <?php endif; ?>
-<section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Other services', 'stateart' ); ?></h3><div class="cs-body rv"><?php echo stateart_service_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><p class="sv-more"><a class="u" href="<?php echo esc_url( stateart_cases_url() ); ?>"><?php esc_html_e( 'See our case studies', 'stateart' ); ?></a></p></div></section>
+<section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Other services', 'stateart' ); ?></h3><div class="cs-body rv"><?php echo stateart_service_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><p class="sv-more"><?php if ( 'outdoor-advertising' === $s['slug'] ) : ?><a class="u" href="<?php echo esc_url( stateart_services_url() ); ?>">All services</a> &nbsp; <?php endif; ?><a class="u" href="<?php echo esc_url( stateart_cases_url() ); ?>"><?php esc_html_e( 'See our case studies', 'stateart' ); ?></a></p></div></section>
 <?php stateart_cta_section(); ?>
 </main>
 <?php
