@@ -19,6 +19,20 @@ function stateart_service_enrich( $service ) {
 	if ( ! is_array( $guide ) ) {
 		return $service;
 	}
+	foreach ( array( 'seo_title', 'desc', 'lead', 'process_title' ) as $field ) {
+		if ( ! empty( $guide[ $field ] ) ) {
+			$service[ $field ] = $guide[ $field ];
+		}
+	}
+	if ( ! empty( $guide['cover'] ) ) {
+		$service['cover'] = stateart_asset( 'img/studies/' . $guide['cover'] . '.webp' );
+	}
+	$service['phone'] = '+923286132802';
+	$guide['office']  = array(
+		'phone'   => '0328 6132802',
+		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
+		'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
+	);
 	$service['guide'] = $guide;
 	$faq = array();
 	foreach ( array_merge( $service['faq'] ?? array(), $guide['faq'] ?? array() ) as $pair ) {
@@ -55,8 +69,37 @@ function stateart_service_guide_html( $service ) {
 </section>
 <section class="cs-row pad service-guide" aria-labelledby="service-projects-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="projects"<?php endif; ?>>
   <h2 id="service-projects-title"><?php echo esc_html( $guide['projects_title'] ?? __( 'Related case studies', 'stateart' ) ); ?></h2>
-  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Case studies identify project references, AI mockups and proposed details. A visualisation is not proof of a particular material, finish or construction method.', 'stateart' ); ?></li></ul></div>
+  <div class="cs-body"><ul class="sv-list"><?php if ( ! empty( $guide['example'] ) ) : ?>
+    <li><?php echo esc_html( $guide['example'] ); ?></li>
+    <?php else : ?>
+    <?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Case studies identify project references, AI mockups and proposed details. A visualisation is not proof of a particular material, finish or construction method.', 'stateart' ); ?></li><?php endif; ?></ul></div>
 </section>
 	<?php
 	return ob_get_clean();
+}
+
+/** Connect the service, provider and visible answers on each guide. */
+function stateart_guide_graph( $graph, $p ) {
+	$sv = $p['service'];
+	foreach ( $graph as &$node ) {
+		$types = (array) $node['@type'];
+		if ( in_array( 'Organization', $types, true ) ) {
+			$node['telephone']    = $sv['phone'];
+			$node['openingHours'] = 'Mo-Fr 10:00-19:00';
+			$node['sameAs']       = array( 'https://www.facebook.com/stateartpk/', 'https://www.linkedin.com/company/stateartpk/', 'https://www.tiktok.com/@stateartpk', 'https://x.com/stateartpk' );
+		} elseif ( in_array( 'WebPage', $types, true ) ) {
+			$node['mainEntity'] = array( '@id' => $p['url'] . '#service' );
+			$node['hasPart']    = array( '@id' => $p['url'] . '#faq' );
+			$node['breadcrumb'] = array( '@id' => $p['url'] . '#breadcrumb' );
+		} elseif ( in_array( 'Service', $types, true ) ) {
+			$node['name']             = trim( $sv['title_k'] . ' ' . $sv['title'] );
+			$node['serviceType']      = $sv['name'];
+			$node['description']      = $sv['lead'];
+			$node['image']            = $sv['cover'];
+			$node['mainEntityOfPage'] = array( '@id' => $p['url'] . '#webpage' );
+			$node['areaServed']       = array( '@type' => 'City', 'name' => 'Lahore', 'containedInPlace' => array( '@type' => 'Country', 'name' => 'Pakistan' ) );
+		}
+	}
+	unset( $node );
+	return $graph;
 }
