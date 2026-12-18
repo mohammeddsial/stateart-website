@@ -3,6 +3,10 @@
 defined( 'ABSPATH' ) || exit;
 
 function stateart_service_enrich( $service ) {
+	if ( 'trophies' === $service['slug'] ) {
+		require_once __DIR__ . '/trophies.php';
+		return stateart_trophy_service( $service );
+	}
 	if ( 'outdoor-advertising' === $service['slug'] ) {
 		require_once __DIR__ . '/outdoor-advertising.php';
 		return stateart_outdoor_service( $service );

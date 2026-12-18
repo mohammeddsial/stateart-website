@@ -85,7 +85,7 @@ function stateart_seo_page() {
 			'title'   => wp_get_document_title(),
 			'desc'    => stateart_seo_cut( $sv['desc'], 165 ),
 			'url'     => $sv['url'],
-			'image'   => 'outdoor-advertising' === $sv['slug'] ? $sv['cover'] : $img,
+			'image'   => in_array( $sv['slug'], array( 'outdoor-advertising', 'trophies' ), true ) ? $sv['cover'] : $img,
 		);
 	}
 	$c = function_exists( 'stateart_current_case' ) ? stateart_current_case() : null;
@@ -408,6 +408,9 @@ function stateart_schema( $p ) {
 
 	if ( 'service' === $p['type'] && 'outdoor-advertising' === $p['service']['slug'] ) {
 		$graph = stateart_outdoor_graph( $graph, $p );
+	}
+	if ( 'service' === $p['type'] && 'trophies' === $p['service']['slug'] ) {
+		$graph = stateart_trophy_graph( $graph, $p );
 	}
 	return array( '@context' => 'https://schema.org', '@graph' => $graph );
 }
