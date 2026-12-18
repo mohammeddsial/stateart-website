@@ -32,20 +32,25 @@ function stateart_service_guide_html( $service ) {
 	}
 	ob_start();
 	?>
-<section class="cs-row pad service-guide" aria-labelledby="service-options-title">
+<section class="cs-row pad service-guide" aria-labelledby="service-options-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="formats"<?php endif; ?>>
   <h2 id="service-options-title"><?php echo esc_html( $guide['comparison_title'] ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['options'] as $option ) : ?><li><strong><?php echo esc_html( $option[0] ); ?></strong><br><?php echo esc_html( $option[1] ); ?></li><?php endforeach; ?></ul></div>
 </section>
-<section class="cs-row pad service-guide" aria-labelledby="service-cost-title">
-  <h2 id="service-cost-title"><?php esc_html_e( 'What affects the price?', 'stateart' ); ?></h2>
+<section class="cs-row pad service-guide" aria-labelledby="service-cost-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="pricing"<?php endif; ?>>
+  <h2 id="service-cost-title"><?php echo esc_html( $guide['price_title'] ?? __( 'What affects the price?', 'stateart' ) ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['price_factors'] as $factor ) : ?><li><?php echo esc_html( $factor ); ?></li><?php endforeach; ?></ul></div>
 </section>
-<section class="cs-row pad service-guide" aria-labelledby="service-quote-title">
-  <h2 id="service-quote-title"><?php esc_html_e( 'What to send for a quote', 'stateart' ); ?></h2>
-  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['quote_checklist'] as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?><li><?php echo esc_html( $guide['quote_note'] ); ?></li><li><button class="u" type="button" data-brief data-service="<?php echo esc_attr( $service['name'] ); ?>"><?php esc_html_e( 'Send your project brief', 'stateart' ); ?> ↗</button></li></ul></div>
+<section class="cs-row pad service-guide" aria-labelledby="service-quote-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="quote"<?php endif; ?>>
+  <h2 id="service-quote-title"><?php echo esc_html( $guide['quote_title'] ?? __( 'What to send for a quote', 'stateart' ) ); ?></h2>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['quote_checklist'] as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?><li><?php echo esc_html( $guide['quote_note'] ); ?></li><li><button class="u" type="button" data-brief data-service="<?php echo esc_attr( $service['name'] ); ?>"><?php esc_html_e( 'Send your project brief', 'stateart' ); ?> ↗</button></li>
+    <?php if ( ! empty( $guide['office'] ) ) : ?>
+    <li><a class="u" href="tel:<?php echo esc_attr( $service['phone'] ); ?>"><?php echo esc_html( $guide['office']['phone'] ); ?></a> · <a class="u" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact our Gulberg office ↗</a><br>
+      <?php echo esc_html( $guide['office']['address'] ); ?><br><?php echo esc_html( $guide['office']['hours'] ); ?></li>
+    <?php endif; ?>
+  </ul></div>
 </section>
-<section class="cs-row pad service-guide" aria-labelledby="service-projects-title">
-  <h2 id="service-projects-title"><?php esc_html_e( 'Related case studies', 'stateart' ); ?></h2>
+<section class="cs-row pad service-guide" aria-labelledby="service-projects-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="projects"<?php endif; ?>>
+  <h2 id="service-projects-title"><?php echo esc_html( $guide['projects_title'] ?? __( 'Related case studies', 'stateart' ) ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Case studies identify project references, AI mockups and proposed details. A visualisation is not proof of a particular material, finish or construction method.', 'stateart' ); ?></li></ul></div>
 </section>
 	<?php

@@ -8,7 +8,6 @@
 $s = stateart_current_service();
 if ( 'outdoor-advertising' === $s['slug'] ) {
     require __DIR__ . '/outdoor-advertising.php';
-    return;
 }
 $covers = array(
     'albums' => 'albums-2',
@@ -50,10 +49,13 @@ get_header();
 <?php echo stateart_service_guide_html( $s ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <?php echo stateart_service_gallery( $s ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'What we do', 'stateart' ); ?></h3><div class="cs-body"><ul class="sv-list rv"><?php foreach ( $s['items'] as $it ) : ?><li><?php echo esc_html( $it ); ?></li><?php endforeach; ?></ul></div></section>
-<section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'How it works', 'stateart' ); ?></h3><div class="cs-body"><ol class="sv-steps rv"><?php foreach ( $s['process'] as $it ) : ?><li><?php echo esc_html( $it ); ?></li><?php endforeach; ?></ol></div></section>
+<section class="cs-row pad"<?php if ( ! empty( $s['process_title'] ) ) : ?> id="process"<?php endif; ?>><h3 class="rv"><?php echo esc_html( $s['process_title'] ?? __( 'How it works', 'stateart' ) ); ?></h3><div class="cs-body"><ol class="sv-steps rv"><?php foreach ( $s['process'] as $it ) : ?><li><?php echo esc_html( $it ); ?></li><?php endforeach; ?></ol></div></section>
 <section class="cs-row pad"><h3 class="rv"><?php echo esc_html( sprintf( __( 'Why %s', 'stateart' ), get_bloginfo( 'name' ) ) ); ?></h3><div class="cs-body"><p class="rv"><?php echo esc_html( $s['why'] ); ?></p></div></section>
 <?php stateart_page_body(); ?>
-<section class="cs-row pad faq" id="faq"><h2 class="faq-h rv"><?php esc_html_e( 'Questions', 'stateart' ); ?></h2><div class="cs-body"><?php echo stateart_faq_html( $s['faq'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></section>
+<section class="cs-row pad faq" id="faq"><h2 class="faq-h rv"><?php echo esc_html( $s['faq_title'] ?? __( 'Questions', 'stateart' ) ); ?></h2><div class="cs-body"><?php echo stateart_faq_html( $s['faq'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></section>
+<?php if ( 'outdoor-advertising' === $s['slug'] && function_exists( 'stateart_journal_links' ) ) : ?>
+<?php echo stateart_journal_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php endif; ?>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Other services', 'stateart' ); ?></h3><div class="cs-body rv"><?php echo stateart_service_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><p class="sv-more"><a class="u" href="<?php echo esc_url( stateart_cases_url() ); ?>"><?php esc_html_e( 'See our case studies', 'stateart' ); ?></a></p></div></section>
 <?php stateart_cta_section(); ?>
 </main>
