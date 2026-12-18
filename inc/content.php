@@ -232,10 +232,10 @@ function stateart_fields() {
 	$f['seo_image']       = array( 'seo', __( 'Share image for WhatsApp, Facebook, LinkedIn (1200 x 630)', 'stateart' ), 'image', stateart_asset( 'img/social-preview.png' ) );
 	$f['seo_city']        = array( 'seo', __( 'City', 'stateart' ), 'text', 'Lahore' );
 	$f['seo_phone']       = array( 'seo', __( 'Business phone with country code, e.g. +92 42 1234567 (shown on the Contact page and to Google and AI)', 'stateart' ), 'text', '+92 328 6132802' );
-	$f['seo_hours']       = array( 'seo', __( 'Opening hours, e.g. Mo-Sa 10:00-19:00', 'stateart' ), 'text', '' );
+	$f['seo_hours']       = array( 'seo', __( 'Opening hours, e.g. Mo-Sa 10:00-19:00', 'stateart' ), 'text', 'Mo-Fr 10:00-19:00' );
 	$f['seo_founded']     = array( 'seo', __( 'Year founded, e.g. 2009', 'stateart' ), 'text', '2006' );
 	$f['seo_alt_name']    = array( 'seo', __( 'Other name people search for, e.g. Stateart Pakistan', 'stateart' ), 'text', 'Stateart Pakistan' );
-	$f['seo_social']      = array( 'seo', __( 'Profile links, one per line (Facebook, X, LinkedIn, YouTube, Instagram, Google Business Profile). Shown as icons in the footer and on the Contact page', 'stateart' ), 'textarea', "https://www.facebook.com/stateartpk/\nhttps://x.com/stateartpk\nhttps://www.linkedin.com/company/145615256/\nhttps://www.youtube.com/@stateartpk\nhttps://www.instagram.com/stateartpk/" );
+	$f['seo_social']      = array( 'seo', __( 'Profile links, one per line (Facebook, X, LinkedIn, YouTube, Instagram, TikTok, Google Business Profile). Shown as icons in the footer and on the Contact page', 'stateart' ), 'textarea', "https://www.facebook.com/stateartpk/\nhttps://x.com/stateartpk\nhttps://www.linkedin.com/company/145615256/\nhttps://www.youtube.com/@stateartpk\nhttps://www.instagram.com/stateartpk/\nhttps://www.tiktok.com/@stateartpk" );
 	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Printing\nSignage\nAdvertising\nBranding\nProject execution\nOutdoor advertising\nMedia planning" );
 	$f['faq']             = array( 'seo', __( 'Home page FAQ: one per line, Question | Answer (shown on the page and to Google and AI)', 'stateart' ), 'textarea', implode( "\n", array(
 		'What does Stateart do? | Stateart is a print, signage, advertising and project execution company in Lahore. We design, print, fabricate and install, from business cards and brochures to shop signboards, billboards and full branch rollouts.',
@@ -547,6 +547,7 @@ function stateart_social_links( $class = 'social' ) {
 		'twitter.com'   => array( 'X', '<path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9H2.6l7-7.9L2.2 3.5h6.2l4.3 5.4zm-1 15.3h1.7L7.3 5.1H5.5z"/>' ),
 		'linkedin.com'  => array( 'LinkedIn', '<path d="M4.5 9h3v11h-3zM6 3.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.5c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2 3.7 4.7V20h-3v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20h-3z"/>' ),
 		'youtube.com'   => array( 'YouTube', '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>' ),
+		'tiktok.com'    => array( 'TikTok', '<path d="M14 2h3c.2 3.3 2.1 5.2 5 5.5v3.6a9 9 0 0 1-5-1.6V16a7 7 0 1 1-8-6.9v3.8A3.3 3.3 0 1 0 13.2 16V2z"/>' ),
 		'instagram.com' => array( 'Instagram', '<path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.8 6 6 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5.1 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.2 2 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.2-.1 5.1-2 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5.1 18.9 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/>' ),
 	);
 	$out = '';
