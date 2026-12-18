@@ -14,6 +14,12 @@ get_header();
   <div class="hero-media" id="hero-media" aria-hidden="true">
 <?php $hero_video = stateart_mod( 'hero_video' ); if ( $hero_video ) : ?>
     <video class="hero-video" src="<?php echo esc_url( $hero_video ); ?>" poster="<?php echo esc_url( stateart_mod( 'hero_img_1' ) ); ?>" muted loop playsinline preload="metadata"></video>
+<?php elseif ( is_file( get_template_directory() . '/assets/video/Stateart-Hero21-r5-desktop.mp4' ) ) : ?>
+    <video class="hero-video" data-stateart-reel="21-r5" style="object-fit:contain;transform:none" poster="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-desktop.webp" data-mobile-poster="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile.webp" muted loop playsinline preload="none">
+      <source media="(orientation: portrait)" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile.mp4" type="video/mp4">
+      <source src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-desktop.mp4" type="video/mp4">
+    </video>
+    <script defer src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/hero-reel-r5.js"></script>
 <?php else : for ( $i = 1; $i <= 8; $i++ ) : $src = stateart_mod( "hero_img_$i" ); if ( $src ) : ?>
     <img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( get_post_meta( attachment_url_to_postid( $src ), '_wp_attachment_image_alt', true ) ?: stateart_mod( 'hero_title' ) ); ?>">
 <?php endif; endfor; endif; ?>
