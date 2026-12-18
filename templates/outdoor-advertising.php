@@ -87,6 +87,11 @@ get_header();
   <?php stateart_page_body(); ?>
   <section class="oa-row pad" id="faq"><h2>Outdoor advertising FAQs</h2><div><?php foreach ( $s['faq'] as $qa ) : ?><details><summary><?php echo esc_html( $qa[0] ); ?></summary><p><?php echo esc_html( $qa[1] ); ?></p></details><?php endforeach; ?></div></section>
   <nav class="oa-nav pad" aria-label="Related services"><a href="<?php echo esc_url( stateart_service_url( 'signage' ) ); ?>">Shop signs ↗</a><a href="<?php echo esc_url( stateart_service_url( 'printing' ) ); ?>">Large format printing ↗</a><a href="<?php echo esc_url( stateart_service_url( 'flags' ) ); ?>">Flags ↗</a><a href="<?php echo esc_url( stateart_services_url() ); ?>">All services ↗</a></nav>
-  <?php stateart_cta_section(); ?>
+  <?php
+  if ( function_exists( 'stateart_journal_links' ) ) {
+      echo stateart_journal_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput
+  }
+  stateart_cta_section();
+  ?>
 </main>
 <?php get_footer(); ?>
