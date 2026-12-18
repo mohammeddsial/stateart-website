@@ -6,6 +6,10 @@
  */
 
 $s = stateart_current_service();
+if ( 'outdoor-advertising' === $s['slug'] ) {
+    require __DIR__ . '/outdoor-advertising.php';
+    return;
+}
 $covers = array(
     'albums' => 'albums-2',
     'architectural-models' => 'oz-developers-1',

@@ -3,6 +3,10 @@
 defined( 'ABSPATH' ) || exit;
 
 function stateart_service_enrich( $service ) {
+	if ( 'outdoor-advertising' === $service['slug'] ) {
+		require_once __DIR__ . '/outdoor-advertising.php';
+		return stateart_outdoor_service( $service );
+	}
 	static $guides = null;
 	if ( null === $guides ) {
 		$guides = json_decode( file_get_contents( get_template_directory() . '/assets/data/service-guides.json' ), true );
