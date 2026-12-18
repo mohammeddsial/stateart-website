@@ -207,7 +207,7 @@ add_action(
 		if ( $p['image'] ) {
 			echo '<meta name="twitter:image" content="' . esc_url( $p['image'] ) . '">' . "\n";
 		}
-		echo '<script type="application/ld+json">' . wp_json_encode( stateart_schema( $p ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+		echo '<script type="application/ld+json">' . wp_json_encode( stateart_schema( $p ), JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 	},
 	3
 );

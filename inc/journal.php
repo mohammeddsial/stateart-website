@@ -159,12 +159,15 @@ function stateart_is_journal() {
 	return is_home() || is_singular( 'post' ) || is_page_template( array( 'page-areas.php', 'page-urdu.php' ) );
 }
 
-/** First image in a post: the featured image, else the first one in the text. */
+/** First image in a post: the featured image, else the first one in the text. Empty while a password is needed. */
 function stateart_post_image( $post ) {
+	if ( post_password_required( $post ) ) {
+		return '';
+	}
 	if ( has_post_thumbnail( $post ) ) {
 		return (string) get_the_post_thumbnail_url( $post, 'large' );
 	}
-	return preg_match( '/<img[^>]+src="([^"]+)"/', $post->post_content, $m ) ? html_entity_decode( $m[1] ) : '';
+	return preg_match( '/<img[^>]+src="([^"]+)"/', $post->post_content, $m ) ? esc_url_raw( html_entity_decode( $m[1] ) ) : '';
 }
 
 /** Links to areas, guides and the Urdu page for a service page. */
@@ -257,7 +260,8 @@ function stateart_journal_seo_page() {
 		$post          = get_queried_object();
 		$image         = stateart_post_image( $post );
 		$page['type']  = 'post';
-		$page['desc']  = stateart_seo_cut( has_excerpt( $post ) ? $post->post_excerpt : $post->post_content );
+		$text          = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+		$page['desc']  = post_password_required( $post ) ? stateart_mod( 'seo_description' ) : stateart_seo_cut( $text );
 		$page['image'] = $image ? $image : $page['image'];
 		return $page;
 	}
