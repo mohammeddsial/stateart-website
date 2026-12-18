@@ -66,6 +66,13 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .screen{background:#000;border:3px solid #2b3a6e;border-radius:4px;position:relative;display:grid;max-width:100%;max-height:100%;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .screen i{border-right:1px solid rgba(0,174,239,.35);border-bottom:1px solid rgba(0,174,239,.35)}
 .panel{background:linear-gradient(135deg,var(--cyan),var(--mag) 55%,var(--yel));border-radius:3px;max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.types.t3{grid-template-columns:1fr 1fr 1fr}
+.type{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 11px;text-align:left;cursor:pointer;line-height:1.25}
+.type b{display:block;font-size:14px;color:var(--ink)}
+.type span{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
+.type[aria-pressed=true]{border-color:var(--cyan);background:#eaf8fe;box-shadow:inset 0 0 0 1px var(--cyan)}
+.stat.wide{grid-column:span 2}
 .pane{display:none}.pane.on{display:block}
 .cta{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
 .cta div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
@@ -113,6 +120,8 @@ footer a{color:var(--navy);font-weight:600}
   <!-- FLEX -->
   <section class="pane on" id="flex" role="tabpanel" aria-labelledby="t-flex">
     <div class="card">
+      <h2 data-t="fType">Flex type</h2>
+      <div class="types" id="fT" role="group" aria-label="Flex type"></div>
       <h2 data-t="size">Banner size</h2>
       <div class="seg" id="fUnit" role="group" aria-label="Unit">
         <button type="button" data-u="ft" aria-pressed="true">ft</button>
@@ -135,7 +144,7 @@ footer a{color:var(--navy);font-weight:600}
       </div>
     </div>
     <div class="card res" aria-live="polite">
-      <h2 data-t="total">Total area</h2>
+      <h2><span data-t="total">Total area</span> · <span id="fTypeName"></span></h2>
       <div class="big" id="fTot">90<small>sq ft</small></div>
       <div class="sub" id="fSub">5 × 18 sq ft</div>
       <div class="preview"><div class="panel" id="fPrev"></div></div>
@@ -145,13 +154,15 @@ footer a{color:var(--navy);font-weight:600}
         <div class="stat"><b id="fRun">30 ft</b><span data-t="run">edge for frame (total)</span></div>
         <div class="stat hl" id="fCostBox"><b id="fCost">Add rate</b><span data-t="cost">print cost estimate</span></div>
       </div>
-      <p class="note" data-t="fNote">Estimate only. Material (normal, star or backlit flex), finishing, frame and fitting change the price. Stateart confirms the final quote.</p>
+      <p class="note" data-t="fNote">Estimate only. Flex type, finishing, frame and fitting change the price. Stateart confirms the final quote.</p>
     </div>
   </section>
 
   <!-- SMD -->
   <section class="pane" id="smd" role="tabpanel" aria-labelledby="t-smd">
     <div class="card">
+      <h2 data-t="sModel">Screen model</h2>
+      <div class="types t3" id="sM" role="group" aria-label="Screen model"></div>
       <h2 data-t="sSize">Screen size</h2>
       <div class="seg" id="sUnit" role="group" aria-label="Unit">
         <button type="button" data-u="m" aria-pressed="true">metre</button>
@@ -163,16 +174,7 @@ footer a{color:var(--navy);font-weight:600}
       </div>
       <div class="row row3" style="margin-top:12px">
         <label class="f"><span data-t="pitch">Pixel pitch</span>
-          <select id="sP">
-            <option value="1.86">P1.86 in</option>
-            <option value="2.5">P2.5 in</option>
-            <option value="3.076">P3 in</option>
-            <option value="4" selected>P4 in</option>
-            <option value="5">P5 out</option>
-            <option value="6.67">P6.67 out</option>
-            <option value="8">P8 out</option>
-            <option value="10">P10 out</option>
-          </select></label>
+          <select id="sP"></select></label>
         <label class="f"><span data-t="cab">Cabinet (mm)</span>
           <select id="sC">
             <option value="auto">Auto</option>
@@ -191,7 +193,7 @@ footer a{color:var(--navy);font-weight:600}
       </div>
     </div>
     <div class="card res" aria-live="polite">
-      <h2 data-t="build">Nearest build size</h2>
+      <h2><span data-t="build">Nearest build size</span> · <span id="sModelName"></span></h2>
       <div class="big" id="sSz">3.84 × 2.4<small>m</small></div>
       <div class="sub" id="sSub">6 × 5 cabinets</div>
       <div class="preview"><div class="screen" id="sPrev"></div></div>
@@ -200,6 +202,7 @@ footer a{color:var(--navy);font-weight:600}
         <div class="stat"><b id="sArea">9.2 m²</b><span><span id="sAreaFt"></span><span data-t="area">screen area (total)</span></span></div>
         <div class="stat"><b id="sRatio">16:10</b><span data-t="ratio">aspect ratio</span></div>
         <div class="stat"><b id="sView">4 m+</b><span data-t="view">best viewing distance</span></div>
+        <div class="stat wide"><b id="sBright">800 – 1,200 nits</b><span data-t="bright">typical brightness for this model</span></div>
       </div>
       <p class="note" data-t="sNote">Screens are built from whole cabinets, so the final size snaps to the nearest cabinet grid. Cabinet sizes vary by brand. Stateart confirms size, brightness and resolution with your quote.</p>
     </div>
@@ -229,8 +232,8 @@ const T={
   instT:'App install karein',instD:'Stateart Calculator ko home screen par lagayein.',instB:'Install',
   size:'Banner ka size',w:'Chauraai (width)',h:'Unchaai (height)',copies:'Kitne piece',rate:'Rate fi sq ft (Rs, optional)',
   p1:'Banner 6×3',p2:'Dukaan board 10×4',p3:'Standee 2.5×6',p4:'Billboard 40×20',total:'Kul area',each:'sq ft fi piece',m2:'kul square metre',run:'frame ke liye kinara (kul)',cost:'printing ka andaza',addRate:'Rate likhein',
-  fNote:'Sirf andaza hai. Material (normal, star ya backlit flex), finishing, frame aur fitting se qeemat badalti hai. Final quote Stateart dega.',
-  sSize:'Screen ka size',pitch:'Pixel pitch',cab:'Cabinet (mm)',screens:'Kitni screens',q1:'Dukaan 3×1.5 m',q2:'Stage 16:9 4×2.25 m',q3:'Event 6×3.5 m',q4:'Billboard 9.6×5.76 m',
+  fNote:'Sirf andaza hai. Flex ki qisam, finishing, frame aur fitting se qeemat badalti hai. Final quote Stateart dega.',
+  sSize:'Screen ka size',fType:'Flex ki qisam',sModel:'Screen ka model',bright:'is model ki aam brightness',pitch:'Pixel pitch',cab:'Cabinet (mm)',screens:'Kitni screens',q1:'Dukaan 3×1.5 m',q2:'Stage 16:9 4×2.25 m',q3:'Event 6×3.5 m',q4:'Billboard 9.6×5.76 m',
   build:'Qareeb tareen banne wala size',res:'resolution (pixels)',area:'screen area (kul)',ratio:'aspect ratio',view:'behtareen dekhne ka faasla',cabs:'cabinets',
   sNote:'Screen poore cabinets se banti hai, is liye final size qareebi cabinet grid par aata hai. Cabinet size brand ke hisaab se badalta hai. Size, brightness aur resolution Stateart quote ke saath confirm karega.',
   foot:'Stateart, Lahore ki taraf se. 2006 se printing, signage aur advertising.',call:'Call',share:'Share',quote:'Quote lein',shared:'Copy ho gaya'},
@@ -240,8 +243,30 @@ document.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent
 T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
 let L=localStorage.getItem('sa-lang')||'en';
 const t=k=>T[L][k]||T.en[k]||k;
-function applyLang(){document.documentElement.lang=L==='ur'?'ur-Latn':'en';document.querySelectorAll('[data-t]').forEach(e=>{if(T[L][e.dataset.t])e.textContent=T[L][e.dataset.t];else e.textContent=T.en[e.dataset.t]});$('lang').textContent=t('lang');calcF();calcS()}
+function applyLang(){drawTypes();document.documentElement.lang=L==='ur'?'ur-Latn':'en';document.querySelectorAll('[data-t]').forEach(e=>{if(T[L][e.dataset.t])e.textContent=T[L][e.dataset.t];else e.textContent=T.en[e.dataset.t]});$('lang').textContent=t('lang');calcF();calcS()}
 $('lang').onclick=()=>{L=L==='en'?'ur':'en';localStorage.setItem('sa-lang',L);applyLang()};
+
+
+/* types */
+const FT_TYPES={
+ normal:{n:'Normal flex',d:'Frontlit banners and outdoor boards',ud:'Banner aur bahar ke board'},
+ star:{n:'Star flex',d:'Thicker, lasts longer outdoors',ud:'Mota, bahar zyada der chalta hai'},
+ backlit:{n:'Backlit flex',d:'For lit boxes, light shines through',ud:'Light box ke liye, roshni guzarti hai'},
+ vinyl:{n:'Vinyl sticker',d:'Glass, walls and vehicles',ud:'Sheesha, deewar aur gaariyan'},
+ oneway:{n:'One-way vision',d:'Shop glass, see out from inside',ud:'Dukaan ka sheesha, andar se bahar nazar'},
+ panaflex:{n:'Panaflex sign board',d:'Flex in a lit frame, with fitting',ud:'Frame aur light ke saath, fitting samait'}
+};
+const SM_MODELS={
+ indoor:{n:'Indoor fixed',un:'Indoor fixed',d:'Malls, offices, shops',ud:'Mall, office, dukaan',p:[1.86,2.5,3.076,4],dp:2.5,c:'640x480',br:'800 – 1,200 nits'},
+ outdoor:{n:'Outdoor fixed',un:'Outdoor fixed',d:'Billboards, shop fronts',ud:'Billboard, dukaan ka bahar',p:[4,5,6.67,8,10],dp:6.67,c:'960x960',br:'5,000 – 7,000 nits'},
+ rental:{n:'Rental / stage',un:'Rental / stage',d:'Events, concerts, weddings',ud:'Event, concert, shaadi',p:[2.6,2.976,3.91,4.81],dp:3.91,c:'500x500',br:'1,000 (indoor) – 4,500 (outdoor) nits'}
+};
+let fType='normal', sModel='indoor';
+function drawTypes(){
+ $('fT').innerHTML=Object.entries(FT_TYPES).map(([k,v])=>`<button type="button" class="type" data-k="${k}" aria-pressed="${k===fType}"><b>${v.n}</b><span>${L==='ur'?v.ud:v.d}</span></button>`).join('');
+ $('sM').innerHTML=Object.entries(SM_MODELS).map(([k,v])=>`<button type="button" class="type" data-k="${k}" aria-pressed="${k===sModel}"><b>${v.n}</b><span>${L==='ur'?v.ud:v.d}</span></button>`).join('');
+}
+function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value);$('sP').innerHTML=m.p.map(p=>`<option value="${p}">P${p===3.076?'3':p===2.976?'2.97':p}</option>`).join('');$('sP').value=String(keep&&m.p.includes(cur)?cur:m.dp)}
 
 /* tabs */
 let tab=localStorage.getItem('sa-tab')||'flex';
@@ -266,12 +291,17 @@ function calcF(){
  $('fM2').textContent=fmt(tot/M2FT);
  $('fRun').textContent=fmt(2*(w+h)*q,1)+' ft';
  $('fCost').textContent=r?'Rs '+fmt(tot*r,0):t('addRate');
+ $('fTypeName').textContent=FT_TYPES[fType].n;
  const p=$('fPrev'),sc=Math.min(240/(w||1),130/(h||1));p.style.width=Math.max(14,w*sc)+'px';p.style.height=Math.max(14,h*sc)+'px';
  p.textContent=fmt(w,1)+' × '+fmt(h,1)+' ft';
- fText=`Flex: ${fmt(w)} × ${fmt(h)} ft × ${q} = ${fmt(tot)} sq ft`+(r?` (≈ Rs ${fmt(tot*r,0)} at Rs ${r}/sq ft)`:'');
+ fText=`${FT_TYPES[fType].n}: ${fmt(w)} × ${fmt(h)} ft × ${q} = ${fmt(tot)} sq ft`+(r?` (≈ Rs ${fmt(tot*r,0)} at Rs ${r}/sq ft)`:'');
  save();
 }
-['fW','fH','fQ','fR'].forEach(i=>$(i).addEventListener('input',calcF));
+['fW','fH','fQ'].forEach(i=>$(i).addEventListener('input',calcF));
+let rates={};try{rates=JSON.parse(localStorage.getItem('sa-rates')||'{}')}catch(e){}
+$('fR').addEventListener('input',()=>{rates[fType]=$('fR').value;localStorage.setItem('sa-rates',JSON.stringify(rates));calcF()});
+$('fT').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;fType=b.dataset.k;$('fT').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fR').value=rates[fType]||'';calcF()};
+$('sM').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sModel=b.dataset.k;$('sM').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));fillPitch(false);$('sC').value='auto';calcS()};
 $('fPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('fUnit','ft');fUnitPrev='ft';$('fW').value=w;$('fH').value=h;calcF()};
 
 /* SMD */
@@ -281,7 +311,7 @@ function gcd(a,b){return b?gcd(b,a%b):a}
 function ratio(w,h){const r=w/h,known=[[16,9],[16,10],[4,3],[21,9],[2,1],[3,1],[1,1],[3,2],[5,4],[9,16]];let best=null,bd=1e9;for(const[a,b]of known){const d=Math.abs(r-a/b)/(a/b);if(d<bd){bd=d;best=a+':'+b}}return bd<.03?best:fmt(r,2)+':1'}
 function calcS(){
  const u=segVal('sUnit'),k=u==='ft'?FT:1,W=num('sW')*k*1000,H=num('sH')*k*1000,p=parseFloat($('sP').value),q=Math.max(1,Math.round(num('sQ'))||1);
- let c=$('sC').value; if(c==='auto')c=p>=5?'960x960':'640x480';
+ let c=$('sC').value; if(c==='auto')c=SM_MODELS[sModel].c;
  const[cw,ch]=c.split('x').map(Number);
  const cols=Math.max(1,Math.round(W/cw)),rows=Math.max(1,Math.round(H/ch));
  const aw=cols*cw,ah=rows*ch;
@@ -296,16 +326,18 @@ function calcS(){
  const s=$('sPrev'),mw=240,mh=130,sc=Math.min(mw/aw,mh/ah);s.style.width=aw*sc+'px';s.style.height=ah*sc+'px';
  s.style.gridTemplateColumns=`repeat(${cols},1fr)`;s.style.gridTemplateRows=`repeat(${rows},1fr)`;
  const n=Math.min(cols*rows,600);s.innerHTML='<i></i>'.repeat(n);
- sText=`SMD screen P${p}: ${fmt(cv(aw))} × ${fmt(cv(ah))} ${showU}, ${cols}×${rows} cabinets, ${fmt(px,0)}×${fmt(py,0)} px`+(q>1?`, ${q} screens`:'');
+ $('sModelName').textContent=SM_MODELS[sModel].n;$('sBright').textContent=SM_MODELS[sModel].br;
+ sText=`SMD ${SM_MODELS[sModel].n} P${p}: ${fmt(cv(aw))} × ${fmt(cv(ah))} ${showU}, ${cols}×${rows} cabinets, ${fmt(px,0)}×${fmt(py,0)} px`+(q>1?`, ${q} screens`:'');
  save();
 }
 ['sW','sH','sQ'].forEach(i=>$(i).addEventListener('input',calcS));['sP','sC'].forEach(i=>$(i).addEventListener('change',calcS));
-$('sPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('sUnit','m');sUnitPrev='m';$('sW').value=w;$('sH').value=h;if(+w>=6&&+$('sP').value<5)$('sP').value='5';calcS()};
+$('sPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('sUnit','m');sUnitPrev='m';$('sW').value=w;$('sH').value=h;const want=+w>=9?'outdoor':(+w>=6?'rental':null);if(want&&want!==sModel){sModel=want;drawTypes();fillPitch(false);$('sC').value='auto'}calcS()};
 
 /* persist */
-const keys=['fW','fH','fQ','fR','sW','sH','sQ','sP','sC'];let ready=false;
-function save(){if(!ready)return;const o={fu:segVal('fUnit'),su:segVal('sUnit')};keys.forEach(k=>o[k]=$(k).value);localStorage.setItem('sa-calc',JSON.stringify(o))}
-try{const o=JSON.parse(localStorage.getItem('sa-calc')||'null');if(o){keys.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.fu){setSeg('fUnit',o.fu);fUnitPrev=o.fu}if(o.su){setSeg('sUnit',o.su);sUnitPrev=o.su}}}catch(e){}
+const keys=['fW','fH','fQ','sW','sH','sQ','sC'];let ready=false;
+function save(){if(!ready)return;const o={fu:segVal('fUnit'),su:segVal('sUnit'),ft:fType,sm:sModel,sP:$('sP').value};keys.forEach(k=>o[k]=$(k).value);localStorage.setItem('sa-calc',JSON.stringify(o))}
+let savedP=null;try{const o=JSON.parse(localStorage.getItem('sa-calc')||'null');if(o){if(FT_TYPES[o.ft])fType=o.ft;if(SM_MODELS[o.sm])sModel=o.sm;savedP=o.sP;keys.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.fu){setSeg('fUnit',o.fu);fUnitPrev=o.fu}if(o.su){setSeg('sUnit',o.su);sUnitPrev=o.su}}}catch(e){}
+fillPitch(false);if(savedP&&SM_MODELS[sModel].p.includes(+savedP))$('sP').value=savedP;$('fR').value=rates[fType]||'';
 const qs=new URLSearchParams(location.search);if(qs.get('tab')==='smd'||location.hash==='#smd')tab='smd';if(qs.get('tab')==='flex'||location.hash==='#flex')tab='flex';
 showTab(tab);ready=true;applyLang();
 
