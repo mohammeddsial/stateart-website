@@ -13,13 +13,13 @@ get_header();
 <section class="cs-hero svc-hero pad">
   <h1 class="cs-title"><span class="k">State Art</span> Printing Press</h1>
   <ul class="cs-tags" aria-label="Press location and contact">
-    <li>Royal Park, Lahore</li><li>City Tower · F14</li>
+    <li>Royal Park, Lahore</li><li>City Tower · F14</li><li>Open 24/7</li>
     <li><a href="tel:<?php echo esc_attr( $press['phone'] ); ?>">Call <?php echo esc_html( $press['display'] ); ?> ↗</a></li>
   </ul>
 </section>
 <section class="cs-statement pad">
   <h2 class="fill">From a single visiting card design to a full product catalogue.</h2>
-  <p class="cs-lead rv">State Art Printing Press is at <?php echo esc_html( $press['address'] ); ?>, Lahore. Call the press about paper, artwork, proofs and collection. For a repeat order, bring a printed sample so we can check the stock and finish with you.</p>
+  <p class="cs-lead rv">State Art Printing Press is at <?php echo esc_html( $press['address'] ); ?>, Lahore. We are open 24 hours a day, seven days a week. Call the press about paper, artwork, proofs and collection. For a repeat order, bring a printed sample so we can check the stock and finish with you.</p>
 </section>
 <section class="cs-row pad" id="contact-press">
   <h2 class="rv">Contact the press</h2>

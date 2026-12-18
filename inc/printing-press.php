@@ -4,14 +4,15 @@ defined( 'ABSPATH' ) || exit;
 
 function stateart_press_details() {
 	return array(
-		'title'   => 'State Art Printing Press | Royal Park, Lahore',
-		'desc'    => 'Call State Art Printing Press in Royal Park, Lahore, on 0331 4214942. Find us at Office F14, first floor, City Tower. Ask about print files, proofs and pickup.',
+		'title'   => 'State Art Printing Press | Open 24 Hours in Royal Park, Lahore',
+		'desc'    => 'State Art Printing Press is open 24 hours a day, seven days a week at Office F14, City Tower, Royal Park, Lahore. Call 0331 4214942 for printing and pickup.',
 		'url'     => home_url( '/printing-press/' ),
 		'address' => 'Office F14, 1st Floor, City Tower, Royal Park',
 		'phone'   => '+923314214942',
 		'display' => '0331 4214942',
 		'image'   => stateart_asset( 'img/studies/metco-1.webp' ),
 		'faq'     => array(
+			array( 'Is the printing press open on Sundays and at night?', 'Yes. State Art Printing Press in Royal Park is open 24 hours a day, seven days a week. For pickup, call 0331 4214942 to confirm your order is ready.' ),
 			array( 'Where is State Art Printing Press in Lahore?', 'The press office is F14 on the first floor of City Tower in Royal Park, Lahore. Call 0331 4214942 before bringing artwork or collecting an order.' ),
 			array( 'What should I bring for a repeat print order?', 'Bring a previous copy and the latest artwork. Mark any changes to the text, paper, colour or finish so the press can compare the two versions.' ),
 			array( 'How do I prepare a file for printing?', 'Send a PDF at the finished size with fonts embedded. Keep a copy of the editable file. Ask the press to confirm bleed, folds and trim marks for your particular job.' ),
@@ -42,6 +43,7 @@ function stateart_press_graph( $graph, $p ) {
 	unset( $node );
 	$graph[] = array(
 		'@type' => 'LocalBusiness', '@id' => $ref['@id'], 'name' => 'State Art Printing Press',
+		'openingHours' => 'Mo-Su 00:00-23:59',
 		'url' => $url, 'telephone' => $p['phone'], 'description' => $p['desc'],
 		'address' => array(
 			'@type' => 'PostalAddress', 'streetAddress' => $p['address'],
