@@ -8,7 +8,7 @@
   --shade:linear-gradient(90deg,rgba(255,255,255,.98),rgba(255,255,255,.94) 30%,rgba(255,255,255,.86) 49%,rgba(255,255,255,.06) 73%,transparent 90%);
 }
 .service-intro::before,.service-intro::after {
-  content:"";position:absolute;inset:0;z-index:-2;
+  content:"";position:absolute;inset:84px 0 0;z-index:-2;
   background:var(--scene) var(--scene-position)/cover no-repeat;
 }
 .service-intro::after {
@@ -31,7 +31,7 @@
 @media(min-width:961px){
   .service-intro:not([style*="oz-developers-1.webp"])::before,
   .service-intro:not([style*="oz-developers-1.webp"])::after {
-    left:24%;background-position:45% center;
+    left:34%;background-position:38% top;
     mask-image:linear-gradient(90deg,transparent,#000 23%);
   }
   .service-intro:not([style*="oz-developers-1.webp"])::after {
@@ -43,12 +43,12 @@
   .service-intro>.cs-hero.svc-hero,.service-intro>.cs-statement {padding-right:36%}
 }
 @media(max-width:720px){
-  .service-intro {--shade:none;background:#fff;padding-top:clamp(240px,75vw,410px)}
+  .service-intro {--shade:none;background:#fff;padding-top:calc(70px + 53vw)}
   .service-intro::before,.service-intro::after {
-    bottom:auto;height:clamp(380px,110vw,575px);background-position:50% 50%;
-    mask-image:linear-gradient(black 44%,transparent 96%);
+    bottom:auto;height:66.667vw;background-position:50% 50%;
+    mask-image:linear-gradient(black 65%,transparent 100%);
   }
-  .service-intro::after {mask-image:linear-gradient(transparent 42%,#0008 63%,transparent 88%)}
+  .service-intro::after {mask-image:linear-gradient(transparent 58%,#0008 77%,transparent 98%)}
   .service-intro>.cs-hero.svc-hero,.service-intro>.cs-statement {padding-right:var(--pad)}
   .service-intro>.cs-hero.svc-hero {padding-top:42px;gap:20px;background:linear-gradient(transparent,#ffffffed 78px,#fff 150px)}
   .service-intro .cs-title {font-size:clamp(35px,8.6vw,54px)}
