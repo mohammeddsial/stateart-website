@@ -1,0 +1,23 @@
+{
+  "name": "Stateart Calculator: Flex & SMD screen",
+  "short_name": "Stateart Calc",
+  "description": "Flex printing square feet and SMD screen size calculator by Stateart, Lahore.",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a2a5e",
+  "theme_color": "#1a2a5e",
+  "lang": "en",
+  "categories": ["business", "utilities", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Flex calculator", "short_name": "Flex", "url": "./?tab=flex" },
+    { "name": "SMD screen calculator", "short_name": "SMD", "url": "./?tab=smd" }
+  ]
+}
