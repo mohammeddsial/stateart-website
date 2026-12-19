@@ -39,7 +39,7 @@ function stateart_seo_cut( $text, $len = 158 ) {
 	}
 	$cut = mb_substr( $text, 0, $len - 1 );
 	$cut = preg_replace( '/\s+\S*$/u', '', $cut );
-	return rtrim( $cut, ' ,;:-' ) . '…';
+	return rtrim( $cut, ' ,;:-' ) . 'â€¦';
 }
 
 /** Page-specific summaries shared by metadata and visible introductory text. */
@@ -56,7 +56,12 @@ function stateart_page_summary( $page ) {
 }
 
 /** Title, description, address and image of the page on this request. */
+require_once __DIR__ . '/printing-press.php';
+
 function stateart_seo_page() {
+	if ( is_page( 'printing-press' ) ) {
+		return array_merge( array( 'type' => 'press' ), stateart_press_details() );
+	}
 	$home = home_url( '/' );
 	$img  = stateart_mod( 'seo_image' );
 	$desc = stateart_mod( 'seo_description' );
@@ -90,7 +95,7 @@ function stateart_seo_page() {
 			'title'   => wp_get_document_title(),
 			'desc'    => stateart_seo_cut( $sv['desc'], 165 ),
 			'url'     => $sv['url'],
-			'image'   => $img,
+			'image'   => ! empty( $sv['cover'] ) ? $sv['cover'] : $img,
 		);
 	}
 	$c = function_exists( 'stateart_current_case' ) ? stateart_current_case() : null;
@@ -425,6 +430,17 @@ function stateart_schema( $p ) {
 
 	$graph = array_merge( $graph, stateart_journal_schema( $p ) );
 
+	if ( 'service' === $p['type'] && 'outdoor-advertising' === $p['service']['slug'] ) {
+		$graph = stateart_outdoor_graph( $graph, $p );
+	}
+	if ( 'service' === $p['type'] && 'trophies' === $p['service']['slug'] ) {
+		$graph = stateart_trophy_graph( $graph, $p );
+	} elseif ( 'service' === $p['type'] && ! empty( $p['service']['guide']['cover'] ) ) {
+		$graph = stateart_guide_graph( $graph, $p );
+	}
+	if ( 'press' === $p['type'] ) {
+		$graph = stateart_press_graph( $graph, $p );
+	}
 	return array( '@context' => 'https://schema.org', '@graph' => $graph );
 }
 

@@ -1,0 +1,337 @@
+{
+  "flex-printing": {
+    "parent": "printing",
+    "title": "Flex & panaflex printing in Lahore",
+    "cover": "metco-1",
+    "lead": "Plan panaflex printing in Lahore for shop signs, backlit displays and event banners. Calculate square feet and compare print and fitting costs.",
+    "heading": "Will the print hang freely or sit inside a lit frame?",
+    "steps": [
+      [
+        "Frontlit or backlit panaflex?",
+        "Choose frontlit flex for a banner viewed in daylight or under lights aimed at the sign. For a lightbox, request backlit material and check a colour proof with the light switched on. Send a photo of the frame so the printer can allow for the edges."
+      ],
+      [
+        "For a shop opening",
+        "Measure the clear space between the fixing points. Tell us where the ropes will run so the eyelets and folded edges stay clear of your logo."
+      ],
+      [
+        "For a backlit frame",
+        "Send both the visible opening and the frame dimensions. Ask to see a lit sample because colours can look different once the light comes through the print."
+      ],
+      [
+        "For repeat banners",
+        "List each artwork version and quantity. Confirm whether the rate covers trimming, hems, eyelets and packing by delivery address."
+      ]
+    ],
+    "labels": [
+      "Width (ft)",
+      "Height (ft)",
+      "Copies"
+    ],
+    "units": "sq ft of print",
+    "example": "A 6 × 3 ft banner for five outlets takes 90 sq ft. Multiply the area by your quoted rate, then add finishing and delivery.",
+    "values": [
+      6,
+      3,
+      5
+    ],
+    "project": [
+      "metco",
+      "Metco print applications",
+      "See how the brand carries across printed materials."
+    ]
+  },
+  "3d-sign-boards": {
+    "parent": "signage",
+    "title": "3D sign boards in Lahore",
+    "cover": "toppy-2",
+    "lead": "Compare an acrylic sign board with raised 3D letters for your Lahore shop. Check LED lighting, fascia size and installation costs before you order.",
+    "heading": "Which shop sign board suits your storefront?",
+    "steps": [
+      [
+        "Check the lettering at street level",
+        "Print one letter at full size and photograph it from the opposite pavement. Include the shop shutter and neighbouring signs in the photo to judge the available space."
+      ],
+      [
+        "Front-lit or halo-lit?",
+        "An acrylic face carries light through the letter. A halo-lit letter throws light onto the wall behind it. Check the halo against the actual wall colour and texture at night."
+      ],
+      [
+        "Ask for a maintenance drawing",
+        "Mark cable entries, removable panels and access to the LED power supply. Ask for separate prices for the letters, backing panel and installation."
+      ]
+    ],
+    "labels": [
+      "Fascia width (ft)",
+      "Fascia height (ft)",
+      "Shop fronts"
+    ],
+    "units": "sq ft of fascia",
+    "example": "A 12 × 3 ft fascia covers 36 sq ft. Raised lettering is priced separately by letter size, depth, finish and lighting.",
+    "values": [
+      12,
+      3,
+      1
+    ],
+    "project": [
+      "kfc",
+      "KFC pylon signage",
+      "Compare the sign layout and night views in the installation study."
+    ],
+    "seo_title": "3D Sign Boards in Lahore | Acrylic & LED Shop Signs",
+    "buying": [
+      "What changes a 3D sign board quote?",
+      [
+        [
+          "One acrylic sign board",
+          "A printed face can carry a detailed logo and several colours on one panel. Confirm the acrylic thickness, frame and lighting, then ask whether you can replace the face when the artwork changes."
+        ],
+        [
+          "Individual 3D letters",
+          "Two shops can have the same fascia width and very different quotes. A longer name needs more letters to cut, finish, wire and fit. Ask the sign maker to show letter height and return depth on the drawing."
+        ],
+        [
+          "LED lighting and access",
+          "For a fair comparison, ask both suppliers to quote the same lighting style and mounting height. Check whether access equipment and the power supply are included."
+        ]
+      ]
+    ],
+    "related": [
+      "retail-branding",
+      "Coordinate the shop sign with window graphics"
+    ]
+  },
+  "billboard-advertising": {
+    "parent": "outdoor-advertising",
+    "title": "Billboard advertising in Lahore",
+    "cover": "oz-developers-4",
+    "lead": "Compare billboard sites, print sizes and booking terms for a Lahore campaign. Use the face count to budget for both sides of a hoarding.",
+    "heading": "How to compare two locations",
+    "steps": [
+      [
+        "Check the approach",
+        "Request a photograph from the direction your audience travels. Mark any trees, flyovers or other boards between the viewer and the face. Ask for a second photograph at night for a lit site."
+      ],
+      [
+        "Separate rent from production",
+        "Record the site code, display dates and number of faces. List artwork adaptation, printing, mounting, lighting and removal on separate lines. Confirm availability and permissions before booking."
+      ],
+      [
+        "Agree on proof of display",
+        "Ask for a dated wide shot showing the approach and a closer image of each installed face. Match these to your agreed list of locations."
+      ]
+    ],
+    "labels": [
+      "Face width (ft)",
+      "Face height (ft)",
+      "Printed faces"
+    ],
+    "units": "sq ft of artwork",
+    "example": "Two 30 × 10 ft faces need 600 sq ft of print before fitting allowances. Site rental depends on location and display dates.",
+    "values": [
+      30,
+      10,
+      2
+    ],
+    "project": [
+      "oz-developers",
+      "OZ Developers outdoor campaign",
+      "See how the same campaign identity works on roadside panels and a mobile display."
+    ]
+  },
+  "exhibition-stall-fabrication": {
+    "parent": "exhibition-stands",
+    "title": "Exhibition stall fabrication in Lahore",
+    "cover": "gsk-1",
+    "lead": "Turn your floor plan into a build list for a trade show. Compare a shell scheme with a custom booth and calculate the floor area.",
+    "heading": "Plan the stand before the build",
+    "steps": [
+      [
+        "Confirm the organiser’s drawing",
+        "Mark the open sides, columns, maximum build height and available power points. For a shell scheme, request the visible dimensions of every graphic panel."
+      ],
+      [
+        "Test the visitor route",
+        "Place the largest product first. Sketch where a visitor can stop for a demonstration without blocking the aisle. Put cartons and spare brochures in a closed store."
+      ],
+      [
+        "Coordinate the handover",
+        "Work back from opening time. Reserve time for venue checks, graphics, lighting tests and cleaning. Include dismantling, transport and reusable parts in the estimate."
+      ]
+    ],
+    "labels": [
+      "Width (m)",
+      "Depth (m)",
+      "Equal stalls"
+    ],
+    "units": "m² of floor area",
+    "example": "A 6 × 3 m stand gives you 18 m². Subtract the store and counter footprints to estimate space for visitors.",
+    "values": [
+      6,
+      3,
+      1
+    ],
+    "project": [
+      "gsk",
+      "GSK exhibition concept",
+      "See how visitors can spot two product ranges from the aisle."
+    ]
+  },
+  "vehicle-branding": {
+    "parent": "outdoor-advertising",
+    "title": "Vehicle branding in Lahore",
+    "cover": "oz-developers-6",
+    "lead": "Plan car branding or a fleet rollout in Lahore. Compare door logos, printed vinyl panels and full wraps, then estimate the area for a vehicle branding quote.",
+    "heading": "How much of the vehicle should carry your message?",
+    "steps": [
+      [
+        "Map each body style",
+        "Take straight-on photos of both sides and the rear. Mark hinges, handles and sliding door tracks. Measure panels on the actual vehicle before releasing the print file."
+      ],
+      [
+        "Check the artwork with doors open",
+        "Put the main message on one uninterrupted panel. Compare the design with the door open and closed so that partial words do not change the message."
+      ],
+      [
+        "Plan the installation sequence",
+        "Approve the first vehicle before printing the batch. Group the rest by model and agree on the time each vehicle can be off the road."
+      ]
+    ],
+    "labels": [
+      "Panel width (ft)",
+      "Panel height (ft)",
+      "Equal panels"
+    ],
+    "units": "sq ft of panel area",
+    "example": "Two side panels on each of four vans give eight panels. Measure rear doors separately and allow for curves when requesting a vinyl quote.",
+    "values": [
+      6,
+      2,
+      8
+    ],
+    "project": [
+      "oz-developers",
+      "OZ Developers mobile display",
+      "Explore the scale model and branding on a campaign vehicle."
+    ],
+    "seo_title": "Vehicle Branding in Lahore | Car & Fleet Graphics",
+    "buying": [
+      "Car branding options and costs",
+      [
+        [
+          "Door logos for a company car",
+          "A pair of cut vinyl logos can be enough when the name is short. Measure the flat part of each door and leave room around the handle. Ask for the cost of replacing a single logo if a door is repaired."
+        ],
+        [
+          "Partial graphics for a delivery van",
+          "Reserve a side panel for the product and the rear doors for a short contact line. Ask for a price per van, including fitting, so you can compare the cost of branding different models."
+        ],
+        [
+          "Full wraps for a campaign",
+          "A wrap follows curved panels and needs more material than the flat dimensions suggest. Request separate costs for surface preparation, vinyl, lamination, fitting and removal at the end of the campaign."
+        ]
+      ]
+    ],
+    "related": [
+      "printing",
+      "Compare vinyl printing and finishing options"
+    ]
+  },
+  "retail-branding": {
+    "parent": "branding",
+    "title": "Retail branding in Lahore",
+    "cover": "halka-phulka-1",
+    "lead": "Plan window graphics, shelf strips and counter displays for a retail rollout. Calculate how many printed pieces each shop needs.",
+    "heading": "Build a kit for each shop format",
+    "steps": [
+      [
+        "Start with the smallest branch",
+        "Record the available glass, shelf edges and till space. Test the headline at the entrance and the product offer at arm’s length before scaling up."
+      ],
+      [
+        "Choose the right surface",
+        "Ask for a removable sample on the actual glass for short promotions. Check shelf strips against the holder profile and allow for labels that staff need to replace."
+      ],
+      [
+        "Pack by branch",
+        "Give each kit a store code and a packing list. Include a reference photo and ask the installer to send the same view after fitting."
+      ]
+    ],
+    "labels": [
+      "Outlets",
+      "Shelves per outlet",
+      "Strips per shelf"
+    ],
+    "units": "shelf strips",
+    "example": "For 12 shops with 4 shelves and 3 strips per shelf, order 144 strips before spares. Count window graphics separately.",
+    "values": [
+      12,
+      4,
+      3
+    ]
+  },
+  "smd-screens": {
+    "parent": "events-stages",
+    "title": "SMD screen rental, sales & installation in Lahore",
+    "cover": "changan-the-next-leap-1",
+    "lead": "Compare SMD screen rental and purchase costs in Lahore. Calculate the display area, choose a pixel pitch and check what the installation quote includes.",
+    "heading": "What affects the price of an SMD screen?",
+    "steps": [
+      [
+        "Renting for a stage or exhibition",
+        "Send the venue, event dates, rehearsal time and a photo from the nearest seat. Ask for transport, setup, playback support and dismantling to be listed separately. Confirm whether an operator will be present during the event."
+      ],
+      [
+        "Buying an indoor or outdoor display",
+        "For a permanent screen, share the mounting location, hours of use and the direction of sunlight. Compare brightness under the actual lighting, front or rear access for maintenance, spare modules and warranty coverage."
+      ],
+      [
+        "Pixel pitch and artwork",
+        "Pixel pitch is the distance between neighbouring pixel centres. A 4 m wide display at 2.5 mm pitch has about 1,600 pixels across. Ask for the final pixel dimensions before exporting slides or video so small text stays legible."
+      ],
+      [
+        "Installation and handover",
+        "Arrange a site survey with the venue team to check support, access and power. Test the presentation, camera feed and backup input before the audience arrives. For permanent screens, agree who will maintain the controller and modules."
+      ]
+    ],
+    "labels": [
+      "Screen width (m)",
+      "Screen height (m)",
+      "Equal screens"
+    ],
+    "units": "m² of LED display",
+    "example": "A 4 m × 2.25 m screen covers 9 m² and matches a 16:9 video. Cabinet dimensions determine the closest available build size. Ask for the confirmed size and resolution with your quote.",
+    "values": [
+      4,
+      2.25,
+      1
+    ],
+    "project": [
+      "netpac",
+      "Netpac Road Show",
+      "See the central screen and stage branding from the audience viewpoint."
+    ],
+    "seo_title": "SMD Screen Price in Lahore | Rental & Installation",
+    "buying": [
+      "How to compare SMD screen prices in Pakistan",
+      [
+        [
+          "For an event",
+          "Ask for a rental price for the full booking, including rehearsal. A one-day rate can leave out the previous evening’s setup, the operator and transport back from the venue."
+        ],
+        [
+          "For a permanent display",
+          "Compare the installed price per square metre at the same pixel pitch and brightness. Check whether each offer includes the video processor, mounting frame, power connections and maintenance access."
+        ],
+        [
+          "A quick check on two quotes",
+          "For a 9 m² display, divide each installed total by nine. If one supplier quotes only the panels, add the missing equipment and labour before comparing the two figures."
+        ]
+      ]
+    ],
+    "related": [
+      "exhibition-stall-fabrication",
+      "Plan the space for an exhibition screen"
+    ]
+  }
+}
