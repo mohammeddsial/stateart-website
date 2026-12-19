@@ -9,14 +9,24 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 ?>
 <main id="main">
 <div class="service-intro" style="--scene:url('<?php echo esc_url( stateart_asset( 'img/studies/' . $topic['cover'] . '.webp' ) ); ?>')">
+<?php if ( $calc_tab ) : ?><a class="calc-jump" href="#estimate"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="1" width="16" height="20" rx="3"/><path d="M6 6h8M6 11h.1m4 0h.1m4 0h.1M6 16h.1m4 0h.1m4 0h.1"/></svg><?php echo esc_html( $calc_label ); ?> calculator <span aria-hidden="true">↓</span></a><?php endif; ?>
 <section class="cs-hero svc-hero pad">
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
-<ul class="cs-tags"><li><a href="#estimate"><?php echo $calc_tab ? esc_html( $calc_label . ' calculator' ) : 'Calculate quantities'; ?> ↓</a></li><li><a href="#contact">Get a quote ↓</a></li></ul>
+<ul class="cs-tags"><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?><li><a href="#contact">Get a quote ↓</a></li></ul>
 </section>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $topic['heading'] ); ?></h2>
 <p class="cs-lead"><?php echo esc_html( $topic['lead'] ); ?></p></section></div>
 <?php if ( $calc_tab ) : ?>
 <style>
+
+.service-intro .calc-jump{position:absolute;z-index:3;right:var(--pad);top:52%;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 20px;background:#ffdc30;color:#101d43;border:2px solid #fff;border-radius:40px;box-shadow:0 6px 24px #101d433d;font:600 17px/1.15 'Inter Tight',Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+.calc-jump::before{content:"";position:absolute;inset:-2px;border:3px solid #ffdc30;border-radius:inherit;opacity:0;pointer-events:none}
+.calc-jump:hover{background:#ffe977}
+.calc-jump:focus-visible{outline:3px solid #101d43;outline-offset:4px}
+@keyframes calc-pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.6)}}
+@media(prefers-reduced-motion:no-preference){.ready .calc-jump::before{animation:calc-pulse 1.65s ease-out .5s 2}}
+@media(max-width:960px){.service-intro .calc-jump{font-size:15px;gap:7px;min-height:48px;padding:11px 14px}}
+@media(max-width:720px){.service-intro .calc-jump{top:calc(53vw + 48px)}}
 .calc-panel{scroll-margin-top:100px;min-width:0}
 .calc-panel iframe{display:block;width:100%;height:1120px;border:0;border-radius:18px;background:#f4f6fa;box-shadow:0 8px 36px #14234b12}
 .calc-full{display:inline-block;margin-top:16px;font-size:16px;color:#1a2a5e;text-decoration:underline;text-underline-offset:4px}
