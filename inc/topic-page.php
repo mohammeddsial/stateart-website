@@ -9,7 +9,13 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <div class="service-intro" style="--scene:url('<?php echo esc_url( stateart_asset( 'img/studies/' . $topic['cover'] . '.webp' ) ); ?>')">
 <section class="cs-hero svc-hero pad">
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
-<ul class="cs-tags"><li><a href="#estimate">Calculate quantities ↓</a></li><li><a href="#contact">Get a quote ↓</a></li></ul>
+<ul class="cs-tags">
+<?php if ( is_page( 'flex-printing' ) ) : ?>
+<li><a href="<?php echo esc_url( home_url( '/calculator/?tab=flex' ) ); ?>">Flex calculator →</a></li>
+<?php elseif ( is_page( 'smd-screens' ) ) : ?>
+<li><a href="<?php echo esc_url( home_url( '/calculator/?tab=smd' ) ); ?>">SMD calculator →</a></li>
+<?php endif; ?>
+<li><a href="#estimate">Calculate quantities ↓</a></li><li><a href="#contact">Get a quote ↓</a></li></ul>
 </section>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $topic['heading'] ); ?></h2>
 <p class="cs-lead"><?php echo esc_html( $topic['lead'] ); ?></p></section></div>
