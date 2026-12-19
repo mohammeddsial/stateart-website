@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 $topic = stateart_topic();
+$calc_tab = is_page( 'flex-printing' ) ? 'flex' : ( is_page( 'smd-screens' ) ? 'smd' : '' );
+$calc_label = 'smd' === $calc_tab ? 'SMD' : 'Flex';
 get_header();
 $parent = $topic['parent'];
 $heading = explode( ' in Lahore', $topic['title'] )[0];
@@ -9,16 +11,34 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <div class="service-intro" style="--scene:url('<?php echo esc_url( stateart_asset( 'img/studies/' . $topic['cover'] . '.webp' ) ); ?>')">
 <section class="cs-hero svc-hero pad">
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
-<ul class="cs-tags">
-<?php if ( is_page( 'flex-printing' ) ) : ?>
-<li><a href="<?php echo esc_url( home_url( '/calculator/?tab=flex' ) ); ?>">Flex calculator →</a></li>
-<?php elseif ( is_page( 'smd-screens' ) ) : ?>
-<li><a href="<?php echo esc_url( home_url( '/calculator/?tab=smd' ) ); ?>">SMD calculator →</a></li>
-<?php endif; ?>
-<li><a href="#estimate">Calculate quantities ↓</a></li><li><a href="#contact">Get a quote ↓</a></li></ul>
+<ul class="cs-tags"><li><a href="#estimate"><?php echo $calc_tab ? esc_html( $calc_label . ' calculator' ) : 'Calculate quantities'; ?> ↓</a></li><li><a href="#contact">Get a quote ↓</a></li></ul>
 </section>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $topic['heading'] ); ?></h2>
 <p class="cs-lead"><?php echo esc_html( $topic['lead'] ); ?></p></section></div>
+<?php if ( $calc_tab ) : ?>
+<style>
+.calc-panel{scroll-margin-top:100px;min-width:0}
+.calc-panel iframe{display:block;width:100%;height:1120px;border:0;border-radius:18px;background:#f4f6fa;box-shadow:0 8px 36px #14234b12}
+.calc-full{display:inline-block;margin-top:16px;font-size:16px;color:#1a2a5e;text-decoration:underline;text-underline-offset:4px}
+.calc-layout{display:grid;gap:32px;padding-block:clamp(36px,5vw,84px)}
+.calc-layout .cs-row.service-guide{display:block;padding:28px 0;margin:0}
+.calc-layout .cs-row.service-guide:first-child{padding-top:0}
+.calc-layout .service-guide h2{margin-bottom:20px}
+.calc-layout .cs-body{max-width:100%;overflow-wrap:anywhere}
+.calc-layout .service-guide .cs-body,.calc-layout .service-guide .sv-list li{font-size:clamp(17px,1.4vw,23px);line-height:1.45}
+@media(min-width:961px){
+ .calc-layout{grid-template-columns:minmax(0,1fr) minmax(420px,46%);gap:clamp(32px,5vw,100px)}
+ .calc-panel{grid-column:2;grid-row:1}
+ .calc-details{grid-column:1;grid-row:1}
+}
+</style>
+<div class="calc-layout pad">
+<aside class="calc-panel" id="estimate" aria-label="<?php echo esc_html( $calc_label ); ?> calculator">
+<iframe title="<?php echo esc_html( $calc_label ); ?> calculator" src="/calculator/?tab=<?php echo esc_attr( $calc_tab ); ?>&amp;embed=1"></iframe>
+<a class="calc-full" href="/calculator/?tab=<?php echo esc_attr( $calc_tab ); ?>">Open <?php echo esc_html( $calc_label ); ?> calculator separately ↗</a>
+</aside>
+<div class="calc-details">
+<?php endif; ?>
 <?php if ( ! empty( $topic['project'] ) ) : ?>
 <section class="cs-row pad service-guide">
 <h2>Project reference</h2>
@@ -26,6 +46,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <p><?php echo esc_html( $topic['project'][2] ); ?></p></div>
 </section>
 <?php endif; ?>
+<?php if ( ! $calc_tab ) : ?>
 <section class="cs-row pad service-guide" id="estimate"><h2>Quantity calculator</h2>
 <div class="cs-body">
 <form id="quantity" style="display:grid;gap:1rem;margin-bottom:2rem">
@@ -49,6 +70,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
  update();
 })();
 </script>
+<?php endif; ?>
 <?php if ( ! empty( $topic['buying'] ) ) : ?>
 <section class="cs-row pad service-guide" id="pricing">
 <h2><?php echo esc_html( $topic['buying'][0] ); ?></h2>
@@ -71,6 +93,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <li><a class="u" href="<?php echo esc_url( home_url( '/3d-sign-board-price-lahore/' ) ); ?>">3D sign board pricing guide ↗</a></li>
 <?php endif; ?>
 </ul></div></section>
+<?php if ( $calc_tab ) : ?></div></div><?php endif; ?>
 <section class="cta pad" id="contact"><h2 class="fill">Request a quote</h2>
 <p>Share your measurements, quantity, location and deadline.</p>
 <a class="cta-btn" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Stateart ↗</a>
