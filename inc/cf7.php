@@ -134,6 +134,7 @@ add_action(
 			update_post_meta( $id, 'sa_brief_email', $email );
 			update_post_meta( $id, 'sa_brief_services', $services );
 			update_post_meta( $id, 'sa_brief_mailed', 'yes' );
+			stateart_quote_notice( $id, stateart_quote_kind( $services ) );
 			update_post_meta( $id, 'sa_brief_phone', $phone );
 			update_post_meta( $id, 'sa_brief_city', $city );
 		}

@@ -46,3 +46,48 @@ add_action(
 	},
 	-100
 );
+
+/** Use the existing brief form, including its validation, CAPTCHA and CF7 Mail (2). */
+add_action( 'wp_footer', static function () {
+ if ( is_page( array( 'contact', 'flex-printing', 'smd-screens' ) ) ) {
+  $path = '/assets/js/calculator-quote.js';
+  printf( '<script data-no-defer="1" data-no-optimize="1" src="%s"></script>', esc_url( get_template_directory_uri() . $path . '?v=' . filemtime( get_template_directory() . $path ) ) );
+ }
+}, 99 );
+
+function stateart_quote_kind( $services ) {
+ $first = trim( explode( ',', (string) $services )[0] );
+ return array( 'Flex quote' => 'Flex', 'SMD quote' => 'SMD' )[ $first ] ?? '';
+}
+
+add_filter( 'wpcf7_mail_components', static function ( $parts, $form, $mail ) {
+ if ( (int) $form->id() !== stateart_cf7_id() ) return $parts;
+ $sub = WPCF7_Submission::get_instance();
+ $kind = $sub ? stateart_quote_kind( $sub->get_posted_data( 'your-services' ) ) : '';
+ if ( $kind ) {
+  $parts['subject'] = 'mail_2' === $mail->name()
+   ? "We received your $kind quote request | Stateart"
+   : "New $kind quote request | Stateart";
+ }
+ return $parts;
+}, 10, 3 );
+
+/** Only fixed template names leave WordPress. No contact or project data. */
+function stateart_quote_notice( $id, $kind ) {
+ if ( ! $id || ! in_array( $kind, array( 'Flex', 'SMD' ), true ) ) return;
+ if ( ! defined( 'STATEART_WA_PHONE_ID' ) || ! defined( 'STATEART_WA_TOKEN' ) || ! STATEART_WA_TOKEN || ! ctype_digit( (string) STATEART_WA_PHONE_ID ) ) {
+  update_post_meta( $id, 'sa_quote_alert', 'not_configured' );
+  return;
+ }
+ if ( ! add_post_meta( $id, 'sa_quote_alert', 'sending', true ) ) return;
+ $response = wp_remote_post( 'https://graph.facebook.com/v27.0/' . STATEART_WA_PHONE_ID . '/messages', array(
+  'timeout' => 5, 'redirection' => 0,
+  'headers' => array( 'Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . STATEART_WA_TOKEN ),
+  'body' => wp_json_encode( array(
+   'messaging_product' => 'whatsapp', 'to' => '923286132802', 'type' => 'template',
+   'template' => array( 'name' => 'stateart_' . strtolower( $kind ) . '_quote', 'language' => array( 'code' => 'en_US' ) ),
+  ) ),
+ ) );
+ $data = json_decode( wp_remote_retrieve_body( $response ), true );
+ update_post_meta( $id, 'sa_quote_alert', ! empty( $data['messages'][0]['id'] ) ? 'accepted' : 'failed' );
+}

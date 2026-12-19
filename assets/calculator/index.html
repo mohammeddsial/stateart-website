@@ -358,6 +358,28 @@ fillPitch(false);if(savedP&&SM_MODELS[sModel].p.includes(+savedP))$('sP').value=
 const qs=new URLSearchParams(location.search);if(qs.get('tab')==='smd'||location.hash==='#smd')tab='smd';if(qs.get('tab')==='flex'||location.hash==='#flex')tab='flex';
 showTab(tab);ready=true;applyLang();
 
+
+window.requestStateartQuote = function(){
+ const type=tab==='flex'?'Flex':'SMD';
+ const prefix=tab==='flex'?'f':'s';
+ for(const key of ['W','H','Q']){
+  const input=$(prefix+key);
+  if(!(input.valueAsNumber>0)||!input.validity.valid){
+   input.setCustomValidity(L==='ur'?'Durust size aur tadaad likhein.':'Enter a positive size and a whole quantity.');
+   input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return;
+  }
+ }
+ const summary=tab==='flex'?fText+($('fR').value?' (customer estimate)':''):
+  'Requested: '+$('sW').value+' × '+$('sH').value+' '+segVal('sUnit')+'\n'+sText;
+ if(window.frameElement && typeof parent.stateartQuote==='function'){
+  parent.stateartQuote(type,summary);
+  return;
+ }
+ const destination='/contact/#'+new URLSearchParams({'calc-quote':type,summary});
+ if(window.frameElement)parent.location.assign(destination);
+ else location.assign(destination);
+};
+$('quote').addEventListener('click',e=>{e.preventDefault();window.requestStateartQuote()});
 /* share + quote */
 $('share').onclick=async()=>{
  const txt=(tab==='flex'?fText:sText)+'\n— Stateart Calculator '+location.origin+location.pathname;
