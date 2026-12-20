@@ -205,7 +205,8 @@ footer a{color:var(--navy);font-weight:600}
         <button type="button" class="chip" data-p="9.6,5.76" data-t="q4">Billboard 9.6×5.76 m</button>
       </div>
     </div>
-    <div class="card res" aria-live="polite">
+    <p id="sPrompt" role="status" data-t="dimensions">Enter a positive width and height to see the screen size.</p>
+    <div class="card res" id="sResult" aria-live="polite" hidden>
       <h2><span data-t="build">Nearest build size</span> · <span id="sModelName"></span></h2>
       <div class="big" id="sSz">3.84 × 2.4<small>m</small></div>
       <div class="sub" id="sSub">6 × 5 cabinets</div>
@@ -241,7 +242,7 @@ const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
 const M2FT=10.7639, FT=0.3048, IN=0.0254;
 const T={
- ur:{lang:'English',title:'Print aur screen calculator',tag:'Size, square feet aur screen resolution seconds mein. Internet ke baghair bhi chalta hai.',tFlex:'Square feet',tSmd:'Screen size',
+ ur:{dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Print aur screen calculator',tag:'Size, square feet aur screen resolution seconds mein. Internet ke baghair bhi chalta hai.',tFlex:'Square feet',tSmd:'Screen size',
   instT:'App install karein',instD:'Stateart Calculator ko home screen par lagayein.',instB:'Install',
   size:'Banner ka size',w:'Chauraai (width)',h:'Unchaai (height)',copies:'Kitne piece',rate:'Rate fi sq ft (Rs, optional)',
   p1:'Banner 6×3',p2:'Dukaan board 10×4',p3:'Standee 2.5×6',p4:'Billboard 40×20',total:'Kul area',each:'sq ft fi piece',m2:'kul square metre',run:'frame ke liye kinara (kul)',cost:'printing ka andaza',addRate:'Rate likhein',
@@ -250,7 +251,7 @@ const T={
   build:'Qareeb tareen banne wala size',res:'resolution (pixels)',area:'screen area (kul)',ratio:'aspect ratio',view:'behtareen dekhne ka faasla',cabs:'cabinets',
   sNote:'Screen poore cabinets se banti hai, is liye final size qareebi cabinet grid par aata hai. Cabinet size brand ke hisaab se badalta hai. Size, brightness aur resolution Stateart quote ke saath confirm karega.',
   foot:'Stateart, Lahore ki taraf se. 2006 se printing, signage aur advertising.',call:'Call',share:'Share',quote:'Quote lein',shared:'Copy ho gaya'},
- en:{}
+ en:{dimensions:'Enter a positive width and height to see the screen size.',}
 };
 document.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent);
 T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
@@ -287,7 +288,7 @@ function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value)
 
 /* tabs */
 let tab=calcStorage.getItem('sa-tab')||'flex';
-function showTab(id){tab=id;calcStorage.setItem('sa-tab',id);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.getAttribute('aria-controls')===id));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===id))}
+function showTab(id){tab=id;$('share').disabled=id==='smd' && $('sResult').hidden;calcStorage.setItem('sa-tab',id);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.getAttribute('aria-controls')===id));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===id))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.getAttribute('aria-controls')));
 
 function seg(id,cb){const g=$(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.u)})}
@@ -328,6 +329,15 @@ function gcd(a,b){return b?gcd(b,a%b):a}
 function ratio(w,h){const r=w/h,known=[[16,9],[16,10],[4,3],[21,9],[2,1],[3,1],[1,1],[3,2],[5,4],[9,16]];let best=null,bd=1e9;for(const[a,b]of known){const d=Math.abs(r-a/b)/(a/b);if(d<bd){bd=d;best=a+':'+b}}return bd<.03?best:fmt(r,2)+':1'}
 function calcS(){
  const u=segVal('sUnit'),k=u==='ft'?FT:1,W=num('sW')*k*1000,H=num('sH')*k*1000,p=parseFloat($('sP').value),q=Math.max(1,Math.round(num('sQ'))||1);
+ const hasSize=W>0 && H>0;
+ $('sResult').hidden=!hasSize;
+ $('sPrompt').hidden=hasSize;
+ $('share').disabled=tab==='smd' && !hasSize;
+ if(!hasSize){
+  sText='';
+  save();
+  return;
+ }
  let c=$('sC').value; if(c==='auto')c=SM_MODELS[sModel].c;
  const[cw,ch]=c.split('x').map(Number);
  const cols=Math.max(1,Math.round(W/cw)),rows=Math.max(1,Math.round(H/ch));
