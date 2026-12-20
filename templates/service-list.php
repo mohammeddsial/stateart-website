@@ -5,6 +5,19 @@
  * @package Stateart
  */
 
+$directory = stateart_services();
+$topics = stateart_topics();
+foreach ( array( 'smd-screens', 'vehicle-branding', '3d-sign-boards' ) as $slug ) {
+    if ( isset( $directory[ $slug ] ) || ! isset( $topics[ $slug ] ) ) {
+        continue;
+    }
+    $directory[ $slug ] = array(
+        'name' => $topics[ $slug ]['title'],
+        'lead' => $topics[ $slug ]['lead'],
+        'url'  => home_url( '/services/' . $slug . '/' ),
+        'tags' => array(),
+    );
+}
 get_header();
 ?>
 <main id="main">
@@ -13,14 +26,14 @@ get_header();
   <p class="cs-lead rv"><?php echo esc_html( stateart_page_summary( 'services' ) ); ?></p>
 </section>
 <section class="service-directory pad" aria-labelledby="service-directory-title">
-  <div class="service-directory-head"><div><p class="service-directory-kicker"><?php echo count( stateart_services() ); ?> services. One team.</p><h2 id="service-directory-title">Our services<span>.</span></h2></div><p>Explore what we can design, produce and install for your brand. Choose a service to see the details and project photos.</p></div>
+  <div class="service-directory-head"><div><p class="service-directory-kicker"><?php echo count( $directory ); ?> services. One team.</p><h2 id="service-directory-title">Our services<span>.</span></h2></div><p>Explore what we can design, produce and install for your brand. Choose a service to see the details and project photos.</p></div>
   <ul class="service-directory-grid">
-  <?php $service_number = 0; foreach ( stateart_services() as $service ) : $service_number++; ?>
+  <?php $service_number = 0; foreach ( $directory as $service ) : $service_number++; ?>
     <li><article class="service-directory-card">
       <span class="service-directory-number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $service_number ) ); ?></span>
       <h3><a href="<?php echo esc_url( $service['url'] ); ?>"><?php echo esc_html( $service['name'] ); ?></a></h3>
       <p><?php echo esc_html( $service['lead'] ); ?></p>
-      <ul class="service-directory-offerings"><?php foreach ( array_slice( $service['tags'], 0, 4 ) as $offering ) : ?><li><?php echo esc_html( $offering ); ?></li><?php endforeach; ?></ul>
+      <?php if ( ! empty( $service['tags'] ) ) : ?><ul class="service-directory-offerings"><?php foreach ( array_slice( $service['tags'], 0, 4 ) as $offering ) : ?><li><?php echo esc_html( $offering ); ?></li><?php endforeach; ?></ul><?php endif; ?>
       <a class="service-directory-link" href="<?php echo esc_url( $service['url'] ); ?>" aria-label="<?php echo esc_attr( 'View ' . $service['name'] . ' service' ); ?>">View service <span aria-hidden="true">↗</span></a>
     </article></li>
   <?php endforeach; ?>
