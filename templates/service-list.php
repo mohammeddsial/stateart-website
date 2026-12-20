@@ -7,14 +7,19 @@
 
 $directory = stateart_services();
 $topics = stateart_topics();
-foreach ( array( 'smd-screens', 'vehicle-branding', '3d-sign-boards' ) as $slug ) {
-    if ( isset( $directory[ $slug ] ) || ! isset( $topics[ $slug ] ) ) {
+$children = get_pages( array(
+    'parent'      => get_queried_object_id(),
+    'post_status' => 'publish',
+) );
+foreach ( $children as $page ) {
+    $slug = $page->post_name;
+    if ( $page->post_password || isset( $directory[ $slug ] ) || ! isset( $topics[ $slug ] ) ) {
         continue;
     }
     $directory[ $slug ] = array(
         'name' => $topics[ $slug ]['title'],
         'lead' => $topics[ $slug ]['lead'],
-        'url'  => home_url( '/services/' . $slug . '/' ),
+        'url'  => get_permalink( $page ),
         'tags' => array(),
     );
 }
