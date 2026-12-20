@@ -1,5 +1,5 @@
 const cacheName = 'stateart-calculator-v1';
-// Offline shell revision 3: require positive SMD dimensions.
+// Offline shell revision 4: require positive SMD dimensions.
 const files = ['./','manifest.webmanifest','stateart-wordmark-white.svg',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/favicon.svg','icons/apple-touch-icon.png'];

@@ -12,6 +12,7 @@
     <div class="foot-addr">
       <address><?php echo stateart_br( stateart_mod( 'office' ) ); ?></address>
       <address><?php echo stateart_br( stateart_mod( 'production' ) ); ?></address>
+      <a class="u" href="https://wa.me/923117778601">WhatsApp Business: 0311 7778601</a><br>
       <a class="u" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
     </div>
     <ul class="foot-units">
