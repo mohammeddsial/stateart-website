@@ -6,24 +6,32 @@
  if(!field||!options)return;
  let last='';
  function openQuote(type,description){
-  if(!['Flex','SMD'].includes(type)||!description)return;
+  if (!description) return;
+  const special = ['Flex','SMD'].includes(type);
+  const service = Array.from(options.querySelectorAll('input[name=service]'))
+    .find(input => input.value === type && !input.closest('[data-calc-quote]'));
+  if (!special && !service) return;
   const label=type+' quote';
   const summary=label+' request\n'+description.slice(0,700);
   const previous=field.value.startsWith(last)?field.value.slice(last.length):field.value;
   field.value=summary+'\n\n'+previous.trimStart();
   last=summary;
   field.dispatchEvent(new Event('input',{bubbles:true}));
-  let chip=options.querySelector('[data-calc-quote]');
-  if(!chip){
-   chip=document.createElement('label');
-   chip.dataset.calcQuote='1';
-   chip.innerHTML='<input type="checkbox" name="service"><span></span>';
-   options.prepend(chip);
-   form.addEventListener('reset',()=>{chip.remove();last='';},{once:true});
+  let box = service;
+  if (special) {
+    let chip = options.querySelector('[data-calc-quote]');
+    if (!chip) {
+      chip = document.createElement('label');
+      chip.dataset.calcQuote = '1';
+      chip.innerHTML = '<input type="checkbox" name="service"><span></span>';
+      options.prepend(chip);
+      form.addEventListener('reset', () => { chip.remove(); last = ''; }, {once:true});
+    }
+    chip.querySelector('span').textContent = label;
+    box = chip.querySelector('input');
+    box.value = label;
   }
-  chip.querySelector('span').textContent=label;
-  const box=chip.querySelector('input');
-  box.value=label;box.checked=true;
+  box.checked = true;
   box.dispatchEvent(new Event('change',{bubbles:true}));
   dialog.classList.add('full');
   if(!dialog.open)dialog.showModal();

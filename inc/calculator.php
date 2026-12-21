@@ -21,6 +21,7 @@ add_action(
 			'index.html'                 => 'text/html; charset=UTF-8',
 			'manifest.webmanifest'       => 'application/manifest+json',
 			'sw.js'                      => 'application/javascript',
+			'services.js'                => 'application/javascript',
 			'stateart-wordmark-white.svg' => 'image/svg+xml',
 			'icons/favicon.svg'          => 'image/svg+xml',
 			'icons/apple-touch-icon.png' => 'image/png',
@@ -46,6 +47,18 @@ add_action(
 	},
 	-100
 );
+
+
+/** A service-specific shortcut in the hero tag list. */
+function stateart_calculator_link( $tab = '' ) {
+    $url = home_url( '/calculator/' );
+    if ( $tab ) {
+        $url = add_query_arg( 'tab', $tab, $url );
+    }
+    ?>
+    <li style="padding:0;background:#ffe600;color:#101d43"><a style="display:block;padding:12px 18px;font-weight:600" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Smart calculator', 'stateart' ); ?> <span aria-hidden="true">↗</span></a></li>
+    <?php
+}
 
 /** Use the existing brief form, including its validation, CAPTCHA and CF7 Mail (2). */
 add_action( 'wp_footer', static function () {

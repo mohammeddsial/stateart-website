@@ -35,7 +35,7 @@ get_header();
       <a class="u" href="<?php echo esc_url( stateart_case_url( 'gsk' ) ); ?>"><?php esc_html_e( 'View the GSK stand case study', 'stateart' ); ?> <span aria-hidden="true">↗</span></a>
     </div>
   <?php endif; ?>
-  <ul class="cs-tags" aria-label="<?php esc_attr_e( 'Includes', 'stateart' ); ?>"><?php foreach ( $s['tags'] as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?></ul>
+  <ul class="cs-tags" aria-label="<?php esc_attr_e( 'Includes', 'stateart' ); ?>"><?php stateart_calculator_link( $s['slug'] ); ?><?php foreach ( $s['tags'] as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?></ul>
 </section>
 <?php if ( is_singular() && has_post_thumbnail() ) : ?><figure class="cs-cover svc-cover"><?php the_post_thumbnail( 'full', array( 'loading' => 'eager' ) ); ?></figure><?php endif; ?>
 <?php if ( ! $is_exhibition ) : ?>

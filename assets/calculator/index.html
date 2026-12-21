@@ -10,8 +10,8 @@
   "@type": "WebApplication",
   "@id": "https://stateart.pk/calculator/#app",
   "url": "https://stateart.pk/calculator/",
-  "name": "Stateart Flex & SMD Screen Calculator",
-  "description": "Calculate flex banner area, printing costs and SMD screen resolution.",
+  "name": "Stateart Smart Calculator",
+  "description": "Calculate print and signage areas, SMD resolution, exhibition stand sizes and project quantities. Share your measurements or request a quote from Stateart.",
   "applicationCategory": "UtilitiesApplication",
   "isAccessibleForFree": true,
   "inLanguage": [
@@ -26,14 +26,14 @@
 }
 </script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stateart | Flex &amp; SMD Screen Calculator">
-<meta property="og:description" content="Calculate banner area, printing costs and SMD screen resolution in English or Roman Urdu.">
+<meta property="og:title" content="Stateart Smart Calculator">
+<meta property="og:description" content="Calculate print and signage areas, SMD resolution, exhibition stand sizes and project quantities. Share your measurements or request a quote from Stateart.">
 <meta property="og:image" content="https://stateart.pk/calculator/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<title>Stateart Calculator: Flex &amp; SMD screen</title>
-<meta name="description" content="Free Flex printing square feet calculator and SMD screen size calculator by Stateart, Lahore. Works offline and installs on your phone.">
+<title>Stateart Smart Calculator</title>
+<meta name="description" content="Calculate print and signage areas, SMD resolution, exhibition stand sizes and project quantities. Share your measurements or request a quote from Stateart.">
 <meta name="theme-color" content="#1a2a5e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -123,6 +123,38 @@ footer a{color:var(--navy);font-weight:600}
 .embedded .cta{position:static}
 .embedded .hero,.embedded footer,.embedded .install{display:none}
 .embedded main{padding:12px}
+
+.service-picker {display:block; max-width:640px; margin:auto; padding:16px 0 18px}
+.service-picker span {display:block; font-size:13px; margin-bottom:6px}
+html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!important}
+#projectFields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px}
+#projectFields .f {display:flex; flex-direction:column; justify-content:flex-end}
+#projectFields input:is([type=text],[type=date]) {
+  font:inherit; font-size:16px; color:var(--ink); background:white; min-height:48px;
+  width:100%; min-width:0; border:1.5px solid var(--line); border-radius:12px; padding:10px
+}
+#projectFields input:focus {border-color:var(--cyan)}
+#projectFields .full, #projectFields .f:last-child:nth-child(odd) {grid-column:1/-1}
+#projectFields input:user-invalid {border-color:var(--mag)}
+.project-head {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
+.project-head h2 {margin:0; color:var(--navy); font-size:16px; letter-spacing:0; text-transform:none}
+#unit {width:auto; padding-block:8px}
+#projectResult {overflow-wrap:anywhere}
+#totalValue {font-size:clamp(26px,6vw,38px);line-height:1.15}
+#estimateCost {margin-top:16px; color:var(--yel); font-weight:700}
+#plannerHint {font-size:14px;line-height:1.5;color:var(--mute); margin:0 4px 18px}
+.cta .b2 {background:#097847}
+.cta .b3 {background:#cb0072}
+.cta button:disabled {opacity:.55;cursor:default}
+@media(max-width:480px){
+  #projectFields {gap:14px 10px}
+  #projectFields input, #projectFields select {padding-left:8px;font-size:16px}
+  #projectFields input[type=date] {padding-inline:4px}
+  .types.t3 {grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){
+  #projectFields {grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <script>if(window.parent!==window && new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
 </head>
@@ -133,9 +165,12 @@ footer a{color:var(--navy);font-weight:600}
     <button class="lang" id="lang" type="button">Roman Urdu</button>
   </div>
   <div class="hero">
-    <h1 data-t="title">Print & screen calculator</h1>
-    <p data-t="tag">Size, square feet and screen resolution in seconds. Works offline.</p>
+    <h1 data-t="title">Stateart Smart Calculator</h1>
+    <p data-t="tag">Choose a service to calculate sizes, quantities or costs.</p>
   </div>
+  <label class="service-picker"><span data-t="service">Service</span>
+    <select id="service"></select>
+  </label>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-flex" aria-controls="flex" aria-selected="true">Flex <small data-t="tFlex">Square feet</small></button>
     <button class="tab" role="tab" id="t-smd" aria-controls="smd" aria-selected="false">SMD <small data-t="tSmd">Screen size</small></button>
@@ -151,8 +186,30 @@ footer a{color:var(--navy);font-weight:600}
     <button type="button" class="x" id="instX" aria-label="Close">×</button>
   </div>
 
+  <section class="pane" id="project" aria-labelledby="projectTitle">
+    <div class="card">
+      <div class="project-head">
+        <h2 id="projectTitle"></h2>
+        <label id="measure"><span data-t="units">Unit</span>
+          <select id="unit"><option>ft</option><option>m</option><option>cm</option><option>in</option></select>
+        </label>
+      </div>
+      <form id="projectFields"></form>
+    </div>
+    <div aria-live="polite">
+      <p id="plannerHint"></p>
+      <div class="card res" id="projectResult" hidden>
+        <h2 id="resultLabel"></h2>
+        <div class="big" id="totalValue"></div>
+        <div class="sub" id="breakdown"></div>
+        <p id="estimateCost"></p>
+        <p class="note" id="resultNote"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- FLEX -->
-  <section class="pane on" id="flex" role="tabpanel" aria-labelledby="t-flex">
+  <section class="pane on" id="flex" role="tabpanel" aria-label="Flex printing">
     <div class="card">
       <h2 data-t="fType">Flex type</h2>
       <div class="types" id="fT" role="group" aria-label="Flex type"></div>
@@ -193,7 +250,7 @@ footer a{color:var(--navy);font-weight:600}
   </section>
 
   <!-- SMD -->
-  <section class="pane" id="smd" role="tabpanel" aria-labelledby="t-smd">
+  <section class="pane" id="smd" role="tabpanel" aria-label="SMD screens">
     <div class="card">
       <h2 data-t="sModel">Screen model</h2>
       <div class="types t3" id="sM" role="group" aria-label="Screen model"></div>
@@ -245,7 +302,7 @@ footer a{color:var(--navy);font-weight:600}
 
   <footer>
     <span data-t="foot">Made by Stateart, Lahore. Printing, signage and advertising since 2006.</span><br>
-    <a href="https://stateart.pk/?utm_source=calculator-app" target="_blank" rel="noopener">stateart.pk</a> · <a href="tel:+923286132802">0328 6132802</a> &middot; <a class="u" href="https://wa.me/923117778601">WhatsApp Business: 0311 7778601</a>
+    <a href="https://stateart.pk/?utm_source=calculator-app" target="_blank" rel="noopener">stateart.pk</a> · <a href="tel:+923286132802">0328 6132802</a> &middot; <a class="u" id="whatsapp" href="https://wa.me/923117778601" target="_blank" rel="noopener" data-t="whatsapp">Share with Stateart on WhatsApp</a>
   </footer>
 </main>
 
@@ -257,13 +314,14 @@ footer a{color:var(--navy);font-weight:600}
   </div>
 </nav>
 
+<script src="services.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
 const M2FT=10.7639, FT=0.3048, IN=0.0254;
 const T={
- ur:{dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Print aur screen calculator',tag:'Size, square feet aur screen resolution seconds mein. Internet ke baghair bhi chalta hai.',tFlex:'Square feet',tSmd:'Screen size',
+ ur:{whatsapp:'WhatsApp par Stateart ko bhejein',service:'Service chunein',units:'Paimaish',dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Stateart Smart Calculator',tag:'Size, tadaad ya kharchay ka andaza laganay ke liye service chunein.',tFlex:'Square feet',tSmd:'Screen size',
   instT:'App install karein',instD:'Stateart Calculator ko home screen par lagayein.',instB:'Install',
   size:'Banner ka size',w:'Chauraai (width)',h:'Unchaai (height)',copies:'Kitne piece',rate:'Rate fi sq ft (Rs, optional)',
   p1:'Banner 6×3',p2:'Dukaan board 10×4',p3:'Standee 2.5×6',p4:'Billboard 40×20',total:'Kul area',each:'sq ft fi piece',m2:'kul square metre',run:'frame ke liye kinara (kul)',cost:'printing ka andaza',addRate:'Rate likhein',
@@ -280,9 +338,9 @@ const calcStorage = {
  getItem(key){try{return localStorage.getItem(key)}catch{return null}},
  setItem(key,value){try{localStorage.setItem(key,value)}catch{}}
 };
-let L=calcStorage.getItem('sa-lang')||'en';
+let L=calcStorage.getItem('sa-lang')==='ur'?'ur':'en';
 const t=k=>T[L][k]||T.en[k]||k;
-function applyLang(){drawTypes();document.documentElement.lang=L==='ur'?'ur-Latn':'en';document.querySelectorAll('[data-t]').forEach(e=>{if(T[L][e.dataset.t])e.textContent=T[L][e.dataset.t];else e.textContent=T.en[e.dataset.t]});$('lang').textContent=t('lang');calcF();calcS()}
+function applyLang(){drawTypes();document.documentElement.lang=L==='ur'?'ur-Latn':'en';document.querySelectorAll('[data-t]').forEach(e=>{if(T[L][e.dataset.t])e.textContent=T[L][e.dataset.t];else e.textContent=T.en[e.dataset.t]});$('lang').textContent=t('lang');calcF();calcS();showTab(tab)}
 $('lang').onclick=()=>{L=L==='en'?'ur':'en';calcStorage.setItem('sa-lang',L);applyLang()};
 
 
@@ -307,10 +365,32 @@ function drawTypes(){
 }
 function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value);$('sP').innerHTML=m.p.map(p=>`<option value="${p}">P${p===3.076?'3':p===2.976?'2.97':p}</option>`).join('');$('sP').value=String(keep&&m.p.includes(cur)?cur:m.dp)}
 
-/* tabs */
-let tab=calcStorage.getItem('sa-tab')||'flex';
-function showTab(id){tab=id;$('share').disabled=id==='smd' && $('sResult').hidden;calcStorage.setItem('sa-tab',id);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.getAttribute('aria-controls')===id));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===id))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.getAttribute('aria-controls')));
+const planner = createServicePlanner();
+const embedded = document.documentElement.classList.contains('embedded');
+const dedicated = id => id === 'flex' || id === 'smd';
+let tab = calcStorage.getItem('sa-tab') || 'flex';
+function showTab(id) {
+  tab = planner.has(id) && (!embedded || dedicated(id)) ? id : 'flex';
+  const active = dedicated(tab) ? tab : 'project';
+  $('share').disabled = tab === 'smd' && $('sResult').hidden;
+  if (!embedded) calcStorage.setItem('sa-tab',tab);
+  document.querySelectorAll('.tab').forEach(button => {
+    button.setAttribute('aria-selected',button.getAttribute('aria-controls') === tab);
+  });
+  document.querySelectorAll('.pane').forEach(pane => pane.classList.toggle('on',pane.id === active));
+  planner.render(tab,L);
+}
+function selectTab(id) {
+  showTab(id);
+  const url = new URL(location.href);
+  url.searchParams.set('tab',tab);
+  url.hash = '';
+  history.replaceState(null,'',url);
+}
+$('service').onchange = event => selectTab(event.target.value);
+document.querySelectorAll('.tab').forEach(button => {
+  button.onclick = () => selectTab(button.getAttribute('aria-controls'));
+});
 
 function seg(id,cb){const g=$(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.u)})}
 const segVal=id=>$(id).querySelector('[aria-pressed=true]').dataset.u;
@@ -386,36 +466,67 @@ const keys=['fW','fH','fQ','sW','sH','sQ','sC'];let ready=false;
 function save(){if(!ready)return;const o={fu:segVal('fUnit'),su:segVal('sUnit'),ft:fType,sm:sModel,sP:$('sP').value};keys.forEach(k=>o[k]=$(k).value);calcStorage.setItem('sa-calc',JSON.stringify(o))}
 let savedP=null;try{const o=JSON.parse(calcStorage.getItem('sa-calc')||'null');if(o){if(FT_TYPES[o.ft])fType=o.ft;if(SM_MODELS[o.sm])sModel=o.sm;savedP=o.sP;keys.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.fu){setSeg('fUnit',o.fu);fUnitPrev=o.fu}if(o.su){setSeg('sUnit',o.su);sUnitPrev=o.su}}}catch(e){}
 fillPitch(false);if(savedP&&SM_MODELS[sModel].p.includes(+savedP))$('sP').value=savedP;$('fR').value=rates[fType]||'';
-const qs=new URLSearchParams(location.search);if(qs.get('tab')==='smd'||location.hash==='#smd')tab='smd';if(qs.get('tab')==='flex'||location.hash==='#flex')tab='flex';
-showTab(tab);ready=true;applyLang();
+const qs = new URLSearchParams(location.search);
+const requested = qs.get('tab') || location.hash.slice(1);
+if (planner.has(requested)) tab = requested;
+ready = true;
+applyLang();
 
-
-window.requestStateartQuote = function(){
- const type=tab==='flex'?'Flex':'SMD';
- const prefix=tab==='flex'?'f':'s';
- for(const key of ['W','H','Q']){
-  const input=$(prefix+key);
-  if(!(input.valueAsNumber>0)||!input.validity.valid){
-   input.setCustomValidity(L==='ur'?'Durust size aur tadaad likhein.':'Enter a positive size and a whole quantity.');
-   input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return;
+function currentBrief() {
+  if (!dedicated(tab)) return planner.brief();
+  const flex = tab === 'flex';
+  const inputs = flex ? ['fW','fH','fQ','fR'] : ['sW','sH','sQ'];
+  for (const id of inputs) {
+    const input = $(id);
+    if ((id !== 'fR' && !(input.valueAsNumber > 0)) || !input.validity.valid) {
+      input.setCustomValidity(L === 'ur' ? 'Durust size, rate aur tadaad likhein.' : 'Check size, rate and whole quantity.');
+      input.reportValidity();
+      input.setCustomValidity('');
+      return null;
+    }
   }
- }
- const summary=tab==='flex'?fText+($('fR').value?' (customer estimate)':''):
-  'Requested: '+$('sW').value+' × '+$('sH').value+' '+segVal('sUnit')+'\n'+sText;
- if(window.frameElement && typeof parent.stateartQuote==='function'){
-  parent.stateartQuote(type,summary);
-  return;
- }
- const destination='/contact/#'+new URLSearchParams({'calc-quote':type,summary});
- if(window.frameElement)parent.location.assign(destination);
- else location.assign(destination);
+  const summary = flex
+    ? fText + ($('fR').value ? ' (customer estimate)' : '')
+    : 'Requested: ' + $('sW').value + ' × ' + $('sH').value + ' ' + segVal('sUnit') + '\n' + sText;
+  return {type:flex ? 'Flex' : 'SMD',summary};
+}
+
+window.requestStateartQuote = function() {
+  const brief = currentBrief();
+  if (!brief) return;
+  const {type,summary} = brief;
+  if (window.frameElement && typeof parent.stateartQuote === 'function') {
+    parent.stateartQuote(type,summary);
+    return;
+  }
+  const destination = '/contact/#' + new URLSearchParams({'calc-quote':type,summary});
+  (window.frameElement ? parent : window).location.assign(destination);
 };
-$('quote').addEventListener('click',e=>{e.preventDefault();window.requestStateartQuote()});
-/* share + quote */
-$('share').onclick=async()=>{
- const txt=(tab==='flex'?fText:sText)+'\n— Stateart Calculator '+location.origin+location.pathname;
- if(navigator.share){try{await navigator.share({title:'Stateart Calculator',text:txt});return}catch(e){if(e.name==='AbortError')return}}
- window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+$('quote').addEventListener('click',event => {
+  event.preventDefault();
+  window.requestStateartQuote();
+});
+$('whatsapp').addEventListener('click', event => {
+  const brief = currentBrief();
+  if (!brief) {
+    event.preventDefault();
+    return;
+  }
+  event.currentTarget.href = 'https://wa.me/923117778601?text=' + encodeURIComponent(brief.summary);
+});
+$('share').onclick = async () => {
+  const brief = currentBrief();
+  if (!brief) return;
+  const text = brief.summary + '\nStateart Smart Calculator ' + location.origin + '/calculator/?tab=' + tab;
+  if (navigator.share) {
+    try {
+      await navigator.share({title:'Stateart Smart Calculator',text});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text),'_blank','noopener');
 };
 
 /* install */

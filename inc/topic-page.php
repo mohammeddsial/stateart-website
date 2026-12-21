@@ -12,7 +12,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <?php if ( $calc_tab ) : ?><a class="calc-jump" href="#estimate"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="1" width="16" height="20" rx="3"/><path d="M6 6h8M6 11h.1m4 0h.1m4 0h.1M6 16h.1m4 0h.1m4 0h.1"/></svg><?php echo esc_html( $calc_label ); ?> calculator <span aria-hidden="true">↓</span></a><?php endif; ?>
 <section class="cs-hero svc-hero pad">
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
-<ul class="cs-tags"><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?><li><a href="#contact">Get a quote ↓</a></li></ul>
+<ul class="cs-tags"><?php stateart_calculator_link( $calc_tab ?: get_queried_object()->post_name ); ?><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?><li><a href="#contact">Get a quote ↓</a></li></ul>
 </section>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $topic['heading'] ); ?></h2>
 <p class="cs-lead"><?php echo esc_html( $topic['lead'] ); ?></p></section></div>
