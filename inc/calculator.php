@@ -2,6 +2,7 @@
 /** Serve the standalone calculator with its own offline scope, without permalink changes. */
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/whatsapp.php';
+require_once __DIR__ . '/quotation-rates.php';
 add_action(
 	'parse_request',
 	static function ( $wp ) {
@@ -41,6 +42,15 @@ add_action(
 		header( 'Content-Type: ' . $types[ $name ] );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Cache-Control: no-cache' );
+		if ( 'index.html' === $name && 'sample' === ( $_GET['rates'] ?? '' ) && current_user_can( 'manage_options' ) ) {
+			nocache_headers();
+			header( 'X-Robots-Tag: noindex' );
+			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
+				$demo = wp_json_encode( stateart_rate_data( true ), JSON_HEX_TAG | JSON_HEX_AMP );
+				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', file_get_contents( $file ) );
+			}
+			exit;
+		}
 		if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
 			readfile( $file );
 		}

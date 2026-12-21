@@ -1,5 +1,44 @@
+// A configured rate is a fallback, never a value in an editable field or saved draft.
+function createQuotePricing() {
+  const units = {sq_ft:'sq ft', sq_m:'m²', unit:'unit'};
+  const demo = 'DEMO ONLY - not a quotation';
+  const format = value => value.toLocaleString('en-PK', value < 0.01
+    ? {maximumSignificantDigits:4} : {maximumFractionDigits:2});
+  let config;
+  function rate(slug, manual, billingUnit, lang, hint) {
+    const item = config?.rates?.[slug];
+    const supplied = manual !== '' && manual != null;
+    const source = supplied ? 'customer' : config?.mode;
+    const base = supplied ? billingUnit : units[item?.unit];
+    const value = supplied ? Number(manual) : item?.rate;
+    hint.hidden = true;
+    hint.textContent = '';
+    if (!['customer','sample','live'].includes(source) || !base || !Number.isFinite(value) ||
+        value <= 0 || (base === 'unit') !== (billingUnit === 'unit')) return null;
+    // Use the exact configured rate. Convert the unrounded measured area, not the price.
+    const factor = base === billingUnit ? 1 : base === 'm²' ? 0.3048 ** 2 : 1 / 0.3048 ** 2;
+    const price = 'Rs ' + value + '/' + base;
+    const sample = source === 'sample';
+    const notice = sample ? demo + ' · ' : '';
+    hint.hidden = supplied;
+    hint.classList.toggle('demo',sample);
+    if (!supplied) hint.textContent = notice + 'Rate ' + price;
+    return quantity => {
+      const total = 'Rs ' + format(quantity * factor * value);
+      const label = supplied ? 'Customer estimate' : sample ? 'Sample estimate' : 'Estimated total';
+      const local = lang === 'ur' ? (supplied ? 'Aap ka andaza' : 'Kul andaza') : label;
+      return {
+        amount:notice + total,
+        display:notice + local + ' · ' + total,
+        summary:notice + label + ': ' + total + ' at ' + price
+      };
+    };
+  }
+  return {rate, set: data => {config = data;}};
+}
+
 // Each calculator describes the measurements needed for one quote.
-function createServicePlanner() {
+function createServicePlanner(pricing = createQuotePricing()) {
   const byId = id => document.getElementById(id);
   const form = byId('projectFields');
   const picker = byId('service');
@@ -129,11 +168,9 @@ function createServicePlanner() {
     byId('measure').hidden = !spec.unit;
     if (spec.unit) byId('unit').value = unit;
     const fields = [...spec.fields];
-    if (slug !== 'architectural-models') {
-      const rateUnit = unit === 'ft' || unit === 'in' ? 'sq ft' : 'm²';
-      fields.push({name:'rate',type:'rate',optional:true,
-        label:spec.unit ? 'Your rate per '+rateUnit+' (Rs)|Aap ka rate fi '+rateUnit+' (Rs)' : 'Your unit rate (Rs)|Aap ka fi unit rate (Rs)'});
-    }
+    const rateUnit = unit === 'ft' || unit === 'in' ? 'sq ft' : 'm²';
+    fields.push({name:'rate',type:'rate',optional:true,
+      label:spec.unit ? 'Your rate per '+rateUnit+' (Rs)|Aap ka rate fi '+rateUnit+' (Rs)' : 'Your unit rate (Rs)|Aap ka fi unit rate (Rs)'});
     for (const field of fields) {
       const wrap = document.createElement('label');
       wrap.className = field.type === 'text' || field.type === 'rate' ? 'f full' : 'f';
@@ -174,6 +211,9 @@ function createServicePlanner() {
     const details = byId('breakdown');
     const cost = byId('estimateCost');
     const prompt = byId('plannerHint');
+    const imperial = unit === 'ft' || unit === 'in';
+    const billingUnit = spec.unit ? (imperial ? 'sq ft' : 'm²') : 'unit';
+    const estimate = pricing.rate(selected,values.rate,billingUnit,language,byId('projectRateHint'));
     const valid = Array.from(form.elements).every(input => input.validity.valid);
     summary = '';
     result.hidden = !valid;
@@ -194,10 +234,8 @@ function createServicePlanner() {
     }
     const total = spec.calculate(numbers);
     const areaM = spec.unit ? total * metres[unit] ** 2 : null;
-    const imperial = unit === 'ft' || unit === 'in';
     const areaFt = areaM / metres.ft ** 2;
     const billingQuantity = spec.unit ? (imperial ? areaFt : areaM) : total;
-    const billingUnit = spec.unit ? (imperial ? 'sq ft' : 'm²') : 'unit';
     let main = format(total);
     const extra = [];
     if (spec.unit) {
@@ -215,11 +253,11 @@ function createServicePlanner() {
     byId('totalValue').textContent = main;
     details.textContent = extra.join(' · ');
     lines.push(languages(spec.result,'en') + ': ' + main + ' (' + extra.join(', ') + ')');
-    cost.hidden = !values.rate;
-    if (values.rate) {
-      const price = billingQuantity * Number(values.rate);
-      cost.textContent = label('Your estimate|Aap ka andaza') + ' · Rs ' + format(price);
-      lines.push('Customer estimate: Rs ' + format(price) + ' at Rs ' + values.rate + '/' + billingUnit);
+    cost.hidden = !estimate;
+    if (estimate) {
+      const price = estimate(billingQuantity);
+      cost.textContent = price.display;
+      lines.push(price.summary);
     }
     byId('resultNote').textContent = label(spec.note || 'Stateart confirms the final price after reviewing your brief.|Stateart aap ki tafseel dekh kar aakhri qeemat bataye ga.');
     summary = lines.join('\n');
@@ -250,6 +288,7 @@ function createServicePlanner() {
   form.addEventListener('submit',event => event.preventDefault());
   return {
     render,
+    update,
     has: slug => Object.hasOwn(catalog,slug),
     brief() {
       if (!form.reportValidity() || !summary) return null;
