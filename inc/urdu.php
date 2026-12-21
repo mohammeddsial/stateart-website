@@ -108,9 +108,9 @@ foreach ( array( 'office', 'production', 'unit_1_name', 'unit_2_name', 'unit_3_n
 	add_filter( 'theme_mod_sa_' . $key, 'stateart_urdu_label' );
 }
 
-// Keep the WordPress translation runtime ahead of the inline locale data and form scripts.
+// Load locale dependencies in order and bind the menu and quote drawer before the first tap.
 add_filter( 'script_loader_tag', static function ( $tag, $handle ) {
-	if ( in_array( $handle, array( 'wp-hooks', 'wp-i18n' ), true ) && false === strpos( $tag, 'data-no-defer' ) ) {
+	if ( in_array( $handle, array( 'wp-hooks', 'wp-i18n', 'stateart-glass', 'stateart-inner' ), true ) && false === strpos( $tag, 'data-no-defer' ) ) {
 		return str_replace( '<script ', '<script data-no-defer="1" data-no-optimize="1" ', $tag );
 	}
 	return $tag;
