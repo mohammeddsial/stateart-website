@@ -137,6 +137,7 @@ add_action(
 			stateart_quote_notice( $id, stateart_quote_kind( $services ) );
 			update_post_meta( $id, 'sa_brief_phone', $phone );
 			update_post_meta( $id, 'sa_brief_city', $city );
+			stateart_wa_receipt( $id, wp_unslash( $_POST['sa_wa_ref'] ?? '' ) );
 		}
 	}
 );

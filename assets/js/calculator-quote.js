@@ -5,7 +5,7 @@
  const options=form.querySelector('.chips');
  if(!field||!options)return;
  let last='';
- function openQuote(type,description){
+ function openQuote(type,description,waRef){
   if (!description) return;
   const special = ['Flex','SMD'].includes(type);
   const service = Array.from(options.querySelectorAll('input[name=service]'))
@@ -33,6 +33,20 @@
   }
   box.checked = true;
   box.dispatchEvent(new Event('change',{bubbles:true}));
+  form.querySelector('[data-wa-receipt]')?.remove();
+  if (/^[a-f0-9]{32}$/.test(waRef)) {
+    const receipt = document.createElement('label');
+    receipt.dataset.waReceipt = '1';
+    receipt.className = 'field-hint';
+    const optIn = document.createElement('input');
+    optIn.type = 'checkbox';
+    optIn.name = 'sa_wa_ref';
+    optIn.value = waRef;
+    optIn.checked = true;
+    receipt.append(optIn, ' Send a receipt to the original WhatsApp chat. Uncheck to skip.');
+    form.querySelector('fieldset').after(receipt);
+    form.addEventListener('reset', () => receipt.remove(), {once:true});
+  }
   dialog.classList.add('full');
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
@@ -51,6 +65,6 @@
  if(location.hash.startsWith('#calc-quote=')){
   const data=new URLSearchParams(location.hash.slice(1));
   history.replaceState(null,'',location.pathname+location.search);
-  openQuote(data.get('calc-quote'),data.get('summary'));
+  openQuote(data.get('calc-quote'),data.get('summary'),data.get('wa'));
  }
 })();

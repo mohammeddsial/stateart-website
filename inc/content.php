@@ -231,7 +231,7 @@ function stateart_fields() {
 	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is a print, signage, advertising and project execution company in Lahore, Pakistan. Branding, signage, printing and campaigns, from concept to concrete.' );
 	$f['seo_image']       = array( 'seo', __( 'Share image for WhatsApp, Facebook, LinkedIn (1200 x 630)', 'stateart' ), 'image', stateart_asset( 'img/social-preview.png' ) );
 	$f['seo_city']        = array( 'seo', __( 'City', 'stateart' ), 'text', 'Lahore' );
-	$f['seo_phone']       = array( 'seo', __( 'Business phone with country code, e.g. +92 42 1234567 (shown on the Contact page and to Google and AI)', 'stateart' ), 'text', '+92 328 6132802' );
+	$f['seo_phone']       = array( 'seo', __( 'Business phone with country code, e.g. +92 42 1234567 (shown on the Contact page and to Google and AI)', 'stateart' ), 'text', '+92 311 7778601' );
 	$f['seo_hours']       = array( 'seo', __( 'Opening hours, e.g. Mo-Sa 10:00-19:00', 'stateart' ), 'text', 'Mo-Fr 10:00-19:00' );
 	$f['seo_founded']     = array( 'seo', __( 'Year founded, e.g. 2009', 'stateart' ), 'text', '2006' );
 	$f['seo_alt_name']    = array( 'seo', __( 'Other name people search for, e.g. Stateart Pakistan', 'stateart' ), 'text', 'Stateart Pakistan' );

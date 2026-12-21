@@ -8,7 +8,7 @@ function stateart_trophy_service( $service ) {
 	$service['seo_title'] = 'Custom Trophies in Lahore | Cricket & Awards | Stateart';
 	$service['desc']      = 'Order custom trophies in Lahore for cricket tournaments, schools and corporate events. Compare cups, player awards and plaques. Get a quote from Stateart.';
 	$service['cover']     = stateart_asset( 'img/studies/oz-champions-trophy-2025-1.webp' );
-	$service['phone']     = '+923286132802';
+	$service['phone']     = '+923117778601';
 	$service['lead']      = 'Stateart designs and makes custom trophies in Lahore for cricket tournaments, schools and corporate events. Choose a championship cup for the team, a cricket bat and ball for a player, or a plaque for a guest of honour.';
 	$service['guide']     = array(
 		'anchors'          => true,
@@ -31,7 +31,7 @@ function stateart_trophy_service( $service ) {
 		),
 		'quote_note'       => 'For example, a six-piece cricket order could include a winners’ cup, a runners-up cup and four player awards. Tell us which names will only be known on match day.',
 		'office'           => array(
-			'phone'   => '0328 6132802',
+			'phone'   => '0311 7778601',
 			'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
 			'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 		),
@@ -52,7 +52,7 @@ function stateart_trophy_service( $service ) {
 	);
 	$service['faq_title'] = 'Custom trophy FAQs';
 	$service['faq'] = array(
-		array( 'Where can I order custom trophies in Lahore?', 'Contact Stateart in Gulberg-II, Lahore, on 0328 6132802 or send a project brief. Include your award categories, quantities, delivery location and ceremony date.' ),
+		array( 'Where can I order custom trophies in Lahore?', 'Contact Stateart in Gulberg-II, Lahore, on 0311 7778601 or send a project brief. Include your award categories, quantities, delivery location and ceremony date.' ),
 		array( 'What determines the price of a cricket trophy?', 'Size, shape, finish, quantity and personalised lettering affect the price. To compare options, request separate prices for team cups, individual trophies, presentation cases and delivery.' ),
 		array( 'Can we order matching team and individual trophies?', 'Yes. We can repeat the finish and base design across different sizes, then change the motif or title for each category.' ),
 		array( 'What if we only know the winners on the day?', 'Use the event name, year and award category on each base. If you need individual names, share the announcement schedule so we can check whether there is time to add them.' ),

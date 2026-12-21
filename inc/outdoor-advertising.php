@@ -8,7 +8,7 @@ function stateart_outdoor_service( $service ) {
 	$service['lead'] = 'Stateart designs, prints and installs outdoor advertising in Lahore. We adapt your artwork for billboards, pole signs, streamers and vehicles, then send photos of each installation.';
 	$service['cover'] = stateart_asset( 'img/studies/oz-developers-4.webp' );
 	$service['items'] = array( 'Billboards and hoardings', 'Pole signs and streamers', 'Vehicle and fleet graphics', 'Retail and event displays', 'Outdoor campaign design, printing and installation' );
-	$service['phone'] = '+923286132802';
+	$service['phone'] = '+923117778601';
 	$service['faq'] = array(
 		array( 'What is outdoor advertising?', 'Outdoor advertising, also called out-of-home (OOH) advertising, puts a message in public places. A billboard reaches people passing one site, while branded vehicles carry the message along a route.' ),
 		array( 'How much does a billboard cost in Lahore?', 'The quote depends on the exact site, display size, lighting and booking dates. Ask for the cost of renting the space separately from artwork, printing, installation and removal. Send a location pin and dates to Stateart for an itemised quote.' ),
