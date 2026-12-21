@@ -163,9 +163,12 @@ function stateart_wa_webhook( $request ) {
 	if ( 'GET' === $request->get_method() ) {
 		$q = $request->get_query_params();
 		$challenge = $q['hub_challenge'] ?? '';
-		if ( ! defined( 'STATEART_WA_VERIFY_TOKEN' ) || ! STATEART_WA_VERIFY_TOKEN
+		$expected = defined( 'STATEART_WA_VERIFY_TOKEN' ) && STATEART_WA_VERIFY_TOKEN
+			? hash( 'sha256', STATEART_WA_VERIFY_TOKEN )
+			: get_option( 'stateart_wa_verify_hash', '' );
+		if ( ! is_string( $expected ) || ! $expected
 			|| 'subscribe' !== ( $q['hub_mode'] ?? '' ) || ! is_string( $q['hub_verify_token'] ?? null )
-			|| ! hash_equals( STATEART_WA_VERIFY_TOKEN, $q['hub_verify_token'] )
+			|| ! hash_equals( $expected, hash( 'sha256', $q['hub_verify_token'] ) )
 			|| ! is_string( $challenge ) || ! ctype_digit( $challenge ) ) {
 			return new WP_REST_Response( null, 403 );
 		}
