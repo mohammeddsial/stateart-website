@@ -180,8 +180,24 @@ add_action(
 	2
 );
 
+/** Use Cloudflare's public test pair only on our LocalWP installation. */
+function stateart_turnstile_is_local() {
+	return 'local' === wp_get_environment_type()
+		&& 'stateart.local' === strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+}
+
+add_filter(
+	'theme_mod_sa_turnstile_site',
+	static function ( $site_key ) {
+		return stateart_turnstile_is_local() ? '1x00000000000000000000AA' : $site_key;
+	}
+);
+
 /** Turnstile secret key (Customize > 14. Footer). */
 function stateart_turnstile_secret() {
+	if ( stateart_turnstile_is_local() ) {
+		return '1x0000000000000000000000000000000AA';
+	}
 	return trim( (string) stateart_mod( 'turnstile_secret' ) );
 }
 
@@ -213,7 +229,12 @@ function stateart_turnstile_ok( $token ) {
 	if ( empty( $body['success'] ) ) {
 		return false;
 	}
-	if ( isset( $body['action'] ) && 'brief' !== $body['action'] ) {
+	// Cloudflare's test response uses a placeholder hostname and action.
+	$test_result = ! empty( $body['metadata']['result_with_testing_key'] );
+	if ( stateart_turnstile_is_local() ) {
+		return $test_result;
+	}
+	if ( $test_result || ( isset( $body['action'] ) && 'brief' !== $body['action'] ) ) {
 		return false;
 	}
 	return in_array( strtolower( (string) ( $body['hostname'] ?? '' ) ), stateart_turnstile_hosts(), true );
