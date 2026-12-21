@@ -10,6 +10,19 @@ $is_exhibition = 'exhibition-stands' === $s['slug'];
 if ( 'outdoor-advertising' === $s['slug'] ) {
     require __DIR__ . '/outdoor-advertising.php';
 }
+if ( $is_exhibition ) {
+    // The quote drawer must handle the first click, before delayed scripts run.
+    add_filter(
+        'wp_script_attributes',
+        static function ( $attributes ) {
+            if ( in_array( $attributes['id'] ?? '', array( 'stateart-glass-js', 'stateart-inner-js' ), true ) ) {
+                $attributes['data-no-optimize'] = '1';
+                $attributes['data-no-defer']    = '1';
+            }
+            return $attributes;
+        }
+    );
+}
 get_header();
 ?>
 <main id="main">
