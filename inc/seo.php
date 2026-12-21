@@ -39,7 +39,7 @@ function stateart_seo_cut( $text, $len = 158 ) {
 	}
 	$cut = mb_substr( $text, 0, $len - 1 );
 	$cut = preg_replace( '/\s+\S*$/u', '', $cut );
-	return rtrim( $cut, ' ,;:-' ) . 'â€¦';
+	return rtrim( $cut, ' ,;:-' ) . '…';
 }
 
 /** Page-specific summaries shared by metadata and visible introductory text. */
@@ -520,6 +520,9 @@ add_action(
 						foreach ( stateart_services() as $sv ) {
 							$urls[] = array( 'loc' => $sv['url'] );
 						}
+					}
+					if ( file_exists( get_template_directory() . '/inc/calculator.php' ) ) {
+						$urls[] = array( 'loc' => home_url( '/calculator/' ) );
 					}
 					$urls[] = array( 'loc' => stateart_cases_url(), 'lastmod' => stateart_cases_latest() );
 					$dates = stateart_case_dates();
