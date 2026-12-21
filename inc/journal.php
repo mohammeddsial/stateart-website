@@ -188,21 +188,25 @@ function stateart_journal_links( $service ) {
 	foreach ( $links as $l ) {
 		$o .= '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( $l[0] ) . '</a></li>';
 	}
-	if ( $urdu ) {
+	if ( $urdu && ! stateart_is_urdu() ) {
 		$o .= '<li><a class="u" lang="ur" href="' . esc_url( $urdu ) . '">اردو میں پڑھیں</a></li>';
 	}
 	return $o . '</ul></div></section>';
 }
 
-/** Footer column: areas and the Urdu page. */
+/** Pair each public page with the same route in the other language. */
 function stateart_language_home_link() {
-	if ( is_page_template( 'page-urdu.php' ) ) {
-		echo '<a class="u lang-home" lang="en" dir="ltr" href="' . esc_url( home_url( '/' ) ) . '"><span>English</span></a>';
-	} elseif ( is_front_page() ) {
-		$url = stateart_page_url( 'urdu', '' );
-		if ( $url ) {
-			echo '<a class="u lang-home" lang="ur" dir="rtl" href="' . esc_url( $url ) . '"><span>اردو</span></a>';
-		}
+	if ( is_404() || is_search() || is_preview() ) {
+		return;
+	}
+	$path = stateart_is_urdu() ? STATEART_URDU_PATH : stateart_public_path();
+	if ( ! preg_match( '~^/(?:[a-z0-9-]+/){0,2}$~D', $path ) ) {
+		return;
+	}
+	if ( stateart_is_urdu() ) {
+		echo '<a class="u lang-home" lang="en" dir="ltr" href="' . esc_url( home_url( $path ) ) . '"><span>English</span></a>';
+	} else {
+		echo '<a class="u lang-home" lang="ur" dir="rtl" href="' . esc_url( home_url( '/urdu' . $path ) ) . '"><span>اردو</span></a>';
 	}
 }
 
@@ -220,7 +224,7 @@ function stateart_areas_footer() {
 	foreach ( $links as $l ) {
 		echo '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( stateart_ui_label( $l[0] ) ) . '</a></li>';
 	}
-	if ( $urdu ) {
+	if ( $urdu && ! stateart_is_urdu() ) {
 		echo '<li><a class="u" lang="ur" href="' . esc_url( $urdu ) . '">اردو</a></li>';
 	}
 	echo '</ul></nav>';
@@ -230,7 +234,7 @@ function stateart_areas_footer() {
 add_action(
 	'wp_head',
 	function () {
-		if ( is_page_template( 'page-urdu.php' ) ) {
+		if ( stateart_is_urdu() ) {
 			echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( get_template_directory_uri() . '/assets/fonts/noto-nastaliq-urdu-v1.woff2' ) . '">' . "\n";
 		}
 	},
@@ -254,7 +258,7 @@ add_action(
 add_filter(
 	'language_attributes',
 	function ( $attrs ) {
-		return is_page_template( 'page-urdu.php' ) ? 'lang="ur" dir="rtl"' : $attrs;
+		return stateart_is_urdu() ? 'lang="ur" dir="rtl"' : $attrs;
 	}
 );
 

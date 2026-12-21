@@ -10,9 +10,11 @@ add_action(
 			return;
 		}
 		$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
-		$root = wp_parse_url( home_url( '/calculator/' ), PHP_URL_PATH );
+		$urdu_root = 0 === strpos( (string) $path, '/urdu/calculator' );
+		$base = $urdu_root ? '/urdu/calculator/' : '/calculator/';
+		$root = wp_parse_url( home_url( $base ), PHP_URL_PATH );
 		if ( $path === rtrim( $root, '/' ) ) {
-			wp_safe_redirect( add_query_arg( wp_unslash( $_GET ), home_url( '/calculator/' ) ), 301 );
+			wp_safe_redirect( add_query_arg( wp_unslash( $_GET ), home_url( $base ) ), 301 );
 			exit;
 		}
 		if ( 0 !== strpos( (string) $path, $root ) ) {
@@ -42,6 +44,12 @@ add_action(
 		header( 'Content-Type: ' . $types[ $name ] );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Cache-Control: no-cache' );
+		if ( $urdu_root && 'index.html' === $name ) {
+			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
+				echo stateart_render_urdu( file_get_contents( $file ), $base, home_url(), get_template_directory_uri() . '/assets' );
+			}
+			exit;
+		}
 		if ( 'index.html' === $name && 'sample' === ( $_GET['rates'] ?? '' ) && current_user_can( 'manage_options' ) ) {
 			nocache_headers();
 			header( 'X-Robots-Tag: noindex' );

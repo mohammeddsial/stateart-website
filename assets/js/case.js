@@ -217,7 +217,7 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  const ask=document.createElement('button');
  ask.type='button';
  ask.className='view-all';
- ask.textContent='Ask our team →';
+ ask.textContent=urBrief?'ہماری ٹیم سے پوچھیں ←':'Ask our team →';
  ask.hidden=true;
  search.append(ask);
  let lastPrefill='';
@@ -266,7 +266,7 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
   layout.hidden=total===0;
   ask.hidden=!!total||!dialog;
   clear.hidden=!input.value;
-  status.textContent=!total?'No matching questions. Try another search or ask our team.':
+  status.textContent=urBrief?(!total?'کوئی سوال نہیں ملا۔ دوسرے الفاظ تلاش کریں یا ہماری ٹیم سے پوچھیں۔':terms.length?'متعلقہ سوالات کی تعداد '+total:''):!total?'No matching questions. Try another search or ask our team.':
    terms.length ? total+(total===1?' matching question':' matching questions') : '';
  }
  clear.addEventListener('click',()=>{input.value='';filter();input.focus()});

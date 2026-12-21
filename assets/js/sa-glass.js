@@ -9,7 +9,7 @@ window.stateartGlass = (() => {
     addEventListener('pageshow',syncNav);
   }
   const homeTemplate = document.getElementById('loader')?.cloneNode(true);
-  const homeTarget = url => url.pathname === '/' && (!url.hash || url.hash === '#home');
+  const homeTarget = url => ['/', '/urdu/'].includes(url.pathname) && (!url.hash || url.hash === '#home');
   const transitionKey = 'stateart.destination';
   // Separate the cyan, magenta and yellow ink channels, then remove paper white.
   let channels;

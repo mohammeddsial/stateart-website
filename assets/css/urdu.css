@@ -90,3 +90,40 @@ html[dir="rtl"] .drawer #phone::placeholder { direction:ltr; }
 @media (min-width:901px) and (max-width:1140px) {
   .nav nav:has(.lang-home) { gap:15px; font-size:15px; }
 }
+
+/* Keep the existing animation tracks and media in their original orientation. */
+html[dir=rtl] :is(.ticker,.logo-rows,.hero-media,.loader-word,.cs-stats b,.score b,.hero-pause) {direction:ltr}
+html[dir=rtl] :is(.loader-tag,.loader-hint,.hero-tag,.tk-pass>span) {direction:rtl;font-family:var(--ur);letter-spacing:normal;text-indent:0;line-height:2.2}
+html[dir=rtl] :is(.hero-word,.hero-foot) {right:var(--pad);left:auto}
+html[dir=rtl] .hero-pause {left:var(--pad);right:auto}
+html[dir=rtl] .hero-foot {max-width:calc(100% - 2 * var(--pad) - 56px)}
+html[dir=rtl] .hero h1 {font-size:clamp(21px,2.15vw,32px);line-height:2.1}
+html[dir=rtl] .slider-btns .circle-btn {transform:scaleX(-1)}
+html[dir=rtl] main :is(h1,h2,h3,h4,p,a,button,li,summary,blockquote,figcaption,dt,dd,label,small,th,td,input,textarea,strong,em,.ln,.wm,.cap,.fill) {
+  font-family:var(--ur);line-height:2.15;letter-spacing:normal;
+}
+html[dir=rtl] main :is(.ln,.wm) {padding:.19em .12em .3em;margin:-.19em -.12em -.3em}
+html[dir=rtl] main :is(.hero-word,.hero-pause,.circle-btn,.arrow-circle,.circle) {line-height:1}
+html[dir=rtl] main :is(.pack-head,.tabs button,.faq-item summary,.service-directory-card,.names .t,.sv-list li) {text-align:start}
+html[dir=rtl] main :is(.cs-title,h1.page-title) {font-size:clamp(32px,4.25vw,76px);line-height:2;letter-spacing:normal;overflow-wrap:break-word}
+html[dir=rtl] main :is(h2,.cs-statement h2,#intro h2,.page-intro h2,.cta-btn,.svc a,.cs-next-list a) {font-size:clamp(26px,3.25vw,54px);line-height:2;letter-spacing:normal}
+html[dir=rtl] main :is(.slide blockquote,.tabs button,.proof-feature h3,.proof-metrics dd,.cap h3) {font-size:clamp(20px,2.1vw,34px);line-height:2.1}
+html[dir=rtl] main :is(.cs-body>p,.cs-lead,.sv-list li,.sv-steps li,.faq-item summary h3,.faq-item p,.proof-steps h4,.service-directory-card h3) {line-height:2.25;letter-spacing:normal}
+html[dir=rtl] main :is(.cs-lead,.cs-body>p) {font-size:clamp(17px,1.4vw,22px)}
+html[dir=rtl] main :is(.cs-tags li,.svc a,.tabs button,.cta-btn,.cs-next-list a) {white-space:normal;overflow-wrap:break-word}
+html[dir=rtl] main :is(.names .n,.names .l,.score b) {unicode-bidi:isolate}
+html[dir=rtl] main :is(a[href^="tel:"],a[href^="mailto:"],bdi[dir=ltr]) {direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] main .names .n {line-height:1.22}
+html[dir=rtl] .cursor-ball span {font-family:var(--ur);letter-spacing:normal;line-height:2}
+@media(max-width:900px){
+  html[dir=rtl] main .names .n {text-align:right}
+  html[dir=rtl] .hero-word {align-items:flex-start}
+  html[dir=rtl] main :is(.cap h3,.tabs button,.slide blockquote) {font-size:21px}
+}
+html[dir=rtl] body:has(#calcLocale) :is(button,select,label,.lang,span,p,b,h1,h2,small,option,.btn,summary,.note) {font-family:var(--ur);line-height:2.15;letter-spacing:normal}
+html[dir=rtl] body:has(#calcLocale) :is(input,.result strong,.preview,#fSub,#sSub,#sRes,#sRatio,#totalValue) {direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] body:has(#calcLocale) :is(select,input) {height:auto;min-height:48px;max-width:100%}
+html[dir=rtl] body:has(#calcLocale) .type {text-align:right}
+html[dir=rtl] body:has(#calcLocale) :is(.actions,.bar,.bottom) {flex-wrap:wrap}
+html[dir=rtl] #calcLocale {font-family:Arial,sans-serif}
+

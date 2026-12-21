@@ -1015,3 +1015,12 @@ body,.nav,.menu,.loader,.wipe,.sa-cross,.svc-stack,.lb{
 @media (orientation:landscape){
   .hero-media video[data-stateart-reel]{object-fit:cover!important}
 }
+
+/* Let the contact actions wrap together without squeezing the round links. */
+.cp-card{flex-wrap:wrap}
+.cp-card .cp-photo+div{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+.cp-card .cp-btns{flex:0 0 auto;flex-wrap:wrap;max-width:100%;justify-content:center}
+.cp-card .cp-btn{flex:0 0 44px;width:44px;height:44px;aspect-ratio:1;border-radius:50%}
+@media(max-width:480px){
+ .cp-card .cp-btns{flex-basis:100%;gap:14px}
+}

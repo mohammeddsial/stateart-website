@@ -21,7 +21,8 @@
 <script>
 /* Full intro once per visit. Extra tabs and repeat visits in the same session open straight to the page. */
 var saSeen = false;
-try { saSeen = !!sessionStorage.getItem('sa-intro') || !!localStorage.getItem('sa-intro-at') && Date.now() - localStorage.getItem('sa-intro-at') < 1800000; localStorage.setItem('sa-intro-at', Date.now()); sessionStorage.setItem('sa-intro', '1'); } catch (e) {}
+var saIntroKey = document.documentElement.lang === 'ur' ? 'sa-intro-ur' : 'sa-intro';
+try { saSeen = !!sessionStorage.getItem(saIntroKey) || !!localStorage.getItem(saIntroKey+'-at') && Date.now() - localStorage.getItem(saIntroKey+'-at') < 1800000; localStorage.setItem(saIntroKey+'-at', Date.now()); sessionStorage.setItem(saIntroKey, '1'); } catch (e) {}
 if (!saSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
  document.documentElement.classList.add('sa-first');
 }

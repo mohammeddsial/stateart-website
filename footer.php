@@ -12,7 +12,7 @@
     <div class="foot-addr">
       <address><?php echo stateart_br( stateart_mod( 'office' ) ); ?></address>
       <address><?php echo stateart_br( stateart_mod( 'production' ) ); ?></address>
-      <a class="u" href="https://wa.me/923117778601"><?php echo is_page_template( 'page-urdu.php' ) ? 'واٹس ایپ بزنس' : 'WhatsApp Business'; ?>: <bdi dir="ltr">0311 7778601</bdi></a><br>
+      <a class="u" href="https://wa.me/923117778601"><?php echo stateart_is_urdu() ? 'واٹس ایپ بزنس' : 'WhatsApp Business'; ?>: <bdi dir="ltr">0311 7778601</bdi></a><br>
       <a class="u" dir="ltr" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
     </div>
     <ul class="foot-units">

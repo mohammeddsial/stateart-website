@@ -1,3 +1,141 @@
+// Keep quote IDs and summaries in the original language. Only localize controls.
+const calcUrdu = document.documentElement.lang === 'ur';
+const calcLabels = {
+  "Width": "چوڑائی",
+  "Height": "اونچائی",
+  "Depth": "گہرائی",
+  "Quantity": "تعداد",
+  "Material or finish": "مواد یا فنشنگ",
+  "Event date": "تقریب کی تاریخ",
+  "City or venue": "شہر یا مقام",
+  "Lighting": "روشنی",
+  "Decide later": "بعد میں طے کریں گے",
+  "Yes": "ہاں",
+  "No": "نہیں",
+  "Open sides": "کھلی سمتیں",
+  "Screens, furniture or storage": "اسکرینیں، فرنیچر یا سامان رکھنے کی جگہ",
+  "Printed faces": "چھپنے والے رخ",
+  "Campaign days": "مہم کے دن",
+  "Categories": "زمرے",
+  "Pieces per category": "ہر زمرے میں تعداد",
+  "Size and material": "سائز اور مواد",
+  "Engraving details": "کندہ کرنے کی تفصیل",
+  "Flex printing": "فلیکس پرنٹنگ",
+  "SMD screens": "ایس ایم ڈی اسکرینیں",
+  "Printing": "پرنٹنگ",
+  "Printed pieces": "چھپنے والی کل تعداد",
+  "Designs": "ڈیزائن",
+  "Copies per design": "فی ڈیزائن کاپیاں",
+  "Paper size and stock": "کاغذ کا سائز اور قسم",
+  "Print sides": "پرنٹنگ کے رخ",
+  "Single-sided": "ایک طرف",
+  "Double-sided": "دونوں طرف",
+  "Signage": "سائن بورڈ",
+  "Sign face area": "بورڈ کا سامنے کا رقبہ",
+  "3D sign boards": "تھری ڈی سائن بورڈ",
+  "Fascia area": "سامنے کا رقبہ",
+  "Outdoor advertising": "بیرونی اشتہارات",
+  "Artwork area": "ڈیزائن کا رقبہ",
+  "Billboard advertising": "بل بورڈ اشتہارات",
+  "Billboard face area": "بل بورڈ کا سامنے کا رقبہ",
+  "Vehicle branding": "گاڑیوں کی برانڈنگ",
+  "Panel area": "پینل کا رقبہ",
+  "Matching panels": "ایک جیسے پینل",
+  "Vehicle model": "گاڑی کا ماڈل",
+  "Branding": "برانڈنگ",
+  "Brand assets": "برانڈ کے لیے ڈیزائن",
+  "Brands": "برانڈ",
+  "Designs per brand": "فی برانڈ ڈیزائن",
+  "Items to design": "ڈیزائن کی جانے والی اشیا",
+  "Retail branding": "دکانوں کی برانڈنگ",
+  "Shelf strips": "شیلف کی پٹیاں",
+  "Outlets": "دکانیں",
+  "Shelves per outlet": "فی دکان شیلف",
+  "Strips per shelf": "فی شیلف پٹیاں",
+  "Project execution": "منصوبے کی تکمیل",
+  "Crew days": "ٹیموں کے مجموعی دن",
+  "Sites": "مقامات",
+  "Days per site": "ہر مقام پر دن",
+  "Crews per site": "ہر مقام پر ٹیمیں",
+  "Events & stages": "تقریبات اور اسٹیج",
+  "Stage floor area": "اسٹیج کے فرش کا رقبہ",
+  "Backdrop size": "پس منظر کا سائز",
+  "Exhibition stands": "نمائشی اسٹینڈ",
+  "Stand floor area": "اسٹینڈ کے فرش کا رقبہ",
+  "Exhibition stall fabrication": "نمائشی اسٹال کی تیاری",
+  "Stall floor area": "اسٹال کے فرش کا رقبہ",
+  "Interiors & fit-outs": "اندرونی آرائش اور تنصیب",
+  "Floor area": "فرش کا رقبہ",
+  "Matching rooms": "ایک جیسے کمرے",
+  "Architectural models": "تعمیراتی ماڈل",
+  "Model footprint": "ماڈل کی بنیاد کا رقبہ",
+  "Actual width": "اصل چوڑائی",
+  "Actual depth": "اصل گہرائی",
+  "Scale 1 to": "پیمانہ ۱ بمقابلہ",
+  "Sculptures & monuments": "مجسمے اور یادگاریں",
+  "Base footprint": "بنیاد کا رقبہ",
+  "Base width": "بنیاد کی چوڑائی",
+  "Base depth": "بنیاد کی گہرائی",
+  "Festive & Ramadan decor": "تہواروں اور رمضان کی سجاوٹ",
+  "Decor pieces": "سجاوٹ کی اشیا",
+  "Display areas": "نمائش کی جگہیں",
+  "Pieces per area": "ہر جگہ اشیا کی تعداد",
+  "Corporate gifts & awards": "کاروباری تحائف اور اعزازات",
+  "Gift items": "تحائف کی تعداد",
+  "Gift sets": "تحائف کے سیٹ",
+  "Items per set": "ہر سیٹ میں اشیا",
+  "Products and logo": "مصنوعات اور لوگو",
+  "Packaging design": "پیکیجنگ ڈیزائن",
+  "Box surface area": "ڈبے کی سطح کا رقبہ",
+  "Length": "لمبائی",
+  "Six faces only. Allow extra stock for flaps, seams and waste.": "صرف چھ سطحوں کا رقبہ ہے۔ تہوں، جوڑوں اور کٹائی کے لیے اضافی مواد رکھیں۔",
+  "Custom Calligraphy": "حسبِ فرمائش خطاطی",
+  "Medals": "تمغے",
+  "Total medals": "کل تمغے",
+  "Albums": "البم",
+  "Total spreads": "کل دو صفحاتی حصے",
+  "Spreads per album": "فی البم دو صفحاتی حصے",
+  "Page size and cover": "صفحے کا سائز اور سرورق",
+  "Trophies": "ٹرافیاں",
+  "Total trophies": "کل ٹرافیاں",
+  "Lights": "لائٹس",
+  "Light fittings": "لائٹ فٹنگز",
+  "Zones": "حصے",
+  "Lights per zone": "فی حصہ لائٹس",
+  "Light type and wattage": "لائٹ کی قسم اور واٹ",
+  "Flags": "جھنڈے",
+  "Fabric area": "کپڑے کا رقبہ",
+  "Pole": "ڈنڈا",
+  "Flag only": "صرف جھنڈا",
+  "Include pole": "ڈنڈے سمیت",
+  " (Rs)": " (روپے)",
+  "Your unit rate (Rs)": "فی عدد آپ کا ریٹ (روپے)",
+  " (optional)": " (اختیاری)",
+  "Fill in the required measurements or quantities to see your result. Use whole numbers for counts.": "نتیجہ دیکھنے کے لیے مطلوبہ پیمائش یا تعداد درج کریں۔ تعداد کے لیے پورے عدد لکھیں۔",
+  " each": " فی عدد",
+  "Stateart confirms the final price after reviewing your brief.": "تفصیلات کا جائزہ لے کر اسٹیٹ آرٹ حتمی قیمت بتائے گا۔",
+  "Normal flex": "عام فلیکس",
+  "Frontlit banners and outdoor boards": "بینر اور بیرونی بورڈ",
+  "Star flex": "اسٹار فلیکس",
+  "Thicker, lasts longer outdoors": "زیادہ موٹا اور باہر دیرپا",
+  "Backlit flex": "بیک لِٹ فلیکس",
+  "For lit boxes, light shines through": "لائٹ باکس کے لیے، جس سے روشنی گزرے",
+  "Vinyl sticker": "وائنل اسٹیکر",
+  "Glass, walls and vehicles": "شیشے، دیواروں اور گاڑیوں کے لیے",
+  "One-way vision": "ون وے وژن",
+  "Shop glass, see out from inside": "دکان کے شیشے پر اندر سے باہر کا منظر",
+  "Panaflex sign board": "پینا فلیکس سائن بورڈ",
+  "Flex in a lit frame, with fitting": "روشن فریم میں فلیکس، فٹنگ سمیت",
+  "Indoor fixed": "مستقل اندرونی اسکرین",
+  "Malls, offices, shops": "مال، دفاتر اور دکانیں",
+  "Outdoor fixed": "مستقل بیرونی اسکرین",
+  "Billboards, shop fronts": "بل بورڈ اور دکانوں کے سامنے",
+  "Rental / stage": "کرائے یا اسٹیج کے لیے",
+  "Events, concerts, weddings": "تقریبات، کنسرٹ اور شادیاں"
+};
+function calcLabel(value) {
+  return calcUrdu && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
+}
 // A configured rate is a fallback, never a value in an editable field or saved draft.
 function createQuotePricing() {
   const units = {sq_ft:'sq ft', sq_m:'m²', unit:'unit'};
@@ -22,11 +160,11 @@ function createQuotePricing() {
     const notice = sample ? demo + ' · ' : '';
     hint.hidden = supplied;
     hint.classList.toggle('demo',sample);
-    if (!supplied) hint.textContent = notice + 'Rate ' + price;
+    if (!supplied) hint.textContent = notice + (calcUrdu ? 'ریٹ ' : 'Rate ') + price;
     return quantity => {
       const total = 'Rs ' + format(quantity * factor * value);
       const label = supplied ? 'Customer estimate' : sample ? 'Sample estimate' : 'Estimated total';
-      const local = lang === 'ur' ? (supplied ? 'Aap ka andaza' : 'Kul andaza') : label;
+      const local = calcUrdu ? (supplied ? 'آپ کا تخمینہ' : sample ? 'نمونہ تخمینہ' : 'تخمینی لاگت') : lang === 'ur' ? (supplied ? 'Aap ka andaza' : 'Kul andaza') : label;
       return {
         amount:notice + total,
         display:notice + local + ' · ' + total,
@@ -143,7 +281,7 @@ function createServicePlanner(pricing = createQuotePricing()) {
   const metres = {ft:0.3048, m:1, cm:0.01, in:0.0254};
   const languages = (text, lang) => {
     const [english, roman] = text.split('|');
-    return lang === 'ur' && roman ? roman : english;
+    return lang === 'ur-PK' ? calcLabel(english) : lang === 'ur' && roman ? roman : english;
   };
   const format = value => value.toLocaleString('en-PK', value < 0.01
     ? {maximumSignificantDigits:4} : {maximumFractionDigits:2});

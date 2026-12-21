@@ -24,6 +24,7 @@ require get_template_directory() . '/inc/ticker.php';
 require get_template_directory() . '/inc/structure.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/bilingual.php';
 require get_template_directory() . '/inc/journal.php';
 require get_template_directory() . '/inc/terms.php';
 require get_template_directory() . '/inc/mcp.php';
