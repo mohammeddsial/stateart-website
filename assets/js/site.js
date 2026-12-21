@@ -41,13 +41,25 @@ $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=
 $$('[data-project]').forEach(c=>{c.dataset.cursor='View';c.addEventListener('click',e=>{if(c.getAttribute('href')!=='#')return;e.preventDefault();const pr=projects[c.dataset.project];if(!pr)return;const [k,t,d]=pr;$('#project-kind').textContent=k;$('#project-title').textContent=t;$('#project-description').textContent=d;proj.showModal()})});
 $('#project-brief').addEventListener('click',()=>{proj.close();brief.showModal()});
 const form=$('#brief-form'),status=$('#form-status');
+if(form && /(?:\/stateart\/v1\/brief|\/contact-forms\/\d+\/feedback)\/?$/.test(new URL(form.action).pathname)){
+ const updates=document.createElement('label');
+ updates.className='field-hint';
+ updates.style.cssText='display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-block:12px';
+ const box=document.createElement('input');
+ box.type='checkbox';
+ box.name='sa_email_updates';
+ box.value='yes';
+ box.style.cssText='appearance:auto;width:18px;height:18px;flex:none;margin:2px 0;accent-color:#192955';
+ updates.append(box,document.documentElement.lang.startsWith('ur')?'مجھے اسٹیٹ آرٹ کی خبریں اور خصوصی پیشکشیں ای میل کریں۔ (اختیاری)':'Email me Stateart news and special offers (optional).');
+ form.querySelector('button.submit')?.before(updates);
+}
 const setStatus=(t,k)=>{status.textContent=t;status.className=k||''};
 form.addEventListener('submit',async e=>{
  e.preventDefault();const data=new FormData(form);if(data.get('_gotcha'))return;
  const services=data.getAll('service');data.delete('service');data.set('services',services.join(', ')||'Not specified');
  if(form.action.includes('YOUR_FORM_ID')){const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\nCity: ${data.get('city')}\nServices: ${data.get('services')}\n\n${data.get('message')}`;const a=document.createElement('a');a.href=`mailto:${fallback}?subject=${encodeURIComponent('Stateart project brief — '+data.get('name'))}&body=${encodeURIComponent(body)}`;a.click();setStatus(`Your email app should open with the brief. If it didn’t, email ${fallback}.`);return}
  const btn=$('.submit',form);btn.disabled=true;setStatus('Sending your brief…');
- try{const cf=form.action.match(/contact-forms\/(\d+)\/feedback/);let body=data;if(cf){body=new FormData();[['your-name','name'],['your-email','email'],['your-phone','phone'],['your-city','city'],['your-services','services'],['your-message','message']].forEach(([k,f])=>body.set(k,data.get(f)||''));for(const key of ['sa_wa_ref','sa_wa_phone_ref'])if(data.has(key))body.set(key,data.get(key));body.set('_wpcf7',cf[1]);body.set('_wpcf7_unit_tag','wpcf7-f'+cf[1]+'-o1');body.set('_wpcf7_container_post','0');body.set('_wpcf7_locale','en_US');body.set('cf-turnstile-response',data.get('cf-turnstile-response')||'')}const r=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});if(r.status===410&&data.has('sa_wa_phone_ref')){form.dispatchEvent(new Event('wa-expired'));setStatus('WhatsApp link expired. Enter your phone number or request a new link.','error');return}if(r.status===403)throw 'captcha';if(!r.ok)throw 0;if(cf){const j=await r.json();if(j.status==='spam')throw 'captcha';if(j.status!=='mail_sent')throw 0}briefDone(data.get('name'));form.reset();setStatus('','')}
+ try{const cf=form.action.match(/contact-forms\/(\d+)\/feedback/);let body=data;if(cf){body=new FormData();[['your-name','name'],['your-email','email'],['your-phone','phone'],['your-city','city'],['your-services','services'],['your-message','message']].forEach(([k,f])=>body.set(k,data.get(f)||''));for(const key of ['sa_wa_ref','sa_wa_phone_ref','sa_email_updates'])if(data.has(key))body.set(key,data.get(key));body.set('_wpcf7',cf[1]);body.set('_wpcf7_unit_tag','wpcf7-f'+cf[1]+'-o1');body.set('_wpcf7_container_post','0');body.set('_wpcf7_locale','en_US');body.set('cf-turnstile-response',data.get('cf-turnstile-response')||'')}const r=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});if(r.status===410&&data.has('sa_wa_phone_ref')){form.dispatchEvent(new Event('wa-expired'));setStatus('WhatsApp link expired. Enter your phone number or request a new link.','error');return}if(r.status===403)throw 'captcha';if(!r.ok)throw 0;if(cf){const j=await r.json();if(j.status==='spam')throw 'captcha';if(j.status!=='mail_sent')throw 0}briefDone(data.get('name'));form.reset();setStatus('','')}
  catch(err){if(err==='captcha'){setStatus('Please complete the “I’m human” check and try again.','error');return}setStatus(`Sorry, the brief didn’t send. Please try again, or email ${fallback}.`,'error')}
  finally{btn.disabled=false;if(window.turnstile&&window.saTsId!==undefined)try{window.turnstile.reset(window.saTsId)}catch(x){}}
 });
@@ -213,7 +225,7 @@ function briefDone(name){const f=document.getElementById('brief-form');if(!f)ret
  let p=dlg.querySelector('.brief-done');if(!p){p=document.createElement('div');p.className='brief-done';p.setAttribute('role','status');f.after(p);
   if(dlg.tagName==='DIALOG')dlg.addEventListener('close',()=>{p.hidden=true;f.hidden=false;if(h)h.hidden=false})}
  const msg=f.dataset.thanks||'Our Client Servicing team will call you back within 120 minutes with an estimated quote based on your brief.';
- p.innerHTML=`<div class="bd-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Thank you${name?', '+e(String(name).split(' ')[0]):''}.</h3><p>Your brief is with us. ${e(msg)}</p><button type="button" class="btn bd-again">Send another brief</button>`;
+ p.innerHTML=`<div class="bd-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Thank you${name?', '+e(String(name).split(' ')[0]):''}.</h3><p>Your brief is with us. ${e(msg)}</p><p>${document.documentElement.lang.startsWith('ur')?'براہ کرم تصدیق کے لیے اپنی ای میل چیک کریں۔':'Please check your email for confirmation.'}</p><button type="button" class="btn bd-again">Send another brief</button>`;
  f.hidden=true;if(h)h.hidden=true;p.hidden=false;p.querySelector('.bd-again').onclick=()=>{p.hidden=true;f.hidden=false;if(h)h.hidden=false;f.querySelector('input,textarea')?.focus()};p.querySelector('.bd-again').focus({preventScroll:true})}
 
 /* brief form: validation + CAPTCHA (Cloudflare Turnstile when a site key is set) */

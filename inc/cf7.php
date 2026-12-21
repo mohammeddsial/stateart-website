@@ -132,11 +132,13 @@ add_action(
 		);
 		if ( $id && ! is_wp_error( $id ) ) {
 			update_post_meta( $id, 'sa_brief_email', $email );
+			update_post_meta( $id, 'sa_brief_name', $name );
 			update_post_meta( $id, 'sa_brief_services', $services );
 			update_post_meta( $id, 'sa_brief_mailed', 'yes' );
 			stateart_quote_notice( $id, stateart_quote_kind( $services ) );
 			update_post_meta( $id, 'sa_brief_phone', $phone );
 			update_post_meta( $id, 'sa_brief_city', $city );
+			stateart_email_opt_in( $id, wp_unslash( $_POST['sa_email_updates'] ?? '' ) );
 			stateart_wa_finish_quote( $id, wp_unslash( $_POST['sa_wa_ref'] ?? '' ), wp_unslash( $_POST['sa_wa_phone_ref'] ?? '' ) );
 		}
 	}

@@ -9,6 +9,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+require_once __DIR__ . '/subscribers.php';
 
 add_action(
 	'init',
@@ -99,9 +100,11 @@ function stateart_brief_submit( $req ) {
 	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_post_meta( $id, 'sa_brief_email', $email );
+		update_post_meta( $id, 'sa_brief_name', $name );
 		update_post_meta( $id, 'sa_brief_services', $services );
 		update_post_meta( $id, 'sa_brief_phone', $phone );
 		update_post_meta( $id, 'sa_brief_city', $city );
+		stateart_email_opt_in( $id, $req->get_body_params()['sa_email_updates'] ?? '' );
 	}
 
 	$to   = stateart_notify_email();
