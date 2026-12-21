@@ -462,6 +462,9 @@ function stateart_footer_column( $location, $title ) {
 	if ( 'footer_company' === $location && stateart_terms_url() && ! in_array( stateart_terms_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">Terms</a></li>';
 	}
+	if ( 'footer_company' === $location && get_privacy_policy_url() && ! in_array( get_privacy_policy_url(), array_column( $tree, 'url' ), true ) ) {
+		echo '<li><a class="u" href="' . esc_url( get_privacy_policy_url() ) . '">Privacy policy</a></li>';
+	}
 	echo '</ul></nav>';
 }
 
