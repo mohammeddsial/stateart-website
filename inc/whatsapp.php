@@ -146,8 +146,18 @@ function stateart_wa_ready() {
 		&& defined( 'STATEART_WA_APP_SECRET' ) && STATEART_WA_APP_SECRET;
 }
 
+// Only Meta's assigned test phone ID may exchange messages with our own business phone.
+function stateart_wa_is_test_phone() {
+	return defined( 'STATEART_WA_PHONE_ID' ) && '1451078421430399' === (string) STATEART_WA_PHONE_ID;
+}
+
+function stateart_wa_allowed_contact( $number ) {
+	if ( ! is_string( $number ) || ! preg_match( '/^[1-9][0-9]{6,14}$/D', $number ) ) return false;
+	return stateart_wa_is_test_phone() ? '923117778601' === $number : '923117778601' !== $number;
+}
+
 function stateart_wa_send( $recipient, $payload ) {
-	if ( ! stateart_wa_ready() || ! preg_match( '/^[1-9][0-9]{6,14}$/D', $recipient ) || '923117778601' === $recipient ) return false;
+	if ( ! stateart_wa_ready() || ! stateart_wa_allowed_contact( $recipient ) ) return false;
 	$response = wp_remote_post( 'https://graph.facebook.com/v27.0/' . STATEART_WA_PHONE_ID . '/messages', array(
 		'timeout' => 6, 'redirection' => 0,
 		'headers' => array( 'Authorization' => 'Bearer ' . STATEART_WA_TOKEN, 'Content-Type' => 'application/json' ),
@@ -182,17 +192,18 @@ function stateart_wa_webhook( $request ) {
 	}
 	$event = json_decode( $raw, true );
 	if ( 'whatsapp_business_account' !== ( $event['object'] ?? '' ) ) return new WP_REST_Response( null, 400 );
+	$display_phone = stateart_wa_is_test_phone() ? '15556319448' : '923117778601';
 	foreach ( $event['entry'] ?? array() as $entry ) {
 		foreach ( $entry['changes'] ?? array() as $change ) {
 			$value = $change['value'] ?? array();
 			if ( 'messages' !== ( $change['field'] ?? '' )
 				|| (string) STATEART_WA_PHONE_ID !== (string) ( $value['metadata']['phone_number_id'] ?? '' )
-				|| '923117778601' !== preg_replace( '/\D/', '', $value['metadata']['display_phone_number'] ?? '' ) ) continue;
+				|| $display_phone !== preg_replace( '/\D/', '', $value['metadata']['display_phone_number'] ?? '' ) ) continue;
 			foreach ( $value['messages'] ?? array() as $message ) {
 				$from = $message['from'] ?? '';
 				$age = time() - (int) ( $message['timestamp'] ?? 0 );
 				if ( empty( $message['id'] ) || $age < -60 || $age > HOUR_IN_SECONDS
-					|| ! preg_match( '/^[1-9][0-9]{6,14}$/D', $from ) || '923117778601' === $from ) continue;
+					|| ! stateart_wa_allowed_contact( $from ) ) continue;
 				// An atomic claim prevents duplicate responses on concurrent webhook retries.
 				$claim = 'sa_wa_event_' . hash( 'sha256', $message['id'] );
 				if ( ! add_option( $claim, 1, '', false ) ) continue;
