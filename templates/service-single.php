@@ -6,6 +6,7 @@
  */
 
 $s = stateart_current_service();
+$is_exhibition = 'exhibition-stands' === $s['slug'];
 if ( 'outdoor-advertising' === $s['slug'] ) {
     require __DIR__ . '/outdoor-advertising.php';
 }
@@ -14,10 +15,19 @@ get_header();
 <main id="main">
 <section class="cs-hero svc-hero pad">
   <h1 class="cs-title"><span class="k"><?php echo esc_html( $s['title_k'] ); ?></span> <?php echo esc_html( $s['title'] ); ?></h1>
+  <?php if ( $is_exhibition ) : ?>
+    <p class="cs-lead" style="margin-top:0;max-width:50ch"><?php echo esc_html( $s['lead'] ); ?></p>
+    <div class="contact-btns">
+      <a class="btn" href="#quote" data-brief data-service="<?php echo esc_attr( $s['name'] ); ?>" aria-haspopup="dialog"><?php esc_html_e( 'Get a stand quote', 'stateart' ); ?></a>
+      <a class="u" href="<?php echo esc_url( stateart_case_url( 'gsk' ) ); ?>"><?php esc_html_e( 'View the GSK stand case study', 'stateart' ); ?> <span aria-hidden="true">↗</span></a>
+    </div>
+  <?php endif; ?>
   <ul class="cs-tags" aria-label="<?php esc_attr_e( 'Includes', 'stateart' ); ?>"><?php foreach ( $s['tags'] as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?></ul>
 </section>
 <?php if ( is_singular() && has_post_thumbnail() ) : ?><figure class="cs-cover svc-cover"><?php the_post_thumbnail( 'full', array( 'loading' => 'eager' ) ); ?></figure><?php endif; ?>
+<?php if ( ! $is_exhibition ) : ?>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $s['statement'] ); ?></h2><p class="cs-lead rv"><?php echo esc_html( $s['lead'] ); ?></p></section>
+<?php endif; ?>
 <?php echo stateart_service_guide_html( $s ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <?php echo stateart_service_gallery( $s ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'What we do', 'stateart' ); ?></h3><div class="cs-body"><ul class="sv-list rv"><?php foreach ( $s['items'] as $it ) : ?><li><?php echo esc_html( $it ); ?></li><?php endforeach; ?></ul></div></section>
