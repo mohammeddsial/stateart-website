@@ -560,12 +560,18 @@ add_filter(
 		if ( ! $public ) {
 			return $output;
 		}
-		$bots = array( 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot' );
+		$bots = array( 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User' );
+		// Crawlers that only collect training data (owner chose to block them, 21 Dec 2026). Search crawlers above stay allowed.
+		$train = array( 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot' );
 		// A crawler reads only the group that names it, so every group carries the signal.
 		$output = preg_replace( '/^User-agent: \*[ \t]*$/mi', "$0\n" . STATEART_CONTENT_SIGNAL, $output );
 		$out    = rtrim( $output ) . "\n\n# Search engines and AI answer engines are welcome.\n";
 		foreach ( $bots as $b ) {
 			$out .= "User-agent: {$b}\n" . STATEART_CONTENT_SIGNAL . "\nAllow: /\nDisallow: /wp-admin/\n\n";
+		}
+		$out .= "# AI training crawlers are not allowed.\n";
+		foreach ( $train as $b ) {
+			$out .= "User-agent: {$b}\nDisallow: /\n\n";
 		}
 		if ( false === stripos( $output, 'Sitemap:' ) && get_option( 'permalink_structure' ) ) {
 			$out .= 'Sitemap: ' . home_url( '/wp-sitemap.xml' ) . "\n";
