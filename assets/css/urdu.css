@@ -114,6 +114,9 @@ html[dir=rtl] main :is(.cs-tags li,.svc a,.tabs button,.cta-btn,.cs-next-list a)
 html[dir=rtl] main :is(.names .n,.names .l,.score b) {unicode-bidi:isolate}
 html[dir=rtl] main :is(a[href^="tel:"],a[href^="mailto:"],bdi[dir=ltr]) {direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] main .names .n {line-height:1.22}
+@media(min-width:901px){
+  html[dir=rtl] main .names .l {text-align:end}
+}
 html[dir=rtl] .cursor-ball span {font-family:var(--ur);letter-spacing:normal;line-height:2}
 @media(max-width:900px){
   html[dir=rtl] main .names .n {text-align:right}
