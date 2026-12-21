@@ -694,7 +694,17 @@ function stateart_case_title( $c ) {
 	$t     = ( '' === $head ) ? $name : ( ( '' !== $base && false !== mb_stripos( $head, $base ) ) ? $head : $name . ': ' . $head );
 	$max   = 65 - mb_strlen( $brand );
 	if ( mb_strlen( $t ) > $max ) {
-		$t = mb_strlen( $head ) <= $max && '' !== $head && false !== mb_stripos( $head, $base ) ? $head : stateart_seo_cut( $t, $max );
+		$label = trim( (string) ( isset( $c['label'] ) ? $c['label'] : '' ) );
+		if ( mb_strlen( $head ) <= $max && '' !== $head && false !== mb_stripos( $head, $base ) ) {
+			$t = $head;
+		} elseif ( '' !== $label && mb_strlen( $name . ': ' . $label ) <= $max ) {
+			// A whole phrase reads better in search results than a headline cut mid-sentence.
+			$t = $name . ': ' . $label;
+		} elseif ( mb_strlen( $name ) <= $max ) {
+			$t = $name;
+		} else {
+			$t = stateart_seo_cut( $t, $max );
+		}
 	}
 	return $t . $brand;
 }
