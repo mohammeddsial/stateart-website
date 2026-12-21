@@ -131,5 +131,119 @@
       ["Can you copy my sign for a second branch?", "Yes. Send photos and sizes of both frontages. We keep the colours and letter style the same and adjust the proportions to the new wall."]
     ],
     "ur": ["جوہر ٹاؤن میں سائن بورڈ اور نمائش کے اسٹال", "جوہر ٹاؤن کی دکانوں، اکیڈمیوں اور کلینکوں کے لیے ہم سائن بورڈ، راستہ بتانے والے سائن اور پرنٹنگ کا کام کرتے ہیں۔ ایکسپو سینٹر کی نمائشوں کے لیے اسٹال بھی ڈیزائن اور تیار کرتے ہیں۔", "اسٹال کے لیے نمائش کا نام، جگہ کا سائز، کھلی اطراف اور منتظمین کی ہدایات بھیجیں۔ دکان کے لیے سامنے کی تصویر اور ناپ کافی ہے۔"]
+  },
+  "model-town": {
+    "name": "Model Town",
+    "seo_title": "Sign Boards and Printing in Model Town, Lahore | Stateart",
+    "desc": "Shop signs, clinic and school boards, office branding and printing for Model Town, Lahore. Send a photo and size of your frontage for a quote.",
+    "statement": "A quiet neighbourhood with busy edges.",
+    "lead": "Model Town is mostly homes, with schools, clinics and offices along its main roads and the shops of Model Town Link Road at its edge. A board here usually has to be read from a passing car, so size and contrast matter more than detail.",
+    "needs_title": "What we make for Model Town",
+    "needs": [
+      ["Shop boards on the main roads", "Large letters and a plain background that a driver can read at a glance, lit for the evening rush.", "signage"],
+      ["School and clinic signs", "Entrance boards, building names and directional signs so parents and patients find the right gate.", "signage"],
+      ["Office and home-office branding", "Reception logos, name plates and wall graphics for offices in converted houses.", "branding"],
+      ["Print for openings and admissions", "Flyers, brochures, banners and standees, with one design sized for every format.", "printing"]
+    ],
+    "site_title": "Before you put up a sign in Model Town",
+    "site": [
+      "Ask the building owner and the society office about sign rules for your block. Outdoor advertising in Lahore also comes under the PHA. Confirm current rules and fees.",
+      "Measure the wall and note how far back it is from the road. Viewing distance decides letter height.",
+      "Check where power is available before choosing a lit sign.",
+      "If the board faces a residential street, ask whether lighting hours are restricted."
+    ],
+    "work_title": "Related work from our portfolio",
+    "work_note": "We chose these for the type of work, not for their location.",
+    "work": [
+      ["kips-school", "kips-school-1.webp", "KIPS School", "School branding that parents recognise from the road."],
+      ["marcu-bakery", "marcu-bakery-1.webp", "Marcu Bakery", "A roadside bakery sign readable from a moving car."],
+      ["9d-technologies", "9d-technologies-1.webp", "9D Technologies", "A raised wall sign for an office boardroom."]
+    ],
+    "faq": [
+      ["Do you work in all Model Town blocks?", "Yes. Include the block, road and building name in your brief so we can plan the survey."],
+      ["Can you make a sign for a clinic inside a house?", "Yes. We size the board to the gate or boundary wall and can add a smaller name plate at the entrance."],
+      ["How long does a shop board take?", "It depends on size and material. After the survey and artwork approval we give you a production and installation date."]
+    ],
+    "ur": [
+      "ماڈل ٹاؤن میں سائن بورڈ اور پرنٹنگ",
+      "ماڈل ٹاؤن کی دکانوں، اسکولوں، کلینکوں اور دفاتر کے لیے ہم سائن بورڈ، نام کی تختیاں، دفتر کی برانڈنگ اور پرنٹنگ کا کام کرتے ہیں۔",
+      "قیمت کے لیے دیوار یا دکان کے سامنے کی تصویر اور ناپ بھیجیں، اور بلاک اور سڑک کا نام لکھیں۔"
+    ]
+  },
+  "lahore-cantt": {
+    "name": "Lahore Cantt",
+    "seo_title": "Sign Boards and Event Branding in Lahore Cantt | Stateart",
+    "desc": "Signs, event stages and branding for Lahore Cantt shops, restaurants, offices and venues, planned around cantonment approvals. Send a size for a quote.",
+    "statement": "Plan the approval before the artwork.",
+    "lead": "In Cantt, the cantonment board usually has a say in what goes on a building, and many venues have their own security and access rules. We plan the paperwork and the install time first, then design the sign or stage around them.",
+    "needs_title": "What we make for Lahore Cantt",
+    "needs": [
+      ["Shop and restaurant signs", "Lit lettering and fascia boards sized to the approved drawing.", "signage"],
+      ["Event stages and backdrops", "Stages, LED screens, printed backdrops and entrance arches for halls and open venues.", "events-stages"],
+      ["Office branding", "Reception logos, wall graphics and wayfinding for offices and showrooms.", "branding"],
+      ["Flags, banners and decor", "Event flags, banners and festive lights for national days and openings.", "flags"]
+    ],
+    "site_title": "Before you start in Cantt",
+    "site": [
+      "Ask the cantonment board that covers your plot about sign rules and fees. Lahore has more than one cantonment board, so check which one is yours.",
+      "For an event, send the venue's access times and security rules. Vehicle passes and set-up windows decide the build plan.",
+      "Keep the approved drawing. The finished sign should match its size and position.",
+      "Order print and flags with the stage so everything arrives together."
+    ],
+    "work_title": "Related work from our portfolio",
+    "work_note": "We chose these for the type of work, not for their location.",
+    "work": [
+      ["changan-the-next-leap", "changan-the-next-leap-1.webp", "Changan Motors", "A launch stage with LED screens for a car reveal."],
+      ["khans-shack", "khans-shack-1.webp", "Khan’s Shack", "A glowing red script that stays readable above a striped shopfront."],
+      ["gree", "gree-1.webp", "GREE", "Screens and LED lighting for a partner event."]
+    ],
+    "faq": [
+      ["Who approves a shop sign in Lahore Cantt?", "Usually the cantonment board for your area, plus the building owner. Rules and fees change, so confirm them before production."],
+      ["Can you prepare the drawing for approval?", "Yes. After the site survey we prepare a drawing with the sign's size, position, material and lighting for you to submit."],
+      ["Do you set up events at venues with security checks?", "Yes. Send the venue's access rules early so we can arrange passes and a set-up time."]
+    ],
+    "ur": [
+      "لاہور کینٹ میں سائن بورڈ اور ایونٹ برانڈنگ",
+      "کینٹ کی دکانوں، ریسٹورنٹس اور دفاتر کے لیے سائن بورڈ، اور تقریبات کے لیے اسٹیج، اسکرینیں اور بیک ڈراپ ہم تیار کرتے ہیں۔",
+      "سائن سے پہلے کنٹونمنٹ بورڈ کی منظوری کے بارے میں پوچھ لیں۔ ہم منظوری کے لیے ڈرائنگ تیار کر سکتے ہیں۔"
+    ]
+  },
+  "allama-iqbal-town": {
+    "name": "Allama Iqbal Town",
+    "seo_title": "Shop Signs and Printing in Allama Iqbal Town, Lahore | Stateart",
+    "desc": "Shop sign boards, lightboxes, banners and printing for Allama Iqbal Town, Lahore. For busy market frontages and offices. Send a photo and size for a quote.",
+    "statement": "Stand out in a crowded market.",
+    "lead": "Allama Iqbal Town has some of Lahore's busiest market streets, with shop signs side by side. A new board has to be noticed among its neighbours and stay readable after dark.",
+    "needs_title": "What we make for Allama Iqbal Town",
+    "needs": [
+      ["Market shop boards", "Bold letters, strong contrast and even lighting so your name holds up next to busy neighbours.", "signage"],
+      ["Lightboxes and offer panels", "Changeable printed faces for deals and new arrivals, without replacing the whole sign.", "signage"],
+      ["Sale banners and window graphics", "Large-format print for openings, sales and seasonal offers.", "printing"],
+      ["Festive and Ramadan decor", "Lights and decorations for shopfronts and market entrances.", "festive-decor"]
+    ],
+    "site_title": "Before you put up a sign in Allama Iqbal Town",
+    "site": [
+      "Check the building owner's rules, and whether you need approval. Outdoor advertising in Lahore comes under the PHA. Confirm current rules and fees.",
+      "Take a photo of your frontage with the neighbouring signs in view. It helps us choose colours that stand apart.",
+      "Decide which parts change often. A printed insert costs less to update than a whole board.",
+      "Plan night installation if the street is too busy in the day."
+    ],
+    "work_title": "Related work from our portfolio",
+    "work_note": "We chose these for the type of work, not for their location.",
+    "work": [
+      ["make-up-shake-up", "make-up-shake-up-1.webp", "Make Up Shake Up", "A yellow sign above a cosmetics shop."],
+      ["gold-arena-jewellers", "gold-arena-jewellers-1.webp", "Gold Arena Jewellers", "Illuminated lettering above a jewellery store."],
+      ["munchie-chicken", "munchie-chicken-1.webp", "Munchie Chicken", "An illuminated sign at the order counter."]
+    ],
+    "faq": [
+      ["Do you install signs in Allama Iqbal Town markets?", "Yes. Send the market and shop name with a photo and measurements, and we arrange a survey."],
+      ["Can you install at night?", "Yes, where the market and building owner allow it. Tell us in your brief."],
+      ["Can I change the offer on my sign later?", "With a lightbox or panel sign, yes. We print a new face and swap it."]
+    ],
+    "ur": [
+      "علامہ اقبال ٹاؤن میں دکان کے سائن بورڈ اور پرنٹنگ",
+      "علامہ اقبال ٹاؤن کی مصروف مارکیٹوں کی دکانوں کے لیے ہم سائن بورڈ، لائٹ باکس، بینر اور پرنٹنگ کا کام کرتے ہیں۔",
+      "قیمت کے لیے دکان کے سامنے کی تصویر، ناپ اور مارکیٹ کا نام بھیجیں۔"
+    ]
   }
 }
