@@ -201,10 +201,19 @@ add_action('add_meta_boxes',static function($type,$post){
 
 function stateart_editor_box($post){
  wp_nonce_field('stateart_editor_'.$post->ID,'stateart_editor_nonce');
- $fields=(array)get_post_meta($post->ID,'_stateart_editor_fields',true);
+ $raw_fields=get_post_meta($post->ID,'_stateart_editor_fields',true);
+ if(!is_array($raw_fields)||!$raw_fields){
+  $path=get_post_meta($post->ID,'_stateart_editor_path',true);
+  if($path && 'publish'===$post->post_status){
+   wp_safe_remote_get(add_query_arg('sa-editor-warm','editor-open',home_url($path)),array('timeout'=>10,'headers'=>array('Cache-Control'=>'no-cache')));
+   $raw_fields=get_post_meta($post->ID,'_stateart_editor_fields',true);
+  }
+ }
+ $fields=is_array($raw_fields)?array_values(array_filter($raw_fields,static function($field){return is_array($field)&&isset($field['id'],$field['type'],$field['default']);})):array();
  $fields[]=array('id'=>'seo_title','type'=>'text','label'=>'SEO / browser title (optional override)','group'=>'Search appearance','default'=>'');
  $fields[]=array('id'=>'seo_description','type'=>'text','label'=>'Meta description (optional override)','group'=>'Search appearance','default'=>'');
- $data=array('fields'=>$fields,'values'=>(array)get_post_meta($post->ID,'_stateart_editor_values',true));
+ $raw_values=get_post_meta($post->ID,'_stateart_editor_values',true);
+ $data=array('fields'=>$fields,'values'=>is_array($raw_values)?$raw_values:array());
  echo '<p>Edit the text, images, FAQ answers and links below, then click Update. The current theme layout, colors, fonts and animations are protected. Reset restores a field to its theme default.</p>';
  echo '<p>Page blocks above are additional content where the template supports them. Use this content panel to edit the existing page sections. English and expandable Urdu story fields are listed separately.</p>';
  echo '<div id="stateart-page-editor"></div><input type="hidden" name="stateart_editor_values" id="stateart-editor-values" value="'.esc_attr(wp_json_encode($data['values'])).'">';
