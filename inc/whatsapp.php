@@ -122,7 +122,7 @@ function stateart_wa_reply( $from, $message ) {
 			$ref = bin2hex( random_bytes( 16 ) );
 			$expires = (int) $message['timestamp'] + 23 * HOUR_IN_SECONDS;
 			if ( $expires <= time() ) return null;
-			set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires ), $expires - time() );
+			set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires, stateart_ycloud_ready() ), $expires - time() );
 			$url = home_url( '/calculator/?tab=' . $slug . '#wa=' . $ref );
 			$prompt = $ur ? 'تفصیلات درج کر کے Get a quote دبائیں اور فارم بھیجیں۔ رسید اسی چیٹ میں آئے گی۔' : 'Enter your details, tap Get a quote and submit the form. Keep the receipt option selected for confirmation here. This link is for you only and expires in 23 hours.';
 			return stateart_wa_text( $name . "\n" . $prompt . "\n" . $url );
@@ -141,14 +141,21 @@ function stateart_wa_reply( $from, $message ) {
 }
 
 function stateart_wa_ready() {
+	if ( stateart_ycloud_ready() ) return true;
 	return defined( 'STATEART_WA_PHONE_ID' ) && ctype_digit( (string) STATEART_WA_PHONE_ID )
 		&& defined( 'STATEART_WA_TOKEN' ) && STATEART_WA_TOKEN
 		&& defined( 'STATEART_WA_APP_SECRET' ) && STATEART_WA_APP_SECRET;
 }
 
+function stateart_ycloud_ready() {
+	return defined( 'STATEART_YCLOUD_API_KEY' ) && STATEART_YCLOUD_API_KEY
+		&& defined( 'STATEART_YCLOUD_SIGNING_SECRET' ) && STATEART_YCLOUD_SIGNING_SECRET
+		&& defined( 'STATEART_YCLOUD_WABA_ID' ) && ctype_digit( (string) STATEART_YCLOUD_WABA_ID );
+}
+
 // Only Meta's assigned test phone ID may exchange messages with our own business phone.
 function stateart_wa_is_test_phone() {
-	return defined( 'STATEART_WA_PHONE_ID' ) && '1451078421430399' === (string) STATEART_WA_PHONE_ID;
+	return ! stateart_ycloud_ready() && defined( 'STATEART_WA_PHONE_ID' ) && '1451078421430399' === (string) STATEART_WA_PHONE_ID;
 }
 
 function stateart_wa_allowed_contact( $number ) {
@@ -162,6 +169,17 @@ function stateart_wa_allowed_contact( $number ) {
 
 function stateart_wa_send( $recipient, $payload ) {
 	if ( ! stateart_wa_ready() || ! stateart_wa_allowed_contact( $recipient ) ) return false;
+	if ( stateart_ycloud_ready() ) {
+		$response = wp_remote_post( 'https://api.ycloud.com/v2/whatsapp/messages/sendDirectly', array(
+			'timeout' => 5, 'redirection' => 0,
+			'headers' => array( 'X-API-Key' => STATEART_YCLOUD_API_KEY, 'Content-Type' => 'application/json' ),
+			'body' => wp_json_encode( array( 'from' => '+923117778601', 'to' => '+' . $recipient ) + $payload ),
+		) );
+		if ( is_wp_error( $response ) ) return false;
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		return in_array( wp_remote_retrieve_response_code( $response ), array( 200, 201, 202 ), true )
+			&& ! empty( $body['id'] ) && ! isset( $body['error'] ) && 'failed' !== ( $body['status'] ?? '' );
+	}
 	$response = wp_remote_post( 'https://graph.facebook.com/v27.0/' . STATEART_WA_PHONE_ID . '/messages', array(
 		'timeout' => 6, 'redirection' => 0,
 		'headers' => array( 'Authorization' => 'Bearer ' . STATEART_WA_TOKEN, 'Content-Type' => 'application/json' ),
@@ -188,6 +206,7 @@ function stateart_wa_webhook( $request ) {
 		}
 		return new WP_REST_Response( $challenge, 200 );
 	}
+	if ( stateart_ycloud_ready() ) return new WP_REST_Response( null, 204 );
 	if ( ! stateart_wa_ready() ) return new WP_REST_Response( null, 503 );
 	$raw = $request->get_body();
 	$signature = 'sha256=' . hash_hmac( 'sha256', $raw, STATEART_WA_APP_SECRET );
@@ -204,23 +223,78 @@ function stateart_wa_webhook( $request ) {
 				|| (string) STATEART_WA_PHONE_ID !== (string) ( $value['metadata']['phone_number_id'] ?? '' )
 				|| $display_phone !== preg_replace( '/\D/', '', $value['metadata']['display_phone_number'] ?? '' ) ) continue;
 			foreach ( $value['messages'] ?? array() as $message ) {
-				$from = $message['from'] ?? '';
-				$age = time() - (int) ( $message['timestamp'] ?? 0 );
-				if ( empty( $message['id'] ) || $age < -60 || $age > HOUR_IN_SECONDS
-					|| ! stateart_wa_allowed_contact( $from ) ) continue;
-				// An atomic claim prevents duplicate responses on concurrent webhook retries.
-				$claim = 'sa_wa_event_' . hash( 'sha256', $message['id'] );
-				if ( ! add_option( $claim, 1, '', false ) ) continue;
-				$reply = stateart_wa_reply( $from, $message );
-				if ( $reply && ! stateart_wa_send( $from, $reply ) ) {
-					delete_option( $claim );
-					return new WP_REST_Response( null, 503 );
-				}
-				wp_schedule_single_event( time() + 2 * HOUR_IN_SECONDS, 'stateart_wa_cleanup', array( $claim ) );
+				if ( ! stateart_wa_handle_message( $message ) ) return new WP_REST_Response( null, 503 );
 			}
 		}
 	}
 	return new WP_REST_Response( array( 'ok' => true ), 200 );
+}
+
+function stateart_wa_handle_message( $message ) {
+	$from = $message['from'] ?? '';
+	$age = time() - (int) ( $message['timestamp'] ?? 0 );
+	if ( empty( $message['id'] ) || ! is_string( $message['id'] ) || $age < -60 || $age > HOUR_IN_SECONDS
+		|| ! stateart_wa_allowed_contact( $from ) ) return true;
+	// An atomic claim prevents duplicate responses on concurrent webhook retries.
+	$claim = 'sa_wa_event_' . hash( 'sha256', $message['id'] );
+	if ( ! add_option( $claim, 1, '', false ) ) return true;
+	$reply = stateart_wa_reply( $from, $message );
+	if ( $reply && ! stateart_wa_send( $from, $reply ) ) {
+		delete_option( $claim );
+		return false;
+	}
+	wp_schedule_single_event( time() + 2 * HOUR_IN_SECONDS, 'stateart_wa_cleanup', array( $claim ) );
+	return true;
+}
+
+function stateart_ycloud_signature_ok( $raw, $header ) {
+	$timestamp = null;
+	$signatures = array();
+	foreach ( explode( ',', $header ) as $part ) {
+		list( $key, $value ) = array_pad( explode( '=', trim( $part ), 2 ), 2, '' );
+		if ( 't' === $key ) {
+			if ( null !== $timestamp || ! ctype_digit( $value ) ) return false;
+			$timestamp = $value;
+		} elseif ( 's' === $key ) {
+			$signatures[] = strtolower( $value );
+		}
+	}
+	if ( null === $timestamp || abs( time() - (int) $timestamp ) > 300 ) return false;
+	$expected = hash_hmac( 'sha256', $timestamp . '.' . $raw, STATEART_YCLOUD_SIGNING_SECRET );
+	foreach ( $signatures as $signature ) {
+		if ( hash_equals( $expected, $signature ) ) return true;
+	}
+	return false;
+}
+
+function stateart_ycloud_webhook( $request ) {
+	if ( ! stateart_ycloud_ready() ) return new WP_REST_Response( null, 503 );
+	$raw = $request->get_body();
+	if ( ! stateart_ycloud_signature_ok( $raw, (string) $request->get_header( 'ycloud-signature' ) ) ) {
+		return new WP_REST_Response( null, 403 );
+	}
+	$event = json_decode( $raw, true );
+	$ok = new WP_REST_Response( array( 'ok' => true ), 200 );
+	// Never import conversation history, contacts, status updates or app echoes.
+	if ( 'whatsapp.inbound_message.received' !== ( $event['type'] ?? '' ) ) return $ok;
+	$msg = $event['whatsappInboundMessage'] ?? array();
+	if ( (string) STATEART_YCLOUD_WABA_ID !== ( $msg['wabaId'] ?? '' )
+		|| '+923117778601' !== ( $msg['to'] ?? '' ) || ! is_string( $msg['from'] ?? null )
+		|| ! preg_match( '/^\+[1-9][0-9]{6,14}$/D', $msg['from'] )
+		|| ! is_string( $msg['sendTime'] ?? null ) || ! in_array( $msg['type'] ?? '', array( 'text', 'interactive' ), true ) ) return $ok;
+	$message = array(
+		'id' => $msg['wamid'] ?? $msg['id'] ?? '',
+		'from' => substr( $msg['from'], 1 ),
+		'timestamp' => strtotime( $msg['sendTime'] ),
+	);
+	if ( 'text' === $msg['type'] && is_string( $msg['text']['body'] ?? null ) ) {
+		$message['text'] = array( 'body' => $msg['text']['body'] );
+	} elseif ( 'interactive' === $msg['type'] && is_string( $msg['interactive']['list_reply']['id'] ?? null ) ) {
+		$message['interactive'] = $msg['interactive'];
+	} else {
+		return $ok;
+	}
+	return stateart_wa_handle_message( $message ) ? $ok : new WP_REST_Response( null, 503 );
 }
 
 add_action( 'stateart_wa_cleanup', static function ( $claim ) {
@@ -228,6 +302,11 @@ add_action( 'stateart_wa_cleanup', static function ( $claim ) {
 } );
 
 add_action( 'rest_api_init', static function () {
+	register_rest_route( 'stateart/v1', '/ycloud', array(
+		'methods' => 'POST',
+		'permission_callback' => '__return_true', // Verify the signature over the raw request body.
+		'callback' => 'stateart_ycloud_webhook',
+	) );
 	register_rest_route( 'stateart/v1', '/quote-chat', array(
 		'methods' => 'POST',
 		'permission_callback' => '__return_true',
@@ -300,7 +379,8 @@ function stateart_wa_receipt( $id, $ref ) {
 	if ( ! $id || ! stateart_wa_ready() || ! is_string( $ref ) || ! preg_match( '/^[a-f0-9]{32}$/D', $ref ) ) return;
 	$key = 'sa_wa_ref_' . $ref;
 	$session = get_transient( $key );
-	if ( ! $session || time() >= $session[2] || ! delete_transient( $key ) ) return;
+	if ( ! $session || ( $session[3] ?? false ) !== stateart_ycloud_ready()
+		|| time() >= $session[2] || ! delete_transient( $key ) ) return;
 	list( $recipient, $chat ) = $session;
 	$number = 'SA-' . (int) $id;
 	$ur = 'ur' === get_transient( $chat . '_lang' );
