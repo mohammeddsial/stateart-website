@@ -1,7 +1,11 @@
 <?php
 define( 'ABSPATH', __DIR__ );
 $filters = array();
-function add_action(...$args) {}
+function add_action($tag, $callback, $priority=10, ...$args) {global $actions; $actions[$tag][$priority]=$callback;}
+function get_queried_object_id(){global $queried;return $queried;}
+function is_preview(){global $preview;return $preview;}
+function is_page(){return true;}
+function current_user_can(...$args){return true;}
 function add_filter($name,$callback,...$args) {global $filters; $filters[$name]=$callback;}
 function get_option($key,$default=false){return 'sa_printing_pilot_id'===$key ? 12 : $default;}
 function esc_html($s){return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -40,5 +44,10 @@ foreach(array_filter(array($html,isset($argv[1])?file_get_contents($argv[1]):'')
 foreach ([12,175,0] as $id) {
  $data=$filters['wp_insert_post_data'](['post_type'=>'page','post_status'=>'publish'],['ID'=>$id]);
  check(($id===12?'draft':'publish')===$data['post_status'],'draft only');
+}
+foreach ([[175,true,false],[12,false,false],[12,true,true]] as [$queried,$preview,$expected]) {
+ unset($filters['option_stateart_editor_pages']);
+ $actions['template_redirect'][0]();
+ check(isset($filters['option_stateart_editor_pages'])===$expected,'preview isolated only on pilot');
 }
 echo "PASS\n";

@@ -116,14 +116,14 @@ add_action( 'enqueue_block_editor_assets', static function () {
 	wp_enqueue_media();
 	wp_enqueue_script( $handle, $url . '/inc/printing-pilot/editor.js',
 		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-html-entities', 'wp-rich-text' ),
-		filemtime( __DIR__ . '/editor.js' ), true );
+		substr( hash_file( 'sha256', __DIR__ . '/editor.js' ), 0, 12 ), true );
 	$config = array(
 		'parts' => array_map( 'sa_printing_model', sa_printing_snapshot() ),
 		'block' => wp_json_file_decode( __DIR__ . '/block.json', array( 'associative' => true ) ),
 		'styles' => array(
 			'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Jost:wght@300;400&display=swap',
 			$url . '/assets/css/site.css?ver=' . filemtime( get_template_directory() . '/assets/css/site.css' ),
-			$url . '/inc/printing-pilot/editor.css?ver=' . filemtime( __DIR__ . '/editor.css' ),
+			$url . '/inc/printing-pilot/editor.css?ver=' . substr( hash_file( 'sha256', __DIR__ . '/editor.css' ), 0, 12 ),
 		),
 	);
 	wp_add_inline_script( $handle, 'window.saPrintDraft=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
@@ -146,9 +146,21 @@ add_filter( 'wp_insert_post_data', static function ( $data, $postarr ) {
 	return $data;
 }, 20, 2 );
 
+function sa_printing_is_preview() {
+	return is_preview() && is_page() && get_queried_object_id() && get_queried_object_id() === sa_printing_pilot_id()
+		&& current_user_can( 'edit_post', get_queried_object_id() );
+}
+
+// A draft preview has "/" as its path. Keep the path-based legacy editor from
+// attaching the home page's controls or recording the preview as home content.
+add_action( 'template_redirect', static function () {
+	if ( sa_printing_is_preview() ) {
+		add_filter( 'option_stateart_editor_pages', '__return_empty_array' );
+	}
+}, 0 );
+
 add_filter( 'template_include', static function ( $path ) {
-	if ( is_preview() && is_page() && get_queried_object_id() && get_queried_object_id() === sa_printing_pilot_id()
-		&& current_user_can( 'edit_post', get_queried_object_id() ) ) {
+	if ( sa_printing_is_preview() ) {
 		nocache_headers();
 		add_filter( 'body_class', static function ( $classes ) {
 			return array_merge( $classes, array( 'inner', 'service-page' ) );
