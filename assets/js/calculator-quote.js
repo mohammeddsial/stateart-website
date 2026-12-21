@@ -1,4 +1,5 @@
 (() => {
+ const urQuote=document.documentElement.lang==='ur';
  const form=document.querySelector('#brief-form'), dialog=form?.closest('dialog');
  if(!dialog)return;
  const field=form.querySelector('[name="message"]');
@@ -81,7 +82,7 @@
    const edit=document.createElement('button');
    edit.type='button';
    edit.className='field-hint u';
-   edit.textContent='Use a different number';
+   edit.textContent=urQuote?'دوسرا نمبر استعمال کریں':'Use a different number';
    edit.addEventListener('click',()=>{
     contact.remove();
     const receipt=form.querySelector('[name="sa_wa_ref"]');
@@ -98,7 +99,7 @@
   }catch{
    if(signal.aborted)return;
    const hint=form.querySelector('[data-wa-receipt]');
-   if(hint)hint.textContent='WhatsApp link unavailable. Enter your phone number or request a new link.';
+   if(hint)hint.textContent=urQuote?'واٹس ایپ لنک دستیاب نہیں۔ اپنا فون نمبر لکھیں یا نیا لنک حاصل کریں۔':'WhatsApp link unavailable. Enter your phone number or request a new link.';
   }
  }
  function openQuote(type,description,waRef,email){
@@ -123,7 +124,7 @@
       options.prepend(chip);
       form.addEventListener('reset', () => { chip.remove(); last = ''; }, {once:true});
     }
-    chip.querySelector('span').textContent = label;
+    chip.querySelector('span').textContent = urQuote ? (type==='Flex'?'فلیکس کا تخمینہ':'ایس ایم ڈی کا تخمینہ') : label;
     box = chip.querySelector('input');
     box.value = label;
   }
@@ -139,7 +140,7 @@
     optIn.name = 'sa_wa_ref';
     optIn.value = waRef;
     optIn.checked = true;
-    receipt.append(optIn, ' Send a receipt to the original WhatsApp chat. Uncheck to skip.');
+    receipt.append(optIn, urQuote?' اسی واٹس ایپ چیٹ پر رسید بھیجیں۔ رسید نہیں چاہیے تو نشان ہٹا دیں۔':' Send a receipt to the original WhatsApp chat. Uncheck to skip.');
     form.querySelector('fieldset').after(receipt);
     selectContact(waRef);
   }

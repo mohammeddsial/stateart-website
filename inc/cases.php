@@ -160,6 +160,10 @@ function stateart_cases() {
 			$cache[ $slug ] = $c;
 		}
 	}
+	// Older WordPress installs may still have the legacy project slug.
+	if ( ! isset( $cache['oz-developers-bahria-sky'] ) && isset( $defs['oz-developers-bahria-sky'] ) ) {
+		$cache['oz-developers-bahria-sky'] = $defs['oz-developers-bahria-sky'];
+	}
 	$portfolio = stateart_portfolio();
 	foreach ( $portfolio['media'] as $item ) {
 		if ( isset( $item['case'], $cache[ $item['case'] ] ) && ! isset( $portfolio['stories'][ $item['case'] ] ) ) {
@@ -678,7 +682,7 @@ add_action(
 	'template_redirect',
 	function () {
 		if ( 'bahria-town' === get_query_var( 'sa_case' ) || ( is_page( 'bahria-town' ) && ! stateart_current_area() ) ) {
-			wp_safe_redirect( stateart_case_url( 'oz-developers-bahria-sky' ), 301 );
+			wp_safe_redirect( stateart_is_urdu() ? home_url( '/urdu/case-studies/oz-developers-bahria-sky/' ) : stateart_case_url( 'oz-developers-bahria-sky' ), 301 );
 			exit;
 		}
 	},

@@ -110,7 +110,7 @@ foreach ( array( 'office', 'production', 'unit_1_name', 'unit_2_name', 'unit_3_n
 
 // Load locale dependencies in order and bind the menu and quote drawer before the first tap.
 add_filter( 'script_loader_tag', static function ( $tag, $handle ) {
-	if ( in_array( $handle, array( 'wp-hooks', 'wp-i18n', 'stateart-glass', 'stateart-inner', 'stateart' ), true ) && false === strpos( $tag, 'data-no-defer' ) ) {
+	if ( ! is_front_page() && in_array( $handle, array( 'wp-hooks', 'wp-i18n', 'stateart-glass', 'stateart-inner' ), true ) && false === strpos( $tag, 'data-no-defer' ) ) {
 		return str_replace( '<script ', '<script data-no-defer="1" data-no-optimize="1" ', $tag );
 	}
 	return $tag;
