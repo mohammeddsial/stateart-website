@@ -11,7 +11,6 @@ $study = stateart_current_case()['study'];
 .sa-study small,.sa-study b{display:block;font:600 13px/1.6 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .sa-study summary{cursor:pointer;text-decoration:underline}
 .sa-study .sa-img-note{font-size:14px;line-height:1.5;color:#5a6272;border-left:2px solid #ccd0d6;padding-left:12px}
-.sa-study [lang=ur] *{font:normal 20px/2 "Noto Naskh Arabic",Tahoma,serif;letter-spacing:0}
 .sa-study [lang=ur] b{font-weight:bold}
 .sa-study aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 @media(max-width:760px){.sa-study article{grid-template-columns:1fr;padding:2rem 0}}

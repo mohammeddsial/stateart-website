@@ -1,0 +1,19 @@
+/* The same variable face covers headings and body copy. Keep Latin runs in the site typeface. */
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("../fonts/noto-nastaliq-urdu-v1.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
+}
+:root { --ur: "Noto Nastaliq Urdu", "Inter Tight", Tahoma, serif; }
+html:lang(ur) body, html:lang(ur) :is(button,input,textarea,select),
+body [lang|="ur"], body [lang|="ur"] :is(p,b,h3,strong,summary,a) {
+  font-family: var(--ur);
+  letter-spacing: normal;
+}
+body a[lang|="ur"] { line-height: 2.25; }
+.sa-study [lang="ur"] *, .clip-caption [lang="ur"] :is(summary,strong,p),
+details[lang="ur"] { font-family: var(--ur); line-height: 2.25; letter-spacing: normal; }
+.sa-study [lang="ur"] * { font-size: 19px; }
+details[lang="ur"] summary { cursor: pointer; }

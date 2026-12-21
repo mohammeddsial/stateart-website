@@ -1,5 +1,4 @@
 /* Blog, area pages and the Urdu page. Loaded only there (inc/journal.php). */
-.journal{--ur:'Noto Nastaliq Urdu','Noto Naskh Arabic',Tahoma,serif}
 .jr-h{font-size:clamp(24px,2.1vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0}
 
 /* Blog list: the newest guide is large, the rest are rows */

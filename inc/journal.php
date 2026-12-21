@@ -211,17 +211,26 @@ function stateart_areas_footer() {
 	echo '</ul></nav>';
 }
 
+// Fetch the Urdu face early only on the full Urdu page. Other pages have bilingual links or stories.
+add_action(
+	'wp_head',
+	function () {
+		if ( is_page_template( 'page-urdu.php' ) ) {
+			echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( get_template_directory_uri() . '/assets/fonts/noto-nastaliq-urdu-v1.woff2' ) . '">' . "\n";
+		}
+	},
+	1
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( ! stateart_is_journal() ) {
-			return;
+		if ( stateart_is_journal() ) {
+			$css = '/assets/css/journal.css';
+			wp_enqueue_style( 'stateart-journal', get_template_directory_uri() . $css, array( 'stateart' ), filemtime( get_template_directory() . $css ) );
 		}
-		$css = '/assets/css/journal.css';
-		wp_enqueue_style( 'stateart-journal', get_template_directory_uri() . $css, array( 'stateart' ), filemtime( get_template_directory() . $css ) );
-		if ( ! is_home() ) {
-			wp_enqueue_style( 'stateart-urdu-font', 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-		}
+		$css = '/assets/css/urdu.css';
+		wp_enqueue_style( 'stateart-urdu', get_template_directory_uri() . $css, array( 'stateart' ), filemtime( get_template_directory() . $css ) );
 	},
 	20
 );
