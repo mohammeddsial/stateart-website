@@ -196,10 +196,12 @@ function stateart_journal_links( $service ) {
 
 /** Pair each public page with the same route in the other language. */
 function stateart_language_home_link() {
-	if ( is_404() || is_search() || is_preview() ) {
+	if ( is_404() || is_search() ) {
 		return;
 	}
-	$path = stateart_is_urdu() ? STATEART_URDU_PATH : stateart_public_path();
+	$path = is_preview()
+		? apply_filters( 'stateart_preview_language_path', '' )
+		: ( stateart_is_urdu() ? STATEART_URDU_PATH : stateart_public_path() );
 	if ( ! preg_match( '~^/(?:[a-z0-9-]+/){0,2}$~D', $path ) ) {
 		return;
 	}
