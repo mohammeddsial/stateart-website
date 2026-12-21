@@ -38,3 +38,12 @@ Lists in the Customizer use one item per line; the dark-section rows use `Label 
 If the Projects, Clients or Packages menus are empty, the page shows the built-in Stateart content from `assets/data/defaults.json`.
 
 Without a Formspree form id the brief form opens the visitor's email app.
+
+
+## Lead tracking
+
+Production uses the existing Google Analytics stream G-WDG86F2KY6. `call_click` and `whatsapp_click` measure contact intent, not connected calls or delivered messages. `quotation_start` measures the first interaction with a brief; `generate_lead` fires only after the server accepts a submission (CF7 `mail_sent` or the first-party brief endpoint's `ok: true`). Failed, spam, CAPTCHA and mail-app fallback attempts are not leads. Mark `generate_lead` as a GA4 key event; keep contact clicks separate.
+
+The shared tracker runs on English and Urdu pages and the calculator. It sends no form values, phone numbers, message text, link queries or URL fragments. Local and Vercel hosts do not send these production events. Embedded calculators reuse the parent's tag; the standalone calculator loads the existing stream. WordPress continues to use its existing Google tag.
+
+Run `node tests/lead-tracking.test.cjs` to verify privacy, duplicate prevention, host gating and accepted/failed form-response handling without sending requests. Google Analytics reporting access is separate from the Search Console connector.

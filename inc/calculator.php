@@ -26,6 +26,7 @@ add_action(
 			'manifest.webmanifest'       => 'application/manifest+json',
 			'sw.js'                      => 'application/javascript',
 			'services.js'                => 'application/javascript',
+			'tracking.js'                => 'application/javascript',
 			'stateart-wordmark-white.svg' => 'image/svg+xml',
 			'icons/favicon.svg'          => 'image/svg+xml',
 			'icons/apple-touch-icon.png' => 'image/png',
@@ -36,7 +37,9 @@ add_action(
 		if ( ! isset( $types[ $name ] ) ) {
 			return;
 		}
-		$file = get_template_directory() . '/assets/calculator/' . $name;
+		$file = 'tracking.js' === $name
+			? get_template_directory() . '/assets/js/lead-tracking.js'
+			: get_template_directory() . '/assets/calculator/' . $name;
 		if ( ! is_readable( $file ) ) {
 			return;
 		}

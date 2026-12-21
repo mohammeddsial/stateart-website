@@ -67,6 +67,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$uri = get_template_directory_uri() . '/assets';
+		wp_enqueue_script( 'stateart-tracking', $uri . '/js/lead-tracking.js', array(), filemtime( get_template_directory() . '/assets/js/lead-tracking.js' ), true );
 		wp_enqueue_script( 'stateart-glass', $uri . '/js/sa-glass.js', array(), filemtime( get_template_directory() . '/assets/js/sa-glass.js' ), true );
 		wp_enqueue_style( 'stateart-fonts', 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Jost:wght@300;400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'stateart', $uri . '/css/site.css', array( 'stateart-fonts' ), filemtime( get_template_directory() . '/assets/css/site.css' ) );

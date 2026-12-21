@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-stateart-tracking="1">
 <head>
 <meta charset="utf-8">
+<script defer src="tracking.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://stateart.pk/calculator/">
 <script type="application/ld+json">
@@ -618,6 +619,7 @@ window.requestStateartQuote = function() {
   if (!brief) return;
   const email = quoteEmail();
   if (!email) return;
+  document.dispatchEvent(new Event('stateart:quotation-start'));
   const {type,summary} = brief;
   // The static Vercel preview has no mail backend. Open the protected WordPress form.
   if (!useLiveForm && window.frameElement && typeof parent.stateartQuote === 'function') {
@@ -645,6 +647,7 @@ $('whatsapp').addEventListener('click', event => {
   if (!brief) return;
   const email = quoteEmail();
   if (!email) return;
+  document.dispatchEvent(new Event('stateart:whatsapp-open'));
   const text = brief.summary + '\nClient email: ' + email;
   window.open('https://wa.me/923117778601?text=' + encodeURIComponent(text),'_blank','noopener,noreferrer');
 });
