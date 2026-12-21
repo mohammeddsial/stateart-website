@@ -1,0 +1,33 @@
+/* Loaded only inside the test draft canvas. Public CSS stays untouched. */
+body.sa-print-editor {
+	margin:0; padding:0; background:var(--paper);color:var(--ink);
+	font:16px/1.25 'Inter Tight',Arial,sans-serif;letter-spacing:-.005em;
+}
+.sa-print-editor .editor-visual-editor__post-title-wrapper,
+.sa-print-editor .edit-post-visual-editor__post-title-wrapper,
+.sa-print-editor .wp-block-post-title,
+.sa-print-editor .block-editor-default-block-appender {display:none}
+.sa-print-editor .is-root-container {
+	max-width:none!important;padding:0!important;margin:0!important;
+	font:inherit;color:inherit;letter-spacing:inherit;
+}
+.sa-print-editor section[data-print-section] {
+	width:100%;max-width:none!important;margin:0!important;
+}
+.sa-print-editor .svc-hero .cs-title {font-size:clamp(44px,5.1vw,94px);overflow-wrap:anywhere}
+.sa-print-editor .cs-tags li,.sa-print-editor .rv {opacity:1;transform:none}
+.sa-print-editor .sa-run {
+	display:inline; white-space:normal!important; color:inherit;
+	font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:text;
+}
+.sa-print-editor .sa-run:hover,.sa-print-editor img[role="button"]:hover {outline:1px dashed var(--cyan);outline-offset:2px}
+.sa-print-editor .sa-run:focus {outline:2px solid var(--cyan);outline-offset:3px}
+.sa-print-editor img[role="button"] {cursor:pointer}
+.sa-print-editor .svc-shot a:hover img {transform:none}
+.sa-print-editor .svc-shot img {pointer-events:auto}
+.sa-print-editor .cs-tags,.sa-print-editor .svc-grid,.sa-print-editor .sv-steps,.sa-print-editor .sv-list {padding-inline-start:0}
+.sa-print-editor .cs-title {margin:0}
+.sa-print-editor h2 {margin:0}
+.sa-print-editor .cs-row a {color:inherit}
+.sa-print-editor .faq-item summary {cursor:pointer}
+.sa-print-editor .svc-work {scroll-margin-top:64px}
