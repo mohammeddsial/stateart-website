@@ -7,6 +7,7 @@
  * @package Stateart
  */
 
+require_once __DIR__ . '/inc/urdu.php';
 get_header();
 $sa_services = array(
 	'signage'             => array( 'سائن بورڈ اور 3D حروف', 'دکان کے بورڈ، ایکریلک اور دھات کے حروف، ایل ای ڈی اور بیک لِٹ سائن، دفتر کے استقبالیہ لوگو اور راستہ بتانے والے سائن۔' ),

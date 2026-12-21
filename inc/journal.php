@@ -195,6 +195,21 @@ function stateart_journal_links( $service ) {
 }
 
 /** Footer column: areas and the Urdu page. */
+function stateart_language_home_link() {
+	if ( is_page_template( 'page-urdu.php' ) ) {
+		echo '<a class="u lang-home" lang="en" dir="ltr" href="' . esc_url( home_url( '/' ) ) . '"><span>English</span></a>';
+	} elseif ( is_front_page() ) {
+		$url = stateart_page_url( 'urdu', '' );
+		if ( $url ) {
+			echo '<a class="u lang-home" lang="ur" dir="rtl" href="' . esc_url( $url ) . '"><span>اردو</span></a>';
+		}
+	}
+}
+
+function stateart_ui_label( $label ) {
+	return function_exists( 'stateart_urdu_label' ) ? stateart_urdu_label( $label ) : $label;
+}
+
 function stateart_areas_footer() {
 	$links = stateart_area_links();
 	$urdu  = stateart_page_url( 'urdu', '' );
@@ -203,7 +218,7 @@ function stateart_areas_footer() {
 	}
 	echo '<nav class="foot-col foot-areas" aria-label="' . esc_attr__( 'Areas in Lahore', 'stateart' ) . '"><p class="foot-h">' . esc_html__( 'Areas in Lahore', 'stateart' ) . '</p><ul>';
 	foreach ( $links as $l ) {
-		echo '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( $l[0] ) . '</a></li>';
+		echo '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( stateart_ui_label( $l[0] ) ) . '</a></li>';
 	}
 	if ( $urdu ) {
 		echo '<li><a class="u" lang="ur" href="' . esc_url( $urdu ) . '">اردو</a></li>';
@@ -239,7 +254,7 @@ add_action(
 add_filter(
 	'language_attributes',
 	function ( $attrs ) {
-		return is_page_template( 'page-urdu.php' ) ? 'lang="ur"' : $attrs;
+		return is_page_template( 'page-urdu.php' ) ? 'lang="ur" dir="rtl"' : $attrs;
 	}
 );
 

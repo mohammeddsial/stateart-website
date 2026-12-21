@@ -408,16 +408,16 @@ function stateart_primary_links() {
 function stateart_nav_desktop() {
 	foreach ( stateart_primary_links() as $i => $n ) {
 		if ( ! $n['children'] ) {
-			echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( $n['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			continue;
 		}
 		$id = 'sub-' . $i;
 		echo '<div class="nav-drop">';
-		echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( $n['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		echo '<button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '"><span class="vh">' . esc_html( sprintf( /* translators: %s: menu item */ __( 'Show %s', 'stateart' ), $n['title'] ) ) . '</span><span aria-hidden="true">▾</span></button>';
+		echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '"><span class="vh">' . esc_html( sprintf( /* translators: %s: menu item */ __( 'Show %s', 'stateart' ), stateart_ui_label( $n['title'] ) ) ) . '</span><span aria-hidden="true">▾</span></button>';
 		echo '<ul class="nav-sub' . ( count( $n['children'] ) > 7 ? ' cols' : '' ) . '" id="' . esc_attr( $id ) . '">';
 		foreach ( $n['children'] as $c ) {
-			echo '<li><a href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( $c['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<li><a href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( stateart_ui_label( $c['title'] ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '</ul></div>';
 	}
@@ -426,17 +426,17 @@ function stateart_nav_desktop() {
 /** Phone and tablet menu links (children shown as a small list under their parent). */
 function stateart_nav_mobile() {
 	foreach ( stateart_primary_links() as $n ) {
-		echo '<a href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '><span>' . esc_html( $n['title'] ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<a href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '><span>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( $n['children'] ) {
 			echo '<ul class="menu-sub">';
 			foreach ( $n['children'] as $c ) {
-				echo '<li><a href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( $c['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<li><a href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( stateart_ui_label( $c['title'] ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 			echo '</ul>';
 		}
 	}
 	if ( stateart_blog_url() ) {
-		echo '<a href="' . esc_url( stateart_blog_url() ) . '"' . ( is_home() ? ' aria-current="page"' : '' ) . '><span>Blog</span></a>';
+		echo '<a href="' . esc_url( stateart_blog_url() ) . '"' . ( is_home() ? ' aria-current="page"' : '' ) . '><span>' . esc_html__( 'Blog', 'stateart' ) . '</span></a>';
 	}
 }
 
@@ -448,22 +448,22 @@ function stateart_footer_column( $location, $title ) {
 	}
 	echo '<nav class="foot-col" aria-label="' . esc_attr( $title ) . '"><p class="foot-h">' . esc_html( $title ) . '</p><ul>';
 	foreach ( $tree as $n ) {
-		echo '<li><a class="u" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( $n['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<li><a class="u" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		foreach ( $n['children'] as $c ) {
-			echo '<li><a class="u" href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( $c['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<li><a class="u" href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( stateart_ui_label( $c['title'] ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 	}
 	if ( 'footer_company' === $location && stateart_faq_url() && ! in_array( stateart_faq_url(), array_column( $tree, 'url' ), true ) ) {
-		echo '<li><a class="u" href="' . esc_url( stateart_faq_url() ) . '">FAQs</a></li>';
+		echo '<li><a class="u" href="' . esc_url( stateart_faq_url() ) . '">' . esc_html__( 'FAQs', 'stateart' ) . '</a></li>';
 	}
 	if ( 'footer_company' === $location && stateart_blog_url() && ! in_array( stateart_blog_url(), array_column( $tree, 'url' ), true ) ) {
-		echo '<li><a class="u" href="' . esc_url( stateart_blog_url() ) . '">Blog</a></li>';
+		echo '<li><a class="u" href="' . esc_url( stateart_blog_url() ) . '">' . esc_html__( 'Blog', 'stateart' ) . '</a></li>';
 	}
 	if ( 'footer_company' === $location && stateart_terms_url() && ! in_array( stateart_terms_url(), array_column( $tree, 'url' ), true ) ) {
-		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">Terms</a></li>';
+		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">' . esc_html__( 'Terms', 'stateart' ) . '</a></li>';
 	}
 	if ( 'footer_company' === $location && get_privacy_policy_url() && ! in_array( get_privacy_policy_url(), array_column( $tree, 'url' ), true ) ) {
-		echo '<li><a class="u" href="' . esc_url( get_privacy_policy_url() ) . '">Privacy policy</a></li>';
+		echo '<li><a class="u" href="' . esc_url( get_privacy_policy_url() ) . '">' . esc_html__( 'Privacy policy', 'stateart' ) . '</a></li>';
 	}
 	echo '</ul></nav>';
 }
