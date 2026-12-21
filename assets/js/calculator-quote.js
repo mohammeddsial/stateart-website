@@ -43,6 +43,64 @@
   form.addEventListener('reset',stop);
   opener.postMessage({type:'sa-quote-ready',ref},origin);
  }
+ const phone=form.querySelector('[name="phone"]');
+ let chatRequest;
+ function clearContact(){
+  chatRequest?.abort();
+  if(phone?.readOnly && form.querySelector('[name="sa_wa_phone_ref"]')){
+   phone.readOnly=false;
+   phone.value='';
+  }
+  form.querySelector('[data-wa-contact]')?.remove();
+  form.querySelector('[data-wa-receipt]')?.remove();
+ }
+ form.addEventListener('reset',clearContact);
+ form.addEventListener('wa-expired',()=>{
+  clearContact();
+  phone?.focus();
+ });
+ async function selectContact(ref){
+  if(!phone || new URL(form.action).origin!==location.origin)return;
+  const controller=chatRequest=new AbortController();
+  const {signal}=controller;
+  try{
+   const res=await fetch('/wp-json/stateart/v1/quote-chat',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref}),
+    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal
+   });
+   if(!res.ok)throw new Error();
+   const {last4}=await res.json();
+   if(!/^\d{4}$/.test(last4))throw new Error();
+   if(signal.aborted || phone.value.trim())return;
+   const contact=document.createElement('div');
+   contact.dataset.waContact='1';
+   const link=document.createElement('input');
+   link.type='hidden';
+   link.name='sa_wa_phone_ref';
+   link.value=ref;
+   const edit=document.createElement('button');
+   edit.type='button';
+   edit.className='field-hint u';
+   edit.textContent='Use a different number';
+   edit.addEventListener('click',()=>{
+    contact.remove();
+    const receipt=form.querySelector('[name="sa_wa_ref"]');
+    if(receipt)receipt.checked=false;
+    phone.readOnly=false;
+    phone.value='';
+    phone.focus();
+   });
+   contact.append(link,edit);
+   phone.closest('.f-row').after(contact);
+   phone.readOnly=true;
+   phone.value='WhatsApp •••• '+last4;
+   phone.dispatchEvent(new Event('input',{bubbles:true}));
+  }catch{
+   if(signal.aborted)return;
+   const hint=form.querySelector('[data-wa-receipt]');
+   if(hint)hint.textContent='WhatsApp link unavailable. Enter your phone number or request a new link.';
+  }
+ }
  function openQuote(type,description,waRef,email){
   if (!description) return;
   const special = ['Flex','SMD'].includes(type);
@@ -71,7 +129,7 @@
   }
   box.checked = true;
   box.dispatchEvent(new Event('change',{bubbles:true}));
-  form.querySelector('[data-wa-receipt]')?.remove();
+  clearContact();
   if (/^[a-f0-9]{32}$/.test(waRef)) {
     const receipt = document.createElement('label');
     receipt.dataset.waReceipt = '1';
@@ -83,7 +141,7 @@
     optIn.checked = true;
     receipt.append(optIn, ' Send a receipt to the original WhatsApp chat. Uncheck to skip.');
     form.querySelector('fieldset').after(receipt);
-    form.addEventListener('reset', () => receipt.remove(), {once:true});
+    selectContact(waRef);
   }
   dialog.classList.add('full');
   if(!dialog.open)dialog.showModal();

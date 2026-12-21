@@ -146,7 +146,7 @@ function stateart_brief_submit( $req ) {
 	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_post_meta( $id, 'sa_brief_mailed', $sent ? 'yes' : 'no' );
-		stateart_wa_receipt( $id, $req->get_param( 'sa_wa_ref' ) );
+		stateart_wa_finish_quote( $id, $req->get_param( 'sa_wa_ref' ), $req->get_param( 'sa_wa_phone_ref' ) );
 	}
 	if ( ! $id && ! $sent ) {
 		return new WP_REST_Response( array( 'ok' => false ), 500 );

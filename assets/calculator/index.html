@@ -316,6 +316,7 @@ html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!imp
     <label class="f" for="clientEmail"><span data-t="email">Client email (required for quotes)</span></label>
     <input id="clientEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="name@company.com" aria-describedby="emailHint emailError">
     <p class="note" id="emailHint" data-t="emailHint">Your email goes to Stateart when you submit a quote request or share directly with us on WhatsApp. The Share button leaves it out.</p>
+    <p class="note" id="linkedPhone" role="status" hidden></p>
     <p class="note" id="emailError" data-t="emailError" role="alert" hidden>Enter a valid email address, such as name@company.com.</p>
   </div>
 
@@ -502,6 +503,18 @@ const requested = qs.get('tab') || location.hash.slice(1);
 // Keep the original chat reference in memory only. Shared links omit it.
 const waRef = location.hash.match(/^#wa=([a-f0-9]{32})$/)?.[1];
 if (waRef) history.replaceState(null,'',location.pathname+location.search);
+if (waRef && !useLiveForm) {
+  const hint = $('linkedPhone');
+  fetch('/wp-json/stateart/v1/quote-chat',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:waRef}),
+    credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'
+  }).then(response => response.ok ? response.json() : null).then(data => {
+    if (!/^\d{4}$/.test(data?.last4)) return;
+    hint.textContent = L === 'ur' ? 'واٹس ایپ نمبر منتخب ہے۔ آخری ہندسے ' + data.last4 :
+      'WhatsApp •••• ' + data.last4 + ' selected. You can change this number in the quote form.';
+    hint.hidden = false;
+  }).catch(() => {}); // Keep manual entry available offline.
+}
 if (planner.has(requested)) tab = requested;
 ready = true;
 applyLang();

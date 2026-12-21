@@ -228,12 +228,60 @@ add_action( 'stateart_wa_cleanup', static function ( $claim ) {
 } );
 
 add_action( 'rest_api_init', static function () {
+	register_rest_route( 'stateart/v1', '/quote-chat', array(
+		'methods' => 'POST',
+		'permission_callback' => '__return_true',
+		'callback' => static function ( $request ) {
+			$data = $request->get_json_params();
+			$phone = stateart_wa_quote_phone( $data['ref'] ?? '' );
+			$response = new WP_REST_Response( $phone ? array( 'last4' => substr( $phone, -4 ) ) : array(), $phone ? 200 : 404 );
+			$response->header( 'Cache-Control', 'private, no-store' );
+			return $response;
+		},
+	) );
 	register_rest_route( 'stateart/v1', '/whatsapp', array(
 		'methods' => 'GET,POST',
 		'permission_callback' => '__return_true', // The callback verifies the challenge or the raw-body signature.
 		'callback' => 'stateart_wa_webhook',
 	) );
 } );
+
+// A private link can select the original contact. Never send the full number to the browser.
+function stateart_wa_quote_phone( $ref ) {
+	if ( ! is_string( $ref ) || ! preg_match( '/^[a-f0-9]{32}$/D', $ref ) ) return '';
+	$session = get_transient( 'sa_wa_ref_' . $ref );
+	if ( ! is_array( $session ) || time() >= ( $session[2] ?? 0 ) ) return '';
+	$phone = $session[0] ?? '';
+	return is_string( $phone ) && preg_match( '/^[1-9][0-9]{6,14}$/D', $phone ) ? '+' . $phone : '';
+}
+
+// Resolve the masked selection before either WordPress form validates or emails it.
+add_filter( 'rest_request_before_callbacks', static function ( $response, $handler, $request ) {
+	if ( null !== $response || 'POST' !== $request->get_method() ) return $response;
+	$params = $request->get_body_params();
+	if ( ! isset( $params['sa_wa_phone_ref'] ) ) return $response;
+	$route = $request->get_route();
+	$cf7 = '/contact-form-7/v1/contact-forms/' . stateart_cf7_id() . '/feedback' === $route;
+	if ( ! $cf7 && '/stateart/v1/brief' !== $route ) return $response;
+	$field = $cf7 ? 'your-phone' : 'phone';
+	$ref = $params['sa_wa_phone_ref'];
+	$phone = stateart_wa_quote_phone( $ref );
+	if ( ! $phone || ( $params[$field] ?? '' ) !== 'WhatsApp •••• ' . substr( $phone, -4 )
+		|| ( $params['sa_wa_ref'] ?? $ref ) !== $ref ) {
+		return new WP_Error( 'quote_chat_expired', 'Enter a phone number or request a new WhatsApp link.', array( 'status' => 410 ) );
+	}
+	$request->set_param( $field, $phone );
+	if ( $cf7 ) $_POST[ $field ] = $phone; // Contact Form 7 validates the raw form fields.
+	return $response;
+}, 10, 3 );
+
+function stateart_wa_finish_quote( $id, $receipt, $contact ) {
+	if ( $receipt ) {
+		stateart_wa_receipt( $id, $receipt );
+	} elseif ( $id && stateart_wa_quote_phone( $contact ) ) {
+		delete_transient( 'sa_wa_ref_' . $contact );
+	}
+}
 
 // Meta requires a literal numeric challenge, without REST's JSON string quotes.
 add_filter( 'rest_pre_serve_request', static function ( $served, $result, $request ) {
