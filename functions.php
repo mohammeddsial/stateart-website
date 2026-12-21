@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.25.5' );
+define( 'STATEART_VERSION', '1.25.6' );
 
 require get_template_directory() . '/inc/calculator.php';
 require get_template_directory() . '/inc/content.php';
@@ -112,4 +112,20 @@ add_action(
 		do_action( 'hostinger_purge_cache' );
 	},
 	99
+);
+
+/* XML-RPC is not used (no Jetpack or mobile app publishing); turn it off and drop its pingback header. */
+add_filter( 'xmlrpc_enabled', '__return_false' );
+add_filter(
+	'wp_headers',
+	function ( $headers ) {
+		unset( $headers['X-Pingback'] );
+		return $headers;
+	}
+);
+add_filter(
+	'xmlrpc_methods',
+	function () {
+		return array();
+	}
 );
