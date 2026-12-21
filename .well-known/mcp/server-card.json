@@ -1,0 +1,148 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+    "name": "stateart",
+    "title": "Stateart",
+    "version": "1.25.0",
+    "description": "Read-only information about Stateart, a print, signage and advertising company in Lahore, Pakistan: services, case studies, FAQs and contact details.",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+        "name": "stateart",
+        "title": "Stateart",
+        "version": "1.25.0"
+    },
+    "iconUrl": "https://stateart.pk/wp-content/themes/stateart/assets/img/stateart-site-icon-512.png",
+    "documentationUrl": "https://stateart.pk/llms.txt",
+    "endpoint": "https://stateart.pk/wp-json/stateart/v1/mcp",
+    "transport": {
+        "type": "streamable-http",
+        "endpoint": "https://stateart.pk/wp-json/stateart/v1/mcp"
+    },
+    "authentication": {
+        "required": false,
+        "schemes": []
+    },
+    "capabilities": {
+        "tools": {
+            "listChanged": false
+        }
+    },
+    "tools": [
+        {
+            "name": "list_services",
+            "title": "List services",
+            "description": "List every service Stateart offers in Lahore, Pakistan, with a short description and page address.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "get_service",
+            "title": "Get one service",
+            "description": "Get what one Stateart service includes, with its questions and answers.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "service": {
+                        "type": "string",
+                        "description": "Service to look up.",
+                        "enum": [
+                            "printing",
+                            "signage",
+                            "outdoor-advertising",
+                            "branding",
+                            "project-execution",
+                            "events-stages",
+                            "exhibition-stands",
+                            "interiors-fit-outs",
+                            "architectural-models",
+                            "sculptures-monuments",
+                            "festive-decor",
+                            "corporate-gifts",
+                            "packaging",
+                            "custom-calligraphy",
+                            "medals",
+                            "albums",
+                            "trophies",
+                            "lights",
+                            "flags"
+                        ]
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "service"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "search_projects",
+            "title": "Search projects",
+            "description": "Search Stateart case studies by client, industry or type of work. Design concepts are labelled as concepts.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Words to look for, for example \"3D sign board\" or \"restaurant\".",
+                        "maxLength": 200
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "query"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "search_faqs",
+            "title": "Search FAQs",
+            "description": "Search answers about printing, signage and advertising in Lahore: what affects prices, what to send for a quote, approvals and installation.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Words to look for, for example \"3D sign board\" or \"restaurant\".",
+                        "maxLength": 200
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "query"
+                ]
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "get_contact",
+            "title": "Get contact details",
+            "description": "Get the Stateart address, phone, email, opening hours and how to request a quote.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        }
+    ]
+}

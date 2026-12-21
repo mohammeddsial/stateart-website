@@ -1,0 +1,6 @@
+Source: https://stateart.pk/case-studies/evee/# The evee 2026 desk setA scenic calendar and a green notebook frame the smaller accessories in this desk set.[![evee: The evee 2026 desk set (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/evee-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/evee-1.webp)AI mockup## The evee 2026 desk set**Outcome** The overhead mockup shows how the five pieces fit together in a black presentation box.About this image: We placed the key ring, charging cable and pen in separate slots between the calendar and notebook. The evee name appears on the notebook, pen and key ring.اردو میں پڑھیں### ای وی کا ۲۰۲۶ کا ڈیسک سیٹ**ڈیزائن کا خیال** قدرتی مناظر والے کیلنڈر اور سبز نوٹ بک کے درمیان چھوٹی اشیا کے لیے جگہ رکھی گئی ہے۔**نتیجہ** اوپر سے بنائے گئے موک اپ میں سیاہ ڈبے کے اندر پانچوں اشیا کی ترتیب دکھائی گئی ہے۔**تیاری کے مراحل** ہم نے چابی کا حلقہ، چارجنگ کیبل اور قلم الگ الگ خانوں میں رکھے۔ نوٹ بک، قلم اور چابی کے حلقے پر ای وی کا نام ہے۔## Related services- [Corporate gifts & awards ↗](https://stateart.pk/services/corporate-gifts/)
+- [Printing ↗](https://stateart.pk/services/printing/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:04:35 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:04:35 -->
+<!-- Guest Mode -->

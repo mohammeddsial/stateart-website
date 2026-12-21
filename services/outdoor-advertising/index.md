@@ -1,0 +1,73 @@
+Source: https://stateart.pk/services/outdoor-advertising/# Outdoor advertising in Lahore- Billboards
+- Streamers
+- Vehicle branding
+- Activations## Your campaign, out where people actually are.We plan, design, print and put up your outdoor campaign in Lahore: billboards, streamers, pole signs and vehicle branding. Tell us the areas, campaign dates, formats and quantities and we plan the production and installation.## Choose the outdoor format for your campaign- **Billboards and hoardings** A large fixed face suits a clear campaign message seen from a road or an open approach. Compare the site, approach direction, dimensions, lighting and booking period before choosing the creative.
+- **Streamers, pole signs and campaign displays** Repeated smaller displays can carry an identity along a route or around an event. Keep artwork readable at the intended distance and confirm the permitted positions, quantity and installation dates.
+- **Vehicle and retail branding** Vehicle graphics move with the vehicle; retail graphics work at a shop, mall or product display. Match the material, artwork and fitting method to the surface, viewing distance and period of use.## What affects the price?- Target locations, display format, dimensions, quantity and campaign duration.
+- Any media-space rental or booking cost, quoted separately from artwork and production.
+- Print material, lighting or fabrication requirements, and the number of artwork adaptations.
+- Site access, installation, transport, maintenance and removal on the agreed dates.## What to send for a quote- The product or offer, campaign goal, target audience and preferred Lahore areas or routes, for example MM Alam Road, Main Boulevard Gulberg, Canal Road, DHA or Ring Road.
+- Start and end dates, available budget, preferred formats and the number or size of displays.
+- Logo and approved campaign artwork, or a request for design; include site photos or location references when available.
+- Our quote lists media booking, design, printing, installation and removal as separate lines, so you see exactly what you pay for. We confirm every location, size and permission before anything goes up, and send you installation photos of each site.## Related case studies- [OZ Developers campaign displays ↗](https://stateart.pk/case-studies/oz-developers/) Roadside displays, lit campaign signs and event setups for the Lahore Sky campaign.
+- [Punjab Government roadside signage ↗](https://stateart.pk/case-studies/punjab-government/) Roadside signs in Lahore and Ramadan lighting for the Government of Punjab.
+- [Islamabad Golf City promotional displays ↗](https://stateart.pk/case-studies/islamabad-golf-city/) Explore pennant and illuminated-display layouts showing a consistent project identity across different promotional formats.
+- Pictures marked AI mockup are visualisations made from our project photos.## Our work24 photos- [![OZ Developers (Lahore Sky): Outdoor advertising (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-2.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-2.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![OZ Developers (Lahore Sky): Outdoor advertising (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-4.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-4.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![An illuminated roadside cutout (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-2.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-2.webp)[Punjab Government · View project ↗](https://stateart.pk/case-studies/punjab-government/)
+- [![Coca-Cola: Outdoor advertising (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/coca-cola-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/coca-cola-1.webp)[Coca-Cola · View project ↗](https://stateart.pk/case-studies/coca-cola/)
+- [![Gulberg at sunset (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-1.webp)[Punjab Government · View project ↗](https://stateart.pk/case-studies/punjab-government/)
+- [![Outdoor advertising project by Stateart, photo 6](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/06-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/06.webp)
+- [![Outdoor advertising project by Stateart, photo 7](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/07-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/07.webp)
+- [![Outdoor advertising project by Stateart, photo 8](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/08-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/08.webp)
+- [![OZ Developers (Lahore Sky): Outdoor advertising (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-6.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-6.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![OZ Developers (Lahore Sky): Outdoor advertising (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-5.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-5.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![Outdoor advertising project by Stateart, photo 11](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/13-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/13.webp)
+- [![Outdoor advertising project by Stateart, photo 12](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/16-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/16.webp)
+- [![Outdoor advertising project by Stateart, photo 13](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/18-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/outdoor-advertising/18.webp)
+- [![Islamabad Golf City sponsored pennants in four colours (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/islamabad-golf-city-4.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/islamabad-golf-city-4.webp)[Islamabad Golf City · View project ↗](https://stateart.pk/case-studies/islamabad-golf-city/)
+- [![Islamabad Golf City illuminated advertising display (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/islamabad-golf-city-3.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/islamabad-golf-city-3.webp)[Islamabad Golf City · View project ↗](https://stateart.pk/case-studies/islamabad-golf-city/)
+- [![Islamabad Golf City floor display before lighting (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/islamabad-golf-city-2.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/islamabad-golf-city-2.webp)[Islamabad Golf City · View project ↗](https://stateart.pk/case-studies/islamabad-golf-city/)
+- [![FWO anniversary display (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/fwo-4.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/fwo-4.webp)[FWO · View project ↗](https://stateart.pk/case-studies/fwo/)
+- [![Ninety Homes dark flag layout (concept) (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-1.webp)[Ninety · View project ↗](https://stateart.pk/case-studies/ninety-flags/)
+- [![Ninety Housing red flag layout (concept) (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-2.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-2.webp)[Ninety · View project ↗](https://stateart.pk/case-studies/ninety-flags/)
+- [![Ninety Farms green flag layout (concept) (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-3.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-3.webp)[Ninety · View project ↗](https://stateart.pk/case-studies/ninety-flags/)
+- [![Ninety Tower blue flag layout (concept) (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-4.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ninety-flags-4.webp)[Ninety · View project ↗](https://stateart.pk/case-studies/ninety-flags/)
+- [![KIPS School roadside sign near Clock Tower (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/kips-school-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/kips-school-1.webp)[KIPS School · View project ↗](https://stateart.pk/case-studies/kips-school/)
+- [![One lunch deal on two Bahria Town lightboxes (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/forks-n-knives-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/forks-n-knives-1.webp)[Forks n Knives · View project ↗](https://stateart.pk/case-studies/forks-n-knives/)
+- [![Toppy roadside shelter design (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/toppy-7.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/toppy-7.webp)[Toppy · View project ↗](https://stateart.pk/case-studies/toppy/)### What we do- Billboards and hoardings
+- Streamers, pole signs and bunting
+- Mall, retail and in-store branding
+- Vehicle and fleet branding
+- Shop and market branding drives
+- Event, exhibition and activation branding
+- Campaign creative for outdoor and print### How it works- Plan: the audience, areas and formats that suit your budget.
+- Create: campaign design adapted to each size and site.
+- Produce: printing and fabrication at our production unit.
+- Install: our team puts it up and sends photo proof.
+- Maintain and remove: on the dates agreed.### Why StateartMedia planning, creative, printing and installation sit under one roof, so the campaign stays consistent and on schedule. You get photo proof of every installation.## Questions### What outdoor advertising do you handle?Billboards, streamers, pole signs, mall and in-store branding, vehicle branding, and on-ground activations.### Do you design the campaign too?Yes. Our studio creates the campaign and adapts it to every size and location.### Will I see proof that the ads went up?Yes. We send installation photos of every location, and we agree upfront whether maintenance checks during the campaign and removal at the end are included.### How do I start an outdoor campaign?Share your product, campaign goal, target areas, budget, dates and preferred formats. Include the size or quantity and any available site references. We can then discuss creative, production, placement and installation as an agreed scope.### What changes an outdoor advertising quotation?Location, media booking, display size, quantity, campaign length, print or build specification and installation access. We list media rental, creative, production, installation and removal separately, so you can compare sites easily.### Should I choose a billboard, streamers or vehicle branding?Start with the audience, location, viewing distance, campaign period and budget. Billboards offer a large fixed message, repeated smaller displays can support a route or event, and vehicle graphics follow a moving asset. Confirm the actual sites and surfaces before adapting artwork.### What should I check before approving an outdoor placement?We confirm the exact location, size, direction of traffic, lighting, booking dates and who arranges permission, in writing, before we produce or place anything. After installation you get photos of every site.### Can one design be used on every outdoor format?The campaign identity can stay consistent, but the layout needs adapting to each format. Letter size, crop, reading distance and the available display area change between a billboard, pole display and vehicle panel.### Areas and guides- [Gulberg](https://stateart.pk/areas/gulberg/)
+- [DHA](https://stateart.pk/areas/dha/)
+- [Bahria Town](https://stateart.pk/areas/bahria-town/)
+- [Johar Town](https://stateart.pk/areas/johar-town/)
+- [اردو میں پڑھیں](https://stateart.pk/urdu/)### Other services- [Printing](https://stateart.pk/services/printing/)
+- [Signage](https://stateart.pk/services/signage/)
+- [Branding](https://stateart.pk/services/branding/)
+- [Project execution](https://stateart.pk/services/project-execution/)
+- [Events & stages](https://stateart.pk/services/events-stages/)
+- [Exhibition stands](https://stateart.pk/services/exhibition-stands/)
+- [Interiors & fit-outs](https://stateart.pk/services/interiors-fit-outs/)
+- [Architectural models](https://stateart.pk/services/architectural-models/)
+- [Sculptures & monuments](https://stateart.pk/services/sculptures-monuments/)
+- [Festive & Ramadan decor](https://stateart.pk/services/festive-decor/)
+- [Corporate gifts & awards](https://stateart.pk/services/corporate-gifts/)
+- [Packaging design](https://stateart.pk/services/packaging/)
+- [Custom Calligraphy](https://stateart.pk/services/custom-calligraphy/)
+- [Medals](https://stateart.pk/services/medals/)
+- [Albums](https://stateart.pk/services/albums/)
+- [Trophies](https://stateart.pk/services/trophies/)
+- [Lights](https://stateart.pk/services/lights/)
+- [Flags](https://stateart.pk/services/flags/)[See our case studies](https://stateart.pk/case-studies/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:21 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:21 -->
+<!-- Guest Mode -->

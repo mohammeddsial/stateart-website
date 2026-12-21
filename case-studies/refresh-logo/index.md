@@ -1,0 +1,5 @@
+Source: https://stateart.pk/case-studies/refresh-logo/# Refresh A red and black mark on a white canThe pale surface gives the two colours room to stand apart.[![Refresh: A red and black mark on a white can (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/refresh-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/refresh-logo-1.webp)AI mockup## A red and black mark on a white can**Outcome** The can mockup shows the name at a glance and the finer detail up close.About this image: We centred the lettering on the visible face and kept the fine strokes away from the curved edges.اردو میں پڑھیں### سفید کین پر ریفریش کا نشان**ڈیزائن کا خیال** سفید سطح پر سرخ اور سیاہ رنگ الگ دکھانا مقصود تھا۔**نتیجہ** موک اپ میں نام پہلی نظر میں اور باریک نقش قریب سے دکھائی دیتے ہیں۔**تیاری کے مراحل** نام درمیان میں اور باریک لکیریں خم دار کناروں سے دور رکھیں۔## Related services- [Branding ↗](https://stateart.pk/services/branding/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:04 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:04 -->
+<!-- Guest Mode -->

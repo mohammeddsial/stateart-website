@@ -1,0 +1,5 @@
+Source: https://stateart.pk/case-studies/gates-logo/# Gates Raised lettering on concreteAn orange symbol brings warmth to a grey wall.[![Gates: Raised lettering on concrete (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gates-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gates-logo-1.webp)AI mockup## Raised lettering on concrete**Outcome** The wall mockup makes the depth of each letter visible in side light.About this image: We spaced the letters so their shadows fall separately and aligned the symbol with the name.اردو میں پڑھیں### کنکریٹ پر گیٹس کے ابھرے حروف**ڈیزائن کا خیال** سرمئی دیوار پر نارنجی نشان کو نمایاں کیا۔**نتیجہ** پہلو سے پڑتی روشنی میں حروف کا ابھار واضح ہے۔**تیاری کے مراحل** حروف اتنے فاصلے پر رکھے کہ سائے الگ رہیں اور نشان نام کے ساتھ سیدھا ہو۔## Related services- [Branding ↗](https://stateart.pk/services/branding/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:04:37 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:04:37 -->
+<!-- Guest Mode -->

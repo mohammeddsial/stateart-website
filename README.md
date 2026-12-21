@@ -1,8 +1,9 @@
 # Stateart Pakistan website
 
-Static one-page site (no build step). Open `index.html` or serve the folder with any static host.
+The repository root contains the public static preview. English pages use the root paths and their Urdu versions use `/urdu/`. The preview calculator opens the WordPress site to submit a quotation.
 
-- `index.html`, `site.css`, `site.js`: the page, styles and motion (vanilla JS, no libraries)
-- `img/`: photos and client logos taken from the Stateart profile
+- `assets/` contains the shared public styles, scripts, fonts and media.
+- `wordpress-theme/` contains the merged Stateart theme from the `wp-theme` branch. Only the WordPress installation runs this code. The static host excludes this directory through `.vercelignore`.
+- WordPress administrators can find private quotation contacts under **Briefs → Client list**. Only explicit opt-ins are included in the subscribers export.
 
-Before launch: set the real domain in the canonical and og tags, and replace `YOUR_FORM_ID` with a Formspree form id (until then the brief form opens the visitor's email app).
+Keep the client database, CSV exports and server credentials out of Git and the static preview. Deploy the theme from `wp-theme` and refresh the preview from the public output when changing the live site.

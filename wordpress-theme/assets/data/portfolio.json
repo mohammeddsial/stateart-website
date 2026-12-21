@@ -1,0 +1,595 @@
+{
+  "media": {
+    "2": {
+      "src": "portfolio/string-knots-2",
+      "w": 954,
+      "h": 1280,
+      "video": false,
+      "client": "String Knots",
+      "alt": "String Knots home textile identity with four interlocking loops",
+      "service": "branding",
+      "concept": false,
+      "case": "string-knots"
+    },
+    "39": {
+      "src": "portfolio/rumi-sultan-39",
+      "w": 1280,
+      "h": 881,
+      "video": false,
+      "client": "Rumi Sultan",
+      "alt": "Rumi Sultan wordmark with a whirling figure and gold arch",
+      "service": "branding",
+      "concept": false,
+      "case": "rumi-sultan"
+    },
+    "79": {
+      "src": "portfolio/h2o-water-79",
+      "w": 600,
+      "h": 622,
+      "video": false,
+      "client": "H2O Water",
+      "alt": "H2O Water blue and white logo",
+      "service": "branding",
+      "concept": false
+    },
+    "82": {
+      "src": "portfolio/reidius-technologies-82",
+      "w": 303,
+      "h": 303,
+      "video": false,
+      "client": "Reidius Technologies",
+      "alt": "Reidius Technologies identity",
+      "service": "branding",
+      "concept": false
+    },
+    "93": {
+      "src": "portfolio/shah-noor-developers-93",
+      "w": 800,
+      "h": 600,
+      "video": false,
+      "client": "Shah Noor Developers",
+      "alt": "Shah Noor Developers gold lion and green wordmark",
+      "service": "branding",
+      "concept": false,
+      "case": "shah-noor-developers"
+    },
+    "29": {
+      "src": "portfolio/string-knots-29",
+      "w": 300,
+      "h": 300,
+      "video": false,
+      "client": "String Knots",
+      "alt": "String Knots black gift box with multicoloured logo",
+      "service": "packaging",
+      "concept": false,
+      "case": "string-knots"
+    },
+    "31": {
+      "src": "portfolio/string-knots-31",
+      "w": 970,
+      "h": 600,
+      "video": false,
+      "client": "String Knots",
+      "alt": "String Knots bedding box shown at scale",
+      "service": "packaging",
+      "concept": false,
+      "case": "string-knots"
+    },
+    "98": {
+      "src": "portfolio/string-knots-98",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "String Knots",
+      "alt": "Opening the String Knots presentation box",
+      "service": "packaging",
+      "concept": false,
+      "case": "string-knots"
+    },
+    "108": {
+      "src": "portfolio/paccora-108",
+      "w": 848,
+      "h": 480,
+      "video": true,
+      "client": "Paccora",
+      "alt": "Paccora presentation box with a blue base and black lid",
+      "service": "packaging",
+      "concept": false,
+      "case": "paccora"
+    },
+    "110": {
+      "src": "portfolio/paccora-110",
+      "w": 352,
+      "h": 640,
+      "video": true,
+      "client": "Paccora",
+      "alt": "Folding the blue panels of a Paccora box",
+      "service": "packaging",
+      "concept": false,
+      "case": "paccora"
+    },
+    "115": {
+      "src": "portfolio/paccora-115",
+      "w": 352,
+      "h": 640,
+      "video": true,
+      "client": "Paccora",
+      "alt": "Fitting the printed sleeve on a Paccora box",
+      "service": "packaging",
+      "concept": false,
+      "case": "paccora"
+    },
+    "117": {
+      "src": "portfolio/paccora-117",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "Paccora",
+      "alt": "Paccora packaging assembly at the workbench",
+      "service": "packaging",
+      "concept": false,
+      "case": "paccora"
+    },
+    "4": {
+      "src": "portfolio/wrx-premier-mark-4",
+      "w": 1280,
+      "h": 1156,
+      "video": false,
+      "client": "WRX Premier Mark",
+      "alt": "WRX Premier Mark green pillowcase packaging layout",
+      "service": "packaging",
+      "concept": false,
+      "case": "wrx-premier-mark"
+    },
+    "100": {
+      "src": "portfolio/wrx-premier-mark-100",
+      "w": 352,
+      "h": 640,
+      "video": true,
+      "client": "WRX Premier Mark",
+      "alt": "WRX Premier Mark pillowcase sleeve, front and back",
+      "service": "packaging",
+      "concept": false,
+      "case": "wrx-premier-mark"
+    },
+    "101": {
+      "src": "portfolio/wrx-premier-mark-101",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "WRX Premier Mark",
+      "alt": "Gold lettering on a navy WRX Premier Mark sleeve",
+      "service": "packaging",
+      "concept": false,
+      "case": "wrx-premier-mark"
+    },
+    "55": {
+      "src": "portfolio/rounding-star-55",
+      "w": 1280,
+      "h": 958,
+      "video": false,
+      "client": "Rounding Star",
+      "alt": "Rounding Star silk pillowcase carton artwork",
+      "service": "packaging",
+      "concept": false,
+      "case": "rounding-star"
+    },
+    "119": {
+      "src": "portfolio/rounding-star-119",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "Rounding Star",
+      "alt": "Folding and opening the Rounding Star carton",
+      "service": "packaging",
+      "concept": false,
+      "case": "rounding-star"
+    },
+    "21": {
+      "src": "portfolio/genseb-21",
+      "w": 1280,
+      "h": 958,
+      "video": false,
+      "client": "Genseb",
+      "alt": "Genseb face mask packaging artwork",
+      "service": "packaging",
+      "concept": false
+    },
+    "76": {
+      "src": "portfolio/johny-and-jugnu-76",
+      "w": 370,
+      "h": 370,
+      "video": false,
+      "client": "Johny and Jugnu",
+      "alt": "Johny and Jugnu illustrated fries packaging",
+      "service": "packaging",
+      "concept": false
+    },
+    "102": {
+      "src": "portfolio/lujo-home-102",
+      "w": 352,
+      "h": 624,
+      "video": true,
+      "client": "Lujo Home",
+      "alt": "Lujo Home silk pillowcase presentation box",
+      "service": "packaging",
+      "concept": false
+    },
+    "107": {
+      "src": "portfolio/ed-retreat-107",
+      "w": 720,
+      "h": 896,
+      "video": true,
+      "client": "ED Retreat",
+      "alt": "ED Retreat textile box opening",
+      "service": "packaging",
+      "concept": false
+    },
+    "116": {
+      "src": "portfolio/lakedo-116",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "Lakedo",
+      "alt": "Lakedo dust sheet packaging",
+      "service": "packaging",
+      "concept": false
+    },
+    "41": {
+      "src": "portfolio/rumi-sultan-41",
+      "w": 1280,
+      "h": 854,
+      "video": false,
+      "client": "Rumi Sultan",
+      "alt": "Rumi Sultan projecting sign mockup with Urdu lettering",
+      "service": "signage",
+      "concept": true,
+      "case": "rumi-sultan"
+    },
+    "112": {
+      "src": "portfolio/rumi-sultan-112",
+      "w": 640,
+      "h": 352,
+      "video": true,
+      "client": "Rumi Sultan",
+      "alt": "Rumi Sultan illuminated restaurant fascia at night",
+      "service": "signage",
+      "concept": false,
+      "case": "rumi-sultan"
+    },
+    "94": {
+      "src": "portfolio/kfc-94",
+      "w": 535,
+      "h": 608,
+      "video": false,
+      "client": "KFC",
+      "alt": "KFC drive-thru sign during installation",
+      "service": "signage",
+      "concept": false,
+      "case": "kfc"
+    },
+    "26": {
+      "src": "portfolio/fwo-26",
+      "w": 576,
+      "h": 1024,
+      "video": false,
+      "client": "FWO",
+      "alt": "FWO illuminated portable display",
+      "service": "signage",
+      "concept": false
+    },
+    "62": {
+      "src": "portfolio/fwo-62",
+      "w": 1242,
+      "h": 904,
+      "video": false,
+      "client": "FWO",
+      "alt": "FWO roadside direction sign",
+      "service": "signage",
+      "concept": false
+    },
+    "104": {
+      "src": "portfolio/hush-puppies-104",
+      "w": 640,
+      "h": 352,
+      "video": true,
+      "client": "Hush Puppies",
+      "alt": "Hush Puppies storefront sale display",
+      "service": "signage",
+      "concept": false
+    },
+    "105": {
+      "src": "portfolio/pepsi-105",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "Pepsi",
+      "alt": "Pepsi freestanding illuminated sign",
+      "service": "signage",
+      "concept": false
+    },
+    "73": {
+      "src": "portfolio/noor-garden-73",
+      "w": 1080,
+      "h": 1440,
+      "video": false,
+      "client": "Noor Garden",
+      "alt": "Noor Garden illuminated floor display in a waiting area",
+      "service": "signage",
+      "concept": false
+    },
+    "80": {
+      "src": "portfolio/noor-garden-80",
+      "w": 1080,
+      "h": 1440,
+      "video": false,
+      "client": "Noor Garden",
+      "alt": "Noor Garden display lighting in a dark room",
+      "service": "signage",
+      "concept": false
+    },
+    "63": {
+      "src": "portfolio/islamabad-golf-city-63",
+      "w": 810,
+      "h": 1440,
+      "video": false,
+      "client": "Islamabad Golf City",
+      "alt": "Islamabad Golf City sponsored pennants in four colours",
+      "service": "outdoor-advertising",
+      "concept": false,
+      "case": "islamabad-golf-city"
+    },
+    "109": {
+      "src": "portfolio/islamabad-golf-city-109",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "Islamabad Golf City",
+      "alt": "Islamabad Golf City illuminated advertising display",
+      "service": "outdoor-advertising",
+      "concept": false,
+      "case": "islamabad-golf-city"
+    },
+    "114": {
+      "src": "portfolio/islamabad-golf-city-114",
+      "w": 480,
+      "h": 848,
+      "video": true,
+      "client": "Islamabad Golf City",
+      "alt": "Islamabad Golf City floor display before lighting",
+      "service": "outdoor-advertising",
+      "concept": false,
+      "case": "islamabad-golf-city"
+    },
+    "43": {
+      "src": "portfolio/fwo-43",
+      "w": 576,
+      "h": 1024,
+      "video": false,
+      "client": "FWO",
+      "alt": "FWO anniversary display",
+      "service": "outdoor-advertising",
+      "concept": false
+    },
+    "64": {
+      "src": "portfolio/ninety-flags-64",
+      "w": 1024,
+      "h": 682,
+      "video": false,
+      "client": "Ninety",
+      "alt": "Ninety Homes dark flag layout",
+      "service": "outdoor-advertising",
+      "concept": true
+    },
+    "70": {
+      "src": "portfolio/ninety-flags-70",
+      "w": 1024,
+      "h": 682,
+      "video": false,
+      "client": "Ninety",
+      "alt": "Ninety Housing red flag layout",
+      "service": "outdoor-advertising",
+      "concept": true
+    },
+    "71": {
+      "src": "portfolio/ninety-flags-71",
+      "w": 1024,
+      "h": 682,
+      "video": false,
+      "client": "Ninety",
+      "alt": "Ninety Farms green flag layout",
+      "service": "outdoor-advertising",
+      "concept": true
+    },
+    "72": {
+      "src": "portfolio/ninety-flags-72",
+      "w": 1024,
+      "h": 682,
+      "video": false,
+      "client": "Ninety",
+      "alt": "Ninety Tower blue flag layout",
+      "service": "outdoor-advertising",
+      "concept": true
+    },
+    "91": {
+      "src": "portfolio/amanah-noor-residence-91",
+      "w": 1024,
+      "h": 1024,
+      "video": false,
+      "client": "Amanah Noor Residence",
+      "alt": "Amanah Noor Residence apartment model with landscaped courtyard",
+      "service": "architectural-models",
+      "concept": false,
+      "case": "amanah-noor-residence"
+    },
+    "89": {
+      "src": "portfolio/sparco-tower-89",
+      "w": 768,
+      "h": 1024,
+      "video": false,
+      "client": "Sparco Tower",
+      "alt": "Sparco Tower illuminated model with a cutaway view of the floors",
+      "service": "architectural-models",
+      "concept": false
+    },
+    "96": {
+      "src": "portfolio/shah-noor-developers-96",
+      "w": 719,
+      "h": 1280,
+      "video": false,
+      "client": "Shah Noor Developers",
+      "alt": "Yellow hard hat with the Shah Noor Developers logo",
+      "service": "corporate-gifts",
+      "concept": false,
+      "case": "shah-noor-developers"
+    },
+    "3": {
+      "src": "portfolio/metco-3",
+      "w": 720,
+      "h": 1280,
+      "video": false,
+      "client": "Metco",
+      "alt": "Metco Electrical Cables printed product covers",
+      "service": "printing",
+      "concept": false
+    },
+    "37": {
+      "src": "portfolio/metco-37",
+      "w": 960,
+      "h": 1280,
+      "video": false,
+      "client": "Metco",
+      "alt": "Metco Electrical retail promotion artwork",
+      "service": "printing",
+      "concept": false
+    },
+    "75": {
+      "src": "portfolio/noor-garden-75",
+      "w": 1280,
+      "h": 992,
+      "video": false,
+      "client": "Noor Garden",
+      "alt": "Noor Garden green and gold file cover layout",
+      "service": "printing",
+      "concept": false
+    },
+    "16": {
+      "src": "portfolio/maven-16",
+      "w": 749,
+      "h": 585,
+      "video": false,
+      "client": "Maven",
+      "alt": "Maven stage design with a lit backdrop",
+      "service": "events-stages",
+      "concept": true
+    },
+    "19": {
+      "src": "portfolio/instagram-display-19",
+      "w": 750,
+      "h": 1125,
+      "video": false,
+      "client": "Instagram display",
+      "alt": "Instagram event booth with a pink entrance",
+      "service": "events-stages",
+      "concept": false
+    },
+    "22": {
+      "src": "portfolio/instagram-display-22",
+      "w": 749,
+      "h": 499,
+      "video": false,
+      "client": "Instagram display",
+      "alt": "Cloud installation at an Instagram photo booth",
+      "service": "events-stages",
+      "concept": false
+    },
+    "42": {
+      "src": "portfolio/basf-42",
+      "w": 749,
+      "h": 422,
+      "video": false,
+      "client": "BASF",
+      "alt": "BASF Drive to Glory illuminated event display",
+      "service": "events-stages",
+      "concept": false
+    }
+  },
+  "stories": {
+    "string-knots": {
+      "name": "String Knots",
+      "headline": "Home textile gift packaging",
+      "lead": "Four coloured loops form the String Knots mark. Against a plain black lid, the small emblem is the first thing you see before lifting the lid to reveal the textile inside.",
+      "group": "build",
+      "media": [
+        29,
+        2,
+        31,
+        98
+      ]
+    },
+    "rumi-sultan": {
+      "name": "Rumi Sultan",
+      "headline": "Restaurant signage and identity",
+      "lead": "The gold arch frames a whirling figure in the logo. The projecting sign concept uses Urdu lettering, while illuminated red letters run across the restaurant front at night.",
+      "group": "signage",
+      "media": [
+        41,
+        39,
+        112
+      ]
+    },
+    "paccora": {
+      "name": "Paccora",
+      "headline": "Presentation boxes in production",
+      "lead": "A black lid meets a bright blue base. Follow the box from flat printed panels through folding and fitting to the finished pack, with its gold lettering centred on the lid.",
+      "group": "build",
+      "media": [
+        108,
+        110,
+        115,
+        117
+      ]
+    },
+    "islamabad-golf-city": {
+      "name": "Islamabad Golf City",
+      "headline": "Pennants and illuminated displays",
+      "lead": "The sponsor name runs along the narrow edge of each triangular pennant. On the larger upright display, the same identity appears above a backlit campaign graphic.",
+      "group": "signage",
+      "media": [
+        109,
+        63,
+        114
+      ]
+    },
+    "wrx-premier-mark": {
+      "name": "WRX Premier Mark",
+      "headline": "Printed pillowcase sleeves",
+      "lead": "The flat artwork shows where the front panel, care symbols and side folds sit. The printed navy sample shows how those details wrap around the pack.",
+      "group": "build",
+      "media": [
+        4,
+        100,
+        101
+      ]
+    },
+    "rounding-star": {
+      "name": "Rounding Star",
+      "headline": "Silk pillowcase packaging",
+      "lead": "Blue folds of satin frame a black front panel. The flat layout shows how the image continues around the sides, and the video shows how the carton closes.",
+      "group": "build",
+      "media": [
+        55,
+        119
+      ]
+    },
+    "amanah-noor-residence": {
+      "name": "Amanah Noor Residence",
+      "headline": "Residential scale model",
+      "lead": "A view across the courtyard shows the spacing between the apartment blocks. Repeated windows and planted paths give a sense of the scale of the buildings.",
+      "group": "build",
+      "media": [
+        91
+      ]
+    }
+  }
+}

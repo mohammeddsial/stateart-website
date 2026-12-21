@@ -1,0 +1,5 @@
+Source: https://stateart.pk/case-studies/cover-up-logo/# Cover Up Black ink and gold foil on a cardGold links the lion’s mane to the second word.[![Cover Up: Black ink and gold foil on a card (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/cover-up-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/cover-up-logo-1.webp)AI mockup## Black ink and gold foil on a card**Outcome** The angled card mockup shows how light picks out the gold against textured paper.About this image: We kept the broad strokes black and reserved the metallic finish for the mane and UP.اردو میں پڑھیں### کارڈ پر سیاہ اور سنہری کور اپ**ڈیزائن کا خیال** سنہری رنگ شیر کی ایال اور دوسرے لفظ کو جوڑتا ہے۔**نتیجہ** ترچھے رخ سے روشنی میں کاغذ کی بناوٹ اور ورق کی چمک دکھائی دیتی ہے۔**تیاری کے مراحل** موٹی لکیریں سیاہ رکھیں اور ایال اور دوسرے لفظ پر سنہری ورق دکھایا۔## Related services- [Branding ↗](https://stateart.pk/services/branding/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:04:33 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:04:33 -->
+<!-- Guest Mode -->

@@ -1,0 +1,67 @@
+{
+  "routes": [
+    {
+      "src": "^/\\.well-known/mcp/server-card\\.json$",
+      "headers": {
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(?:[a-z0-9-]+/)*[a-z0-9-]*$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown; ?q=0.*"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept",
+        "X-Robots-Tag": "noindex"
+      },
+      "dest": "/index.md"
+    },
+    {
+      "src": "^/((?:[a-z0-9-]+/)*[a-z0-9-]+)/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown; ?q=0.*"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept",
+        "X-Robots-Tag": "noindex"
+      },
+      "dest": "/$1/index.md"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}

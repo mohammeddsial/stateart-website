@@ -1,0 +1,5 @@
+Source: https://stateart.pk/case-studies/silver-fox-logo/# Silver Fox A geometric fox on a garment tagA narrow tag calls for a compact silhouette.[![Silver Fox: A geometric fox on a garment tag (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/silver-fox-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/silver-fox-logo-1.webp)AI mockup## A geometric fox on a garment tag**Outcome** The white hangtag shows the outline clearly even at a small scale.About this image: We centred the angular fox on the vertical card and left space for the cord above it.اردو میں پڑھیں### لباس کے ٹیگ پر سلور فاکس**ڈیزائن کا خیال** تنگ ٹیگ کے لیے لومڑی کا مختصر خاکہ چنا۔**نتیجہ** سفید ٹیگ پر چھوٹے سائز میں بھی خاکہ واضح ہے۔**تیاری کے مراحل** عمودی کارڈ کے بیچ میں نقش رکھا اور اوپر ڈوری کی جگہ چھوڑی۔## Related services- [Branding ↗](https://stateart.pk/services/branding/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:07 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:07 -->
+<!-- Guest Mode -->

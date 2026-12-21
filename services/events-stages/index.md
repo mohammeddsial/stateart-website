@@ -1,0 +1,74 @@
+Source: https://stateart.pk/services/events-stages/# Event stages and setups in Lahore- Stages & backdrops
+- Truss & LED screens
+- Entry gates
+- Event branding## The stage, the screens and the welcome, built and ready before your guests arrive.We build event stages, backdrops and branded setups in Lahore for launches, ceremonies and conferences. Tell us the venue, date, stage size and what you need on the day, and we send a quote.## Our work40 photos- [![OZ Developers (Lahore Sky): Events & stages (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-3.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-3.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![Events & stages project by Stateart, photo 2](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/02-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/02.webp)
+- [![Events & stages project by Stateart, photo 3](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/03-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/03.webp)
+- [![Alfa OZ Sports design presentation (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/alfa-oz-sports-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/alfa-oz-sports-1.webp)
+- [![Huashu Chinatown showroom groundbreaking (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/huashu-chinatown-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/huashu-chinatown-1.webp)[OZ Developers (Huashu Chinatown) · View project ↗](https://stateart.pk/case-studies/huashu-chinatown/)
+- [![Huashu Group and OZ Developers signing backdrop (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/huashu-chinatown-3.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/huashu-chinatown-3.webp)[OZ Developers (Huashu Chinatown) · View project ↗](https://stateart.pk/case-studies/huashu-chinatown/)
+- [![Events & stages project by Stateart, photo 7](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/11-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/11.webp)
+- [![OZ Developers (Lahore Sky): Events & stages (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-7.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-7.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![OZ Developers (Lahore Sky): Events & stages (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-8.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-8.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![Rogers: Events & stages (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/rogers-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/rogers-1.webp)[Rogers · View project ↗](https://stateart.pk/case-studies/rogers/)
+- [![A wall of coloured glass (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-8.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-8.webp)[Punjab Government · View project ↗](https://stateart.pk/case-studies/punjab-government/)
+- [![Events & stages project by Stateart, photo 12](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/20-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/20.webp)
+- [![Events & stages project by Stateart, photo 13](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/21-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/21.webp)
+- [![A triangular light tunnel (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-9.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-9.webp)[Punjab Government · View project ↗](https://stateart.pk/case-studies/punjab-government/)
+- [![A pyramid of arches (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-10.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-10.webp)[Punjab Government · View project ↗](https://stateart.pk/case-studies/punjab-government/)
+- [![Rings along a garden path (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-11.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/punjab-government-11.webp)[Punjab Government · View project ↗](https://stateart.pk/case-studies/punjab-government/)
+- [![Events & stages project by Stateart, photo 17](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/25-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/25.webp)
+- [![Events & stages project by Stateart, photo 18](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/26-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/26.webp)
+- [![Events & stages project by Stateart, photo 19](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/27-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/27.webp)
+- [![Events & stages project by Stateart, photo 20](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/28-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/28.webp)
+- [![Events & stages project by Stateart, photo 21](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/29-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/29.webp)
+- [![Events & stages project by Stateart, photo 22](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/30-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/events-stages/30.webp)
+- [![Horwin: Events & stages (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/horwin-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/horwin-1.webp)[Horwin · View project ↗](https://stateart.pk/case-studies/horwin/)
+- [![Haier: Events & stages (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/haier-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/haier-1.webp)[Haier · View project ↗](https://stateart.pk/case-studies/haier/)
+- [![Maven stage design with a lit backdrop (concept) (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/maven-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/maven-1.webp)[Maven · View project ↗](https://stateart.pk/case-studies/maven/)
+- [![UCP Instagram swing photo booth (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ucp-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ucp-1.webp)[UCP · View project ↗](https://stateart.pk/case-studies/ucp/)
+- [![UCP Instagram cloud photo booth (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ucp-2.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/ucp-2.webp)[UCP · View project ↗](https://stateart.pk/case-studies/ucp/)
+- [![BASF Drive to Glory illuminated event display](https://stateart.pk/wp-content/themes/stateart/assets/img/work/portfolio/basf-42-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/portfolio/basf-42.webp)
+- [![Green and white balloon garlands at the toll plaza (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/lahore-sialkot-motorway-5.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/lahore-sialkot-motorway-5.webp)[Lahore Sialkot Motorway · View project ↗](https://stateart.pk/case-studies/lahore-sialkot-motorway/)
+- [![Freestanding digital displays (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/digital-event-displays-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/digital-event-displays-1.webp)[Digital Event Displays · View project ↗](https://stateart.pk/case-studies/digital-event-displays/)
+- [![Changan on stage for The Next Leap (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/changan-the-next-leap-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/changan-the-next-leap-1.webp)[Changan Motors — The Next Leap · View project ↗](https://stateart.pk/case-studies/changan-the-next-leap/)
+- [![A scalloped canopy for a furniture display (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/furniture-showroom-display-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/furniture-showroom-display-1.webp)[Furniture Showroom Display · View project ↗](https://stateart.pk/case-studies/furniture-showroom-display/)
+- [![A crescent and star across the ballroom stage (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/indoor-event-stage-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/indoor-event-stage-1.webp)[Indoor Event Stage · View project ↗](https://stateart.pk/case-studies/indoor-event-stage/)
+- [![Flags along the approach to the gateway (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/pakistan-china-gateway-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/pakistan-china-gateway-1.webp)[Pakistan–China Gateway · View project ↗](https://stateart.pk/case-studies/pakistan-china-gateway/)
+- [![A welcome balloon above the courtyard (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/kartarpur-welcome-balloon-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/kartarpur-welcome-balloon-1.webp)[Kartarpur · View project ↗](https://stateart.pk/case-studies/kartarpur-welcome-balloon/)
+- [![A freestanding curtain for a plaque reveal (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/unveiling-curtain-stand-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/unveiling-curtain-stand-1.webp)[Unveiling Curtain Stand · View project ↗](https://stateart.pk/case-studies/unveiling-curtain-stand/)
+- [![Netpac Road Show 2025 stage (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/netpac-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/netpac-1.webp)[Netpac · View project ↗](https://stateart.pk/case-studies/netpac/)
+- [![The Season 4.0 cricket final under lights (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/bop-family-gala-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/bop-family-gala-1.webp)[BOP Family Gala · View project ↗](https://stateart.pk/case-studies/bop-family-gala/)
+- [![29 October across the auditorium stage (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/turkiye-republic-day-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/turkiye-republic-day-1.webp)[Türkiye Republic Day · View project ↗](https://stateart.pk/case-studies/turkiye-republic-day/)
+- [![Toppy launch photo wall on a truss (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/toppy-5.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/toppy-5.webp)[Toppy · View project ↗](https://stateart.pk/case-studies/toppy/)### What we do- Stages, risers and printed backdrops
+- Truss structures, entry gates and photo walls
+- LED screens, sound and stage lighting
+- Step-and-repeat media walls and welcome walls
+- Hall decor, table setups and directional signage
+- Branded games and activations such as spin wheels
+- Opening and ground-breaking ceremony setups### How it works- Brief: date, venue, guest count and the look you want.
+- Design: 3D view of the stage, backdrop and entry.
+- Production: print, fabrication and equipment booking.
+- Setup: our crew builds and tests everything on site a day ahead where possible.
+- Event day and dismantling: we stay on site, then clear the venue.### Why StateartDesign, printing, fabrication and setup sit with one team, so the backdrop, screens and branding match and nothing is left waiting on a third supplier on event day.## Questions### How early should we book an event setup?Two to three weeks is comfortable for most corporate events. Smaller setups can be done in a few days if materials are in stock.### Do you provide LED screens and lighting?Yes. We arrange LED screens, truss, sound and lighting with the stage, so you have one point of contact.### Can you set up in a hotel or marquee?Yes. We work in hotels, halls, marquees, offices and open grounds, and we follow the venue rules for setup times.### Do you work outside Lahore?Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief.### Other services- [Printing](https://stateart.pk/services/printing/)
+- [Signage](https://stateart.pk/services/signage/)
+- [Outdoor advertising](https://stateart.pk/services/outdoor-advertising/)
+- [Branding](https://stateart.pk/services/branding/)
+- [Project execution](https://stateart.pk/services/project-execution/)
+- [Exhibition stands](https://stateart.pk/services/exhibition-stands/)
+- [Interiors & fit-outs](https://stateart.pk/services/interiors-fit-outs/)
+- [Architectural models](https://stateart.pk/services/architectural-models/)
+- [Sculptures & monuments](https://stateart.pk/services/sculptures-monuments/)
+- [Festive & Ramadan decor](https://stateart.pk/services/festive-decor/)
+- [Corporate gifts & awards](https://stateart.pk/services/corporate-gifts/)
+- [Packaging design](https://stateart.pk/services/packaging/)
+- [Custom Calligraphy](https://stateart.pk/services/custom-calligraphy/)
+- [Medals](https://stateart.pk/services/medals/)
+- [Albums](https://stateart.pk/services/albums/)
+- [Trophies](https://stateart.pk/services/trophies/)
+- [Lights](https://stateart.pk/services/lights/)
+- [Flags](https://stateart.pk/services/flags/)[See our case studies](https://stateart.pk/case-studies/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:18 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:18 -->
+<!-- Guest Mode -->

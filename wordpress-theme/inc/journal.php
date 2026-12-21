@@ -1,0 +1,401 @@
+<?php
+/**
+ * Blog, Lahore area pages and the Urdu page.
+ *
+ * - Blog: normal WordPress posts (Posts > Add New). /blog/ lists them; home.php and single.php draw them.
+ * - Areas: /areas/ and one child page per entry in assets/data/areas.json.
+ * - Urdu: /urdu/, drawn by page-urdu.php.
+ * A one-time setup creates the pages and the first posts. Later edits and deletions by the owner are respected.
+ *
+ * @package Stateart
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Bump this to run the setup again (it only adds what is missing). */
+define( 'STATEART_JOURNAL_VER', '2' );
+
+/** Area pages by slug, from assets/data/areas.json. */
+function stateart_areas() {
+	static $areas = null;
+	if ( null === $areas ) {
+		$areas = json_decode( (string) file_get_contents( get_template_directory() . '/assets/data/areas.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$areas = is_array( $areas ) ? $areas : array();
+	}
+	return $areas;
+}
+
+/** First posts: slug => title, excerpt. The text is in assets/data/posts/<slug>.html. */
+function stateart_journal_seeds() {
+	return array(
+		'3d-sign-board-price-lahore'    => array(
+			'3D Sign Board Price in Lahore: What You Pay For',
+			'What changes the price of a 3D sign board in Lahore, how to work out your size, and how to compare two quotes fairly. With an Urdu version.',
+		),
+		'how-to-choose-shop-sign-board' => array(
+			'How to Choose a Sign Board for Your Shop',
+			'Seven steps to choosing a shop sign board: viewing distance, wording, material, lighting, colour, approval and the final drawing. With an Urdu version.',
+		),
+	);
+}
+
+/* One-time setup, after the main site structure (priority 1) and before the rewrite flush (priority 999). */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'stateart_journal_ver' ) === STATEART_JOURNAL_VER || ! get_option( 'permalink_structure' ) ) {
+			return;
+		}
+		// add_option fails when the row exists, so two visitors arriving together cannot both run this.
+		if ( ! add_option( 'stateart_journal_lock_' . STATEART_JOURNAL_VER, 1, '', false ) ) {
+			return;
+		}
+		stateart_journal_setup();
+		update_option( 'stateart_journal_ver', STATEART_JOURNAL_VER );
+		update_option( 'stateart_flush_rules', 1, false );
+	},
+	50
+);
+
+/** Creates the missing pages and first posts. */
+function stateart_journal_setup() {
+	$blog = stateart_ensure_page( 'blog', 'Blog' );
+	if ( $blog && 'page' === get_option( 'show_on_front' ) && ! get_option( 'page_for_posts' ) ) {
+		update_option( 'page_for_posts', $blog );
+	}
+	$parent = stateart_ensure_page( 'areas', 'Areas we serve in Lahore', 0, 'page-areas.php' );
+	$order  = 1;
+	foreach ( $parent ? stateart_areas() : array() as $slug => $area ) {
+		stateart_ensure_page( $slug, $area['name'], $parent, 'page-areas.php', $order++ );
+	}
+	stateart_ensure_page( 'urdu', 'لاہور میں سائن بورڈ اور پرنٹنگ', 0, 'page-urdu.php' );
+
+	foreach ( stateart_journal_seeds() as $slug => $seed ) {
+		stateart_journal_seed_post( $slug, $seed[0], $seed[1] );
+	}
+}
+
+/** Starter post text with the {{assets}}, {{home}} and {{post:slug}} placeholders filled in. */
+function stateart_journal_seed_html( $file ) {
+	$html = strtr(
+		(string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+		array(
+			'{{assets}}' => get_template_directory_uri() . '/assets',
+			'{{home}}'   => home_url( '/' ),
+		)
+	);
+	return preg_replace_callback(
+		'/\{\{post:([a-z0-9-]+)\}\}/',
+		function ( $m ) {
+			$p = get_page_by_path( $m[1], OBJECT, 'post' );
+			return $p ? get_permalink( $p ) : home_url( '/blog/' );
+		},
+		$html
+	);
+}
+
+/** Adds one starter post, once. */
+function stateart_journal_seed_post( $slug, $title, $excerpt ) {
+	$file = get_template_directory() . '/assets/data/posts/' . $slug . '.html';
+	if ( get_page_by_path( $slug, OBJECT, 'post' ) || get_option( 'stateart_made_post_' . $slug ) || ! is_readable( $file ) ) {
+		return;
+	}
+	$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'fields' => 'ID' ) );
+	$id     = wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'post_title'     => $title,
+				'post_name'      => $slug,
+				'post_excerpt'   => $excerpt,
+				'post_content'   => stateart_journal_seed_html( $file ),
+				'post_author'    => $admins ? (int) $admins[0] : 0,
+				'comment_status' => 'closed',
+				'ping_status'    => 'closed',
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		error_log( 'Stateart: could not add post ' . $slug . ': ' . $id->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+		return;
+	}
+	update_option( 'stateart_made_post_' . $slug, 1, false );
+}
+
+/** Address of the blog list, or '' when there is none. */
+function stateart_blog_url() {
+	$id = (int) get_option( 'page_for_posts' );
+	return $id && 'publish' === get_post_status( $id ) ? get_permalink( $id ) : '';
+}
+
+/** The area shown on this request (with its slug), or null. The /areas/ list itself returns null. */
+function stateart_current_area() {
+	if ( ! is_page_template( 'page-areas.php' ) ) {
+		return null;
+	}
+	$slug  = (string) get_post_field( 'post_name', get_queried_object_id() );
+	$areas = stateart_areas();
+	return isset( $areas[ $slug ] ) ? $areas[ $slug ] + array( 'slug' => $slug ) : null;
+}
+
+/** Published area pages: array( name, url ). */
+function stateart_area_links( $skip = '' ) {
+	$out = array();
+	foreach ( stateart_areas() as $slug => $area ) {
+		$url = $slug === $skip ? '' : stateart_page_url( 'areas/' . $slug, '' );
+		if ( $url ) {
+			$out[] = array( $area['name'], $url );
+		}
+	}
+	return $out;
+}
+
+/** True on the pages drawn by this file. */
+function stateart_is_journal() {
+	return is_home() || is_singular( 'post' ) || is_page_template( array( 'page-areas.php', 'page-urdu.php' ) );
+}
+
+/** First image in a post: the featured image, else the first one in the text. Empty while a password is needed. */
+function stateart_post_image( $post ) {
+	if ( post_password_required( $post ) ) {
+		return '';
+	}
+	if ( has_post_thumbnail( $post ) ) {
+		return (string) get_the_post_thumbnail_url( $post, 'large' );
+	}
+	return preg_match( '/<img[^>]+src="([^"]+)"/', $post->post_content, $m ) ? esc_url_raw( html_entity_decode( $m[1] ) ) : '';
+}
+
+/** Links to areas, guides and the Urdu page for a service page. */
+function stateart_journal_links( $service ) {
+	if ( ! in_array( $service, array( 'signage', 'printing', 'outdoor-advertising' ), true ) ) {
+		return '';
+	}
+	$links = stateart_area_links();
+	$urdu  = stateart_page_url( 'urdu', '' );
+	$posts = 'signage' === $service ? get_posts( array( 'numberposts' => 3 ) ) : array();
+	foreach ( $posts as $p ) {
+		$links[] = array( $p->post_title, get_permalink( $p ) );
+	}
+	if ( ! $links && ! $urdu ) {
+		return '';
+	}
+	$o = '<section class="cs-row pad"><h3 class="rv">' . esc_html__( 'Areas and guides', 'stateart' ) . '</h3><div class="cs-body rv"><ul class="svc-links">';
+	foreach ( $links as $l ) {
+		$o .= '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( $l[0] ) . '</a></li>';
+	}
+	if ( $urdu && ! stateart_is_urdu() ) {
+		$o .= '<li><a class="u" lang="ur" href="' . esc_url( $urdu ) . '">اردو میں پڑھیں</a></li>';
+	}
+	return $o . '</ul></div></section>';
+}
+
+/** Pair each public page with the same route in the other language. */
+function stateart_language_home_link() {
+	if ( is_404() || is_search() || is_preview() ) {
+		return;
+	}
+	$path = stateart_is_urdu() ? STATEART_URDU_PATH : stateart_public_path();
+	if ( ! preg_match( '~^/(?:[a-z0-9-]+/){0,2}$~D', $path ) ) {
+		return;
+	}
+	if ( stateart_is_urdu() ) {
+		echo '<a class="u lang-home" lang="en" dir="ltr" href="' . esc_url( home_url( $path ) ) . '"><span>English</span></a>';
+	} else {
+		echo '<a class="u lang-home" lang="ur" dir="rtl" href="' . esc_url( home_url( '/urdu' . $path ) ) . '"><span>اردو</span></a>';
+	}
+}
+
+function stateart_ui_label( $label ) {
+	return function_exists( 'stateart_urdu_label' ) ? stateart_urdu_label( $label ) : $label;
+}
+
+function stateart_areas_footer() {
+	$links = stateart_area_links();
+	$urdu  = stateart_page_url( 'urdu', '' );
+	if ( ! $links && ! $urdu ) {
+		return;
+	}
+	echo '<nav class="foot-col foot-areas" aria-label="' . esc_attr__( 'Areas in Lahore', 'stateart' ) . '"><p class="foot-h">' . esc_html__( 'Areas in Lahore', 'stateart' ) . '</p><ul>';
+	foreach ( $links as $l ) {
+		echo '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( stateart_ui_label( $l[0] ) ) . '</a></li>';
+	}
+	if ( $urdu && ! stateart_is_urdu() ) {
+		echo '<li><a class="u" lang="ur" href="' . esc_url( $urdu ) . '">اردو</a></li>';
+	}
+	echo '</ul></nav>';
+}
+
+// Fetch the Urdu face early only on the full Urdu page. Other pages have bilingual links or stories.
+add_action(
+	'wp_head',
+	function () {
+		if ( stateart_is_urdu() ) {
+			echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( get_template_directory_uri() . '/assets/fonts/noto-nastaliq-urdu-v1.woff2' ) . '">' . "\n";
+		}
+	},
+	1
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( stateart_is_journal() ) {
+			$css = '/assets/css/journal.css';
+			wp_enqueue_style( 'stateart-journal', get_template_directory_uri() . $css, array( 'stateart' ), filemtime( get_template_directory() . $css ) );
+		}
+		$css = '/assets/css/urdu.css';
+		wp_enqueue_style( 'stateart-urdu', get_template_directory_uri() . $css, array( 'stateart' ), filemtime( get_template_directory() . $css ) );
+	},
+	20
+);
+
+/* The Urdu page declares its language to browsers, screen readers and search engines. */
+add_filter(
+	'language_attributes',
+	function ( $attrs ) {
+		return stateart_is_urdu() ? 'lang="ur" dir="rtl"' : $attrs;
+	}
+);
+
+/* ---------- Search ---------- */
+
+/** Title, description and address for the blog list, posts, areas and the Urdu page, or null. */
+function stateart_journal_seo_page() {
+	if ( ! stateart_is_journal() ) {
+		return null;
+	}
+	$id   = get_queried_object_id();
+	$page = array(
+		'type'  => 'page',
+		'title' => wp_get_document_title(),
+		'desc'  => '',
+		'url'   => get_permalink( $id ),
+		'image' => stateart_mod( 'seo_image' ),
+	);
+	if ( is_home() ) {
+		$page['type'] = 'blog';
+		$page['desc'] = 'Guides to sign boards, printing and outdoor advertising in Lahore from the Stateart team: prices, materials, sizes and approvals, with Urdu versions.';
+		$paged        = max( 1, (int) get_query_var( 'paged' ) );
+		$page['url']  = $paged > 1 ? get_pagenum_link( $paged, false ) : stateart_blog_url();
+		return $page;
+	}
+	if ( is_singular( 'post' ) ) {
+		$post          = get_queried_object();
+		$image         = stateart_post_image( $post );
+		$page['type']  = 'post';
+		$text          = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+		$page['desc']  = post_password_required( $post ) ? stateart_mod( 'seo_description' ) : stateart_seo_cut( $text );
+		$page['image'] = $image ? $image : $page['image'];
+		return $page;
+	}
+	if ( is_page_template( 'page-urdu.php' ) ) {
+		$page['type'] = 'urdu';
+		$page['desc'] = 'لاہور میں دکان کے سائن بورڈ، 3D حروف، پرنٹنگ، پیکنگ اور آؤٹ ڈور اشتہارات۔ اسٹیٹ آرٹ کا دفتر گلبرگ ٹو میں ہے۔ تصویر اور ناپ بھیج کر قیمت معلوم کریں۔';
+		return $page;
+	}
+	$area         = stateart_current_area();
+	$page['type'] = $area ? 'area' : 'areas';
+	$page['desc'] = $area ? $area['desc'] : 'Sign boards, printing and outdoor advertising in Gulberg, DHA, Bahria Town and Johar Town, Lahore. See local work and what to check before you order.';
+	if ( $area ) {
+		$page['area']  = $area;
+		$page['image'] = stateart_asset( 'img/studies/' . $area['work'][0][1] );
+	}
+	return $page;
+}
+
+/** schema.org items for the pages above. */
+function stateart_journal_schema( $p ) {
+	$home = home_url( '/' );
+	$org  = array( '@id' => $home . '#organization' );
+	$item = function ( $pos, $name, $url ) {
+		return array( '@type' => 'ListItem', 'position' => $pos, 'name' => $name, 'item' => $url );
+	};
+	$crumbs = array( $item( 1, 'Home', $home ) );
+	$graph  = array();
+	switch ( $p['type'] ) {
+		case 'post':
+			$post = get_queried_object();
+			if ( stateart_blog_url() ) {
+				$crumbs[] = $item( 2, 'Blog', stateart_blog_url() );
+			}
+			$crumbs[] = $item( count( $crumbs ) + 1, $post->post_title, $p['url'] );
+			$graph[]  = array(
+				'@type'            => 'BlogPosting',
+				'@id'              => $p['url'] . '#article',
+				'headline'         => $post->post_title,
+				'description'      => $p['desc'],
+				'image'            => $p['image'],
+				'datePublished'    => get_the_date( 'c', $post ),
+				'dateModified'     => get_the_modified_date( 'c', $post ),
+				'author'           => $org,
+				'publisher'        => $org,
+				'mainEntityOfPage' => array( '@id' => $p['url'] . '#webpage' ),
+			);
+			break;
+		case 'area':
+			$crumbs[] = $item( 2, 'Areas', stateart_page_url( 'areas', $home ) );
+			$crumbs[] = $item( 3, $p['area']['name'], $p['url'] );
+			$graph[]  = array(
+				'@type'       => 'Service',
+				'@id'         => $p['url'] . '#service',
+				'name'        => 'Sign boards and printing in ' . $p['area']['name'] . ', Lahore',
+				'description' => $p['desc'],
+				'url'         => $p['url'],
+				'provider'    => $org,
+				'areaServed'  => array( '@type' => 'Place', 'name' => $p['area']['name'] . ', Lahore' ),
+			);
+			break;
+		case 'blog':
+		case 'areas':
+		case 'urdu':
+			$crumbs[] = $item( 2, 'blog' === $p['type'] ? 'Blog' : get_post_field( 'post_title', get_queried_object_id() ), $p['url'] );
+			break;
+		default:
+			return array();
+	}
+	$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $crumbs );
+	return $graph;
+}
+
+add_filter(
+	'pre_get_document_title',
+	function ( $title ) {
+		if ( stateart_seo_plugin() ) {
+			return $title;
+		}
+		if ( is_home() ) {
+			$paged = (int) get_query_var( 'paged' );
+			return 'Sign Board and Printing Guides for Lahore' . ( $paged > 1 ? ', page ' . $paged : '' ) . ' | Stateart';
+		}
+		if ( is_page_template( 'page-urdu.php' ) ) {
+			return 'لاہور میں سائن بورڈ، 3D حروف اور پرنٹنگ | اسٹیٹ آرٹ';
+		}
+		if ( is_page_template( 'page-areas.php' ) ) {
+			$area = stateart_current_area();
+			return $area ? $area['seo_title'] : 'Sign Boards and Printing Across Lahore: Areas | Stateart';
+		}
+		return $title;
+	},
+	25
+);
+
+/* Category, date and author lists repeat the blog, and author lists show login names: keep them out of search. */
+add_filter(
+	'wp_robots',
+	function ( $robots ) {
+		return is_category() || is_tag() || is_date() || is_author() ? array( 'noindex' => true, 'follow' => true ) : $robots;
+	}
+);
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'taxonomies' === $name ? false : $provider;
+	},
+	10,
+	2
+);

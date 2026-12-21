@@ -1,0 +1,52 @@
+Source: https://stateart.pk/services/architectural-models/# Architectural models in Lahore- Building models
+- Master plans
+- Lit models
+- Display cases## Let buyers see the project before a single brick is laid.We make architectural scale models in Lahore for housing schemes, towers, malls and sales centres. Send the drawings, scale, display size, lighting and your launch date, and we send a quote.## Our work19 photos- [![Contemporary Commercial Tower Model (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/tower-model.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/tower-model.webp) **Contemporary Commercial Tower Model** Dark vertical fins frame the stepped blocks. Illuminated bands of glazing trace each setback.
+- [![Commercial Shopping Avenue Model (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/avenue-model.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/avenue-model.webp) **Commercial Shopping Avenue Model** A multistorey corner building marks the entrance. Beyond the gate, a palm-lined road runs between two rows of shops.
+- [![OZ Developers (Lahore Sky): Architectural models (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/oz-developers-1.webp)[OZ Developers (Lahore Sky) · View project ↗](https://stateart.pk/case-studies/oz-developers/)
+- [![Sparco Tower architectural scale model (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/sparco-tower-2.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/sparco-tower-2.webp)[Sparco Tower · View project ↗](https://stateart.pk/case-studies/sparco-tower/)
+- [![Architectural models project by Stateart, photo 5](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/05-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/05.webp)
+- [![Architectural models project by Stateart, photo 6](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/06-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/06.webp)
+- [![Architectural models project by Stateart, photo 7](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/07-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/07.webp)
+- [![Architectural models project by Stateart, photo 8](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/08-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/08.webp)
+- [![Architectural models project by Stateart, photo 9](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/09-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/09.webp)
+- [![The Pearl Mall and Residency architectural model in a glass display case (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/the-pearl-mall-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/the-pearl-mall-1.webp)[The Pearl Mall · View project ↗](https://stateart.pk/case-studies/the-pearl-mall/)
+- [![Architectural models project by Stateart, photo 11](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/11-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/11.webp)
+- [![Architectural models project by Stateart, photo 12](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/12-s.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/work/architectural-models/12.webp)
+- [![Illuminated scale model of Amanah Noor Residence at night (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/amanah-noor-residence-night.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/amanah-noor-residence-night.webp)[Amanah Noor Residence · View project ↗](https://stateart.pk/case-studies/amanah-noor-residence/)
+- [![Amanah Noor Residence design presentation (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/amanah-noor-residence-3.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/amanah-noor-residence-3.webp)[Amanah Noor Residence · View project ↗](https://stateart.pk/case-studies/amanah-noor-residence/)
+- [![Sparco Tower architectural scale model (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/sparco-tower-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/sparco-tower-1.webp)[Sparco Tower · View project ↗](https://stateart.pk/case-studies/sparco-tower/)
+- [![A boulevard in miniature (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/commercial-boulevard-model-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/commercial-boulevard-model-1.webp)[Commercial Boulevard Model · View project ↗](https://stateart.pk/case-studies/commercial-boulevard-model/)
+- [![A fort seen from above (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/bala-hisar-fort-model-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/bala-hisar-fort-model-1.webp)[The Magnificent Bala Hisar · View project ↗](https://stateart.pk/case-studies/bala-hisar-fort-model/)
+- [![A dome drawn in blue light (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/blue-lit-display-model-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/blue-lit-display-model-1.webp)[Blue Illuminated Display Model · View project ↗](https://stateart.pk/case-studies/blue-lit-display-model/)
+- [![Street corner at Faisal Hills (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/zn-tower-1-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/zn-tower-1-1.webp)[ZN Tower 1 · View project ↗](https://stateart.pk/case-studies/zn-tower-1/)### What we do- Scale models of towers, apartments and commercial buildings
+- Master plan models for housing societies
+- Interior lighting and night-view effects
+- Landscaping, roads, cars and people to scale
+- Glass display cases and branded bases
+- Repair and update of existing models### How it works- Brief: drawings, scale and size of the model.
+- Plan: material, lighting and timeline.
+- Build: cut, assembled and finished by hand.
+- Lighting and landscaping.
+- Delivery and placement at your sales centre or event.### Why StateartOur model makers work with the same team that builds your sales-centre branding and launch event, so the model, the signage and the event are ready together.## Questions### What do you need to make a model?Architectural drawings (plans and elevations) or a 3D file. We can help choose the right scale for your space.### How long does a model take?It depends on size and detail; most building models take a few weeks. Tell us your launch date in the brief.### Do you work outside Lahore?Yes. We deliver and install in other cities in Pakistan. Tell us the city in your brief.### Other services- [Printing](https://stateart.pk/services/printing/)
+- [Signage](https://stateart.pk/services/signage/)
+- [Outdoor advertising](https://stateart.pk/services/outdoor-advertising/)
+- [Branding](https://stateart.pk/services/branding/)
+- [Project execution](https://stateart.pk/services/project-execution/)
+- [Events & stages](https://stateart.pk/services/events-stages/)
+- [Exhibition stands](https://stateart.pk/services/exhibition-stands/)
+- [Interiors & fit-outs](https://stateart.pk/services/interiors-fit-outs/)
+- [Sculptures & monuments](https://stateart.pk/services/sculptures-monuments/)
+- [Festive & Ramadan decor](https://stateart.pk/services/festive-decor/)
+- [Corporate gifts & awards](https://stateart.pk/services/corporate-gifts/)
+- [Packaging design](https://stateart.pk/services/packaging/)
+- [Custom Calligraphy](https://stateart.pk/services/custom-calligraphy/)
+- [Medals](https://stateart.pk/services/medals/)
+- [Albums](https://stateart.pk/services/albums/)
+- [Trophies](https://stateart.pk/services/trophies/)
+- [Lights](https://stateart.pk/services/lights/)
+- [Flags](https://stateart.pk/services/flags/)[See our case studies](https://stateart.pk/case-studies/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:17 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:17 -->
+<!-- Guest Mode -->

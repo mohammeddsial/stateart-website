@@ -1,0 +1,336 @@
+{
+ "hero_img_1": [
+  "img/hand-gold.webp"
+ ],
+ "hero_img_2": [
+  "img/case-wasl.jpg"
+ ],
+ "hero_img_3": [
+  "img/door.webp"
+ ],
+ "hero_img_4": [
+  "img/case-prow.jpg"
+ ],
+ "hero_img_5": [
+  "img/shadow.webp"
+ ],
+ "hero_img_6": [
+  "img/camera.webp"
+ ],
+ "hero_img_7": [
+  "img/case-almasraf.jpg"
+ ],
+ "hero_img_8": [
+  "img/hands.webp"
+ ],
+ "intro_title": [
+  "Since 2007, we have helped brands get seen, trusted and remembered.",
+  "We help brands get seen, trusted and remembered."
+ ],
+ "intro_text": [
+  "Stateart Pakistan is a Lahore-based print, signage and advertising company.\n16+ years, 100+ brands, 25+ industries. From the first idea to the final installation, all under one roof.",
+  "Stateart Pakistan is a Lahore-based print, signage and advertising company.\nWe design, print, fabricate and install, from the first idea to the final installation, all under one roof.",
+  "Stateart is a branding, production and installation company based in Lahore, serving projects across Pakistan.\nFrom design and printing to fabrication and installation, one team takes your project from brief to handover.",
+  "Since 2006, Stateart has been a branding, production and installation company in Lahore, serving projects across Pakistan.\nFrom design and printing to fabrication and installation, one team takes your project from brief to handover.",
+  "Since 2006, Stateart has been a branding, production and installation company in Lahore, serving projects across Pakistan.\nFrom design and printing to fabrication and installation, one team takes your project from brief to handover.\nOur clients include KFC, Pepsi, Coca-Cola, Honda, Haier, GSK, Dior, FWO and the Government of Punjab."
+ ],
+ "svc_1_title": [
+  "Brand experience"
+ ],
+ "svc_1_count": [
+  "9"
+ ],
+ "svc_1_brief": [
+  "Brand"
+ ],
+ "svc_1_img_1": [
+  "img/chess.webp"
+ ],
+ "svc_1_img_2": [
+  "img/pyramids.webp"
+ ],
+ "svc_1_img_3": [
+  "img/case-wasl.jpg"
+ ],
+ "svc_1_img_4": [
+  "img/idea.webp"
+ ],
+ "svc_1_img_5": [
+  "img/hand-gold.webp"
+ ],
+ "svc_1_img_6": [
+  "img/door.webp"
+ ],
+ "svc_2_title": [
+  "Customer experience"
+ ],
+ "svc_2_count": [
+  "6"
+ ],
+ "svc_2_brief": [
+  "Brand"
+ ],
+ "svc_2_img_1": [
+  "img/hands.webp"
+ ],
+ "svc_2_img_2": [
+  "img/case-almasraf.jpg"
+ ],
+ "svc_2_img_3": [
+  "img/door.webp"
+ ],
+ "svc_2_img_4": [
+  "img/coconut.webp"
+ ],
+ "svc_2_img_5": [
+  "img/profile.webp"
+ ],
+ "svc_2_img_6": [
+  "img/growth.webp"
+ ],
+ "svc_3_title": [
+  "Employee experience"
+ ],
+ "svc_3_count": [
+  "8"
+ ],
+ "svc_3_brief": [
+  "Brand"
+ ],
+ "svc_3_img_1": [
+  "img/profile.webp"
+ ],
+ "svc_3_img_2": [
+  "img/shadow.webp"
+ ],
+ "svc_3_img_3": [
+  "img/hands.webp"
+ ],
+ "svc_3_img_4": [
+  "img/hand-gold.webp"
+ ],
+ "svc_3_img_5": [
+  "img/chess.webp"
+ ],
+ "svc_3_img_6": [
+  "img/tools.webp"
+ ],
+ "svc_4_title": [
+  "Campaigns & media"
+ ],
+ "svc_4_count": [
+  "7"
+ ],
+ "svc_4_brief": [
+  "Campaign, Media & digital"
+ ],
+ "svc_4_img_1": [
+  "img/media-buying.webp"
+ ],
+ "svc_4_img_2": [
+  "img/charts.webp"
+ ],
+ "svc_4_img_3": [
+  "img/case-prow.jpg"
+ ],
+ "svc_4_img_4": [
+  "img/colour.webp"
+ ],
+ "svc_4_img_5": [
+  "img/growth.webp"
+ ],
+ "svc_4_img_6": [
+  "img/camera.webp"
+ ],
+ "svc_5_title": [
+  "Digital & design"
+ ],
+ "svc_5_count": [
+  "9"
+ ],
+ "svc_5_brief": [
+  "Media & digital, Design & print"
+ ],
+ "svc_5_img_1": [
+  "img/colour.webp"
+ ],
+ "svc_5_img_2": [
+  "img/idea.webp"
+ ],
+ "svc_5_img_3": [
+  "img/growth.webp"
+ ],
+ "svc_5_img_4": [
+  "img/charts.webp"
+ ],
+ "svc_5_img_5": [
+  "img/pyramids.webp"
+ ],
+ "svc_5_img_6": [
+  "img/case-wasl.jpg"
+ ],
+ "svc_6_title": [
+  "Production & PR"
+ ],
+ "svc_6_count": [
+  "5"
+ ],
+ "svc_6_brief": [
+  "Production, PR"
+ ],
+ "svc_6_img_1": [
+  "img/camera.webp"
+ ],
+ "svc_6_img_2": [
+  "img/tools.webp"
+ ],
+ "svc_6_img_3": [
+  "img/coconut.webp"
+ ],
+ "svc_6_img_4": [
+  "img/case-prow.jpg"
+ ],
+ "svc_6_img_5": [
+  "img/shadow.webp"
+ ],
+ "svc_6_img_6": [
+  "img/media-buying.webp"
+ ],
+ "proof_1_img": [
+  "img/profile.webp"
+ ],
+ "proof_2_title": [
+  "By the numbers:",
+  "Our portfolio:"
+ ],
+ "proof_2_img": [
+  "img/hand-gold.webp"
+ ],
+ "proof_2_items": [
+  "Years building brands | 16+\nBrands we have worked with | 100+\nIndustries served | 25+\nCountries | 3+",
+  "Services under one roof | 13\nProject photos on this site | 150+\nClients in these photos | 40+\nHome base | Lahore"
+ ],
+ "proof_3_img": [
+  "img/hands.webp"
+ ],
+ "industries": [
+  "Automotive\nBakeries\nCatering\nClinics\nConsultancy\nDental services\nEnergy\nEngineering\nEvents\nExhibitions\nFashion\nFood & beverage\nFinance\nFree zones\nGovernment\nHealthcare\nHomeland security\nHospitality\nInformation tech\nLeisure & entertainment\nLegal\nLogistics\nLubricants\nMedia\nMetals\nOil & gas\nReal estate\nRetail\nSchools\nSpecial needs\nSupply chain\nSustainable living\nTelecom\nTraining\nTravel\nUniversities\nUrban development\nTobacco"
+ ],
+ "clients_title": [
+  "We’ve helped over 100 brands, including:"
+ ],
+ "score": [
+  "100+",
+  "40+",
+  "13",
+  "19"
+ ],
+ "score_label": [
+  "brands trust Stateart",
+  "clients in our project photos",
+  "services from design to installation",
+  "services, one team from design to installation"
+ ],
+ "st_1_sub": [
+  "Two decades in advertising, printing and media",
+  "Stateart studio"
+ ],
+ "unit_1_name": [
+  "brand"
+ ],
+ "unit_1_text": [
+  "Strategy, identity and the experiences around it."
+ ],
+ "unit_2_name": [
+  "media"
+ ],
+ "unit_2_text": [
+  "Campaigns, media planning and digital marketing."
+ ],
+ "unit_3_name": [
+  "production"
+ ],
+ "unit_3_text": [
+  "TV, print, packaging and PR, made in-house."
+ ],
+ "cases_title_k": [
+  "Work that works,"
+ ],
+ "cases_title": [
+  "with real outcomes.",
+  "for real clients."
+ ],
+ "person_name": [
+  "Client servicing"
+ ],
+ "person_role": [
+  "Your Stateart project contact"
+ ],
+ "hero_title": [
+  "Stateart is the print, signage\n& advertising company in Lahore",
+  "Print, signage & built environments.\nFrom concept to concrete."
+ ],
+ "ticker_1": [
+  "Stateart is the print, signage & advertising company in Lahore"
+ ],
+ "proof_3_items": [
+  "Embracing authenticity | Honesty\nFostering client-centricity | Your goals first\nEncouraging innovation | New thinking\nCultivating agility | Fast to adapt\nUpholding social responsibility | Positive change"
+ ],
+ "solutions_title": [
+  "Thirteen services.\nOne team from idea to install."
+ ],
+ "tab_print": [
+  "Print & signage"
+ ],
+ "tab_events": [
+  "Events & displays"
+ ],
+ "tab_build": [
+  "Build & brand"
+ ],
+ "st_1_quote": [
+  "We work without limits to fulfil our clients’ demands, and give every brand a strong footing from concept to concrete."
+ ],
+ "st_1_title": [
+  "About us"
+ ],
+ "st_2_quote": [
+  "There ought to be a tremendous sense of pride and love for what you do. That commitment shows in everything we make for a client."
+ ],
+ "st_2_title": [
+  "Our passion"
+ ],
+ "st_2_sub": [
+  "Stateart studio"
+ ],
+ "st_3_quote": [
+  "To bring vastly effective advertising and printing, and the best outcomes of the work done for our valued clients."
+ ],
+ "st_3_title": [
+  "Our vision"
+ ],
+ "st_3_sub": [
+  "Stateart studio"
+ ],
+ "st_4_quote": [
+  "To promote the standards of advertising and innovative services, with shared ownership of every project under our care."
+ ],
+ "st_4_title": [
+  "Our mission"
+ ],
+ "st_4_sub": [
+  "Stateart studio"
+ ],
+ "hero_link": [
+  "Scroll down"
+ ],
+ "cta_button": [
+  "Brief us"
+ ],
+ "seo_founded": [
+  ""
+ ],
+ "brief_thanks": [
+  "Our Client Servicing team will contact you within the next 120 minutes."
+ ]
+}

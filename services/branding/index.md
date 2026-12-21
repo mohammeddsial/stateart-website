@@ -1,0 +1,77 @@
+Source: https://stateart.pk/services/branding/# Branding and design in Lahore- Logo design
+- Brand identity
+- Packaging
+- Office branding## A brand that looks the same on a card, a sign and a screen.We design logos and brand identities in Lahore, then make the brand real on print, packaging, signs and spaces. Tell us about your business, your customers and what you need, and we shape the scope with you.## Our work22 photos- [![Krusteez: Branding (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/krusteez-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/krusteez-1.webp)[Krusteez · View project ↗](https://stateart.pk/case-studies/krusteez/)
+- [![Shah Noor Developers logo on a light background (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/shah-noor-developers-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/shah-noor-developers-1.webp)[Shah Noor Developers · View project ↗](https://stateart.pk/case-studies/shah-noor-developers/)
+- [![String Knots logo (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/string-knots-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/string-knots-1.webp)[String Knots · View project ↗](https://stateart.pk/case-studies/string-knots/)
+- [![Rumi Sultan gold arch logo (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/rumi-sultan-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/rumi-sultan-1.webp)[Rumi Sultan · View project ↗](https://stateart.pk/case-studies/rumi-sultan/)
+- [![H2O Water blue and white logo (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/h2o-water-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/h2o-water-1.webp)[H2O Water · View project ↗](https://stateart.pk/case-studies/h2o-water/)
+- [![Reidius Technologies identity (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/reidius-technologies-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/reidius-technologies-1.webp)[Reidius Technologies · View project ↗](https://stateart.pk/case-studies/reidius-technologies/)
+- [![Shah Noor Developers logo on dark green (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/shah-noor-developers-3.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/shah-noor-developers-3.webp)[Shah Noor Developers · View project ↗](https://stateart.pk/case-studies/shah-noor-developers/)
+- [![Team 99 logo (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/team-99-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/team-99-1.webp)[Team 99 · View project ↗](https://stateart.pk/case-studies/team-99/)
+- [![Technoor logo (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/technoor-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/technoor-1.webp)[Technoor · View project ↗](https://stateart.pk/case-studies/technoor/)
+- [![Victoria’s Coffee logo on paper (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/victorias-coffee-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/victorias-coffee-1.webp)[Victoria’s Coffee · View project ↗](https://stateart.pk/case-studies/victorias-coffee/)
+- [![Halka Phulka food truck wrap (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/halka-phulka-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/halka-phulka-1.webp)[Halka Phulka · View project ↗](https://stateart.pk/case-studies/halka-phulka/)
+- [![A gear emblem on a parts carton (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gear-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gear-logo-1.webp)[Gear · View project ↗](https://stateart.pk/case-studies/gear-logo/)
+- [![Racing script on a white helmet (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/racing-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/racing-logo-1.webp)[Racing · View project ↗](https://stateart.pk/case-studies/racing-logo/)
+- [![A red and black mark on a white can (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/refresh-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/refresh-logo-1.webp)[Refresh · View project ↗](https://stateart.pk/case-studies/refresh-logo/)
+- [![Raised lettering on concrete (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gates-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gates-logo-1.webp)[Gates · View project ↗](https://stateart.pk/case-studies/gates-logo/)
+- [![A courier envelope for Route (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/route-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/route-logo-1.webp)[Route · View project ↗](https://stateart.pk/case-studies/route-logo/)
+- [![A geometric fox on a garment tag (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/silver-fox-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/silver-fox-logo-1.webp)[Silver Fox · View project ↗](https://stateart.pk/case-studies/silver-fox-logo/)
+- [![Black ink and gold foil on a card (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/cover-up-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/cover-up-logo-1.webp)[Cover Up · View project ↗](https://stateart.pk/case-studies/cover-up-logo/)
+- [![A winged crest on a parts box (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/continental-parts-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/continental-parts-logo-1.webp)[Continental Parts · View project ↗](https://stateart.pk/case-studies/continental-parts-logo/)
+- [![Wise Market logo on paper (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/wise-market-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/wise-market-1.webp)[Wise Market · View project ↗](https://stateart.pk/case-studies/wise-market/)
+- [![Socioon wordmark (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/socioon-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/socioon-1.webp)[Socioon · View project ↗](https://stateart.pk/case-studies/socioon/)
+- [![Savour Foods logo in pink and white (concept)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/savour-foods-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/savour-foods-1.webp)[Savour Foods · View project ↗](https://stateart.pk/case-studies/savour-foods/)### Logos- ![AquaSafe](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-21.webp)
+- ![Bahria Sky](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-08.webp)
+- ![Client crest](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-05.webp)
+- ![Client crest](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-20.webp)
+- ![CompuMSTR](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-47.webp)
+- ![Cover Me](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-46.webp)
+- ![Flippin Pizza](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-38.webp)
+- ![GBA Group](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-57.webp)
+- ![Ginza](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-45.webp)
+- ![GlobBiz Avenue Gwadar](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-58.webp)
+- ![Gwadar CPEC Holding](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-60.webp)
+- ![Lahore Sky](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-07.webp)
+- ![Lahore crest](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-56.webp)
+- ![Master Plastic Pack](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-54.webp)
+- ![Smart Green Farms](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-61.webp)
+- ![Stoon](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-29.webp)
+- ![Studio 5D](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-43.webp)
+- ![Tech Work](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-26.webp)
+- ![The Grand City](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-59.webp)
+- ![Time Machine](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-28.webp)
+- ![Wise Pakistan](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-55.webp)
+- ![Wise Wheels](https://stateart.pk/wp-content/uploads/2026/12/stateart-img-logos-09.webp)### What we do- Logo design and brand identity
+- Brand guidelines
+- Stationery and company profiles
+- Packaging design
+- Office, shop and showroom branding
+- Social media and digital design
+- Brand refresh for existing businesses### How it works- Discover: your business, audience and competitors.
+- Concept: two or three identity directions.
+- Refine: one direction developed into a full system.
+- Guidelines: rules for colours, type and use.
+- Roll out: print, signage and digital, made by us.### Why StateartMost studios stop at the design file. We carry the brand through to printing, signage and installation, which keeps it consistent everywhere people see it.## Questions### What is included in a branding project?Usually a logo, colours, typography, guidelines and the first applications such as stationery and signage. We shape the scope to your needs.### Can you refresh our existing brand?Yes. We can modernise a logo and identity while keeping what people already recognise.### Do you also produce the branded items?Yes. We print, fabricate and install, so the brand is made the way it was designed.### How do I start a branding project?Send a brief about your business and goals, or book a call with our team.### Other services- [Printing](https://stateart.pk/services/printing/)
+- [Signage](https://stateart.pk/services/signage/)
+- [Outdoor advertising](https://stateart.pk/services/outdoor-advertising/)
+- [Project execution](https://stateart.pk/services/project-execution/)
+- [Events & stages](https://stateart.pk/services/events-stages/)
+- [Exhibition stands](https://stateart.pk/services/exhibition-stands/)
+- [Interiors & fit-outs](https://stateart.pk/services/interiors-fit-outs/)
+- [Architectural models](https://stateart.pk/services/architectural-models/)
+- [Sculptures & monuments](https://stateart.pk/services/sculptures-monuments/)
+- [Festive & Ramadan decor](https://stateart.pk/services/festive-decor/)
+- [Corporate gifts & awards](https://stateart.pk/services/corporate-gifts/)
+- [Packaging design](https://stateart.pk/services/packaging/)
+- [Custom Calligraphy](https://stateart.pk/services/custom-calligraphy/)
+- [Medals](https://stateart.pk/services/medals/)
+- [Albums](https://stateart.pk/services/albums/)
+- [Trophies](https://stateart.pk/services/trophies/)
+- [Lights](https://stateart.pk/services/lights/)
+- [Flags](https://stateart.pk/services/flags/)[See our case studies](https://stateart.pk/case-studies/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:18 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:18 -->
+<!-- Guest Mode -->

@@ -1,0 +1,1450 @@
+{
+ "hero": {
+  "title": "Print, signage & installation.\nFrom concept to concrete.",
+  "link": "See what we do",
+  "images": [
+   "img/work/signage/31.webp",
+   "img/work/architectural-models/02.webp",
+   "img/work/events-stages/06.webp",
+   "img/work/festive-decor/09.webp",
+   "img/work/outdoor-advertising/05.webp",
+   "img/work/exhibition-stands/04.webp",
+   "img/work/events-stages/12.webp",
+   "img/work/outdoor-advertising/14.webp"
+  ]
+ },
+ "ticker": [
+  "Design. Print. Fabricate. Install.",
+  "From concept to concrete"
+ ],
+ "intro": {
+  "kicker": "About us",
+  "title": "We bring brands to life in print, signage and spaces.",
+  "text": "Since 2006, Stateart has been a branding, production and installation company in Lahore, serving projects across Pakistan.\nFrom design and printing to fabrication and installation, one team takes your project from brief to handover.\nWe have served 3,000+ clients, including KFC, Pepsi, Coca-Cola, Honda, Haier, GSK, Dior, FWO and the Government of Punjab."
+ },
+ "services": [
+  {
+   "title": "Signage",
+   "count": "29",
+   "images": [
+    "img/work/signage/01.webp",
+    "img/work/signage/02.webp",
+    "img/work/signage/03.webp",
+    "img/work/signage/04.webp",
+    "img/work/signage/05.webp",
+    "img/work/signage/08.webp"
+   ],
+   "brief": ""
+  },
+  {
+   "title": "Outdoor advertising",
+   "count": "17",
+   "images": [
+    "img/work/outdoor-advertising/01.webp",
+    "img/work/outdoor-advertising/02.webp",
+    "img/work/outdoor-advertising/03.webp",
+    "img/work/outdoor-advertising/04.webp",
+    "img/work/outdoor-advertising/05.webp",
+    "img/work/outdoor-advertising/06.webp"
+   ],
+   "brief": ""
+  },
+  {
+   "title": "Events & stages",
+   "count": "32",
+   "images": [
+    "img/work/events-stages/01.webp",
+    "img/work/events-stages/02.webp",
+    "img/work/events-stages/03.webp",
+    "img/work/events-stages/04.webp",
+    "img/work/events-stages/05.webp",
+    "img/work/events-stages/06.webp"
+   ],
+   "brief": ""
+  },
+  {
+   "title": "Architectural models",
+   "count": "13",
+   "images": [
+    "img/work/architectural-models/01.webp",
+    "img/work/architectural-models/02.webp",
+    "img/work/architectural-models/03.webp",
+    "img/work/architectural-models/04.webp",
+    "img/work/architectural-models/05.webp",
+    "img/work/architectural-models/06.webp"
+   ],
+   "brief": ""
+  },
+  {
+   "title": "Festive & Ramadan decor",
+   "count": "12",
+   "images": [
+    "img/work/festive-decor/01.webp",
+    "img/work/festive-decor/02.webp",
+    "img/work/festive-decor/03.webp",
+    "img/work/festive-decor/04.webp",
+    "img/work/festive-decor/05.webp",
+    "img/work/festive-decor/06.webp"
+   ],
+   "brief": ""
+  },
+  {
+   "title": "Project execution",
+   "count": "11",
+   "images": [
+    "img/work/project-execution/01.webp",
+    "img/work/project-execution/02.webp",
+    "img/work/project-execution/03.webp",
+    "img/work/project-execution/04.webp",
+    "img/work/project-execution/05.webp",
+    "img/work/project-execution/06.webp"
+   ],
+   "brief": ""
+  }
+ ],
+ "projects": [
+  {
+   "headline": "Shop fronts, signs and launch setups for Toppy.",
+   "size": "tall",
+   "image": "img/work/signage/31.webp",
+   "label": "Signage & events",
+   "name": "Toppy",
+   "kind": "Signage · Restaurants",
+   "popup_title": "Toppy",
+   "description": "Toppy is a pizza restaurant brand. We made and installed its shop-front signs and set up its store launches.",
+   "slug": "toppy",
+   "group": "signage",
+   "case": {
+    "short": "Toppy",
+    "title_k": "Toppy,",
+    "title": "shop fronts, signs and launch setups.",
+    "tags": [
+     "Signage",
+     "Printing",
+     "Project execution",
+     "Events & stages",
+     "Interiors & fit-outs"
+    ],
+    "cover": "img/work/signage/31.webp",
+    "statement": "From a bare building frame to a lit red shop front: signage, store branding and opening-day setups for Toppy.",
+    "lead": "Toppy is a pizza restaurant brand. We made and installed its shop-front signs and set up its store launches.",
+    "intro": "These are photos from our Toppy projects: illuminated logo and letter signs, lightbox signs, red cladding on a four-storey front, printed table tops, an in-store promotion poster, and truss and backdrop setups for opening events.",
+    "facts": [
+     [
+      "Client",
+      "Toppy"
+     ],
+     [
+      "Industry",
+      "Food & restaurants"
+     ],
+     [
+      "Scope of work",
+      "Shop-front signage, facade cladding, store branding, event setups, print"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "signage/31",
+      "w": 961,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "printing/04",
+      "w": 875,
+      "h": 1280,
+      "client": "Printing"
+     },
+     {
+      "src": "signage/08",
+      "w": 720,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/09",
+      "w": 720,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/10",
+      "w": 1280,
+      "h": 720,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/21",
+      "w": 1280,
+      "h": 960,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/22",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/25",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/26",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/27",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/28",
+      "w": 960,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "project-execution/03",
+      "w": 1280,
+      "h": 960,
+      "client": "Project execution"
+     },
+     {
+      "src": "project-execution/08",
+      "w": 1280,
+      "h": 719,
+      "client": "Project execution"
+     },
+     {
+      "src": "project-execution/09",
+      "w": 720,
+      "h": 1280,
+      "client": "Project execution"
+     },
+     {
+      "src": "project-execution/10",
+      "w": 720,
+      "h": 1280,
+      "client": "Project execution"
+     },
+     {
+      "src": "events-stages/15",
+      "w": 719,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/16",
+      "w": 719,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/17",
+      "w": 720,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/18",
+      "w": 720,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "interiors-fit-outs/16",
+      "w": 1280,
+      "h": 719,
+      "client": "Interiors & fit-outs"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Billboards, events and scale models for OZ Developers.",
+   "size": "short",
+   "image": "img/work/architectural-models/02.webp",
+   "label": "Outdoor, events & models",
+   "name": "OZ Developers (Lahore Sky)",
+   "kind": "Real estate",
+   "popup_title": "OZ Developers (Lahore Sky)",
+   "description": "OZ Developers builds Lahore Sky. We produced its outdoor campaign, its event setups and its architectural models.",
+   "slug": "oz-developers",
+   "group": "events",
+   "case": {
+    "short": "OZ Developers",
+    "title_k": "OZ Developers,",
+    "title": "billboards, events and scale models.",
+    "tags": [
+     "Architectural models",
+     "Outdoor advertising",
+     "Events & stages",
+     "Exhibition stands"
+    ],
+    "cover": "img/work/architectural-models/02.webp",
+    "statement": "One developer, many touchpoints: outdoor ads, lit signs, ceremonies and a scale model of the Lahore Sky project.",
+    "lead": "OZ Developers builds Lahore Sky. We produced its outdoor campaign, its event setups and its architectural models.",
+    "intro": "These are photos from our OZ Developers work: roadside standees and illuminated campaign signs, ambassador panels, media walls, an MOU signing ceremony and a ground-breaking ceremony, an exhibition stand, and lit scale models of the development.",
+    "facts": [
+     [
+      "Client",
+      "OZ Developers (Lahore Sky)"
+     ],
+     [
+      "Industry",
+      "Real estate"
+     ],
+     [
+      "Scope of work",
+      "Outdoor advertising, illuminated signs, event stages and backdrops, exhibition stand, architectural models"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "Outdoor presence",
+      "p": "The work includes roadside standees, illuminated campaign signs and ambassador panels for OZ Developers."
+     },
+     {
+      "h": "Event environments",
+      "p": "MOU signing and ground-breaking ceremonies brought together stages, backdrops and media walls. An exhibition stand added another setting for the development."
+     },
+     {
+      "h": "Architectural presentation",
+      "p": "Illuminated scale models present the Lahore Sky development in a physical format alongside the outdoor and event work."
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "architectural-models/02",
+      "w": 1280,
+      "h": 960,
+      "client": "Architectural models"
+     },
+     {
+      "src": "outdoor-advertising/01",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/02",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/09",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/10",
+      "w": 1280,
+      "h": 720,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/11",
+      "w": 1280,
+      "h": 637,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/12",
+      "w": 1280,
+      "h": 720,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/14",
+      "w": 1280,
+      "h": 960,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/15",
+      "w": 1280,
+      "h": 960,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "events-stages/01",
+      "w": 1125,
+      "h": 771,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/08",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/09",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/10",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/12",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/13",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "exhibition-stands/04",
+      "w": 960,
+      "h": 1280,
+      "client": "Exhibition stands"
+     },
+     {
+      "src": "architectural-models/01",
+      "w": 960,
+      "h": 1280,
+      "client": "Architectural models"
+     },
+     {
+      "src": "architectural-models/03",
+      "w": 1280,
+      "h": 960,
+      "client": "Architectural models"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A stage and LED backdrop for an Alfa OZ Sports event.",
+   "size": "tall",
+   "image": "img/work/events-stages/06.webp",
+   "label": "Events & stages",
+   "name": "Alfa OZ Sports",
+   "kind": "Events · Sports",
+   "popup_title": "Alfa OZ Sports",
+   "description": "We set up the stage and screen for an Alfa OZ Sports event in a hotel ballroom.",
+   "slug": "alfa-oz-sports",
+   "group": "events",
+   "case": {
+    "short": "Alfa OZ Sports",
+    "title_k": "Alfa OZ Sports,",
+    "title": "a stage and LED backdrop for a ballroom event.",
+    "tags": [
+     "Events & stages"
+    ],
+    "cover": "img/work/events-stages/06.webp",
+    "statement": "A full ballroom setup: stage, LED screen backdrop and branding for an Alfa OZ Sports evening.",
+    "lead": "We set up the stage and screen for an Alfa OZ Sports event in a hotel ballroom.",
+    "intro": "These photos show the event we set up for Alfa OZ Sports: a raised stage with a large LED backdrop carrying the event branding, in a ballroom laid out for guests.",
+    "facts": [
+     [
+      "Client",
+      "Alfa OZ Sports"
+     ],
+     [
+      "Industry",
+      "Sports"
+     ],
+     [
+      "Scope of work",
+      "Event stage, LED backdrop, event branding"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "events-stages/06",
+      "w": 720,
+      "h": 1280,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/04",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/05",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     },
+     {
+      "src": "events-stages/07",
+      "w": 1280,
+      "h": 720,
+      "client": "Events & stages"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A shop-front sign and festive lights for Miraas.",
+   "size": "short",
+   "image": "img/work/festive-decor/09.webp",
+   "label": "Signage & festive decor",
+   "name": "Miraas",
+   "kind": "Signage · Restaurants",
+   "popup_title": "Miraas",
+   "description": "We made the shop-front sign for Miraas and dressed its front for the festive season.",
+   "slug": "miraas",
+   "group": "signage",
+   "case": {
+    "short": "Miraas",
+    "title_k": "Miraas,",
+    "title": "a shop-front sign and festive lights.",
+    "tags": [
+     "Festive & Ramadan decor",
+     "Signage"
+    ],
+    "cover": "img/work/festive-decor/09.webp",
+    "statement": "A lit shop front and a festive entrance arch that make Miraas stand out at night.",
+    "lead": "We made the shop-front sign for Miraas and dressed its front for the festive season.",
+    "intro": "These photos show our Miraas work: the illuminated shop-front sign, string lights across the front, and a decorated entrance arch with a red carpet.",
+    "facts": [
+     [
+      "Client",
+      "Miraas"
+     ],
+     [
+      "Industry",
+      "Food & restaurants"
+     ],
+     [
+      "Scope of work",
+      "Shop-front signage, festive lighting and decor"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "festive-decor/09",
+      "w": 1048,
+      "h": 1008,
+      "client": "Festive & Ramadan decor"
+     },
+     {
+      "src": "signage/11",
+      "w": 720,
+      "h": 1280,
+      "client": "Signage"
+     },
+     {
+      "src": "festive-decor/04",
+      "w": 720,
+      "h": 1280,
+      "client": "Festive & Ramadan decor"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Lit roadside signs for the Punjab Government.",
+   "size": "short",
+   "image": "img/work/outdoor-advertising/05.webp",
+   "label": "Outdoor advertising",
+   "name": "Punjab Government",
+   "kind": "Government",
+   "popup_title": "Punjab Government",
+   "description": "We made and installed illuminated roadside signs for a Government of Punjab campaign.",
+   "slug": "punjab-government",
+   "group": "signage",
+   "case": {
+    "short": "Punjab Government",
+    "title_k": "Punjab Government,",
+    "title": "lit roadside signs.",
+    "tags": [
+     "Outdoor advertising"
+    ],
+    "cover": "img/work/outdoor-advertising/05.webp",
+    "statement": "Illuminated roadside signs for a Government of Punjab public campaign.",
+    "lead": "We made and installed illuminated roadside signs for a Government of Punjab campaign.",
+    "intro": "These photos show the roadside signs: a lit cut-out sign and a tall pole sign on a city road, seen at night and at sunset.",
+    "facts": [
+     [
+      "Client",
+      "Punjab Government"
+     ],
+     [
+      "Industry",
+      "Government"
+     ],
+     [
+      "Scope of work",
+      "Outdoor advertising, illuminated roadside signs"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "outdoor-advertising/05",
+      "w": 960,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     },
+     {
+      "src": "outdoor-advertising/03",
+      "w": 720,
+      "h": 1280,
+      "client": "Outdoor advertising"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A logo, a scale model and site gear for Shah Noor Developers.",
+   "size": "tall",
+   "image": "img/work/architectural-models/13.webp",
+   "label": "Branding, models & gifts",
+   "name": "Shah Noor Developers",
+   "kind": "Real estate",
+   "popup_title": "Shah Noor Developers",
+   "description": "Shah Noor Developers is a property developer. We worked on its brand, a scale model of its residence and branded site gear.",
+   "slug": "shah-noor-developers",
+   "group": "build",
+   "case": {
+    "short": "Shah Noor Developers",
+    "title_k": "Shah Noor Developers,",
+    "title": "a logo, a scale model and site gear.",
+    "tags": [
+     "Architectural models",
+     "Branding",
+     "Corporate gifts & awards"
+    ],
+    "cover": "img/work/architectural-models/13.webp",
+    "statement": "From the logo to a lit scale model and branded hard hats for the site.",
+    "lead": "Shah Noor Developers is a property developer. We worked on its brand, a scale model of its residence and branded site gear.",
+    "intro": "These photos show our Shah Noor Developers work: the logo, a lit architectural model of the residential building, and branded safety helmets.",
+    "facts": [
+     [
+      "Client",
+      "Shah Noor Developers"
+     ],
+     [
+      "Industry",
+      "Real estate"
+     ],
+     [
+      "Scope of work",
+      "Branding, architectural model, branded merchandise"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "architectural-models/13",
+      "w": 1024,
+      "h": 768,
+      "client": "Architectural models"
+     },
+     {
+      "src": "branding/03",
+      "w": 800,
+      "h": 600,
+      "client": "Branding"
+     },
+     {
+      "src": "corporate-gifts/19",
+      "w": 719,
+      "h": 1280,
+      "client": "Corporate gifts & awards"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A drive-thru pylon sign for KFC.",
+   "size": "wide",
+   "image": "img/work/signage/18.webp",
+   "label": "Signage",
+   "name": "KFC",
+   "kind": "Signage · Restaurants",
+   "popup_title": "KFC",
+   "description": "We worked on an illuminated pylon sign for a KFC drive-thru.",
+   "slug": "kfc",
+   "group": "signage",
+   "case": {
+    "short": "KFC",
+    "title_k": "KFC,",
+    "title": "a drive-thru pylon sign.",
+    "tags": [
+     "Signage"
+    ],
+    "cover": "img/work/signage/18.webp",
+    "statement": "A tall illuminated pylon sign that shows the KFC drive-thru from far down the road.",
+    "lead": "We worked on an illuminated pylon sign for a KFC drive-thru.",
+    "intro": "These photos show the KFC pylon sign at night, lit up above the drive-thru.",
+    "facts": [
+     [
+      "Client",
+      "KFC"
+     ],
+     [
+      "Industry",
+      "Food & restaurants"
+     ],
+     [
+      "Scope of work",
+      "Pylon signage"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "Project scope",
+      "p": "Our work on this KFC drive-thru focused on an illuminated pylon sign."
+     },
+     {
+      "h": "Signage in context",
+      "p": "The project photographs show the sign above the drive-thru at night, with the KFC identity illuminated against the surrounding streetscape."
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "signage/18",
+      "w": 1400,
+      "h": 1050,
+      "client": "Signage"
+     },
+     {
+      "src": "signage/29",
+      "w": 531,
+      "h": 300,
+      "client": "Signage"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Bahria Sky roadside display for OZ Developers.",
+   "size": "tall",
+   "image": "img/work/signage/24.webp",
+   "label": "Signage",
+   "name": "OZ Developers (Bahria Sky)",
+   "kind": "Real estate",
+   "popup_title": "OZ Developers (Bahria Sky)",
+   "description": "Stateart worked on the Bahria Sky roadside display for OZ Developers, shown to the right of the red Urdu sign at the roundabout.",
+   "slug": "oz-developers-bahria-sky",
+   "group": "signage",
+   "case": {
+    "short": "Bahria Sky",
+    "title_k": "OZ Developers,",
+    "title": "Bahria Sky roadside display.",
+    "tags": [
+     "Signage"
+    ],
+    "cover": "img/work/signage/24.webp",
+    "statement": "Three details in one roadside display: the project, the offer and the developer.",
+    "lead": "Stateart worked on the Bahria Sky roadside display for OZ Developers, shown to the right of the red Urdu sign at the roundabout.",
+    "intro": "The marked photograph identifies the space beside the arches. The closer view shows the installed display in that same space. The large red sign on the left is a landmark for comparison.",
+    "facts": [
+     [
+      "Client",
+      "OZ Developers"
+     ],
+     [
+      "Project",
+      "Bahria Sky"
+     ],
+     [
+      "Industry",
+      "Real estate"
+     ],
+     [
+      "Scope of work",
+      "Outdoor signage"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "The site",
+      "p": "In the wider photograph, the purple outline marks the intended position. The display had to stand out against the stone arches and remain distinct from the neighbouring sign."
+     },
+     {
+      "h": "The finished display",
+      "p": "The green Bahria Sky symbol sits on the left of the display. A large red 1% draws attention to the campaign message in the centre, with the OZ Developers logo and contact number on the right. The offer shown belongs to the photographed campaign."
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "signage/24",
+      "w": 1280,
+      "h": 719,
+      "client": "Bahria Sky display"
+     },
+     {
+      "src": "signage/20",
+      "w": 1280,
+      "h": 960,
+      "client": "Marked display location"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "A display stand and showroom fit-out for Hydro Water.",
+   "size": "short",
+   "image": "img/work/exhibition-stands/01.webp",
+   "label": "Display & fit-out",
+   "name": "Hydro Water",
+   "kind": "Retail",
+   "popup_title": "Hydro Water",
+   "description": "We built a product display and fitted out a showroom space for Hydro Water.",
+   "slug": "hydro-water",
+   "group": "build",
+   "case": {
+    "short": "Hydro Water",
+    "title_k": "Hydro Water,",
+    "title": "a display stand and showroom fit-out.",
+    "tags": [
+     "Exhibition stands",
+     "Interiors & fit-outs"
+    ],
+    "cover": "img/work/exhibition-stands/01.webp",
+    "statement": "A lit product display and a showroom corner built around Hydro Water’s filters and dispensers.",
+    "lead": "We built a product display and fitted out a showroom space for Hydro Water.",
+    "intro": "These photos show the Hydro Water display stand with lit plinths for its filters, and the showroom corner with ceiling and wall branding.",
+    "facts": [
+     [
+      "Client",
+      "Hydro Water"
+     ],
+     [
+      "Industry",
+      "Water solutions"
+     ],
+     [
+      "Scope of work",
+      "Display stand, interior fit-out"
+     ]
+    ],
+    "sections": [
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     },
+     {
+      "h": "",
+      "p": ""
+     }
+    ],
+    "wide1": "",
+    "pair": [
+     "",
+     ""
+    ],
+    "wide2": "",
+    "outcome": "",
+    "stats": [],
+    "credits": [],
+    "gallery": [
+     {
+      "src": "exhibition-stands/01",
+      "w": 640,
+      "h": 480,
+      "client": "Exhibition stands"
+     },
+     {
+      "src": "interiors-fit-outs/01",
+      "w": 1024,
+      "h": 768,
+      "client": "Interiors & fit-outs"
+     }
+    ]
+   }
+  }
+ ],
+ "clients": [
+  {
+   "name": "Savour Foods",
+   "logo": "img/logos/v2/02.webp"
+  },
+  {
+   "name": "Client crest",
+   "logo": "img/logos/05.webp"
+  },
+  {
+   "name": "OZ Developers",
+   "logo": "img/logos/v2/06.webp"
+  },
+  {
+   "name": "Lahore Sky",
+   "logo": "img/logos/07.webp"
+  },
+  {
+   "name": "Bahria Sky",
+   "logo": "img/logos/08.webp"
+  },
+  {
+   "name": "Wise Wheels",
+   "logo": "img/logos/09.webp"
+  },
+  {
+   "name": "Client crest",
+   "logo": "img/logos/20.webp"
+  },
+  {
+   "name": "AquaSafe",
+   "logo": "img/logos/21.webp"
+  },
+  {
+   "name": "Tech Work",
+   "logo": "img/logos/26.webp"
+  },
+  {
+   "name": "Onic",
+   "logo": "img/logos/v2/27.webp"
+  },
+  {
+   "name": "Time Machine",
+   "logo": "img/logos/28.webp"
+  },
+  {
+   "name": "Stoon",
+   "logo": "img/logos/29.webp"
+  },
+  {
+   "name": "Wise Market",
+   "logo": "img/logos/v2/32.webp"
+  },
+  {
+   "name": "Government of Punjab",
+   "logo": "img/logos/v2/33.webp"
+  },
+  {
+   "name": "GetGroup",
+   "logo": "img/logos/v2/34.webp"
+  },
+  {
+   "name": "Flippin Pizza",
+   "logo": "img/logos/38.webp"
+  },
+  {
+   "name": "Technoor",
+   "logo": "img/logos/v2/39.webp"
+  },
+  {
+   "name": "Team 99",
+   "logo": "img/logos/v2/40.webp"
+  },
+  {
+   "name": "Kingdom Group",
+   "logo": "img/logos/v2/41.webp"
+  },
+  {
+   "name": "Studio 5D",
+   "logo": "img/logos/43.webp"
+  },
+  {
+   "name": "Ginza",
+   "logo": "img/logos/45.webp"
+  },
+  {
+   "name": "Cover Me",
+   "logo": "img/logos/46.webp"
+  },
+  {
+   "name": "CompuMSTR",
+   "logo": "img/logos/47.webp"
+  },
+  {
+   "name": "Pearl-Continental",
+   "logo": "img/logos/v2/48.webp"
+  },
+  {
+   "name": "Muhafiz City",
+   "logo": "img/logos/v2/49.webp"
+  },
+  {
+   "name": "School crest",
+   "logo": "img/logos/v2/50.webp"
+  },
+  {
+   "name": "Socioon",
+   "logo": "img/logos/v2/51.webp"
+  },
+  {
+   "name": "Victoria’s",
+   "logo": "img/logos/v2/52.webp"
+  },
+  {
+   "name": "Al Asal Developers",
+   "logo": "img/logos/v2/53.webp"
+  },
+  {
+   "name": "Master Plastic Pack",
+   "logo": "img/logos/54.webp"
+  },
+  {
+   "name": "Wise Pakistan",
+   "logo": "img/logos/55.webp"
+  },
+  {
+   "name": "Lahore crest",
+   "logo": "img/logos/56.webp"
+  },
+  {
+   "name": "GBA Group",
+   "logo": "img/logos/57.webp"
+  },
+  {
+   "name": "GlobBiz Avenue Gwadar",
+   "logo": "img/logos/58.webp"
+  },
+  {
+   "name": "The Grand City",
+   "logo": "img/logos/59.webp"
+  },
+  {
+   "name": "Gwadar CPEC Holding",
+   "logo": "img/logos/60.webp"
+  },
+  {
+   "name": "Smart Green Farms",
+   "logo": "img/logos/61.webp"
+  }
+ ],
+ "index": [
+  {
+   "name": "Toppy",
+   "sector": "Signage / Events",
+   "location": "Pakistan",
+   "image": "img/work/signage/08.webp"
+  },
+  {
+   "name": "OZ Developers",
+   "sector": "Outdoor / Events / Models",
+   "location": "Pakistan",
+   "image": "img/work/outdoor-advertising/14.webp"
+  },
+  {
+   "name": "Alfa OZ Sports",
+   "sector": "Events",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/06.webp"
+  },
+  {
+   "name": "Miraas",
+   "sector": "Signage / Festive decor",
+   "location": "Pakistan",
+   "image": "img/work/signage/11.webp"
+  },
+  {
+   "name": "Punjab Government",
+   "sector": "Outdoor advertising",
+   "location": "Pakistan",
+   "image": "img/work/outdoor-advertising/03.webp"
+  },
+  {
+   "name": "Shah Noor Developers",
+   "sector": "Branding / Models",
+   "location": "Pakistan",
+   "image": "img/work/architectural-models/13.webp"
+  },
+  {
+   "name": "KFC",
+   "sector": "Signage",
+   "location": "Pakistan",
+   "image": "img/work/signage/29.webp"
+  },
+  {
+   "name": "OZ Developers (Bahria Sky)",
+   "sector": "Signage",
+   "location": "Bahria Sky",
+   "image": "img/work/signage/24.webp"
+  },
+  {
+   "name": "Hydro Water",
+   "sector": "Display / Fit-out",
+   "location": "Pakistan",
+   "image": "img/work/interiors-fit-outs/01.webp"
+  },
+  {
+   "name": "CDB Properties",
+   "sector": "Signage",
+   "location": "Pakistan",
+   "image": "img/work/signage/12.webp"
+  },
+  {
+   "name": "OneAir",
+   "sector": "Printing",
+   "location": "Pakistan",
+   "image": "img/work/printing/01.webp"
+  },
+  {
+   "name": "Coca-Cola",
+   "sector": "Outdoor advertising",
+   "location": "Pakistan",
+   "image": "img/work/outdoor-advertising/04.webp"
+  },
+  {
+   "name": "GSK",
+   "sector": "Exhibition stands",
+   "location": "Pakistan",
+   "image": "img/work/exhibition-stands/03.webp"
+  },
+  {
+   "name": "Haier",
+   "sector": "Events & stages",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/32.webp"
+  },
+  {
+   "name": "Horwin",
+   "sector": "Events & stages",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/31.webp"
+  },
+  {
+   "name": "Descon",
+   "sector": "Corporate gifts & awards",
+   "location": "Pakistan",
+   "image": "img/work/corporate-gifts/20.webp"
+  },
+  {
+   "name": "The Pearl Mall",
+   "sector": "Architectural models",
+   "location": "Pakistan",
+   "image": "img/work/architectural-models/10.webp"
+  },
+  {
+   "name": "Krusteez",
+   "sector": "Branding",
+   "location": "Pakistan",
+   "image": "img/work/branding/01.webp"
+  },
+  {
+   "name": "Rogers",
+   "sector": "Events & stages",
+   "location": "Pakistan",
+   "image": "img/work/events-stages/14.webp"
+  },
+  {
+   "name": "Starline",
+   "sector": "Corporate gifts & awards",
+   "location": "Pakistan",
+   "image": "img/work/corporate-gifts/08.webp"
+  },
+  {
+   "name": "Sparco Tower",
+   "sector": "Architectural models",
+   "location": "Pakistan",
+   "image": "img/work/architectural-models/04.webp"
+  }
+ ],
+ "proof": {
+  "title": "How we work.\nFrom brief to installation.",
+  "rows": [
+   {
+    "title": "Our process:",
+    "image": "img/work/project-execution/09.webp",
+    "items": "01 Brief | Goal, budget, timeline\n02 Site survey and measurement | On location\n03 Design and approval | Concept to sign-off\n04 Production and printing | Quality checked\n05 Installation and handover | On time, on site"
+   },
+   {
+    "title": "Our delivery capabilities:",
+    "image": "img/work/signage/26.webp",
+    "items": "Design to installation | One team\nPrint & fabrication | In-house\nProject coverage | Pakistan\nStudio & production | Lahore"
+   },
+   {
+    "title": "Our values:",
+    "image": "img/work/events-stages/12.webp",
+    "items": "Clear scope before production | Clarity\nYour brief guides the work | Your goals first\nDesign approval before production | Care in the details\nOne team from brief to handover | Accountability\nSite survey through final installation | Practical delivery"
+   }
+  ],
+  "industries_title": "Industries we’ve worked with."
+ },
+ "industries": [
+  "Real estate",
+  "Restaurants & food",
+  "Government",
+  "Retail",
+  "Sports",
+  "Beverages",
+  "Consumer electronics",
+  "Automotive",
+  "Healthcare",
+  "Water solutions",
+  "Jewellery",
+  "Beauty & fashion",
+  "Construction",
+  "Shopping malls",
+  "Hospitality",
+  "Events"
+ ],
+ "clients_section": {
+  "title": "Some of the brands we have worked with:",
+  "score": "3,000+",
+  "score_label": "clients served since 2006"
+ },
+ "statements": [
+  {
+   "quote": "One team takes your project from the first brief through design, production and installation.",
+   "title": "One team, start to finish",
+   "sub": "How Stateart works"
+  },
+  {
+   "quote": "Our Lahore studio and production unit connect design with the work that gets made.",
+   "title": "Design meets production",
+   "sub": "How Stateart works"
+  },
+  {
+   "quote": "Explore completed work across signage, outdoor advertising, events, packaging and architectural models.",
+   "title": "See the work",
+   "sub": "How Stateart works"
+  },
+  {
+   "quote": "Tell us what you need, where it needs to go and your deadline. We will help define the scope.",
+   "title": "Start with your brief",
+   "sub": "How Stateart works"
+  }
+ ],
+ "solutions": {
+  "title": "Three ways to build your brand.\nOne team to deliver.",
+  "tabs": {
+   "print": "Print & Packaging",
+   "events": "Signage & Outdoor",
+   "build": "Events & Built Environments"
+  }
+ },
+ "packages": [],
+ "cta": {
+  "title": "Got a project in mind?\nLet’s talk.",
+  "button": "Get a quote"
+ },
+ "footer": {
+  "units": [
+   {
+    "name": "print",
+    "text": "Printing, packaging and corporate gifts, made in-house."
+   },
+   {
+    "name": "signage",
+    "text": "Shop fronts, signs, billboards and outdoor ads."
+   },
+   {
+    "name": "execution",
+    "text": "Events, exhibitions, models and installation."
+   }
+  ],
+  "copy": "From concept to concrete."
+ },
+ "contact": {
+  "email": "info@stateart.pk",
+  "office": "Plot No. 90, Suite B-7, 1st Floor\nMain Kanal Road, Gulberg-II, Lahore",
+  "production": "Production: Royal Park, near Jin Plaza\nLakshami Chowk, McLeod Road, Lahore",
+  "form_id": "",
+  "person_name": "Stateart Client Servicing",
+  "person_role": "Project desk, Gulberg Lahore",
+  "person_line": "One team with you from brief to installation.",
+  "person_phone": "",
+  "person_photo": ""
+ },
+ "cases": {
+  "title_k": "Our work,",
+  "title": "for clients across Pakistan."
+ }
+}

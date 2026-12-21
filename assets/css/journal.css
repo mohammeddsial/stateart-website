@@ -1,0 +1,84 @@
+/* Blog, area pages and the Urdu page. Loaded only there (inc/journal.php). */
+.jr-h{font-size:clamp(24px,2.1vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0}
+
+/* Blog list: the newest guide is large, the rest are rows */
+.jr-list{padding-bottom:110px}
+.jr-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}
+.jr-item:first-child{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.jr-pic{overflow:hidden;background:var(--soft)}
+.jr-pic img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s var(--out)}
+.jr-item:hover .jr-pic img{transform:scale(1.03)}
+.jr-text time,.jr-by{color:#5f6675;font-size:15px}
+.jr-text h2{font-size:clamp(26px,2.6vw,42px);font-weight:400;letter-spacing:-.03em;line-height:1.08;margin:12px 0 14px}
+.jr-text h2 a::after{content:"";position:absolute;inset:0}
+.jr-item:hover h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.jr-text p{margin:0;max-width:52ch;font-size:17px;line-height:1.5;color:#4b5364}
+.journal .navigation{border-top:1px solid var(--line);padding-top:24px}
+.journal .nav-links{display:flex;gap:18px}
+
+/* One guide */
+.jr-head{padding-top:150px;padding-bottom:50px}
+.jr-head h1{font-size:clamp(38px,5.4vw,80px);font-weight:400;letter-spacing:-.04em;line-height:1.02;margin:34px 0 22px;max-width:17ch}
+.jr-body{padding-bottom:90px;font-size:18px;line-height:1.6}
+.jr-body>*{max-width:720px;margin-left:auto;margin-right:auto}
+.jr-body>figure{max-width:1080px;margin-top:44px;margin-bottom:44px}
+.jr-body img{width:100%;height:auto}
+.jr-body figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#5f6675}
+.jr-body h2{font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.15;margin-top:56px;margin-bottom:16px}
+.jr-body li{margin:0 0 10px}
+.jr-body a{text-decoration:underline;text-underline-offset:3px}
+.jr-body table{display:block;overflow-x:auto;border-collapse:collapse;font-size:16px;line-height:1.45}
+.jr-body th,.jr-body td{text-align:start;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line);min-width:150px}
+.jr-body th{font-weight:500}
+
+/* Urdu text */
+.jr-body details[lang=ur],.jr-urdu{margin-top:60px;padding:22px 28px;background:var(--soft);border-top:3px solid var(--yellow);font-family:var(--ur);font-size:18px;line-height:2.4;letter-spacing:0}
+.jr-body details[lang=ur] summary,.jr-urdu summary{cursor:pointer;font-weight:600}
+.jr-body details[lang=ur] h3,.jr-urdu h3{font-size:26px;font-weight:600;line-height:2;letter-spacing:0;margin:14px 0}
+.jr-body details[lang=ur] h4{font-size:20px;line-height:2.1;margin:20px 0 4px}
+.journal .jr-urdu p{font-size:18px;line-height:2.4;margin:0 0 10px;max-width:none}
+
+/* Areas */
+.ar-say{padding-top:70px;padding-bottom:50px}
+.ar-say p{margin:0;font-size:clamp(34px,4.4vw,66px);line-height:1.06;letter-spacing:-.035em;max-width:20ch}
+.ar-needs{margin:0;border-top:1px solid var(--line)}
+.ar-needs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 30px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ar-needs dt{font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.3}
+.ar-needs dd{margin:0;font-size:17px;line-height:1.5;color:#4b5364}
+.ar-work{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 20px}
+.ar-work li:nth-child(3n+1){grid-column:1/-1}
+.ar-work img{width:100%;height:auto;background:var(--soft)}
+.ar-work b{display:block;margin:14px 0 4px;font-size:19px;font-weight:500}
+.ar-work a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ar-work span{font-size:16px;line-height:1.45;color:#4b5364}
+.journal .cs-body>.ar-note{font-size:15px;line-height:1.5;color:#5f6675;margin:0 0 22px}
+.journal .ar-work+.ar-note{margin:18px 0 0}
+.ar-index{padding-bottom:110px}
+.ar-index article{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.ar-index h2{font-size:clamp(38px,6vw,88px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin:0;transition:transform .4s var(--out)}
+.ar-index article:hover h2{transform:translateX(20px)}
+.ar-index h2 a::after{content:"";position:absolute;inset:0}
+.ar-index p{margin:0;font-size:18px;line-height:1.4;color:#4b5364}
+
+/* Urdu page */
+.ur-page{font-family:var(--ur);line-height:2.2}
+.ur-page,.ur-page *{letter-spacing:0}
+.ur-page button{font-family:inherit}
+.ur-head{padding-top:150px;padding-bottom:70px}
+.ur-head h1{font-size:clamp(32px,4.6vw,66px);font-weight:600;line-height:2;margin:0;max-width:22ch}
+.ur-head p,.ur-end p{font-size:clamp(18px,1.5vw,22px);line-height:2.3;max-width:44em;margin:16px 0 26px}
+.ur-page .jr-h{line-height:2}
+.ur-page .ar-needs dt,.ur-page .ar-needs dd,.ur-page .ar-work span,.ur-page .sv-steps li,.ur-page .sv-list li,.ur-page .faq-item p{line-height:2.3}
+.ur-page .ar-work b,.ur-page .faq-item summary h3{line-height:2.1}
+.ur-page .cs-body>.ar-note{line-height:2.2}
+.ur-end{background:var(--ink);color:#fff;padding-top:70px;padding-bottom:90px}
+.ur-end h2{font-size:clamp(28px,3.4vw,50px);font-weight:600;line-height:2;margin:0}
+
+@media (max-width:760px){
+ .jr-item,.jr-item:first-child,.ar-needs>div,.ar-index article,.ar-work{grid-template-columns:minmax(0,1fr)}
+ .jr-item{gap:20px}
+ .journal .cs-row{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:44px;padding-bottom:44px}
+ .jr-head,.ur-head{padding-top:120px}
+ .jr-body details[lang=ur],.jr-urdu{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.jr-pic img,.ar-index h2{transition:none}}

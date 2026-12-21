@@ -1,0 +1,5 @@
+Source: https://stateart.pk/case-studies/gear-logo/# A gear emblem on a parts cartonThe red gear gives the striped shield a clear focal point.[![Gear: A gear emblem on a parts carton (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gear-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/gear-logo-1.webp)AI mockup## A gear emblem on a parts carton**Outcome** The box mockup shows how the red teeth stand out against the black lines.About this image: We set the shield on the broad face of the carton and left space between the stripes and the folds.اردو میں پڑھیں### پرزوں کے ڈبے پر گیئر کا نشان**ڈیزائن کا خیال** سرخ گیئر کو دھاری دار ڈھال کا مرکزی حصہ بنایا۔**نتیجہ** موک اپ میں سیاہ لکیروں کے ساتھ سرخ دندانے نمایاں ہیں۔**تیاری کے مراحل** ڈبے کے سامنے ڈھال رکھی اور دھاریوں کو تہوں سے دور رکھا۔## Related services- [Branding ↗](https://stateart.pk/services/branding/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:04:38 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:04:38 -->
+<!-- Guest Mode -->

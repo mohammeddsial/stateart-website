@@ -1,0 +1,392 @@
+<?php
+/** Stateart Calculator. Credentials live in wp-config.php, never in the public calculator. */
+defined( 'ABSPATH' ) || exit;
+
+function stateart_wa_catalog() {
+	return array(
+		'print' => array( 'Print & packaging', 'پرنٹنگ اور پیکیجنگ', array(
+			'printing' => 'Printing|پرنٹنگ', 'flex' => 'Flex printing|فلیکس پرنٹنگ',
+			'packaging' => 'Packaging design|پیکیجنگ ڈیزائن', 'albums' => 'Albums|البمز',
+		) ),
+		'signs' => array( 'Signs & screens', 'سائن بورڈ اور سکرین', array(
+			'signage' => 'Signage|سائن ایج', '3d-sign-boards' => '3D sign boards|3D سائن بورڈ',
+			'smd' => 'SMD screens|ایس ایم ڈی سکرین', 'lights' => 'Lights|لائٹس',
+		) ),
+		'events' => array( 'Exhibitions & events', 'نمائشیں اور تقریبات', array(
+			'exhibition-stands' => 'Exhibition stands|نمائشی سٹینڈز', 'exhibition-stall-fabrication' => 'Stall fabrication|سٹال کی تیاری',
+			'events-stages' => 'Events & stages|تقریبات اور سٹیج', 'festive-decor' => 'Festive & Ramadan decor|تہوار اور رمضان کی سجاوٹ',
+		) ),
+		'brand' => array( 'Branding & advertising', 'برانڈنگ اور اشتہار', array(
+			'branding' => 'Branding|برانڈنگ', 'retail-branding' => 'Retail branding|ریٹیل برانڈنگ',
+			'vehicle-branding' => 'Vehicle branding|گاڑیوں کی برانڈنگ', 'outdoor-advertising' => 'Outdoor advertising|آؤٹ ڈور اشتہار',
+			'billboard-advertising' => 'Billboards|بل بورڈز', 'flags' => 'Flags|جھنڈے',
+		) ),
+		'build' => array( 'Interiors & production', 'انٹیریئر اور پروڈکشن', array(
+			'interiors-fit-outs' => 'Interiors & fit-outs|انٹیریئر اور فٹ آؤٹ', 'architectural-models' => 'Architectural models|آرکیٹیکچرل ماڈلز',
+			'sculptures-monuments' => 'Sculptures & monuments|مجسمے اور یادگاریں', 'custom-calligraphy' => 'Custom calligraphy|خطاطی',
+			'project-execution' => 'Project execution|پراجیکٹ کی تکمیل',
+		) ),
+		'gifts' => array( 'Gifts & awards', 'تحائف اور ایوارڈز', array(
+			'corporate-gifts' => 'Corporate gifts & awards|کارپوریٹ تحائف', 'medals' => 'Medals|میڈلز', 'trophies' => 'Trophies|ٹرافیاں',
+		) ),
+	);
+}
+
+function stateart_wa_text( $body ) {
+	return array( 'type' => 'text', 'text' => array( 'preview_url' => false, 'body' => $body ) );
+}
+
+function stateart_wa_list( $body, $options, $ur ) {
+	$rows = array();
+	foreach ( $options as $id => $label ) {
+		$rows[] = array( 'id' => $id, 'title' => $label );
+	}
+	return array(
+		'type' => 'interactive',
+		'interactive' => array(
+			'type' => 'list', 'body' => array( 'text' => $body ),
+			'action' => array(
+				'button' => $ur ? 'انتخاب کریں' : 'Choose an option',
+				'sections' => array( array( 'rows' => $rows ) ),
+			),
+		),
+	);
+}
+
+function stateart_wa_reply( $from, $message ) {
+	$key = 'sa_wa_' . hash_hmac( 'sha256', $from, wp_salt() );
+	$choice = $message['interactive']['list_reply']['id'] ?? '';
+	$text = strtolower( trim( $message['text']['body'] ?? '' ) );
+	if ( ! $choice ) {
+		$commands = array(
+			'hi' => 'menu', 'hello' => 'menu', 'hey' => 'menu', 'menu' => 'menu', 'start' => 'menu',
+			'سلام' => 'ur', 'السلام علیکم' => 'ur', 'اردو' => 'ur', 'english' => 'en',
+			'services' => 'services', 'calculator' => 'calculator', 'quote' => 'quote', 'quotation' => 'quote',
+			'team' => 'team', 'status' => 'status', 'portfolio' => 'portfolio',
+		);
+		$choice = $commands[ rtrim( $text, '!.?' ) ] ?? '';
+		// Leave customer correspondence, files and conversations with staff alone.
+		if ( ! $choice ) return null;
+	}
+	if ( in_array( $choice, array( 'ur', 'en' ), true ) ) {
+		set_transient( $key . '_lang', $choice, DAY_IN_SECONDS );
+		$choice = 'menu';
+	}
+	$ur = 'ur' === get_transient( $key . '_lang' );
+	$back = array( 'menu' => $ur ? 'مرکزی مینیو' : 'Main menu' );
+	$team = array( 'team' => $ur ? 'ٹیم سے بات کریں' : 'Talk to our team' );
+	$groups = stateart_wa_catalog();
+	$services = array();
+	$categories = array();
+	foreach ( $groups as $slug => $group ) {
+		$categories[ 'group:' . $slug ] = $group[ $ur ? 1 : 0 ];
+		$services += $group[2];
+	}
+	if ( 'team' === $choice ) {
+		return stateart_wa_text( $ur ? 'اپنا سوال اسی چیٹ میں لکھیں یا 0311 7778601 پر کال کریں۔' : 'Leave your question in this chat for our team or call 0311 7778601. Type MENU to return.' );
+	}
+	if ( 'portfolio' === $choice ) {
+		return stateart_wa_text( ( $ur ? 'ہمارے پراجیکٹس' : 'Explore our work' ) . "\n" . home_url( '/case-studies/' ) . "\nMENU" );
+	}
+	if ( 'status' === $choice ) {
+		$last = get_transient( $key . '_last' );
+		$body = $last ? ( $ur ? 'آخری موصولہ درخواست ' : 'Last request received ' ) . $last
+			: ( $ur ? 'اس چیٹ میں حالیہ رسید نہیں ملی۔' : 'No recent receipt linked to this chat.' );
+		return stateart_wa_list( $body, $team + $back, $ur );
+	}
+	if ( in_array( $choice, array( 'services', 'calculator', 'quote' ), true ) ) {
+		return stateart_wa_list( $ur ? 'آپ کو کون سی سروس چاہیے؟' : 'Which category do you need?', $categories + $back, $ur );
+	}
+	list( $step, $slug ) = array_pad( explode( ':', $choice, 2 ), 2, '' );
+	if ( 'group' === $step && isset( $groups[ $slug ] ) ) {
+		$rows = array();
+		foreach ( $groups[ $slug ][2] as $id => $title ) {
+			$rows[ 'service:' . $id ] = explode( '|', $title )[ $ur ? 1 : 0 ];
+		}
+		return stateart_wa_list( $groups[ $slug ][ $ur ? 1 : 0 ], $rows + $back, $ur );
+	}
+	if ( isset( $services[ $slug ] ) ) {
+		$name = explode( '|', $services[ $slug ] )[ $ur ? 1 : 0 ];
+		if ( 'service' === $step ) {
+			return stateart_wa_list( $name, array(
+				'calculate:' . $slug => $ur ? 'کوٹیشن لیں' : 'Get a quotation',
+				'details:' . $slug => $ur ? 'سروس کی تفصیل' : 'Service details',
+				'portfolio' => $ur ? 'پراجیکٹس دیکھیں' : 'View portfolio',
+			) + $team + $back, $ur );
+		}
+		if ( 'details' === $step ) {
+			$page = array( 'flex' => 'flex-printing', 'smd' => 'smd-screens' )[ $slug ] ?? $slug;
+			return stateart_wa_text( $name . "\n" . home_url( '/services/' . $page . '/' ) . "\nMENU" );
+		}
+		if ( 'calculate' === $step ) {
+			$ref = bin2hex( random_bytes( 16 ) );
+			$expires = (int) $message['timestamp'] + 23 * HOUR_IN_SECONDS;
+			if ( $expires <= time() ) return null;
+			set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires, stateart_ycloud_ready() ), $expires - time() );
+			$url = home_url( '/calculator/?tab=' . $slug . '#wa=' . $ref );
+			$prompt = $ur ? 'تفصیلات درج کر کے Get a quote دبائیں اور فارم بھیجیں۔ رسید اسی چیٹ میں آئے گی۔' : 'Enter your details, tap Get a quote and submit the form. Keep the receipt option selected for confirmation here. This link is for you only and expires in 23 hours.';
+			return stateart_wa_text( $name . "\n" . $prompt . "\n" . $url );
+		}
+	}
+	return stateart_wa_list(
+		$ur ? 'اسٹیٹ آرٹ میں خوش آمدید۔ ہم آپ کی کیا مدد کر سکتے ہیں؟' : 'Welcome to Stateart Pakistan! How can we help you today?',
+		array(
+			'services' => $ur ? 'ہماری سروسز' : 'Explore services',
+			'quote' => $ur ? 'کوٹیشن لیں' : 'Get a quotation',
+			'calculator' => $ur ? 'کیلکولیٹر' : 'Smart calculator',
+			'portfolio' => $ur ? 'پورٹ فولیو' : 'View portfolio',
+			'status' => $ur ? 'آخری رسید' : 'Last receipt',
+		) + $team + ( $ur ? array( 'en' => 'English' ) : array( 'ur' => 'اردو' ) ), $ur
+	);
+}
+
+function stateart_wa_ready() {
+	if ( stateart_ycloud_ready() ) return true;
+	return defined( 'STATEART_WA_PHONE_ID' ) && ctype_digit( (string) STATEART_WA_PHONE_ID )
+		&& defined( 'STATEART_WA_TOKEN' ) && STATEART_WA_TOKEN
+		&& defined( 'STATEART_WA_APP_SECRET' ) && STATEART_WA_APP_SECRET;
+}
+
+function stateart_ycloud_ready() {
+	return defined( 'STATEART_YCLOUD_API_KEY' ) && STATEART_YCLOUD_API_KEY
+		&& defined( 'STATEART_YCLOUD_SIGNING_SECRET' ) && STATEART_YCLOUD_SIGNING_SECRET
+		&& defined( 'STATEART_YCLOUD_WABA_ID' ) && ctype_digit( (string) STATEART_YCLOUD_WABA_ID );
+}
+
+// Only Meta's assigned test phone ID may exchange messages with our own business phone.
+function stateart_wa_is_test_phone() {
+	return ! stateart_ycloud_ready() && defined( 'STATEART_WA_PHONE_ID' ) && '1451078421430399' === (string) STATEART_WA_PHONE_ID;
+}
+
+function stateart_wa_allowed_contact( $number ) {
+	if ( ! is_string( $number ) || ! preg_match( '/^[1-9][0-9]{6,14}$/D', $number ) ) return false;
+	if ( ! stateart_wa_is_test_phone() ) return '923117778601' !== $number;
+	if ( '15556319448' === $number ) return false;
+	// Keep the optional second tester's number out of the site and source control.
+	return '923117778601' === $number
+		|| ( defined( 'STATEART_WA_SECOND_TESTER' ) && STATEART_WA_SECOND_TESTER === $number );
+}
+
+function stateart_wa_send( $recipient, $payload ) {
+	if ( ! stateart_wa_ready() || ! stateart_wa_allowed_contact( $recipient ) ) return false;
+	if ( stateart_ycloud_ready() ) {
+		$response = wp_remote_post( 'https://api.ycloud.com/v2/whatsapp/messages/sendDirectly', array(
+			'timeout' => 5, 'redirection' => 0,
+			'headers' => array( 'X-API-Key' => STATEART_YCLOUD_API_KEY, 'Content-Type' => 'application/json' ),
+			'body' => wp_json_encode( array( 'from' => '+923117778601', 'to' => '+' . $recipient ) + $payload ),
+		) );
+		if ( is_wp_error( $response ) ) return false;
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		return in_array( wp_remote_retrieve_response_code( $response ), array( 200, 201, 202 ), true )
+			&& ! empty( $body['id'] ) && ! isset( $body['error'] ) && 'failed' !== ( $body['status'] ?? '' );
+	}
+	$response = wp_remote_post( 'https://graph.facebook.com/v27.0/' . STATEART_WA_PHONE_ID . '/messages', array(
+		'timeout' => 6, 'redirection' => 0,
+		'headers' => array( 'Authorization' => 'Bearer ' . STATEART_WA_TOKEN, 'Content-Type' => 'application/json' ),
+		'body' => wp_json_encode( array( 'messaging_product' => 'whatsapp', 'to' => $recipient ) + $payload ),
+	) );
+	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) return false;
+	$body = json_decode( wp_remote_retrieve_body( $response ), true );
+	return ! empty( $body['messages'][0]['id'] );
+}
+
+/** Only a valid signed event from this business can establish a reply destination. */
+function stateart_wa_webhook( $request ) {
+	if ( 'GET' === $request->get_method() ) {
+		$q = $request->get_query_params();
+		$challenge = $q['hub_challenge'] ?? '';
+		$expected = defined( 'STATEART_WA_VERIFY_TOKEN' ) && STATEART_WA_VERIFY_TOKEN
+			? hash( 'sha256', STATEART_WA_VERIFY_TOKEN )
+			: get_option( 'stateart_wa_verify_hash', '' );
+		if ( ! is_string( $expected ) || ! $expected
+			|| 'subscribe' !== ( $q['hub_mode'] ?? '' ) || ! is_string( $q['hub_verify_token'] ?? null )
+			|| ! hash_equals( $expected, hash( 'sha256', $q['hub_verify_token'] ) )
+			|| ! is_string( $challenge ) || ! ctype_digit( $challenge ) ) {
+			return new WP_REST_Response( null, 403 );
+		}
+		return new WP_REST_Response( $challenge, 200 );
+	}
+	if ( stateart_ycloud_ready() ) return new WP_REST_Response( null, 204 );
+	if ( ! stateart_wa_ready() ) return new WP_REST_Response( null, 503 );
+	$raw = $request->get_body();
+	$signature = 'sha256=' . hash_hmac( 'sha256', $raw, STATEART_WA_APP_SECRET );
+	if ( ! hash_equals( $signature, (string) $request->get_header( 'x-hub-signature-256' ) ) ) {
+		return new WP_REST_Response( null, 403 );
+	}
+	$event = json_decode( $raw, true );
+	if ( 'whatsapp_business_account' !== ( $event['object'] ?? '' ) ) return new WP_REST_Response( null, 400 );
+	$display_phone = stateart_wa_is_test_phone() ? '15556319448' : '923117778601';
+	foreach ( $event['entry'] ?? array() as $entry ) {
+		foreach ( $entry['changes'] ?? array() as $change ) {
+			$value = $change['value'] ?? array();
+			if ( 'messages' !== ( $change['field'] ?? '' )
+				|| (string) STATEART_WA_PHONE_ID !== (string) ( $value['metadata']['phone_number_id'] ?? '' )
+				|| $display_phone !== preg_replace( '/\D/', '', $value['metadata']['display_phone_number'] ?? '' ) ) continue;
+			foreach ( $value['messages'] ?? array() as $message ) {
+				if ( ! stateart_wa_handle_message( $message ) ) return new WP_REST_Response( null, 503 );
+			}
+		}
+	}
+	return new WP_REST_Response( array( 'ok' => true ), 200 );
+}
+
+function stateart_wa_handle_message( $message ) {
+	$from = $message['from'] ?? '';
+	$age = time() - (int) ( $message['timestamp'] ?? 0 );
+	if ( empty( $message['id'] ) || ! is_string( $message['id'] ) || $age < -60 || $age > HOUR_IN_SECONDS
+		|| ! stateart_wa_allowed_contact( $from ) ) return true;
+	// An atomic claim prevents duplicate responses on concurrent webhook retries.
+	$claim = 'sa_wa_event_' . hash( 'sha256', $message['id'] );
+	if ( ! add_option( $claim, 1, '', false ) ) return true;
+	$reply = stateart_wa_reply( $from, $message );
+	if ( $reply && ! stateart_wa_send( $from, $reply ) ) {
+		delete_option( $claim );
+		return false;
+	}
+	wp_schedule_single_event( time() + 2 * HOUR_IN_SECONDS, 'stateart_wa_cleanup', array( $claim ) );
+	return true;
+}
+
+function stateart_ycloud_signature_ok( $raw, $header ) {
+	$timestamp = null;
+	$signatures = array();
+	foreach ( explode( ',', $header ) as $part ) {
+		list( $key, $value ) = array_pad( explode( '=', trim( $part ), 2 ), 2, '' );
+		if ( 't' === $key ) {
+			if ( null !== $timestamp || ! ctype_digit( $value ) ) return false;
+			$timestamp = $value;
+		} elseif ( 's' === $key ) {
+			$signatures[] = strtolower( $value );
+		}
+	}
+	if ( null === $timestamp || abs( time() - (int) $timestamp ) > 300 ) return false;
+	$expected = hash_hmac( 'sha256', $timestamp . '.' . $raw, STATEART_YCLOUD_SIGNING_SECRET );
+	foreach ( $signatures as $signature ) {
+		if ( hash_equals( $expected, $signature ) ) return true;
+	}
+	return false;
+}
+
+function stateart_ycloud_webhook( $request ) {
+	if ( ! stateart_ycloud_ready() ) return new WP_REST_Response( null, 503 );
+	$raw = $request->get_body();
+	if ( ! stateart_ycloud_signature_ok( $raw, (string) $request->get_header( 'ycloud-signature' ) ) ) {
+		return new WP_REST_Response( null, 403 );
+	}
+	$event = json_decode( $raw, true );
+	$ok = new WP_REST_Response( array( 'ok' => true ), 200 );
+	// Never import conversation history, contacts, status updates or app echoes.
+	if ( 'whatsapp.inbound_message.received' !== ( $event['type'] ?? '' ) ) return $ok;
+	$msg = $event['whatsappInboundMessage'] ?? array();
+	if ( (string) STATEART_YCLOUD_WABA_ID !== ( $msg['wabaId'] ?? '' )
+		|| '+923117778601' !== ( $msg['to'] ?? '' ) || ! is_string( $msg['from'] ?? null )
+		|| ! preg_match( '/^\+[1-9][0-9]{6,14}$/D', $msg['from'] )
+		|| ! is_string( $msg['sendTime'] ?? null ) || ! in_array( $msg['type'] ?? '', array( 'text', 'interactive' ), true ) ) return $ok;
+	$message = array(
+		'id' => $msg['wamid'] ?? $msg['id'] ?? '',
+		'from' => substr( $msg['from'], 1 ),
+		'timestamp' => strtotime( $msg['sendTime'] ),
+	);
+	if ( 'text' === $msg['type'] && is_string( $msg['text']['body'] ?? null ) ) {
+		$message['text'] = array( 'body' => $msg['text']['body'] );
+	} elseif ( 'interactive' === $msg['type'] && is_string( $msg['interactive']['list_reply']['id'] ?? null ) ) {
+		$message['interactive'] = $msg['interactive'];
+	} else {
+		return $ok;
+	}
+	return stateart_wa_handle_message( $message ) ? $ok : new WP_REST_Response( null, 503 );
+}
+
+add_action( 'stateart_wa_cleanup', static function ( $claim ) {
+	if ( preg_match( '/^sa_wa_event_[a-f0-9]{64}$/D', $claim ) ) delete_option( $claim );
+} );
+
+add_action( 'rest_api_init', static function () {
+	register_rest_route( 'stateart/v1', '/ycloud', array(
+		'methods' => 'POST',
+		'permission_callback' => '__return_true', // Verify the signature over the raw request body.
+		'callback' => 'stateart_ycloud_webhook',
+	) );
+	register_rest_route( 'stateart/v1', '/quote-chat', array(
+		'methods' => 'POST',
+		'permission_callback' => '__return_true',
+		'callback' => static function ( $request ) {
+			$data = $request->get_json_params();
+			$phone = stateart_wa_quote_phone( $data['ref'] ?? '' );
+			$response = new WP_REST_Response( $phone ? array( 'last4' => substr( $phone, -4 ) ) : array(), $phone ? 200 : 404 );
+			$response->header( 'Cache-Control', 'private, no-store' );
+			return $response;
+		},
+	) );
+	register_rest_route( 'stateart/v1', '/whatsapp', array(
+		'methods' => 'GET,POST',
+		'permission_callback' => '__return_true', // The callback verifies the challenge or the raw-body signature.
+		'callback' => 'stateart_wa_webhook',
+	) );
+} );
+
+// A private link can select the original contact. Never send the full number to the browser.
+function stateart_wa_quote_phone( $ref ) {
+	if ( ! is_string( $ref ) || ! preg_match( '/^[a-f0-9]{32}$/D', $ref ) ) return '';
+	$session = get_transient( 'sa_wa_ref_' . $ref );
+	if ( ! is_array( $session ) || time() >= ( $session[2] ?? 0 ) ) return '';
+	$phone = $session[0] ?? '';
+	return is_string( $phone ) && preg_match( '/^[1-9][0-9]{6,14}$/D', $phone ) ? '+' . $phone : '';
+}
+
+// Resolve the masked selection before either WordPress form validates or emails it.
+add_filter( 'rest_request_before_callbacks', static function ( $response, $handler, $request ) {
+	if ( null !== $response || 'POST' !== $request->get_method() ) return $response;
+	$params = $request->get_body_params();
+	if ( ! isset( $params['sa_wa_phone_ref'] ) ) return $response;
+	$route = $request->get_route();
+	$cf7 = '/contact-form-7/v1/contact-forms/' . stateart_cf7_id() . '/feedback' === $route;
+	if ( ! $cf7 && '/stateart/v1/brief' !== $route ) return $response;
+	$field = $cf7 ? 'your-phone' : 'phone';
+	$ref = $params['sa_wa_phone_ref'];
+	$phone = stateart_wa_quote_phone( $ref );
+	if ( ! $phone || ( $params[$field] ?? '' ) !== 'WhatsApp •••• ' . substr( $phone, -4 )
+		|| ( $params['sa_wa_ref'] ?? $ref ) !== $ref ) {
+		return new WP_Error( 'quote_chat_expired', 'Enter a phone number or request a new WhatsApp link.', array( 'status' => 410 ) );
+	}
+	$request->set_param( $field, $phone );
+	if ( $cf7 ) $_POST[ $field ] = $phone; // Contact Form 7 validates the raw form fields.
+	return $response;
+}, 10, 3 );
+
+function stateart_wa_finish_quote( $id, $receipt, $contact ) {
+	if ( $receipt ) {
+		stateart_wa_receipt( $id, $receipt );
+	} elseif ( $id && stateart_wa_quote_phone( $contact ) ) {
+		delete_transient( 'sa_wa_ref_' . $contact );
+	}
+}
+
+// Meta requires a literal numeric challenge, without REST's JSON string quotes.
+add_filter( 'rest_pre_serve_request', static function ( $served, $result, $request ) {
+	if ( ! $served && '/stateart/v1/whatsapp' === $request->get_route() && 'GET' === $request->get_method()
+		&& 200 === $result->get_status() && is_string( $result->get_data() ) && ctype_digit( $result->get_data() ) ) {
+		nocache_headers();
+		header( 'Content-Type: text/plain; charset=UTF-8' );
+		echo esc_html( $result->get_data() );
+		return true;
+	}
+	return $served;
+}, 10, 3 );
+
+/** A reference is single use. Do not message arbitrary phone numbers from the form. */
+function stateart_wa_receipt( $id, $ref ) {
+	if ( ! $id || ! stateart_wa_ready() || ! is_string( $ref ) || ! preg_match( '/^[a-f0-9]{32}$/D', $ref ) ) return;
+	$key = 'sa_wa_ref_' . $ref;
+	$session = get_transient( $key );
+	if ( ! $session || ( $session[3] ?? false ) !== stateart_ycloud_ready()
+		|| time() >= $session[2] || ! delete_transient( $key ) ) return;
+	list( $recipient, $chat ) = $session;
+	$number = 'SA-' . (int) $id;
+	$ur = 'ur' === get_transient( $chat . '_lang' );
+	$body = $ur ? "آپ کی کوٹیشن کی درخواست موصول ہو گئی ہے۔ حوالہ $number\nبراہ کرم تصدیق کے لیے اپنی ای میل چیک کریں۔\nہماری ٹیم تفصیلات کا جائزہ لے گی۔ مینیو پر واپس جانے کے لیے MENU لکھیں۔"
+		: "Stateart has received your quotation request.\nReference $number\nPlease check your email for confirmation.\nOur team will review your details. Type MENU to return.";
+	set_transient( $chat . '_last', $number, 7 * DAY_IN_SECONDS );
+	$sent = stateart_wa_send( $recipient, stateart_wa_text( $body ) );
+	update_post_meta( $id, 'sa_wa_receipt', $sent ? 'accepted' : 'failed' );
+}

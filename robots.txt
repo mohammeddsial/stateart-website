@@ -1,0 +1,4 @@
+# Copy of https://stateart.pk/ for previews. Pages here are marked noindex.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /

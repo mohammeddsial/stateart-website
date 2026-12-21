@@ -1,0 +1,5 @@
+Source: https://stateart.pk/case-studies/route-logo/# A courier envelope for RouteThree red bars carry the rhythm of the final letter.[![Route: A courier envelope for Route (AI mockup)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/route-logo-1.webp)](https://stateart.pk/wp-content/themes/stateart/assets/img/studies/route-logo-1.webp)AI mockup## A courier envelope for Route**Outcome** The envelope mockup keeps the full mark together across the flat panel.About this image: We lined up the bars with the wordmark and positioned the lion away from the envelope seam.اردو میں پڑھیں### کوریئر لفافے پر روٹ کا نام**ڈیزائن کا خیال** تین سرخ پٹیوں سے آخری حرف کی شکل بنائی۔**نتیجہ** موک اپ میں پورا نشان لفافے کی ہموار سطح پر نظر آتا ہے۔**تیاری کے مراحل** پٹیاں نام کے برابر اور شیر کو لفافے کی جوڑ والی جگہ سے دور رکھا۔## Related services- [Branding ↗](https://stateart.pk/services/branding/)## Got a project in mind? Let’s talk.
+<!-- Page optimized by LiteSpeed Cache @2026-12-18 21:05:06 -->
+
+<!-- Page uncached by LiteSpeed Cache 7.9.5 on 2026-12-18 21:05:06 -->
+<!-- Guest Mode -->
