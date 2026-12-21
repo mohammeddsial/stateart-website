@@ -49,7 +49,7 @@ add_action(
 		header( 'Cache-Control: no-cache' );
 		if ( $urdu_root && 'index.html' === $name ) {
 			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
-				echo stateart_render_urdu( file_get_contents( $file ), $base, home_url(), get_template_directory_uri() . '/assets' );
+				echo stateart_render_urdu( stateart_editor_calculator_html( file_get_contents( $file ) ), $base, home_url(), get_template_directory_uri() . '/assets' );
 			}
 			exit;
 		}
@@ -58,12 +58,12 @@ add_action(
 			header( 'X-Robots-Tag: noindex' );
 			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
 				$demo = wp_json_encode( stateart_rate_data( true ), JSON_HEX_TAG | JSON_HEX_AMP );
-				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', file_get_contents( $file ) );
+				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', stateart_editor_calculator_html( file_get_contents( $file ) ) );
 			}
 			exit;
 		}
 		if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
-			readfile( $file );
+			echo stateart_editor_calculator_html( file_get_contents( $file ) );
 		}
 		exit;
 	},

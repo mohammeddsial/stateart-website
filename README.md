@@ -47,3 +47,11 @@ Production uses the existing Google Analytics stream G-WDG86F2KY6. `call_click` 
 The shared tracker runs on English and Urdu pages and the calculator. It sends no form values, phone numbers, message text, link queries or URL fragments. Local and Vercel hosts do not send these production events. Embedded calculators reuse the parent's tag; the standalone calculator loads the existing stream. WordPress continues to use its existing Google tag.
 
 Run `node tests/lead-tracking.test.cjs` to verify privacy, duplicate prevention, host gating and accepted/failed form-response handling without sending requests. Google Analytics reporting access is separate from the Search Console connector.
+
+## Content-only WordPress editing
+
+Code-backed pages expose their existing text, images, FAQ answers and links in the **Stateart page content — design protected** panel on the WordPress page editor. The regular Gutenberg body remains additional content only where its existing template renders it. Content overrides do not expose public layout, CSS, typography or animation controls.
+
+`stateart_editor_pages` maps canonical paths to native WordPress page/post IDs. Run `stateart_editor_sync(true)` once for initial registration; `stateart_editor_sync_daily` maintains discovery afterward. Initial registration preserves existing post content, suppresses redundant IndexNow submissions for already-public URLs, and prevents menu auto-add. Newly registered virtual helper pages are excluded from the native pages sitemap because their existing provider owns those URLs.
+
+Per-page edits are stored in `_stateart_editor_values`; generated `_stateart_editor_fields` describe the editable values. Warm the registered public pages after initial setup to populate their field definitions. Publishing/updating uses the existing automatic IndexNow plugin; submission is not an indexing guarantee. Keep keys and private migration reports out of this repository and deployment.

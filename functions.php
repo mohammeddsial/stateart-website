@@ -29,6 +29,8 @@ require get_template_directory() . '/inc/journal.php';
 require get_template_directory() . '/inc/terms.php';
 require get_template_directory() . '/inc/mcp.php';
 require get_template_directory() . '/inc/markdown.php';
+require get_template_directory() . '/inc/page-editor.php';
+require get_template_directory() . '/inc/editor-sync.php';
 
 // Install once. Respect existing pages and subsequent editorial changes.
 add_action( 'init', function () {
