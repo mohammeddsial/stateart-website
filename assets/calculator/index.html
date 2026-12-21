@@ -130,11 +130,14 @@ footer a{color:var(--navy);font-weight:600}
 html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!important}
 #projectFields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px}
 #projectFields .f {display:flex; flex-direction:column; justify-content:flex-end}
-#projectFields input:is([type=text],[type=date]) {
+#projectFields input:is([type=text],[type=date]), #clientEmail {
   font:inherit; font-size:16px; color:var(--ink); background:white; min-height:48px;
   width:100%; min-width:0; border:1.5px solid var(--line); border-radius:12px; padding:10px
 }
-#projectFields input:focus {border-color:var(--cyan)}
+#projectFields input:focus, #clientEmail:focus {border-color:var(--cyan)}
+#clientEmail {scroll-margin-block:100px}
+#clientEmail[aria-invalid=true] {border-color:var(--mag)}
+#emailError {color:#ac005a;font-weight:600}
 #projectFields .full, #projectFields .f:last-child:nth-child(odd) {grid-column:1/-1}
 #projectFields input:user-invalid {border-color:var(--mag)}
 .project-head {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
@@ -301,6 +304,13 @@ html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!imp
     </div>
   </section>
 
+  <div class="card">
+    <label class="f" for="clientEmail"><span data-t="email">Client email (required for quotes)</span></label>
+    <input id="clientEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="name@company.com" aria-describedby="emailHint emailError">
+    <p class="note" id="emailHint" data-t="emailHint">Your email goes to Stateart when you submit a quote request or share directly with us on WhatsApp. The Share button leaves it out.</p>
+    <p class="note" id="emailError" data-t="emailError" role="alert" hidden>Enter a valid email address, such as name@company.com.</p>
+  </div>
+
   <footer>
     <span data-t="foot">Made by Stateart, Lahore. Printing, signage and advertising since 2006.</span><br>
     <a href="https://stateart.pk/?utm_source=calculator-app" target="_blank" rel="noopener">stateart.pk</a> · <a href="tel:+923117778601">0311 7778601</a> &middot; <a class="u" id="whatsapp" href="https://wa.me/923117778601" target="_blank" rel="noopener" data-t="whatsapp">Share with Stateart on WhatsApp</a>
@@ -332,6 +342,9 @@ const T={
   foot:'Stateart, Lahore ki taraf se. 2006 se printing, signage aur advertising.',call:'Call',share:'Share',quote:'Quote lein',shared:'Copy ho gaya'},
  en:{dimensions:'Enter a positive width and height to see the screen size.',}
 };
+T.ur.email='Client ka email (quote ke liye zaroori)';
+T.ur.emailHint='Quote ki darkhwast ya Stateart ko WhatsApp par seedha bhejne se aap ka email bhi milta hai. Share button se email nahin jata.';
+T.ur.emailError='Durust email likhein, jaise name@company.com.';
 document.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent);
 T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
 const calcStorage = {
@@ -501,20 +514,64 @@ function currentBrief() {
   return {type:flex ? 'Flex' : 'SMD',summary};
 }
 
+const clientEmail = $('clientEmail');
+clientEmail.addEventListener('input', () => {
+  clientEmail.removeAttribute('aria-invalid');
+  $('emailError').hidden = true;
+});
+function quoteEmail() {
+  const value = clientEmail.value.trim();
+  if (clientEmail.validity.valid && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value)) return value;
+  clientEmail.setAttribute('aria-invalid','true');
+  $('emailError').hidden = false;
+  clientEmail.focus({preventScroll:true});
+  clientEmail.scrollIntoView({block:'center'});
+  return '';
+}
+// Only the new WordPress window can request the email, once, for this quote.
+function openLiveQuote(params,email,ref) {
+  const origin = 'https://stateart.pk';
+  params.set('from',location.origin);
+  params.set('emailRef',ref);
+  const url = origin + '/contact/#' + params;
+  const popup = window.open(url,'_blank');
+  if (!popup) {
+    (window.frameElement ? parent : window).location.assign(url);
+    return;
+  }
+  const stop = () => window.removeEventListener('message',send);
+  function send(event) {
+    if (event.origin !== origin || event.source !== popup ||
+        event.data?.type !== 'sa-quote-ready' || event.data.ref !== ref) return;
+    stop();
+    clearTimeout(timeout);
+    popup.postMessage({type:'sa-quote-email',ref,email},origin);
+  }
+  window.addEventListener('message',send);
+  const timeout = setTimeout(stop,60000);
+}
 window.requestStateartQuote = function() {
   const brief = currentBrief();
   if (!brief) return;
+  const email = quoteEmail();
+  if (!email) return;
   const {type,summary} = brief;
   // The static Vercel preview has no mail backend. Open the protected WordPress form.
   const useLiveForm = location.hostname === 'stateart-website.vercel.app' ||
     /^stateart-website-[a-z0-9-]+-zahidshersial\.vercel\.app$/.test(location.hostname);
   if (!useLiveForm && window.frameElement && typeof parent.stateartQuote === 'function') {
-    parent.stateartQuote(type,summary,waRef);
+    parent.stateartQuote(type,summary,waRef,email);
     return;
   }
   const params = new URLSearchParams({'calc-quote':type,summary});
   if (waRef) params.set('wa',waRef);
-  const destination = (useLiveForm ? 'https://stateart.pk' : '') + '/contact/#' + params;
+  const ref = Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,'0')).join('');
+  if (useLiveForm) return openLiveQuote(params,email,ref);
+  try {
+    sessionStorage.setItem('sa-quote-email',JSON.stringify({ref,email,expires:Date.now()+120000}));
+    params.set('emailRef',ref);
+  } catch {} // If storage is blocked, the required contact field stays editable.
+  const destination = '/contact/#' + params;
   (window.frameElement ? parent : window).location.assign(destination);
 };
 $('quote').addEventListener('click',event => {
@@ -522,12 +579,13 @@ $('quote').addEventListener('click',event => {
   window.requestStateartQuote();
 });
 $('whatsapp').addEventListener('click', event => {
+  event.preventDefault();
   const brief = currentBrief();
-  if (!brief) {
-    event.preventDefault();
-    return;
-  }
-  event.currentTarget.href = 'https://wa.me/923117778601?text=' + encodeURIComponent(brief.summary);
+  if (!brief) return;
+  const email = quoteEmail();
+  if (!email) return;
+  const text = brief.summary + '\nClient email: ' + email;
+  window.open('https://wa.me/923117778601?text=' + encodeURIComponent(text),'_blank','noopener,noreferrer');
 });
 $('share').onclick = async () => {
   const brief = currentBrief();

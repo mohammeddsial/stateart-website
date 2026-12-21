@@ -382,7 +382,9 @@ body:not(.home) .nav-logo .lg-bar{display:inline}
 .menu-logo .logo-svg{width:150px}
 .menu-close{display:flex;align-items:center;gap:12px;color:#fff;font-size:16px}
 .menu-close .arrow-circle{font-size:20px}
-.menu nav{display:flex;flex-direction:column;gap:4px}
+.menu nav{display:flex;flex-direction:column;gap:4px;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-block:18px}
+.menu nav>*{flex-shrink:0}
+.menu-top,.menu-foot{flex-shrink:0}
 .menu nav a{display:block;overflow:hidden;font-size:clamp(46px,12vw,88px);line-height:1.08;letter-spacing:-.03em;padding-bottom:.04em}
 .menu nav a span{display:block;transform:translateY(105%);transition:transform .9s var(--out)}
 .menu.open nav a span{transform:none}
@@ -658,6 +660,11 @@ dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 .contact-btns{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
 .cta-btn.small{margin-top:10px;font-size:20px}
 .menu nav .menu-sub a{display:inline;overflow:visible;font-size:18px;line-height:1.4;letter-spacing:0;padding:0}
+@media(max-width:900px){
+ .menu nav .menu-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:0}
+ .menu nav .menu-sub a{display:flex;align-items:center;min-height:44px;padding:8px 0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+}
+@media(max-width:350px){.menu nav .menu-sub{grid-template-columns:1fr}}
 .nav.hide .nav-sub{opacity:0;visibility:hidden}
 
 /* 1.14 service photo galleries, wider services menu */

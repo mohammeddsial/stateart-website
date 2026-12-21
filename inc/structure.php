@@ -168,7 +168,9 @@ function stateart_menus_add_services( $locations, $added, $services_id ) {
 		}
 		$parent = 0;
 		$have   = array();
+		$urls   = array();
 		foreach ( $items as $it ) {
+			$urls[ untrailingslashit( $it->url ) ] = true;
 			if ( 'page' === $it->object ) {
 				$have[ (int) $it->object_id ] = true;
 				if ( 'primary' === $loc && (int) $it->object_id === (int) $services_id && ! $it->menu_item_parent ) {
@@ -180,7 +182,7 @@ function stateart_menus_add_services( $locations, $added, $services_id ) {
 			continue; // No "Services" item to hang them under: the owner changed the menu, leave it.
 		}
 		foreach ( $added as $page_id => $title ) {
-			if ( empty( $have[ $page_id ] ) ) {
+			if ( empty( $have[ $page_id ] ) && ! isset( $urls[ untrailingslashit( get_permalink( $page_id ) ) ] ) ) {
 				wp_update_nav_menu_item(
 					$locations[ $loc ],
 					0,
@@ -196,6 +198,42 @@ function stateart_menus_add_services( $locations, $added, $services_id ) {
 			}
 		}
 	}
+}
+
+/** Use real WordPress page items. Preserve labels, positions and deliberate removals on later edits. */
+function stateart_service_menu_label( $page ) {
+	$title = wp_specialchars_decode( $page->post_title, ENT_QUOTES );
+	return preg_replace( '/ in Lahore$/i', '', $title );
+}
+
+add_action(
+	'wp_after_insert_post',
+	static function ( $id, $page, $update, $before ) {
+		if ( 'page' !== $page->post_type || 'publish' !== $page->post_status || ! $page->post_parent || $page->post_password ) {
+			return;
+		}
+		if ( $before && 'publish' === $before->post_status && ! $before->post_password && (int) $before->post_parent === (int) $page->post_parent ) {
+			return;
+		}
+		$root = stateart_services_page();
+		if ( $root && (int) $page->post_parent === (int) $root->ID ) {
+			stateart_menus_add_services( get_nav_menu_locations(), array( $id => stateart_service_menu_label( $page ) ), $root->ID );
+		}
+	},
+	10,
+	4
+);
+
+/** Include previously published child pages, including those using topic templates. */
+function stateart_sync_service_menus() {
+	$root = stateart_services_page();
+	if ( ! $root ) return;
+	$pages = get_pages( array( 'parent' => $root->ID, 'post_status' => 'publish', 'sort_column' => 'menu_order,post_title' ) );
+	$links = array();
+	foreach ( $pages as $page ) {
+		if ( ! $page->post_password ) $links[ $page->ID ] = stateart_service_menu_label( $page );
+	}
+	stateart_menus_add_services( get_nav_menu_locations(), $links, $root->ID );
 }
 
 /** Creates a page unless one with this slug (under $parent) exists. Returns its ID (0 on failure). */
