@@ -27,7 +27,7 @@ get_header();
     <video class="hero-video" src="<?php echo esc_url( $hero_video ); ?>" poster="<?php echo esc_url( stateart_mod( 'hero_img_1' ) ); ?>" muted loop playsinline preload="metadata"></video>
 <?php elseif ( is_file( get_template_directory() . '/assets/video/Stateart-Hero21-r5-desktop.mp4' ) ) : ?>
     <video class="hero-video" data-stateart-reel="21-r5" style="object-fit:contain;transform:none" poster="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-desktop.webp" data-mobile-poster="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile.webp" muted loop playsinline preload="none">
-      <source media="(orientation: portrait)" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile.mp4" type="video/mp4">
+      <source media="(orientation: portrait)" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile-540.mp4" type="video/mp4">
       <source src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-desktop.mp4" type="video/mp4">
     </video>
     <script data-no-defer="1" data-no-optimize="1" defer src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/hero-reel-r5.js"></script>
