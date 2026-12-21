@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the setup again (it only adds what is missing). */
-define( 'STATEART_JOURNAL_VER', '1' );
+define( 'STATEART_JOURNAL_VER', '2' );
 
 /** Area pages by slug, from assets/data/areas.json. */
 function stateart_areas() {
