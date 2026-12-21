@@ -41,7 +41,7 @@ foreach ( stateart_case_filter_defs() as $k => $def ) {
 <?php foreach ( $stateart_cards as $i => $c ) : ?>
     <a class="card <?= esc_attr( $c['size'] ) ?>" href="<?= esc_url( $c['url'] ) ?>" data-project="<?= esc_attr( $c['slug'] ) ?>" data-group="<?= esc_attr( $c['keys'] ) ?>"<?= $i >= $stateart_per ? ' hidden' : '' ?>>
       <div class="media">
-        <?php if ( $c['image'] ) : echo stateart_card_img( $c['image'] ); // phpcs:ignore WordPress.Security.EscapeOutput
+        <?php if ( $c['image'] ) : echo stateart_card_img( $c['image'], trim( $c['name'] . ( $c['label'] ? ': ' . $c['label'] : '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
         else : ?><strong><?= esc_html( $c['name'] ) ?></strong><?php endif; ?>
       </div>
       <div class="cap"><h3 class="lines"><?= esc_html( $c['name'] ) ?></h3><p><?= esc_html( $c['label'] ) ?><span class="go"> · <span class="u">View work</span></span></p></div>
