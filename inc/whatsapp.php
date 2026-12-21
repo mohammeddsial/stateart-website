@@ -153,7 +153,11 @@ function stateart_wa_is_test_phone() {
 
 function stateart_wa_allowed_contact( $number ) {
 	if ( ! is_string( $number ) || ! preg_match( '/^[1-9][0-9]{6,14}$/D', $number ) ) return false;
-	return stateart_wa_is_test_phone() ? '923117778601' === $number : '923117778601' !== $number;
+	if ( ! stateart_wa_is_test_phone() ) return '923117778601' !== $number;
+	if ( '15556319448' === $number ) return false;
+	// Keep the optional second tester's number out of the site and source control.
+	return '923117778601' === $number
+		|| ( defined( 'STATEART_WA_SECOND_TESTER' ) && STATEART_WA_SECOND_TESTER === $number );
 }
 
 function stateart_wa_send( $recipient, $payload ) {
