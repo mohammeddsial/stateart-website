@@ -384,8 +384,8 @@ function stateart_wa_receipt( $id, $ref ) {
 	list( $recipient, $chat ) = $session;
 	$number = 'SA-' . (int) $id;
 	$ur = 'ur' === get_transient( $chat . '_lang' );
-	$body = $ur ? "آپ کی کوٹیشن کی درخواست موصول ہو گئی ہے۔ حوالہ $number\nہماری ٹیم تفصیلات کا جائزہ لے گی۔"
-		: "Stateart has received your quotation request.\nReference $number\nOur team will review your details. Type MENU to return.";
+	$body = $ur ? "آپ کی کوٹیشن کی درخواست موصول ہو گئی ہے۔ حوالہ $number\nبراہ کرم تصدیق کے لیے اپنی ای میل چیک کریں۔\nہماری ٹیم تفصیلات کا جائزہ لے گی۔ مینیو پر واپس جانے کے لیے MENU لکھیں۔"
+		: "Stateart has received your quotation request.\nReference $number\nPlease check your email for confirmation.\nOur team will review your details. Type MENU to return.";
 	set_transient( $chat . '_last', $number, 7 * DAY_IN_SECONDS );
 	$sent = stateart_wa_send( $recipient, stateart_wa_text( $body ) );
 	update_post_meta( $id, 'sa_wa_receipt', $sent ? 'accepted' : 'failed' );
