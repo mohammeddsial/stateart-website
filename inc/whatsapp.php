@@ -268,6 +268,11 @@ function stateart_wa_handle_message( $message ) {
 	// An atomic claim prevents duplicate responses on concurrent webhook retries.
 	$claim = 'sa_wa_event_' . hash( 'sha256', $message['id'] );
 	if ( ! add_option( $claim, 1, '', false ) ) return true;
+	// Only verified inbound events reach the private desk. Never pass credentials or media URLs.
+	if ( function_exists( 'apply_filters' ) && ! apply_filters( 'stateart_desk_receive_wa', true, $message ) ) {
+		delete_option( $claim );
+		return false;
+	}
 	$reply = stateart_wa_reply( $from, $message );
 	if ( $reply && ! stateart_wa_send( $from, $reply ) ) {
 		delete_option( $claim );
@@ -316,7 +321,7 @@ function stateart_ycloud_webhook( $request ) {
 	if ( (string) STATEART_YCLOUD_WABA_ID !== ( $msg['wabaId'] ?? '' )
 		|| '+923117778601' !== ( $msg['to'] ?? '' ) || ! is_string( $msg['from'] ?? null )
 		|| ! preg_match( '/^\+[1-9][0-9]{6,14}$/D', $msg['from'] )
-		|| ! is_string( $msg['sendTime'] ?? null ) || ! in_array( $msg['type'] ?? '', array( 'text', 'interactive' ), true ) ) return $ok;
+		|| ! is_string( $msg['sendTime'] ?? null ) || ! in_array( $msg['type'] ?? '', array( 'text', 'interactive', 'image', 'document', 'audio', 'video', 'button', 'location' ), true ) ) return $ok;
 	$message = array(
 		'id' => $msg['wamid'] ?? $msg['id'] ?? '',
 		'from' => substr( $msg['from'], 1 ),
@@ -326,6 +331,9 @@ function stateart_ycloud_webhook( $request ) {
 		$message['text'] = array( 'body' => $msg['text']['body'] );
 	} elseif ( 'interactive' === $msg['type'] && is_string( $msg['interactive']['list_reply']['id'] ?? null ) ) {
 		$message['interactive'] = $msg['interactive'];
+	} elseif ( in_array( $msg['type'], array( 'image', 'document', 'audio', 'video', 'button', 'location' ), true ) ) {
+		$message['type'] = $msg['type'];
+		$message['caption'] = $msg[ $msg['type'] ]['caption'] ?? $msg['button']['text'] ?? '';
 	} else {
 		return $ok;
 	}
@@ -390,6 +398,9 @@ add_filter( 'rest_request_before_callbacks', static function ( $response, $handl
 }, 10, 3 );
 
 function stateart_wa_finish_quote( $id, $receipt, $contact ) {
+	if ( $id && ! is_wp_error( $id ) && function_exists( 'do_action' ) ) {
+		do_action( 'stateart_desk_brief', $id, stateart_wa_quote_phone( $receipt ?: $contact ) );
+	}
 	if ( $receipt ) {
 		stateart_wa_receipt( $id, $receipt );
 	} elseif ( $id && stateart_wa_quote_phone( $contact ) ) {
