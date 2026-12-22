@@ -3,6 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/whatsapp.php';
 require_once __DIR__ . '/quotation-rates.php';
+require_once __DIR__ . '/print-pricing.php';
 add_action(
 	'parse_request',
 	static function ( $wp ) {
@@ -26,6 +27,9 @@ add_action(
 			'manifest.webmanifest'       => 'application/manifest+json',
 			'sw.js'                      => 'application/javascript',
 			'services.js'                => 'application/javascript',
+			'print-catalog.js'           => 'application/javascript',
+			'print-products.js'          => 'application/javascript',
+			'print-products.css'         => 'text/css; charset=UTF-8',
 			'tracking.js'                => 'application/javascript',
 			'stateart-wordmark-white.svg' => 'image/svg+xml',
 			'icons/favicon.svg'          => 'image/svg+xml',

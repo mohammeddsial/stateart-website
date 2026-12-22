@@ -176,9 +176,10 @@ function createQuotePricing() {
 }
 
 // Each calculator describes the measurements needed for one quote.
-function createServicePlanner(pricing = createQuotePricing()) {
+function createServicePlanner(pricing = createQuotePricing(), apiOrigin = '') {
   const byId = id => document.getElementById(id);
   const form = byId('projectFields');
+  const printProducts = window.stateartPrintCatalog && window.createPrintProducts?.({form, onRefresh:update, apiOrigin});
   const picker = byId('service');
   const count = (name, label, initial = '') => ({name, label, type:'count', initial});
   const size = (name, label) => ({name, label, type:'size'});
@@ -297,6 +298,7 @@ function createServicePlanner(pricing = createQuotePricing()) {
       picker.add(new Option(label(item.name), key));
     }
     picker.value = slug;
+    if (slug !== 'printing') printProducts?.leave();
     if (!spec.calculate) return;
     selected = slug;
     const saved = drafts.get(slug) || {};
@@ -338,10 +340,12 @@ function createServicePlanner(pricing = createQuotePricing()) {
       wrap.append(caption,control);
       form.append(wrap);
     }
+    if (slug === 'printing') printProducts?.render(lang);
     update();
   }
 
   function update() {
+    if (printProducts?.active()) return printProducts.update();
     const spec = catalog[selected];
     const values = Object.fromEntries(new FormData(form));
     drafts.set(selected,{...values,unit,original:drafts.get(selected)?.original || {}});
@@ -429,6 +433,7 @@ function createServicePlanner(pricing = createQuotePricing()) {
     update,
     has: slug => Object.hasOwn(catalog,slug),
     brief() {
+      if (printProducts?.active()) return printProducts.brief();
       if (!form.reportValidity() || !summary) return null;
       return {type:languages(catalog[parent[selected] || selected].name,'en'),summary};
     }

@@ -1,0 +1,368 @@
+// Printing has its own product specifications and estimate source. Generic
+// printing and the other service planners keep their existing forms and rates.
+window.createPrintProducts = function createPrintProducts({form, onRefresh, apiOrigin = ''}) {
+  const {products, fields} = window.stateartPrintCatalog;
+  const byId = id => document.getElementById(id);
+  const element = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const labels = {
+    product: ['Print product', 'Kya chapwana hai?', 'کیا چھپوانا ہے؟'],
+    general: ['General printing', 'Aam printing', 'عام پرنٹنگ'],
+    designs: ['Designs', 'Kitne designs', 'ڈیزائن کی تعداد'],
+    copies: ['Copies per design', 'Har design ki copies', 'فی ڈیزائن تعداد'],
+    rate: ['Your rate per finished item (Rs, optional)', 'Har tayyar piece ka rate (Rs, ikhtiyari)', 'آپ کا فی تیار شدہ عدد ریٹ (روپے، اختیاری)'],
+    total: ['Total quantity', 'Kul tadaad', 'کل تعداد'],
+    quote: ['Request a price for this specification.', 'Is tafseel ke mutabiq qeemat poochhein.', 'ان تفصیلات کے مطابق قیمت معلوم کریں۔'],
+    pending: ['Checking prices…', 'Rate dekh rahe hain…', 'قیمت معلوم کر رہے ہیں…'],
+    estimate: ['Estimated total', 'Kul andaza', 'تخمینی لاگت'],
+    manual: ['Your estimate', 'Aap ka andaza', 'آپ کا تخمینہ'],
+    manualNote: ['Calculated using your unit rate.', 'Aap ke diye hue rate par hisaab.', 'حساب آپ کے درج کردہ ریٹ پر ہے۔'],
+    note: ['Stateart confirms the final price after reviewing your specifications.', 'Stateart tafseel dekh kar aakhri qeemat bataye ga.', 'اسٹیٹ آرٹ تفصیلات دیکھ کر حتمی قیمت بتائے گا۔'],
+    each: ['Per item', 'Fi piece', 'فی عدد'],
+    amount: ['Total', 'Kul', 'مجموعہ'],
+    compare: ['Compare quantities', 'Tadaad ka muqabla', 'مختلف تعداد کا موازنہ'],
+    pick: ['Set copies per design', 'Har design ki tadaad chunein', 'فی ڈیزائن تعداد منتخب کریں'],
+    invalid: ['Enter whole numbers from 1 to 1,000,000.', '1 se 1,000,000 tak poore adad likhein.', '1 سے 10 لاکھ تک پورے عدد لکھیں۔'],
+    limit: ['Choose up to 1,000,000 items in total.', 'Kul tadaad 10 lakh se zyada na ho.', 'کل تعداد 10 لاکھ سے زیادہ نہ ہو۔'],
+    invalidRate: ['Enter a positive unit rate or leave it blank.', 'Rate zero se zyada likhein ya khali chorein.', 'ریٹ صفر سے زیادہ درج کریں یا خانہ خالی چھوڑ دیں۔'],
+    print: ['Print / Save PDF', 'Print / PDF save karein', 'پرنٹ کریں یا پی ڈی ایف محفوظ کریں'],
+    sheet: ['Print specifications', 'Printing ki tafseel', 'پرنٹنگ کی تفصیلات']
+  };
+  let locale = 0;
+  const t = key => labels[key][locale];
+  const format = new Intl.NumberFormat('en-PK', {maximumFractionDigits:2});
+  const currency = value => 'Rs ' + (value > 0 && value < 0.01
+    ? value.toLocaleString('en-PK',{maximumSignificantDigits:3}) : format.format(value));
+  const unitCost = value => 'Rs ' + value.toLocaleString('en-PK',{maximumFractionDigits:8});
+  const limit = 1000000;
+  const comparison = key => {
+    if (['letterhead','notepad','bill-book'].includes(key)) return [10,20,50];
+    if (['diary','catalogue','booklet','calendar'].includes(key)) return [50,100,500];
+    return [500,1000,5000];
+  };
+  const drafts = new Map();
+  const requested = new URLSearchParams(location.search).get('product');
+  let product = Object.hasOwn(products, requested) ? requested : 'general';
+  let mounted = false;
+  const active = () => mounted && product !== 'general';
+
+  const picker = element('label','f pp-picker');
+  const caption = element('span');
+  const select = element('select');
+  select.id = 'printProduct';
+  picker.append(caption,select);
+  const inputs = element('form');
+  inputs.id = 'printFields';
+  inputs.autocomplete = 'off';
+  const preview = element('div','pp-preview');
+  const graphic = element('div','pp-art');
+  graphic.setAttribute('aria-hidden','true');
+  const description = element('div','pp-description');
+  preview.append(graphic,description);
+  const hint = element('p','pp-error');
+  hint.setAttribute('role','alert');
+  hint.id = 'printError';
+  const output = element('section','card pp-results');
+  output.id = 'printResult';
+  const receipt = element('div','pp-paper');
+  const headline = element('div','pp-headline');
+  headline.setAttribute('role','status');
+  const table = element('table','pp-table');
+  const note = element('p','pp-note');
+  const print = element('button','pp-print');
+  print.id = 'printPdf';
+  print.type = 'button';
+  print.onclick = () => window.print();
+  output.append(receipt,headline,table,note,print);
+  const panel = element('div','pp-panel');
+  panel.append(preview,inputs,hint);
+  form.before(picker,panel);
+  form.parentElement.after(output);
+  picker.hidden = panel.hidden = output.hidden = hint.hidden = true;
+  const generic = [form,byId('projectRateHint'),byId('plannerHint'),byId('projectResult')];
+  let original;
+
+  function syncProduct() {
+    const url = new URL(location.href);
+    const switcher = byId('calcLocale');
+    const dest = switcher && new URL(switcher.href);
+    for (const link of [url,dest]) {
+      if (!link) continue;
+      if (active()) link.searchParams.set('product', product);
+      else link.searchParams.delete('product');
+    }
+    if (switcher) switcher.href = dest.href;
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
+  }
+
+  // Input drafts never enter URLs or persistent storage.
+  function mount() {
+    stopRequest();
+    summary = '';
+    panel.hidden = !active();
+    hint.hidden = output.hidden = true;
+    if (!active()) {
+      if (original) generic.forEach((el,i) => {el.hidden = original[i];});
+      original = null;
+      return;
+    }
+    original ??= generic.map(el => el.hidden);
+    generic.forEach(el => {el.hidden = true;});
+    const draft = drafts.get(product) || {};
+    inputs.replaceChildren();
+    const field = (name, title, control, initial) => {
+      const label = element('label','f');
+      control.name = name;
+      control.value = draft[name] ?? initial;
+      label.append(element('span','',title),control);
+      inputs.append(label);
+      return label;
+    };
+    const spec = products[product];
+    for (const [key,options] of Object.entries(spec.fields)) {
+      const menu = element('select');
+      for (const option of options) menu.add(new Option(fields[key].options[option][locale],option));
+      field(key, fields[key].label[locale], menu, options[0]);
+    }
+    const counts = element('div','pp-quantity');
+    for (const key of ['designs','copies','rate']) {
+      const rate = key === 'rate';
+      const number = element('input');
+      number.type = 'number';
+      number.inputMode = rate ? 'decimal' : 'numeric';
+      number.step = rate ? 'any' : '1';
+      number.min = rate ? '0.00000001' : '1';
+      number.max = rate ? '1000000000' : String(limit);
+      number.required = !rate;
+      number.setAttribute('aria-describedby','printError');
+      const initial = rate ? '' : key === 'designs' ? '1' : comparison(product)[1];
+      counts.append(field(key,t(key),number,initial));
+    }
+    inputs.append(counts);
+    print.textContent = t('print');
+  }
+
+  function render(lang) {
+    locale = lang === 'ur-PK' ? 2 : lang === 'ur' ? 1 : 0;
+    mounted = true;
+    picker.hidden = false;
+    caption.textContent = t('product');
+    select.replaceChildren(new Option(t('general'),'general'));
+    for (const [key,item] of Object.entries(products)) select.add(new Option(item.label[locale],key));
+    select.value = product;
+    mount();
+    syncProduct();
+  }
+  function leave() {
+    if (!mounted) return;
+    mounted = false;
+    picker.hidden = true;
+    mount();
+    syncProduct();
+  }
+  select.addEventListener('change', () => {
+    product = select.value;
+    mount();
+    syncProduct();
+    onRefresh();
+  });
+  inputs.addEventListener('submit', event => event.preventDefault());
+  inputs.addEventListener('input', onRefresh);
+
+  function draw(spec) {
+    const title = products[product].label[locale];
+    const option = key => fields[key].options[spec[key]][locale];
+    const size = fields.size.options[spec.size]?.[0] || '';
+    const dimensions = size.match(/([\d.]+) × ([\d.]+)/);
+    const ratio = dimensions ? Number(dimensions[1]) / Number(dimensions[2]) : 1/Math.SQRT2;
+    const aspect = product === 'envelope' && ratio < 1 ? 1/ratio : ratio;
+    const book = ['diary','register','booklet','catalogue','notebook','notepad','bill-book'].includes(product);
+    const lined = spec.ruling === 'ruled';
+    const sheet = element('div','pp-sheet');
+    sheet.style.width = Math.min(100,80 * aspect) + 'px';
+    sheet.style.height = Math.min(80,100 / aspect) + 'px';
+    sheet.classList.toggle('pp-bound',book);
+    sheet.classList.toggle('pp-lined',lined);
+    sheet.classList.toggle('pp-grid',spec.ruling === 'grid');
+    sheet.classList.toggle('pp-mono',/black|mono|^bw$/.test(spec.ink || ''));
+    sheet.classList.toggle('pp-circle',/round|circle/.test(spec.shape || ''));
+    sheet.classList.toggle('pp-envelope',product === 'envelope');
+    if (spec.fold && !['flat','none'].includes(spec.fold)) {
+      const folds = /tri|three|^z|^3/.test(spec.fold) ? [1/3,2/3] : [1/2];
+      for (const portion of folds) {
+        const crease = element('i');
+        crease.style.left = (portion*100) + '%';
+        sheet.append(crease);
+      }
+    }
+    graphic.replaceChildren(sheet);
+    const detail = ['size','stock','gsm','ink','sides','fold','pages','sheets','sets','binding','shape','finish']
+      .filter(key => spec[key] && spec[key] !== 'none').map(key =>
+        /^\d+$/.test(option(key)) ? fields[key].label[locale] + ' ' + option(key) : option(key));
+    description.replaceChildren(element('strong','',title), element('small','',detail.join(' · ')));
+  }
+
+  function compare(job, quotes, rate) {
+    const choices = [...new Set([job.copies,...comparison(product)])]
+      .filter(n => n * job.designs <= limit).sort((a,b) => a-b);
+    table.hidden = choices.length < 2;
+    if (table.hidden) return;
+    const prices = quotes.length || rate;
+    const focused = table.contains(document.activeElement);
+    table.replaceChildren(element('caption','',t('compare')));
+    const header = table.createTHead().insertRow();
+    for (const column of prices ? ['copies','total','each','amount'] : ['copies','total']) {
+      const cell = element('th','',t(column));
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const copies of choices) {
+      const quantity = copies * job.designs;
+      const quote = quotes.find(row => row.copies === copies);
+      const row = body.insertRow();
+      const selected = copies === job.copies;
+      const button = element('button','',format.format(copies));
+      button.type = 'button';
+      button.dataset.copies = copies;
+      button.setAttribute('aria-pressed',String(selected));
+      button.setAttribute('aria-label',t('pick') + ' ' + format.format(copies));
+      button.onclick = () => {
+        inputs.elements.copies.value = copies;
+        onRefresh();
+      };
+      const first = element('th');
+      first.scope = 'row';
+      first.append(button);
+      row.append(first);
+      row.insertCell().textContent = format.format(quantity);
+      if (prices) {
+        row.insertCell().textContent = rate ? unitCost(rate) : quote ? unitCost(quote.unit) : '—';
+        row.insertCell().textContent = rate ? currency(rate * quantity) : quote ? currency(quote.total) : '—';
+      }
+      if (selected) {
+        row.className = 'pp-chosen';
+        if (focused) button.focus({preventScroll:true});
+      }
+    }
+  }
+
+  let summary = '';
+  function show(job, quotes = [], pending = false) {
+    const {designs,copies,rate,spec} = job;
+    const quantity = designs * copies;
+    const item = products[product];
+    const price = rate ? {total:quantity * rate,unit:rate} : quotes.find(row => row.copies === copies);
+    const kind = rate ? 'manual' : 'estimate';
+    const lines = ['Printing - ' + item.label[0]];
+    const chosen = element('dl','pp-specs');
+    for (const [key,id] of Object.entries(spec)) {
+      const field = fields[key];
+      const value = field.options[id];
+      chosen.append(element('dt','',field.label[locale]),element('dd','',value[locale]));
+      lines.push(field.label[0] + ': ' + value[0]);
+    }
+    const breakdown = format.format(designs) + ' × ' + format.format(copies);
+    chosen.append(element('dt','',t('designs')), element('dd','',format.format(designs)),
+      element('dt','',t('copies')), element('dd','',format.format(copies)));
+    receipt.replaceChildren(element('p','pp-brand','Stateart   /   stateart.pk'),
+      element('h2','',t('sheet') + ' · ' + item.label[locale]),chosen);
+    const quantityText = index => {
+      const unit = item.unit[index];
+      const plural = {piece:'pieces',pad:'pads',sheet:'sheets',copy:'copies'};
+      return format.format(quantity) + ' ' + (quantity === 1 ? unit : plural[unit] || unit);
+    };
+    const count = quantityText(locale);
+    lines.push('Designs: ' + designs, 'Copies per design: ' + copies, 'Total quantity: ' + quantityText(0));
+    const total = element('strong','pp-value',price ? currency(price.total) : count);
+    const detail = element('p','pp-detail');
+    detail.append(element('bdi','',price ? breakdown + ' = ' + count : breakdown));
+    if (price) {
+      total.dir = 'ltr';
+      detail.append(' · ' + t('each') + ' ',element('bdi','',unitCost(price.unit)));
+      lines.push((rate ? 'Customer estimate: ' : 'Estimated total: ') + currency(price.total) +
+        ' at ' + unitCost(price.unit) + ' per item');
+    } else {
+      lines.push('Price on request');
+    }
+    summary = lines.join('\n');
+    headline.replaceChildren(element('p','',price ? t(kind) : t('total')),total,detail);
+    output.hidden = false;
+    compare(job,quotes,rate);
+    const status = rate ? t('manualNote') : pending ? t('pending') : price ? '' : t('quote');
+    note.textContent = [status,t('note')].filter(Boolean).join(' ');
+  }
+
+  let debounce, request, current;
+  function stopRequest() {
+    clearTimeout(debounce);
+    request?.abort();
+    current = null;
+  }
+  async function load(job, params) {
+    const controller = new AbortController();
+    request = controller;
+    const timeout = setTimeout(() => controller.abort(),8000);
+    let valid = [];
+    try {
+      const response = await fetch(apiOrigin + '/wp-json/stateart/v1/print-estimate?' + params, {
+        signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data.mode === 'live' && Array.isArray(data.quotes)) {
+          valid = data.quotes.filter(q => q && Number.isInteger(q.copies) && q.copies > 0 &&
+            q.quantity === q.copies * job.designs && q.quantity <= limit &&
+            [q.total,q.unit].every(n => Number.isFinite(n) && n > 0));
+        }
+      }
+    } catch {
+      // Keep the specification available offline without implying a price.
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (current === job) show(job,valid);
+  }
+
+  function update() {
+    if (!active()) return;
+    const values = Object.fromEntries(new FormData(inputs));
+    drafts.set(product,values);
+    const {designs,copies,rate,...spec} = values;
+    draw(spec);
+    const count = inputs.elements.copies;
+    count.setCustomValidity('');
+    const invalid = ['designs','copies','rate'].find(key => !inputs.elements[key].validity.valid);
+    const exceeds = !invalid && Number(designs) * Number(copies) > limit;
+    const error = invalid === 'rate' ? 'invalidRate' : invalid ? 'invalid' : exceeds ? 'limit' : '';
+    if (exceeds) count.setCustomValidity(t('limit'));
+    for (const key of ['designs','copies','rate']) {
+      inputs.elements[key].setAttribute('aria-invalid',String(!inputs.elements[key].validity.valid));
+    }
+    hint.hidden = !error;
+    hint.textContent = error ? t(error) : '';
+    byId('share').disabled = !!error;
+    if (error) {
+      stopRequest();
+      output.hidden = true;
+      summary = '';
+      return;
+    }
+    const params = new URLSearchParams({product,spec:JSON.stringify(spec),designs:Number(designs),copies:Number(copies)}).toString();
+    if (current?.key === params && current.rate === Number(rate)) return;
+    stopRequest();
+    const job = {key:params,spec,designs:Number(designs),copies:Number(copies),rate:Number(rate)};
+    current = job;
+    show(job,[],!job.rate);
+    if (!job.rate) debounce = setTimeout(() => load(job,params),250);
+  }
+
+  return {render,update,active,leave,brief() {
+    if (!active() || !inputs.reportValidity() || !summary) return null;
+    return {type:'Printing',summary};
+  }};
+};

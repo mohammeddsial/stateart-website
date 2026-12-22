@@ -42,6 +42,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stateart Calc">
+<link rel="stylesheet" href="print-products.css">
+<script src="print-catalog.js"></script>
+<script src="print-products.js"></script>
 <script src="services.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,9 +408,9 @@ function drawTypes(){
 function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value);$('sP').innerHTML=m.p.map(p=>`<option value="${p}">P${p===3.076?'3':p===2.976?'2.97':p}</option>`).join('');$('sP').value=String(keep&&m.p.includes(cur)?cur:m.dp)}
 
 const pricing = createQuotePricing();
-const planner = createServicePlanner(pricing);
 const useLiveForm = location.hostname === 'stateart-website.vercel.app' ||
   /^stateart-website-[a-z0-9-]+-zahidshersial\.vercel\.app$/.test(location.hostname);
+const planner = createServicePlanner(pricing, useLiveForm ? 'https://stateart.pk' : '');
 const embedded = document.documentElement.classList.contains('embedded');
 const dedicated = id => id === 'flex' || id === 'smd';
 let tab = calcStorage.getItem('sa-tab') || 'flex';
@@ -654,7 +657,13 @@ $('whatsapp').addEventListener('click', event => {
 $('share').onclick = async () => {
   const brief = currentBrief();
   if (!brief) return;
-  const text = brief.summary + '\nStateart Smart Calculator ' + location.origin + '/calculator/?tab=' + tab;
+  const url = new URL(calcUrdu ? '/urdu/calculator/' : '/calculator/', location.origin);
+  url.searchParams.set('tab', tab);
+  const product = new URLSearchParams(location.search).get('product');
+  if (tab === 'printing' && product && Object.hasOwn(window.stateartPrintCatalog?.products || {}, product)) {
+    url.searchParams.set('product', product);
+  }
+  const text = brief.summary + '\nStateart Smart Calculator ' + url.href;
   if (navigator.share) {
     try {
       await navigator.share({title:'Stateart Smart Calculator',text});

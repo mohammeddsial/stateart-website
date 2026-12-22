@@ -1,0 +1,178 @@
+/* Print products are mounted inside the calculator's existing project card. */
+.pp-picker, .pp-panel, .pp-results {
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pp-picker { margin-block-end: 16px; }
+#project .pp-picker select, #printFields :is(input,select) {
+  min-width: 0;
+  min-height: 48px;
+  max-width: 100%;
+  font-size: 1rem;
+  padding-block: 10px;
+  padding-inline: 10px 30px;
+  scroll-margin-block: 110px;
+}
+#project .pp-picker select { border-color: #93b3cc; color: var(--navy); }
+#project [dir=rtl] .pp-picker select,
+[dir=rtl] #project :is(.pp-picker,.pp-panel) select { background-position: left 10px center; }
+#project #printFields input { padding-inline: 10px; }
+#project #printFields input[aria-invalid=true] { border-color: #c9006d; }
+.pp-error { color: #aa005b; font-size: .875rem; margin-top: 10px; }
+.pp-preview {
+  background: #edf5fd;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-block-end: 18px;
+  color: var(--navy);
+}
+.pp-description strong { display: block; font-size: 1.0625rem; }
+.pp-description small { display: block; color: #405579; margin-top: 3px; font-size: .8125rem; }
+.pp-art { display: grid; place-items: center; min-height: 82px; flex: 0 0 110px; }
+.pp-sheet {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg,var(--cyan) 33%,var(--mag) 33% 67%,var(--yel) 67%) 16% 16% / 42% 10% no-repeat,
+    linear-gradient(145deg,transparent 0 58%,var(--cyan) 58% 75%,var(--navy) 75%),
+    repeating-linear-gradient(to bottom,#bbc9dc 0 2px,transparent 2px 5px) 22% 47% / 50% 22% no-repeat white;
+  box-shadow: 1px 1px 0 #b0bdd1, 3px 4px 0 #fff, 4px 5px 0 #c3d2e4, 4px 8px 12px #12326024;
+  outline: 1px solid #17396712;
+  transform: rotate(-6deg);
+}
+.pp-sheet.pp-lined { background: repeating-linear-gradient(white 0 6px,#bad5ee 6px 7px); }
+.pp-sheet.pp-grid {
+  background: linear-gradient(90deg, #bfd9ee 1px, transparent 1px) 0 0 / 7px 7px,
+              linear-gradient(#bfd9ee 1px, transparent 1px) 0 0 / 7px 7px white;
+}
+.pp-sheet.pp-bound { border-left: 5px solid var(--navy); }
+.pp-sheet.pp-mono { filter: grayscale(1); }
+.pp-sheet.pp-circle { border-radius: 50%; }
+.pp-sheet.pp-envelope { background: #fff; }
+.pp-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c5dbef;
+  clip-path: polygon(0 0,100% 0,50% 64%);
+}
+.pp-sheet i { position: absolute; inset-block: 0; border-left: 1px dashed #183a5d; box-shadow: 1px 0 #ffffffab; }
+#printFields, .pp-quantity {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: end;
+  gap: 14px 12px;
+}
+.pp-quantity, .pp-quantity .f:last-child, #printFields > .f:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; }
+.pp-quantity { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 2px; }
+.pp-paper { display: none; }
+#project .pp-results { background: var(--navy); color: #fff; padding: 20px; }
+.pp-headline { font-size: .9375rem; font-weight: 600; }
+.pp-value {
+  display: block;
+  text-align: match-parent;
+  margin-block: 4px;
+  font-size: clamp(1.625rem,6vw,2.375rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.pp-detail { font-weight: 500; font-size: .875rem; }
+.pp-table {
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 0;
+  margin-block-start: 20px;
+  color: inherit;
+  font-size: .875rem;
+}
+.pp-table caption { text-align: start; font-weight: 700; margin-block-end: 4px; }
+.pp-table th, .pp-table td { padding: 6px; text-align: end; }
+.pp-table th:first-child { text-align: start; }
+.pp-table thead th { font-size: .8125rem; font-weight: 500; color: #dbe6fd; vertical-align: bottom; }
+.pp-table tbody :is(th,td) { border-block-start: 1px solid #ffffff40; }
+.pp-table tbody td { direction: ltr; text-align: right; }
+[dir=rtl] .pp-table tbody td { text-align: left; }
+.pp-table button {
+  border: 0;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  background: #ffffff18;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  border-radius: 8px;
+  font-size: inherit;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+.pp-table button:hover { background-color: #ffffff28; }
+.pp-table button[aria-pressed=true] { background: var(--yel); color: var(--ink); text-decoration: none; }
+.pp-chosen { color: var(--yel); font-weight: 700; }
+.pp-print {
+  width: 100%;
+  min-height: 46px;
+  margin-block-start: 14px;
+  padding: 10px;
+  border: 0;
+  color: var(--navy);
+  background: white;
+  border-radius: 12px;
+  font-size: .9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pp-print:hover { background: #e6f5ff; }
+.pp-results button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.pp-note { margin-block-start: 16px; color: #e4ecff; font-size: .8125rem; }
+[dir=rtl] :is(.pp-panel,.pp-results,.pp-value,.pp-table) { line-height: 2.15; }
+[dir=rtl] :is(.pp-panel,.pp-results) :is(.f,.pp-note,small,thead th) { font-size: .9375rem; }
+@media (max-width: 500px) {
+  .pp-preview { gap: 8px; padding: 12px; }
+  .pp-art { flex-basis: 96px; transform: scale(.85); }
+  #project .pp-results { padding: 16px 12px; }
+  .pp-table { font-size: .8125rem; }
+  .pp-table th, .pp-table td { padding: 6px 3px; }
+  .pp-table button { padding: 6px; }
+  #printFields { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 370px) {
+  .pp-quantity { grid-template-columns: minmax(0,1fr); }
+  .pp-preview { flex-wrap: wrap; }
+  .pp-art { flex-grow: 1; }
+  .pp-description { width: 100%; }
+}
+@media print {
+  /* Print only the current product specification, excluding all customer details. */
+  body:has(#printResult:not([hidden])) { background: white; padding: 0; min-height: 0; }
+  body:has(#printResult:not([hidden])) > :not(main),
+  main:has(#printResult:not([hidden])) > :not(#project),
+  #project:has(#printResult:not([hidden])) > :not(#printResult),
+  #printPdf { display: none !important; }
+  main:has(#printResult:not([hidden])) { max-width: none; padding: 0; }
+  #project #printResult { color: black; background: white; padding: 0; box-shadow: none; }
+  .pp-paper { display: block; }
+  .pp-brand { font-size: 14pt; font-weight: 800; border-bottom: 2pt solid; margin-block-end: 12pt; }
+  #printResult h2 { text-transform: none; color: black; font-size: 13pt; letter-spacing: 0; }
+  .pp-specs { display: grid; grid-template-columns: 1fr 1fr; font-size: 10pt; margin-block-end: 12pt; }
+  .pp-specs :is(dt,dd) { border-bottom: 1px solid #ccc; padding-block: 2pt; }
+  .pp-specs dd { font-weight: 600; }
+  .pp-table { break-inside: avoid; margin-block-start: 10pt; }
+  #printResult :is(.pp-note,.pp-chosen,.pp-table th) { color: black; }
+  .pp-table :is(td,th) { border-color: #ccc; padding-block: 2pt; }
+  .pp-table button, .pp-table button[aria-pressed=true] {
+    color: inherit;
+    background: none;
+    padding: 0;
+    min-height: 0;
+    text-decoration: none;
+    text-align: start;
+  }
+  .pp-table button[aria-pressed=true]::before { content: "✓ "; }
+  #printResult .pp-value { font-size: 17pt; }
+}
