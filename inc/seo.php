@@ -259,8 +259,12 @@ function stateart_schema( $p ) {
 			'addressRegion'   => 'Punjab',
 			'addressCountry'  => 'PK',
 		);
-		if ( 'Lahore' === $business['address']['addressLocality'] && false !== stripos( $business['address']['streetAddress'], 'Main Canal Road, Gulberg-II' ) ) {
-			$business['address']['postalCode'] = '54660';
+		if ( 'Lahore' === $business['address']['addressLocality'] ) {
+			$street = preg_replace( '/،\s*لاہور$/u', '', $business['address']['streetAddress'] );
+			$business['address']['streetAddress'] = $street;
+			if ( preg_match( '/(?:Main Canal Road, Gulberg-II|مین کینال روڈ، گلبرگ ۲)$/iu', $street ) ) {
+				$business['address']['postalCode'] = '54660';
+			}
 		}
 	}
 	$phone = trim( (string) stateart_mod( 'seo_phone' ) );
