@@ -32,7 +32,7 @@ function stateart_journal_seeds() {
 	return array(
 		'3d-sign-board-price-lahore'    => array(
 			'3D Sign Board Price in Lahore: What You Pay For',
-			'What changes the price of a 3D sign board in Lahore, how to work out your size, and how to compare two quotes fairly. With an Urdu version.',
+			'Compare 3D sign board prices in Lahore for a 12 × 3 ft shopfront. Work out panel area, price raised letters and check LED lighting and installation costs.',
 		),
 		'how-to-choose-shop-sign-board' => array(
 			'How to Choose a Sign Board for Your Shop',
