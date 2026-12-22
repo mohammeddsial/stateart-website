@@ -39,76 +39,59 @@ const host='https://preview.invalid';
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     return bar;
   }
+  page.on('pageerror',err=>console.error(err.message));
   for(const {id} of services){
-   await page.goto(host+'/estimator-preview/?tab='+id);
-   const tab=id==='cards'?'printing':id;
-   await page.waitForFunction(({tab,id})=>{
-    const href=document.querySelector('a.official')?.href;
-    return href && new URL(href).searchParams.get('tab')===tab && (id!=='cards'||href.includes('business-card'));
-   },{tab,id});
-   if(id==='printing'){
-     for(const width of [1280,960,320,390]){
-       await page.setViewportSize({width,height:844});
-       const bar=await checkFooter('Request order');
-       if(width<=850){
-         const drawer=await page.locator('.drawer').boundingBox();
-         assert(Math.abs(drawer.y+drawer.height-bar.y)<1,'no gap or overlap above actions');
-       }
-       const grid=await page.locator('.services').boundingBox();
-       const main=await page.locator('main.shell').boundingBox();
-       const controls=await page.locator('.options').boundingBox();
-       const result=await page.locator('.estimate').boundingBox();
-       assert(Math.abs(grid.width-main.width)<2,'full-width service grid at '+width);
-       assert(controls.y>=grid.y+grid.height,'details follow service selection');
-       if(width>850){
-         assert(Math.abs(result.y-controls.y)<2,'estimate starts next to details');
-         assert(result.x>=controls.x+controls.width,'separate results column');
-       }else assert(await page.locator('.drawer').isVisible());
-     }
-   }
-   const href=await page.locator('a.official').getAttribute('href');
-   const data=JSON.parse(decodeURIComponent(href.split('#estimate=')[1]));
-   assert.equal(await page.locator('.back-home').getAttribute('href'),'/');
-   assert.equal(await page.locator('.tool-quote').getAttribute('href').then(h=>new URLSearchParams(h.split('#')[1]).get('summary')),data.summary);
-   if(id==='printing'){
+    const slug=id==='cards'?'printing':id;
+    await page.goto(host+'/estimator-preview/?tab='+id);
+    await page.waitForURL('**/calculator/**');
+    await page.waitForSelector('#service option',{state:'attached'});
+    assert.equal(await page.inputValue('#service'),slug,id);
+    assert.equal(await page.locator('h1').textContent(),'Stateart Smart Estimator');
+    assert.equal(await page.locator('.services .service[aria-pressed=true]').count(),1);
+    assert.equal(await page.locator('.back-home').getAttribute('href'),'/');
+    if(slug==='printing'){
+      assert.equal(await page.inputValue('#printProduct'),id==='cards'?'business-card':'flyer');
+    }
+    for(const input of await page.locator('.pane input[type=number]:visible').all()){
+      if(!(await input.inputValue()))await input.fill('2');
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow');
+    const body=await page.locator('body').innerText();
+    assert.match(body,/Sample estimate/,id+' sample');
+    assert.doesNotMatch(body,/Tax|Open the official calculator|Rate manager/i);
+    const option=page.locator('.finish-list input:visible').first();
+    if(await option.count()){
+      await option.check();
+      assert.notEqual(body,await page.locator('body').innerText(),id+' extras');
+    }
+    if(id!=='printing')continue;
+    for(const width of [1280,960,320,390]){
+      await page.setViewportSize({width,height:844});
+      await checkFooter('Request order');
+    }
+    await page.fill('#clientEmail','test@example.invalid');
+    await page.evaluate(()=>{
+      window.print=()=>{window.dispatchEvent(new Event('beforeprint'))};
+      Object.defineProperty(navigator,'share',{value:async payload=>{window.sampleShare=payload.text}});
+    });
+    await page.locator('.spec-print').click();
+    await page.emulateMedia({media:'print'});
+    assert(await page.locator('#specSheet').isVisible());
+    const paper=await page.locator('#specSheet').innerText();
+    assert.match(paper,/Flyer/);
+    assert.doesNotMatch(paper,/example.invalid|Tax|Rs |#wa=/);
+    await page.emulateMedia({media:'screen'});
     await page.locator('#share').click();
-    await page.locator('dialog[open]').getByRole('button',{name:'Done'}).click();
-    await page.getByRole('button',{name:/View estimate/}).click();
-    const box=await page.locator('.receipt').boundingBox();
-    assert(box.y+box.height<=(await checkFooter('Request order')).y+1);
-    await page.locator('.official').click();
-   }else await page.goto(host+href);
-   await page.waitForSelector('#estimateSource');
-   assert.equal(await page.inputValue('#service'),tab);
-   assert.equal(await page.textContent('#originalSpec'),data.summary);
-   assert.equal(new URL(page.url()).hash,'');
-   assert.equal(await page.locator('.back-home').getAttribute('href'),'/');
-   const actual=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('input[name],select[name]')].filter(e=>e.offsetWidth>0).map(e=>[e.name,e.value])));
-   for(const [key,value] of Object.entries(data.values)){
-     if(key in actual)assert.equal(actual[key],String(value),id+' '+key);
-   }
-   if(['flex','smd'].includes(id))assert.equal(await page.inputValue('#'+id[0]+'W'),String(data.values.width));
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow');
-   if(id==='printing'){
-     await checkFooter('Get a quote');
-     assert.equal(await page.locator('#whatsapp,a[href*="wa.me/"]').count(),0);
-     await page.fill('#clientEmail','test@example.invalid');
-     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async payload=>{window.sampleShare=payload.text}}));
-     await page.locator('#share').click();
-     const shared=await page.evaluate(()=>window.sampleShare);
-     assert(shared && !shared.includes('test@example.invalid'));
-     assert.equal(actual.copies,'1000');
-     assert.equal(actual.finish,'matte');
-     await page.emulateMedia({media:'print'});
-     assert(await page.locator('#printResult').isVisible());
-     assert(!await page.locator('#clientEmail').isVisible());
-     await page.emulateMedia({media:'screen'});
-     await page.getByRole('button',{name:'Flex printing'}).click();
-     assert(await page.locator('#estimateSource').isHidden());
-     assert(await page.locator('#fW').isVisible());
-   }
+    const shared=await page.evaluate(()=>window.sampleShare);
+    assert(shared && !shared.includes('test@example.invalid')&&shared.includes('Design service'));
+    for(const product of await page.locator('#printProduct option').evaluateAll(nodes=>nodes.map(el=>el.value))){
+      await page.selectOption('#printProduct',product);
+      if(product!=='general')assert.match(await page.locator('#printResult').innerText(),/Sample estimate/,product);
+    }
+    await page.getByRole('button',{name:'Flex printing'}).click();
+    assert(await page.locator('#fW').isVisible());
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS: 26 calculator services and business cards, mobile prefill, home links, service change and print privacy.');
+  console.log('PASS: 26 services, 21 print products, service options, sample totals, legacy links and print privacy.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

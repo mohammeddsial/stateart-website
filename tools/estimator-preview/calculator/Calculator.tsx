@@ -1,9 +1,11 @@
 'use client';
-import {useLayoutEffect, useRef, useState} from 'react';
+import {useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ToolHeader, ToolIntro, ToolFooter} from '../components/ToolLayout';
 import {ServicePicker} from '../components/ServicePicker';
 import {connectCalculator} from './engine';
+import {emptyChoices,labels,type Choices,type Locale} from './sample';
+import {ProductionOptions,describe,prepareSpecs} from './ProductionOptions';
 import catalogue from '../lib/mock-card.json';
 const services=catalogue.services.filter(s=>s.id!=='cards').map(({id,name,group})=>({id,name,group}));
 import '../components/tools.css';
@@ -14,7 +16,7 @@ const copy=Object.fromEntries(Array.from(source.querySelectorAll<HTMLElement>('[
 const urdu=document.documentElement.lang==='ur';
 const embedded=document.documentElement.classList.contains('embedded');
 
-function ProjectCalculator(){
+function ProjectCalculator({children}:{children:ReactNode}){
   return (
   <section className="pane" id="project" aria-labelledby="projectTitle">
     <div className="card">
@@ -25,6 +27,7 @@ function ProjectCalculator(){
         </label>
       </div>
       <form id="projectFields"></form>
+      {children}
       <p className="rate-hint" id="projectRateHint" role="status" hidden></p>
     </div>
     <div aria-live="polite">
@@ -41,7 +44,7 @@ function ProjectCalculator(){
   );
 }
 
-function FlexCalculator(){
+function FlexCalculator({children}:{children:ReactNode}){
   return (
   <section className="pane" id="flex" role="tabpanel" aria-label="Flex printing">
     <div className="card">
@@ -59,15 +62,14 @@ function FlexCalculator(){
       </div>
       <div className="row" style={{marginTop:12}}>
         <label className="f"><span data-t="copies">{copy.copies}</span><input type="number" inputMode="numeric" id="fQ" min="1" step="1" defaultValue="5"/></label>
-        <label className="f"><span data-t="rate">{copy.rate}</span><input type="number" inputMode="decimal" id="fR" min="0.000001" step="any" placeholder="e.g. 45"/></label>
       </div>
-      <p className="rate-hint" id="fRateHint" role="status" hidden></p>
       <div className="chips" id="fPresets">
         <button type="button" className="chip" data-p="6,3,1" data-t="p1">{copy.p1}</button>
         <button type="button" className="chip" data-p="10,4,1" data-t="p2">{copy.p2}</button>
         <button type="button" className="chip" data-p="2.5,6,1" data-t="p3">{copy.p3}</button>
         <button type="button" className="chip" data-p="40,20,1" data-t="p4">{copy.p4}</button>
       </div>
+      {children}
     </div>
     <div className="card res" aria-live="polite">
       <h2><span data-t="total">{copy.total}</span> · <span id="fTypeName"></span></h2>
@@ -78,7 +80,7 @@ function FlexCalculator(){
         <div className="stat"><b id="fEach">18</b><span data-t="each">{copy.each}</span></div>
         <div className="stat"><b id="fM2">8.36</b><span data-t="m2">{copy.m2}</span></div>
         <div className="stat"><b id="fRun">30 ft</b><span data-t="run">{copy.run}</span></div>
-        <div className="stat hl" id="fCostBox"><b id="fCost">Add rate</b><span data-t="cost">{copy.cost}</span></div>
+        <div className="stat hl" id="fCostBox"><b id="fCost">—</b><span data-t="cost">{copy.cost}</span></div>
       </div>
       <p className="note" data-t="fNote">{copy.fNote}</p>
     </div>
@@ -86,7 +88,7 @@ function FlexCalculator(){
   );
 }
 
-function ScreenCalculator(){
+function ScreenCalculator({children}:{children:ReactNode}){
   return (
   <section className="pane" id="smd" role="tabpanel" aria-label="SMD screens">
     <div className="card">
@@ -114,14 +116,13 @@ function ScreenCalculator(){
           </select></label>
         <label className="f"><span data-t="screens">{copy.screens}</span><input type="number" inputMode="numeric" id="sQ" min="1" step="1" defaultValue="1"/></label>
       </div>
-      <label className="f" style={{marginTop:12}}><span data-t="sRate">{copy.sRate}</span><input type="number" inputMode="decimal" id="sR" min="0.000001" step="any"/></label>
-      <p className="rate-hint" id="sRateHint" role="status" hidden></p>
       <div className="chips" id="sPresets">
         <button type="button" className="chip" data-p="3,1.5" data-t="q1">{copy.q1}</button>
         <button type="button" className="chip" data-p="4,2.25" data-t="q2">{copy.q2}</button>
         <button type="button" className="chip" data-p="6,3.5" data-t="q3">{copy.q3}</button>
         <button type="button" className="chip" data-p="9.6,5.76" data-t="q4">{copy.q4}</button>
       </div>
+      {children}
     </div>
     <p id="sPrompt" role="status" data-t="dimensions">{copy.dimensions}</p>
     <div className="card res" id="sResult" aria-live="polite" hidden>
@@ -157,28 +158,44 @@ function Contact(){
 
 function Calculator(){
   const controller=useRef<ReturnType<typeof connectCalculator>|null>(null);
+  const drafts=useRef(new Map<string,Choices>());
+  function options(id:string){
+    if(!drafts.current.has(id))drafts.current.set(id,emptyChoices());
+    return drafts.current.get(id)!;
+  }
   const [selection,select]=useState({id:'flex',language:'en'});
   useLayoutEffect(()=>{
-    controller.current=connectCalculator((id:string,language:string)=>select({id,language}));
+    controller.current=connectCalculator((id:string,language:string)=>select({id,language}),options,
+      (id:string)=>describe(id,options(id),'en'));
   },[]);
   const {id,language}=selection;
   const choose=(slug:string)=>controller.current?.selectTab(slug);
   const active=services.find(s=>s.id===id)??services[0];
+  const locale:Locale=urdu?'ur-PK':language==='ur'?'ur':'en';
+  const t=labels(locale);
+  useLayoutEffect(()=>{
+    const prepare=()=>prepareSpecs(id,locale,options(id));
+    window.addEventListener('beforeprint',prepare);
+    return ()=>window.removeEventListener('beforeprint',prepare);
+  },[id,locale]);
+  const optionsPanel=<ProductionOptions key={id} id={id} lang={locale} choices={options(id)}
+    onChange={value=>{drafts.current.set(id,value);controller.current?.refresh()}}/>;
   const localized=urdu || language==='ur';
   const pane=id==='flex'||id==='smd'?id:'project';
   return <>
     {!embedded && <ToolHeader calculator urdu={urdu}>
-      <a href={'/estimator-preview/?tab='+id}>{urdu?'تخمینہ':'Estimator'}</a>
-      <a aria-current="page" href="#calculator">{urdu?'کیلکولیٹر':'Calculator'}</a>
       <a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'} lang={urdu?'en':'ur'} dir={urdu?'ltr':'rtl'}>{urdu?'English':'اردو'}</a>
       <button id="lang" type="button" hidden={urdu}>Roman Urdu</button>
     </ToolHeader>}
     {embedded && <div hidden><a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'}>Language</a><button id="lang"/></div>}
     <main id="calculator" className="tool-width" data-pane={pane}>
       {!embedded && <ToolIntro calculator urdu={urdu}>
-        <h1>{urdu?copy.title:<>Smart <span>calculator</span></>}</h1>
+        <h1>{urdu?copy.title:<>Stateart Smart <span>Estimator</span></>}</h1>
         <p data-t="tag">{copy.tag}</p>
       </ToolIntro>}
+      <p className="sample-disclosure">{t('Sample rates only. Stateart confirms the final price after reviewing your specifications.',
+        'Yeh misali rates hain. Stateart tafseel dekh kar qeemat confirm karega.',
+        'یہ نمونہ ریٹ ہیں۔ اسٹیٹ آرٹ تفصیلات دیکھ کر حتمی قیمت بتائے گا۔')}</p>
       <section className="picker">
         {!localized && !embedded && <>
           <h2 className="tool-step"><span>01</span>Choose a service</h2>
@@ -199,11 +216,15 @@ function Calculator(){
     <p id="estimateHelp"></p>
     <button type="button" id="clearSpec">Remove reference</button>
   </details>
-      <ProjectCalculator/>
-      <FlexCalculator/>
-      <ScreenCalculator/>
+      <ProjectCalculator>{pane==='project' && optionsPanel}</ProjectCalculator>
+      <FlexCalculator>{pane==='flex' && optionsPanel}</FlexCalculator>
+      <ScreenCalculator>{pane==='smd' && optionsPanel}</ScreenCalculator>
+      <button type="button" className="spec-print" onClick={()=>{if(controller.current?.valid()){prepareSpecs(id,locale,options(id));window.print()}}}>
+        {t('Print specifications / Save PDF','Tafseel print karein / PDF','تفصیلات پرنٹ کریں یا پی ڈی ایف محفوظ کریں')}
+      </button>
       <Contact/>
     </main>
+    <article id="specSheet" aria-hidden="true"/>
     <ToolFooter copy={copy} urdu={urdu}/>
   </>;
 }

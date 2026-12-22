@@ -136,50 +136,11 @@ const calcLabels = {
 function calcLabel(value) {
   return calcUrdu && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
 }
-// A configured rate is a fallback, never a value in an editable field or saved draft.
-function createQuotePricing() {
-  const units = {sq_ft:'sq ft', sq_m:'m²', unit:'unit'};
-  const demo = 'DEMO ONLY - not a quotation';
-  const format = value => value.toLocaleString('en-PK', value < 0.01
-    ? {maximumSignificantDigits:4} : {maximumFractionDigits:2});
-  let config;
-  function rate(slug, manual, billingUnit, lang, hint) {
-    const item = config?.rates?.[slug];
-    const supplied = manual !== '' && manual != null;
-    const source = supplied ? 'customer' : config?.mode;
-    const base = supplied ? billingUnit : units[item?.unit];
-    const value = supplied ? Number(manual) : item?.rate;
-    hint.hidden = true;
-    hint.textContent = '';
-    if (!['customer','sample','live'].includes(source) || !base || !Number.isFinite(value) ||
-        value <= 0 || (base === 'unit') !== (billingUnit === 'unit')) return null;
-    // Use the exact configured rate. Convert the unrounded measured area, not the price.
-    const factor = base === billingUnit ? 1 : base === 'm²' ? 0.3048 ** 2 : 1 / 0.3048 ** 2;
-    const price = 'Rs ' + value + '/' + base;
-    const sample = source === 'sample';
-    const notice = sample ? demo + ' · ' : '';
-    hint.hidden = supplied;
-    hint.classList.toggle('demo',sample);
-    if (!supplied) hint.textContent = notice + (calcUrdu ? 'ریٹ ' : 'Rate ') + price;
-    return quantity => {
-      const total = 'Rs ' + format(quantity * factor * value);
-      const label = supplied ? 'Customer estimate' : sample ? 'Sample estimate' : 'Estimated total';
-      const local = calcUrdu ? (supplied ? 'آپ کا تخمینہ' : sample ? 'نمونہ تخمینہ' : 'تخمینی لاگت') : lang === 'ur' ? (supplied ? 'Aap ka andaza' : 'Kul andaza') : label;
-      return {
-        amount:notice + total,
-        display:notice + local + ' · ' + total,
-        summary:notice + label + ': ' + total + ' at ' + price
-      };
-    };
-  }
-  return {rate, set: data => {config = data;}};
-}
-
 // Each calculator describes the measurements needed for one quote.
-function createServicePlanner(pricing = createQuotePricing(), apiOrigin = '') {
+function createServicePlanner(pricing) {
   const byId = id => document.getElementById(id);
   const form = byId('projectFields');
-  const printProducts = window.stateartPrintCatalog && window.createPrintProducts?.({form, onRefresh:update, apiOrigin});
+  const printProducts = window.stateartPrintCatalog && window.createPrintProducts?.({form, onRefresh:update, pricing});
   const picker = byId('service');
   const count = (name, label, initial = '') => ({name, label, type:'count', initial});
   const size = (name, label) => ({name, label, type:'size'});
@@ -307,10 +268,7 @@ function createServicePlanner(pricing = createQuotePricing(), apiOrigin = '') {
     byId('projectTitle').textContent = label(spec.name);
     byId('measure').hidden = !spec.unit;
     if (spec.unit) byId('unit').value = unit;
-    const fields = [...spec.fields];
-    const rateUnit = unit === 'ft' || unit === 'in' ? 'sq ft' : 'm²';
-    fields.push({name:'rate',type:'rate',optional:true,
-      label:spec.unit ? 'Your rate per '+rateUnit+' (Rs)|Aap ka rate fi '+rateUnit+' (Rs)' : 'Your unit rate (Rs)|Aap ka fi unit rate (Rs)'});
+    const fields = spec.fields.filter(field=>field.name!=='material');
     for (const field of fields) {
       const wrap = document.createElement('label');
       wrap.className = field.type === 'text' || field.type === 'rate' ? 'f full' : 'f';
@@ -355,7 +313,6 @@ function createServicePlanner(pricing = createQuotePricing(), apiOrigin = '') {
     const prompt = byId('plannerHint');
     const imperial = unit === 'ft' || unit === 'in';
     const billingUnit = spec.unit ? (imperial ? 'sq ft' : 'm²') : 'unit';
-    const estimate = pricing.rate(selected,values.rate,billingUnit,language,byId('projectRateHint'));
     const valid = Array.from(form.elements).every(input => input.validity.valid);
     summary = '';
     result.hidden = !valid;
@@ -395,9 +352,9 @@ function createServicePlanner(pricing = createQuotePricing(), apiOrigin = '') {
     byId('totalValue').textContent = main;
     details.textContent = extra.join(' · ');
     lines.push(languages(spec.result,'en') + ': ' + main + ' (' + extra.join(', ') + ')');
-    cost.hidden = !estimate;
-    if (estimate) {
-      const price = estimate(billingQuantity);
+    const price = pricing.measured(selected,billingUnit,billingQuantity,numbers.qty||1,undefined,values);
+    cost.hidden = !price;
+    if(price){
       cost.textContent = price.display;
       lines.push(price.summary);
     }
@@ -409,14 +366,12 @@ function createServicePlanner(pricing = createQuotePricing(), apiOrigin = '') {
     const next = event.target.value;
     const saved = drafts.get(selected);
     // Convert directly from the last typed value so unit toggles never compound rounding.
-    const basis = u => ['ft','in'].includes(u) ? metres.ft : 1;
     const convert = (key, factor) => {
       if (!saved[key]) return;
       const original = saved.original[key] ??= {unit, value:saved[key]};
       saved[key] = original.unit === next ? original.value :
         String(Number((original.value * factor(original.unit)).toPrecision(8)));
     };
-    convert('rate', from => (basis(next) / basis(from)) ** 2);
     for (const field of catalog[selected].fields) {
       if (field.type === 'size') convert(field.name, from => metres[from] / metres[next]);
     }

@@ -1,6 +1,6 @@
 {
-  "name": "Stateart Smart Calculator",
-  "short_name": "Stateart Calc",
+  "name": "Stateart Smart Estimator",
+  "short_name": "SA Estimator",
   "description": "Calculate service quantities, sizes and estimates, then request a quote from Stateart.",
   "id": "./",
   "start_url": "./?source=pwa",
@@ -17,7 +17,7 @@
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Flex calculator", "short_name": "Flex", "url": "./?tab=flex" },
-    { "name": "SMD screen calculator", "short_name": "SMD", "url": "./?tab=smd" }
+    { "name": "Flex estimator", "short_name": "Flex", "url": "./?tab=flex" },
+    { "name": "SMD screen estimator", "short_name": "SMD", "url": "./?tab=smd" }
   ]
 }

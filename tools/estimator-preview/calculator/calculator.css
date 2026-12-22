@@ -135,3 +135,24 @@ html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!imp
   #calculator[data-pane=project] #project:has(#printResult:not([hidden])){display:block;margin:0}
   #calculator #project #printResult{border:none;padding:0;background:white}
 }
+
+.sample-disclosure{padding:10px 14px;background:var(--panel);border-inline-start:3px solid var(--yellow);font-size:14px;color:var(--navy)}
+.production-options{margin:22px 0 0;padding:0;border:0;min-width:0}
+.production-options legend{font-size:18px;font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
+.finish-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.finish-list label{display:flex;align-items:center;gap:9px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:14px;border:1px solid var(--line);border-radius:8px}
+.finish-list label:has(:checked){border-color:var(--navy);background:var(--tint)}
+#calculator .finish-list input{width:16px;height:16px;accent-color:var(--navy)}
+#calculator :is(#estimateCost,#sCost,#fCost,.pp-note){white-space:pre-line;line-height:1.65;color:var(--ink);font-size:15px}
+#fCostBox{grid-column:1/-1}
+.spec-print{padding:14px 20px;background:var(--navy);color:white;border:0;cursor:pointer;margin-block:0 22px;border-radius:2px}
+.spec-print:hover{background:var(--magenta)}
+#specSheet{display:none}
+@media print{
+ body{padding:0}
+ #calculator-root>:not(#specSheet){display:none!important}
+ #specSheet{display:block;color:black;font-size:12pt;line-height:1.5}
+ #specSheet strong{display:block;border-bottom:2px solid;padding-bottom:12pt}
+ #specSheet :is(h1,h2){margin:12pt 0;line-height:1.5}
+ #specSheet p{padding:4pt 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+}

@@ -147,33 +147,3 @@
   .pp-art { flex-grow: 1; }
   .pp-description { width: 100%; }
 }
-@media print {
-  /* Print only the current product specification, excluding all customer details. */
-  body:has(#printResult:not([hidden])) { background: white; padding: 0; min-height: 0; }
-  body:has(#printResult:not([hidden])) > :not(main,#calculator-root),
-  #calculator-root:has(#printResult:not([hidden])) > :not(main),
-  main:has(#printResult:not([hidden])) > :not(#project),
-  #project:has(#printResult:not([hidden])) > :not(#printResult),
-  #printPdf { display: none !important; }
-  main:has(#printResult:not([hidden])) { max-width: none; padding: 0; }
-  #project #printResult { color: black; background: white; padding: 0; box-shadow: none; }
-  .pp-paper { display: block; }
-  .pp-brand { font-size: 14pt; font-weight: 800; border-bottom: 2pt solid; margin-block-end: 12pt; }
-  #printResult h2 { text-transform: none; color: black; font-size: 13pt; letter-spacing: 0; }
-  .pp-specs { display: grid; grid-template-columns: 1fr 1fr; font-size: 10pt; margin-block-end: 12pt; }
-  .pp-specs :is(dt,dd) { border-bottom: 1px solid #ccc; padding-block: 2pt; }
-  .pp-specs dd { font-weight: 600; }
-  .pp-table { break-inside: avoid; margin-block-start: 10pt; }
-  #printResult :is(.pp-note,.pp-chosen,.pp-table th) { color: black; }
-  .pp-table :is(td,th) { border-color: #ccc; padding-block: 2pt; }
-  .pp-table button, .pp-table button[aria-pressed=true] {
-    color: inherit;
-    background: none;
-    padding: 0;
-    min-height: 0;
-    text-decoration: none;
-    text-align: start;
-  }
-  .pp-table button[aria-pressed=true]::before { content: "✓ "; }
-  #printResult .pp-value { font-size: 17pt; }
-}

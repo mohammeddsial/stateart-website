@@ -1,10 +1,11 @@
-// WordPress pricing, print catalogue, share and quote adapters. Mounted once per document.
-export function connectCalculator(onService) {
+import {createSamplePricing} from './sample';
+// The production planners supply quantities. Only the public example card supplies prices.
+export function connectCalculator(onService,options,describeOptions) {
 const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
 const M2FT=10.7639, FT=0.3048, IN=0.0254;
 const T={
- ur:{service:'Service chunein',units:'Paimaish',dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Stateart Smart Calculator',tag:'Size, tadaad ya kharchay ka andaza laganay ke liye service chunein.',tFlex:'Square feet',tSmd:'Screen size',
+ ur:{service:'Service chunein',units:'Paimaish',dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Stateart Smart Estimator',tag:'Size, tadaad ya kharchay ka andaza laganay ke liye service chunein.',tFlex:'Square feet',tSmd:'Screen size',
   instT:'App install karein',instD:'Stateart Calculator ko home screen par lagayein.',instB:'Install',
   size:'Banner ka size',w:'Chauraai (width)',h:'Unchaai (height)',copies:'Kitne piece',rate:'Rate fi sq ft (Rs, optional)',
   p1:'Banner 6×3',p2:'Dukaan board 10×4',p3:'Standee 2.5×6',p4:'Billboard 40×20',total:'Kul area',each:'sq ft fi piece',m2:'kul square metre',run:'frame ke liye kinara (kul)',cost:'printing ka andaza',addRate:'Rate likhein',
@@ -12,7 +13,7 @@ const T={
   sSize:'Screen ka size',fType:'Flex ki qisam',sModel:'Screen ka model',bright:'is model ki aam brightness',pitch:'Pixel pitch',cab:'Cabinet (mm)',screens:'Kitni screens',q1:'Dukaan 3×1.5 m',q2:'Stage 16:9 4×2.25 m',q3:'Event 6×3.5 m',q4:'Billboard 9.6×5.76 m',
   build:'Qareeb tareen banne wala size',res:'resolution (pixels)',area:'screen area (kul)',ratio:'aspect ratio',view:'behtareen dekhne ka faasla',cabs:'cabinets',
   sNote:'Screen poore cabinets se banti hai, is liye final size qareebi cabinet grid par aata hai. Cabinet size brand ke hisaab se badalta hai. Size, brightness aur resolution Stateart quote ke saath confirm karega.',
-  foot:'Stateart, Lahore ki taraf se. 2006 se printing, signage aur advertising.',call:'Call',share:'Share',quote:'Quote lein',shared:'Copy ho gaya'},
+  foot:'Stateart, Lahore ki taraf se. 2006 se printing, signage aur advertising.',call:'Call',share:'Share',quote:'Order ki darkhwast',shared:'Copy ho gaya'},
  en:{dimensions:'Enter a positive width and height to see the screen size.',}
 };
 T.ur.email='Client ka email (quote ke liye zaroori)';
@@ -26,7 +27,7 @@ const calcStorage = {
  setItem(key,value){try{localStorage.setItem(key,value)}catch{}}
 };
 if(calcUrdu){
- Object.assign(T.en,{lang:'English',addRate:'ریٹ درج کریں',cabs:'کیبنٹ',shared:'کاپی ہو گیا',dimensions:'سائز دیکھنے کے لیے چوڑائی اور اونچائی صفر سے زیادہ درج کریں۔'});
+ Object.assign(T.en,{lang:'English',quote:'آرڈر کی درخواست',addRate:'ریٹ درج کریں',cabs:'کیبنٹ',shared:'کاپی ہو گیا',dimensions:'سائز دیکھنے کے لیے چوڑائی اور اونچائی صفر سے زیادہ درج کریں۔'});
  $('lang').hidden=true;
  $('estimateSource').querySelector('summary').textContent='تخمینے کی اصل تفصیل';
  $('clearSpec').textContent='حوالہ ہٹائیں';
@@ -74,13 +75,13 @@ function drawTypes(){
 }
 function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value);$('sP').innerHTML=m.p.map(p=>`<option value="${p}">P${p===3.076?'3':p===2.976?'2.97':p}</option>`).join('');$('sP').value=String(keep&&m.p.includes(cur)?cur:m.dp)}
 
-const pricing = createQuotePricing();
+const pricing=createSamplePricing(options,()=>calcUrdu?'ur-PK':L);
 const useLiveForm = location.hostname === 'stateart-website.vercel.app' ||
   /^stateart-website-[a-z0-9-]+-zahidshersial\.vercel\.app$/.test(location.hostname);
-const planner = createServicePlanner(pricing, useLiveForm ? 'https://stateart.pk' : '');
+const planner = createServicePlanner(pricing);
 const embedded = document.documentElement.classList.contains('embedded');
 const dedicated = id => id === 'flex' || id === 'smd';
-let tab = calcStorage.getItem('sa-tab') || 'flex';
+let tab = calcStorage.getItem('sa-tab') || (embedded?'flex':'printing');
 function showTab(id) {
   tab = planner.has(id) && (!embedded || dedicated(id)) ? id : 'flex';
 
@@ -117,13 +118,13 @@ seg('fUnit',u=>{const k=toFt[fUnitPrev]/toFt[u];['fW','fH'].forEach(i=>{const v=
 function calcF(){
  const u=segVal('fUnit'),w=num('fW')*toFt[u],h=num('fH')*toFt[u],q=Math.max(1,Math.round(num('fQ'))||1);
  const each=w*h,tot=each*q;
- const price=pricing.rate('flex',$('fR').value,'sq ft',L,$('fRateHint'))?.(tot);
+ const price=pricing.measured('flex','sq ft',tot,q,fType==='vinyl'?'vinyl':'flex');
  $('fTot').innerHTML=fmt(tot)+'<small>sq ft</small>';
  $('fSub').textContent=q+' × '+fmt(each)+' sq ft  ('+fmt(w)+' × '+fmt(h)+' ft)';
  $('fEach').textContent=fmt(each);
  $('fM2').textContent=fmt(tot/M2FT);
  $('fRun').textContent=fmt(2*(w+h)*q,1)+' ft';
- $('fCost').textContent=price?.amount || t('addRate');
+ $('fCost').textContent=price?.display || '—';
  $('fTypeName').textContent=calcLabel(FT_TYPES[fType].n);
  const p=$('fPrev'),sc=Math.min(240/(w||1),130/(h||1));p.style.width=Math.max(14,w*sc)+'px';p.style.height=Math.max(14,h*sc)+'px';
  p.textContent=fmt(w,1)+' × '+fmt(h,1)+' ft';
@@ -131,9 +132,7 @@ function calcF(){
  save();
 }
 ['fW','fH','fQ'].forEach(i=>$(i).addEventListener('input',calcF));
-let rates={};try{rates=JSON.parse(calcStorage.getItem('sa-rates')||'{}')}catch(e){}
-$('fR').addEventListener('input',()=>{rates[fType]=$('fR').value;calcStorage.setItem('sa-rates',JSON.stringify(rates));calcF()});
-$('fT').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;fType=b.dataset.k;$('fT').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fR').value=rates[fType]||'';calcF()};
+$('fT').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;fType=b.dataset.k;$('fT').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));calcF()};
 $('sM').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sModel=b.dataset.k;$('sM').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));fillPitch(false);$('sC').value='auto';calcS()};
 $('fPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('fUnit','ft');fUnitPrev='ft';$('fW').value=w;$('fH').value=h;calcF()};
 
@@ -144,7 +143,7 @@ function gcd(a,b){return b?gcd(b,a%b):a}
 function ratio(w,h){const r=w/h,known=[[16,9],[16,10],[4,3],[21,9],[2,1],[3,1],[1,1],[3,2],[5,4],[9,16]];let best=null,bd=1e9;for(const[a,b]of known){const d=Math.abs(r-a/b)/(a/b);if(d<bd){bd=d;best=a+':'+b}}return bd<.03?best:fmt(r,2)+':1'}
 function calcS(){
  const u=segVal('sUnit'),k=u==='ft'?FT:1,W=num('sW')*k*1000,H=num('sH')*k*1000,p=parseFloat($('sP').value),q=Math.max(1,Math.round(num('sQ'))||1);
- const estimate=pricing.rate('smd',$('sR').value,'m²',L,$('sRateHint'));
+
  const hasSize=W>0 && H>0;
  $('sResult').hidden=!hasSize;
  $('sPrompt').hidden=hasSize;
@@ -164,7 +163,7 @@ function calcS(){
  $('sSub').textContent=cols+' × '+rows+' = '+(cols*rows*q)+' '+t('cabs')+(q>1?' ('+q+' screens)':'')+' · '+cw+'×'+ch+' mm';
  $('sRes').textContent=fmt(px,0)+' × '+fmt(py,0);
  const a=aw*ah/1e6*q;$('sArea').textContent=fmt(a)+' m²';$('sAreaFt').textContent=fmt(a*M2FT,0)+' sq ft · ';
- const price=estimate?.(a);
+ const price=pricing.measured('smd','m²',a,q,sModel==='outdoor'?'premium':'standard');
  $('sCost').hidden=!price;
  $('sCost').textContent=price?.display || '';
  $('sRatio').textContent=ratio(aw,ah);
@@ -176,14 +175,14 @@ function calcS(){
  sText=`SMD ${SM_MODELS[sModel].n} P${p}: ${fmt(cv(aw))} × ${fmt(cv(ah))} ${showU}, ${cols}×${rows} cabinets, ${fmt(px,0)}×${fmt(py,0)} px`+(q>1?`, ${q} screens`:'')+(price?'\n'+price.summary:'');
  save();
 }
-['sW','sH','sQ','sR'].forEach(i=>$(i).addEventListener('input',calcS));['sP','sC'].forEach(i=>$(i).addEventListener('change',calcS));
+['sW','sH','sQ'].forEach(i=>$(i).addEventListener('input',calcS));['sP','sC'].forEach(i=>$(i).addEventListener('change',calcS));
 $('sPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('sUnit','m');sUnitPrev='m';$('sW').value=w;$('sH').value=h;const want=+w>=9?'outdoor':(+w>=6?'rental':null);if(want&&want!==sModel){sModel=want;drawTypes();fillPitch(false);$('sC').value='auto'}calcS()};
 
 /* persist */
 const keys=['fW','fH','fQ','sW','sH','sQ','sC'];let ready=false;
 function save(){if(!ready)return;const o={fu:segVal('fUnit'),su:segVal('sUnit'),ft:fType,sm:sModel,sP:$('sP').value};keys.forEach(k=>o[k]=$(k).value);calcStorage.setItem('sa-calc',JSON.stringify(o))}
 let savedP=null;try{const o=JSON.parse(calcStorage.getItem('sa-calc')||'null');if(o){if(FT_TYPES[o.ft])fType=o.ft;if(SM_MODELS[o.sm])sModel=o.sm;savedP=o.sP;keys.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.fu){setSeg('fUnit',o.fu);fUnitPrev=o.fu}if(o.su){setSeg('sUnit',o.su);sUnitPrev=o.su}}}catch(e){}
-fillPitch(false);if(savedP&&SM_MODELS[sModel].p.includes(+savedP))$('sP').value=savedP;$('fR').value=rates[fType]||'';
+fillPitch(false);if(savedP&&SM_MODELS[sModel].p.includes(+savedP))$('sP').value=savedP;
 const qs = new URLSearchParams(location.search);
 const requested = qs.get('tab') || location.hash.slice(1);
 // Keep the original chat reference in memory only. Shared links omit it.
@@ -230,7 +229,7 @@ function importEstimate(){
     $(prefix+'W').value=values.width;
     $(prefix+'H').value=values.height;
     $(prefix+'Q').value=values.qty;
-    $(prefix+'R').value='';
+
     if(flex){
       fUnitPrev=unit;
       fType=stock==='vinyl'?'vinyl':'normal';
@@ -244,12 +243,12 @@ function importEstimate(){
     }
     drawTypes();
   }else{
-    if(data.product && (tab!=='printing' || !['business-card','flyer'].includes(data.product)))return;
+    if(data.product && (tab!=='printing' || !['business-card','flyer','general'].includes(data.product)))return;
     if(['ft','m'].includes(unit) && !$('measure').hidden && $('unit').value!==unit){
       $('unit').value=unit;
       $('unit').dispatchEvent(new Event('change'));
     }
-    const form=$(data.product?'printFields':'projectFields');
+    const form=$(data.product && data.product!=='general'?'printFields':'projectFields');
     // Only fill existing specification controls. Never accept a price via the link.
     for(const input of form.elements){
       const value=values[input.name];
@@ -260,6 +259,11 @@ function importEstimate(){
     }
     planner.update();
   }
+  data.summary=data.summary.split('\n')[0].slice(0,340);
+  options(tab).material=typeof stock==='string'?stock:'';
+  if(Array.isArray(data.addons))options(tab).addons=data.addons.filter(a=>typeof a==='string' &&
+    (tab!=='printing'||a==='design')).slice(0,12);
+  refresh();
   estimate=data;
   $('originalSpec').textContent=data.summary;
   const notes={
@@ -275,38 +279,26 @@ ready = true;
 applyLang();
 importEstimate();
 
-async function loadRates() {
-  let data = window.stateartSampleRates;
-  if (!data) {
-    try {
-      const endpoint = (useLiveForm ? 'https://stateart.pk' : '') + '/wp-json/stateart/v1/quotation-rates';
-      const response = await fetch(endpoint,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
-      if (!response.ok) return;
-      data = await response.json();
-    } catch { return; } // Offline visitors can still enter their own rates.
-  }
-  if (!['sample','live'].includes(data?.mode)) return;
-  pricing.set(data);
-  calcF();
-  calcS();
-  if (!dedicated(tab)) planner.update();
+function refresh(){
+  if(tab==='flex')calcF();
+  else if(tab==='smd')calcS();
+  else planner.update();
 }
-loadRates();
-
 function currentBrief() {
   const brief=calculatorBrief();
-  if(!brief || $('estimateSource').hidden)return brief;
-  const reference='\n\nOriginal estimate (reference only)\n'+estimate.summary;
-  const room=700-reference.length;
-  return {...brief,summary:brief.summary.slice(0,Math.max(0,room))+reference};
+  if(!brief)return null;
+  const notes=describeOptions(tab);
+  const reference=$('estimateSource').hidden?'':'Original specification: '+estimate.summary;
+  const summary=[brief.summary,notes,reference].filter(Boolean).join('\n');
+  return {...brief,summary:summary.slice(0,700)};
 }
 function calculatorBrief() {
   if (!dedicated(tab)) return planner.brief();
   const flex = tab === 'flex';
-  const inputs = flex ? ['fW','fH','fQ','fR'] : ['sW','sH','sQ','sR'];
+  const inputs = flex ? ['fW','fH','fQ'] : ['sW','sH','sQ'];
   for (const id of inputs) {
     const input = $(id);
-    if ((id !== 'fR' && id !== 'sR' && !(input.valueAsNumber > 0)) || !input.validity.valid) {
+    if (!(input.valueAsNumber > 0) || !input.validity.valid) {
       input.setCustomValidity(calcUrdu?'درست پیمائش، ریٹ اور تعداد درج کریں۔':L === 'ur' ? 'Durust size, rate aur tadaad likhein.' : 'Check size, rate and whole quantity.');
       input.reportValidity();
       input.setCustomValidity('');
@@ -398,10 +390,10 @@ $('share').onclick = async () => {
   if (tab === 'printing' && product && Object.hasOwn(window.stateartPrintCatalog?.products || {}, product)) {
     url.searchParams.set('product', product);
   }
-  const text = brief.summary + '\nStateart Smart Calculator ' + url.href;
+  const text = brief.summary + '\nStateart Smart Estimator ' + url.href;
   if (navigator.share) {
     try {
-      await navigator.share({title:'Stateart Smart Calculator',text});
+      await navigator.share({title:'Stateart Smart Estimator',text});
       return;
     } catch (error) {
       if (error.name === 'AbortError') return;
@@ -411,5 +403,5 @@ $('share').onclick = async () => {
 };
 
 
-return {selectTab};
+return {selectTab,refresh,valid:()=>!!calculatorBrief()};
 }

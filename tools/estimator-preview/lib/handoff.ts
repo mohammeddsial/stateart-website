@@ -32,9 +32,7 @@ export function handoff(service:Service,x:Selection,quote:Quote,description:stri
   const dimensions=width+' × '+height+' mm';
   const detail=sheet && x.size!=='Custom' ? ' • Size '+dimensions : '';
   const specs=(tab==='packaging'?'Flat dieline • ':'')+description+detail;
-  const summary=[specs,quote.process,
-    'Sample only (Rs) • Base '+quote.base+' • Extras '+quote.extras+' • Design '+quote.design+
-    ' • Tax '+quote.tax+' • Total '+quote.total+' • Subject to review'].filter(Boolean).join('\n');
+  const summary=specs;
   const query=new URLSearchParams({tab});
   let values:Record<string,string|number>={qty,material};
   if(tab==='printing'){
@@ -61,7 +59,8 @@ export function handoff(service:Service,x:Selection,quote:Quote,description:stri
     if(addons.includes('flag-pole')) values.pole=1;
     if(addons.includes('reception-desk')) values.extras='Reception desk';
   }
-  const payload={tab,product:query.get('product'),unit:service.dimensionUnit,stock:x.material,values,summary};
+  if(tab==='printing' && !query.has('product'))query.set('product','general');
+  const payload={tab,addons, product:query.get('product'),unit:service.dimensionUnit,stock:x.material,values,summary};
   return {
     official:'/calculator/?'+query+'#estimate='+encodeURIComponent(JSON.stringify(payload)),
     order:'/contact/#'+new URLSearchParams({'calc-quote':types[tab],summary})

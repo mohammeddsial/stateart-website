@@ -28,7 +28,7 @@ function stateart_editor_sync( $initial = false ) {
    $registry[$path]=(int)$post->ID;
    update_post_meta($post->ID,'_stateart_editor_path',$path);
   }
-  $routes=array('/case-studies/'=>'Case studies','/calculator/'=>'Stateart Smart Calculator');
+  $routes=array('/case-studies/'=>'Case studies','/calculator/'=>'Stateart Smart Estimator');
   if(function_exists('stateart_cases'))foreach(stateart_cases() as $slug=>$case)$routes['/case-studies/'.$slug.'/']=$case['name']??$slug;
   foreach($routes as $path=>$title) {
    if(isset($registry[$path]))continue;

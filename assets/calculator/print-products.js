@@ -1,6 +1,6 @@
 // Printing has its own product specifications and estimate source. Generic
 // printing and the other service planners keep their existing forms and rates.
-window.createPrintProducts = function createPrintProducts({form, onRefresh, apiOrigin = ''}) {
+window.createPrintProducts = function createPrintProducts({form, onRefresh, pricing}) {
   const {products, fields} = window.stateartPrintCatalog;
   const byId = id => document.getElementById(id);
   const element = (tag, className, text) => {
@@ -46,7 +46,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
   };
   const drafts = new Map();
   const requested = new URLSearchParams(location.search).get('product');
-  let product = Object.hasOwn(products, requested) ? requested : 'general';
+  let product = Object.hasOwn(products, requested) ? requested : requested==='general'?'general':'flyer';
   let mounted = false;
   const active = () => mounted && product !== 'general';
 
@@ -73,11 +73,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
   headline.setAttribute('role','status');
   const table = element('table','pp-table');
   const note = element('p','pp-note');
-  const print = element('button','pp-print');
-  print.id = 'printPdf';
-  print.type = 'button';
-  print.onclick = () => window.print();
-  output.append(receipt,headline,table,note,print);
+  output.append(receipt,headline,table,note);
   const panel = element('div','pp-panel');
   panel.append(preview,inputs,hint);
   form.before(picker,panel);
@@ -92,7 +88,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
     const dest = switcher && new URL(switcher.href);
     for (const link of [url,dest]) {
       if (!link) continue;
-      if (active()) link.searchParams.set('product', product);
+      if (mounted) link.searchParams.set('product', product);
       else link.searchParams.delete('product');
     }
     if (switcher) switcher.href = dest.href;
@@ -101,7 +97,6 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
 
   // Input drafts never enter URLs or persistent storage.
   function mount() {
-    stopRequest();
     summary = '';
     panel.hidden = !active();
     hint.hidden = output.hidden = true;
@@ -126,24 +121,25 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
     for (const [key,options] of Object.entries(spec.fields)) {
       const menu = element('select');
       for (const option of options) menu.add(new Option(fields[key].options[option][locale],option));
-      field(key, fields[key].label[locale], menu, options[0]);
+      const preset = product==='flyer' ? {size:'a4',stock:'art',gsm:'150',sides:'two',finish:'matte'} : {};
+      field(key, fields[key].label[locale], menu, preset[key] || options[0]);
     }
     const counts = element('div','pp-quantity');
-    for (const key of ['designs','copies','rate']) {
-      const rate = key === 'rate';
+    for (const key of ['designs','copies']) {
+
       const number = element('input');
       number.type = 'number';
-      number.inputMode = rate ? 'decimal' : 'numeric';
-      number.step = rate ? 'any' : '1';
-      number.min = rate ? '0.00000001' : '1';
-      number.max = rate ? '1000000000' : String(limit);
-      number.required = !rate;
+      number.inputMode = 'numeric';
+      number.step = '1';
+      number.min = '1';
+      number.max = String(limit);
+      number.required = true;
       number.setAttribute('aria-describedby','printError');
-      const initial = rate ? '' : key === 'designs' ? '1' : comparison(product)[1];
+      const initial = key === 'designs' ? '1' : comparison(product)[1];
       counts.append(field(key,t(key),number,initial));
     }
     inputs.append(counts);
-    print.textContent = t('print');
+
   }
 
   function render(lang) {
@@ -206,12 +202,12 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
     description.replaceChildren(element('strong','',title), element('small','',detail.join(' · ')));
   }
 
-  function compare(job, quotes, rate) {
+  function compare(job, quotes) {
     const choices = [...new Set([job.copies,...comparison(product)])]
       .filter(n => n * job.designs <= limit).sort((a,b) => a-b);
     table.hidden = choices.length < 2;
     if (table.hidden) return;
-    const prices = quotes.length || rate;
+    const prices = quotes.length;
     const focused = table.contains(document.activeElement);
     table.replaceChildren(element('caption','',t('compare')));
     const header = table.createTHead().insertRow();
@@ -241,8 +237,8 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
       row.append(first);
       row.insertCell().textContent = format.format(quantity);
       if (prices) {
-        row.insertCell().textContent = rate ? unitCost(rate) : quote ? unitCost(quote.unit) : '—';
-        row.insertCell().textContent = rate ? currency(rate * quantity) : quote ? currency(quote.total) : '—';
+        row.insertCell().textContent = quote ? unitCost(quote.unit) : '—';
+        row.insertCell().textContent = quote ? currency(quote.total) : '—';
       }
       if (selected) {
         row.className = 'pp-chosen';
@@ -252,12 +248,11 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
   }
 
   let summary = '';
-  function show(job, quotes = [], pending = false) {
-    const {designs,copies,rate,spec} = job;
+  function show(job, quotes) {
+    const {designs,copies,spec} = job;
     const quantity = designs * copies;
     const item = products[product];
-    const price = rate ? {total:quantity * rate,unit:rate} : quotes.find(row => row.copies === copies);
-    const kind = rate ? 'manual' : 'estimate';
+    const price = quotes.find(row => row.copies === copies);
     const lines = ['Printing - ' + item.label[0]];
     const chosen = element('dl','pp-specs');
     for (const [key,id] of Object.entries(spec)) {
@@ -284,81 +279,44 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, apiO
     if (price) {
       total.dir = 'ltr';
       detail.append(' · ' + t('each') + ' ',element('bdi','',unitCost(price.unit)));
-      lines.push((rate ? 'Customer estimate: ' : 'Estimated total: ') + currency(price.total) +
-        ' at ' + unitCost(price.unit) + ' per item');
+      lines.push(price.summary);
     } else {
       lines.push('Price on request');
     }
     summary = lines.join('\n');
-    headline.replaceChildren(element('p','',price ? t(kind) : t('total')),total,detail);
+    headline.replaceChildren(element('p','',price ? price.title : t('total')),total,detail);
     output.hidden = false;
-    compare(job,quotes,rate);
-    const status = rate ? t('manualNote') : pending ? t('pending') : price ? '' : t('quote');
+    compare(job,quotes);
+    const status = price ? price.detail+'\n'+price.note : t('quote');
     note.textContent = [status,t('note')].filter(Boolean).join(' ');
-  }
-
-  let debounce, request, current;
-  function stopRequest() {
-    clearTimeout(debounce);
-    request?.abort();
-    current = null;
-  }
-  async function load(job, params) {
-    const controller = new AbortController();
-    request = controller;
-    const timeout = setTimeout(() => controller.abort(),8000);
-    let valid = [];
-    try {
-      const response = await fetch(apiOrigin + '/wp-json/stateart/v1/print-estimate?' + params, {
-        signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'
-      });
-      if (response.ok) {
-        const data = await response.json();
-        if (data.mode === 'live' && Array.isArray(data.quotes)) {
-          valid = data.quotes.filter(q => q && Number.isInteger(q.copies) && q.copies > 0 &&
-            q.quantity === q.copies * job.designs && q.quantity <= limit &&
-            [q.total,q.unit].every(n => Number.isFinite(n) && n > 0));
-        }
-      }
-    } catch {
-      // Keep the specification available offline without implying a price.
-    } finally {
-      clearTimeout(timeout);
-    }
-    if (current === job) show(job,valid);
   }
 
   function update() {
     if (!active()) return;
     const values = Object.fromEntries(new FormData(inputs));
     drafts.set(product,values);
-    const {designs,copies,rate,...spec} = values;
+    const {designs,copies,...spec} = values;
     draw(spec);
     const count = inputs.elements.copies;
     count.setCustomValidity('');
-    const invalid = ['designs','copies','rate'].find(key => !inputs.elements[key].validity.valid);
+    const invalid = ['designs','copies'].find(key => !inputs.elements[key].validity.valid);
     const exceeds = !invalid && Number(designs) * Number(copies) > limit;
     const error = invalid === 'rate' ? 'invalidRate' : invalid ? 'invalid' : exceeds ? 'limit' : '';
     if (exceeds) count.setCustomValidity(t('limit'));
-    for (const key of ['designs','copies','rate']) {
+    for (const key of ['designs','copies']) {
       inputs.elements[key].setAttribute('aria-invalid',String(!inputs.elements[key].validity.valid));
     }
     hint.hidden = !error;
     hint.textContent = error ? t(error) : '';
     byId('share').disabled = !!error;
     if (error) {
-      stopRequest();
-      output.hidden = true;
+        output.hidden = true;
       summary = '';
       return;
     }
-    const params = new URLSearchParams({product,spec:JSON.stringify(spec),designs:Number(designs),copies:Number(copies)}).toString();
-    if (current?.key === params && current.rate === Number(rate)) return;
-    stopRequest();
-    const job = {key:params,spec,designs:Number(designs),copies:Number(copies),rate:Number(rate)};
-    current = job;
-    show(job,[],!job.rate);
-    if (!job.rate) debounce = setTimeout(() => load(job,params),250);
+    const job={spec,designs:Number(designs),copies:Number(copies)};
+    const quantities=[...new Set([job.copies,...comparison(product)])].filter(n=>n*job.designs<=limit);
+    show(job,quantities.map(n=>pricing.print(product,job,n)).filter(Boolean));
   }
 
   return {render,update,active,leave,brief() {

@@ -18,7 +18,7 @@ function transfer(id,changes={}){
   assert.ok(links.order.startsWith('/contact/#calc-quote='));
   const request=new URLSearchParams(links.order.split('#')[1]);
   assert.equal(data.summary,request.get('summary'));
-  assert.ok(data.summary.includes('Total '+quote.total));
+  assert.doesNotMatch(data.summary,/tax|total/i);
   assert.ok(!Object.hasOwn(data.values,'rate'));
   return {...data,type:request.get('calc-quote')};
 }
@@ -36,7 +36,7 @@ test('print variations, stock, copies and finishing',()=>{
   assert.equal(cards.values.sides,'one');
   assert.equal(cards.values.finish,'uv');
   const custom=transfer('printing',{size:'Custom',width:140,height:199});
-  assert.equal(custom.product,null);
+  assert.equal(custom.product,'general');
   assert.match(custom.values.format,/140 × 199 mm/);
   assert.equal(transfer('printing',{quantity:0}),null);
 });

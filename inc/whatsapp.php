@@ -53,6 +53,21 @@ function stateart_wa_list( $body, $options, $ur ) {
 	);
 }
 
+// The main menu and service shortcuts use the same private, expiring chat reference.
+function stateart_wa_estimator( $from, $key, $message, $ur, $slug = '', $name = '' ) {
+	$expires = (int) ( $message['timestamp'] ?? 0 ) + 23 * HOUR_IN_SECONDS;
+	if ( $expires <= time() ) return null;
+	$ref = bin2hex( random_bytes( 16 ) );
+	set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires, stateart_ycloud_ready() ), $expires - time() );
+	$url = home_url( $ur ? '/urdu/calculator/' : '/calculator/' );
+	if ( $slug ) $url .= '?tab=' . rawurlencode( $slug );
+	$prompt = $ur
+		? 'تفصیلات درج کریں، آرڈر کی درخواست دبائیں اور فارم بھیجیں۔ اسی چیٹ میں رسید کے لیے واٹس ایپ رسید کا انتخاب کریں۔'
+		: 'Enter your details, tap Request order and submit the form. Select the WhatsApp receipt option to get a receipt in this chat.';
+	$title = 'Stateart Smart Estimator' . ( $name ? ' · ' . $name : '' );
+	return stateart_wa_text( $title . "\n" . $prompt . "\n" . $url . '#wa=' . $ref );
+}
+
 function stateart_wa_reply( $from, $message ) {
 	$key = 'sa_wa_' . hash_hmac( 'sha256', $from, wp_salt() );
 	$choice = $message['interactive']['list_reply']['id'] ?? '';
@@ -61,6 +76,8 @@ function stateart_wa_reply( $from, $message ) {
 		$commands = array(
 			'hi' => 'menu', 'hello' => 'menu', 'hey' => 'menu', 'menu' => 'menu', 'start' => 'menu',
 			'سلام' => 'ur', 'السلام علیکم' => 'ur', 'اردو' => 'ur', 'english' => 'en',
+			'estimator' => 'calculator', 'smart estimator' => 'calculator', 'estimate' => 'calculator',
+			'stateart smart estimator' => 'calculator', 'تخمینہ' => 'calculator',
 			'services' => 'services', 'calculator' => 'calculator', 'quote' => 'quote', 'quotation' => 'quote',
 			'team' => 'team', 'status' => 'status', 'portfolio' => 'portfolio',
 		);
@@ -94,7 +111,10 @@ function stateart_wa_reply( $from, $message ) {
 			: ( $ur ? 'اس چیٹ میں حالیہ رسید نہیں ملی۔' : 'No recent receipt linked to this chat.' );
 		return stateart_wa_list( $body, $team + $back, $ur );
 	}
-	if ( in_array( $choice, array( 'services', 'calculator', 'quote' ), true ) ) {
+	if ( 'calculator' === $choice ) {
+		return stateart_wa_estimator( $from, $key, $message, $ur );
+	}
+	if ( in_array( $choice, array( 'services', 'quote' ), true ) ) {
 		return stateart_wa_list( $ur ? 'آپ کو کون سی سروس چاہیے؟' : 'Which category do you need?', $categories + $back, $ur );
 	}
 	list( $step, $slug ) = array_pad( explode( ':', $choice, 2 ), 2, '' );
@@ -109,7 +129,7 @@ function stateart_wa_reply( $from, $message ) {
 		$name = explode( '|', $services[ $slug ] )[ $ur ? 1 : 0 ];
 		if ( 'service' === $step ) {
 			return stateart_wa_list( $name, array(
-				'calculate:' . $slug => $ur ? 'کوٹیشن لیں' : 'Get a quotation',
+				'calculate:' . $slug => $ur ? 'اسمارٹ ایسٹیمیٹر' : 'Smart Estimator',
 				'details:' . $slug => $ur ? 'سروس کی تفصیل' : 'Service details',
 				'portfolio' => $ur ? 'پراجیکٹس دیکھیں' : 'View portfolio',
 			) + $team + $back, $ur );
@@ -119,13 +139,7 @@ function stateart_wa_reply( $from, $message ) {
 			return stateart_wa_text( $name . "\n" . home_url( '/services/' . $page . '/' ) . "\nMENU" );
 		}
 		if ( 'calculate' === $step ) {
-			$ref = bin2hex( random_bytes( 16 ) );
-			$expires = (int) $message['timestamp'] + 23 * HOUR_IN_SECONDS;
-			if ( $expires <= time() ) return null;
-			set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires, stateart_ycloud_ready() ), $expires - time() );
-			$url = home_url( '/calculator/?tab=' . $slug . '#wa=' . $ref );
-			$prompt = $ur ? 'تفصیلات درج کر کے Get a quote دبائیں اور فارم بھیجیں۔ رسید اسی چیٹ میں آئے گی۔' : 'Enter your details, tap Get a quote and submit the form. Keep the receipt option selected for confirmation here. This link is for you only and expires in 23 hours.';
-			return stateart_wa_text( $name . "\n" . $prompt . "\n" . $url );
+			return stateart_wa_estimator( $from, $key, $message, $ur, $slug, $name );
 		}
 	}
 	return stateart_wa_list(
@@ -133,7 +147,7 @@ function stateart_wa_reply( $from, $message ) {
 		array(
 			'services' => $ur ? 'ہماری سروسز' : 'Explore services',
 			'quote' => $ur ? 'کوٹیشن لیں' : 'Get a quotation',
-			'calculator' => $ur ? 'کیلکولیٹر' : 'Smart calculator',
+			'calculator' => $ur ? 'اسمارٹ ایسٹیمیٹر' : 'Smart Estimator',
 			'portfolio' => $ur ? 'پورٹ فولیو' : 'View portfolio',
 			'status' => $ur ? 'آخری رسید' : 'Last receipt',
 		) + $team + ( $ur ? array( 'en' => 'English' ) : array( 'ur' => 'اردو' ) ), $ur
