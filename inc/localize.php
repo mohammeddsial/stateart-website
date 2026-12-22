@@ -172,7 +172,31 @@ function stateart_ur_head( $html, $path ) {
 	}, $html );
 }
 
+/** Use the editable Urdu copy from these guides for the dedicated language URL.
+ * The original figure stays in place, so changing its image updates both versions.
+ */
+function stateart_ur_guide_body( $html ) {
+	if ( false === strpos( $html, 'data-guide-translation=' ) ) {
+		return $html;
+	}
+	return preg_replace_callback( '~(<div class="jr-body pad">)(.*?)(</div>)~is', static function ( $section ) {
+		if ( ! preg_match( '~<details\b[^>]*data-guide-translation="ur"[^>]*>.*?</summary>\s*<h3>.*?</h3>\s*(.*?)</details>~is', $section[2], $copy ) ) {
+			return $section[0];
+		}
+		$body = str_replace( array( '<h4>', '</h4>' ), array( '<h2>', '</h2>' ), $copy[1] );
+		if ( preg_match( '~<figure>\s*(<img\b[^>]*>)~i', $section[2], $figure ) ) {
+			// The translation's second paragraph describes this same illustration.
+			$body = preg_replace_callback( '~^(<p>.*?</p>)\s*<p>(.*?)</p>~is', static function ( $paragraphs ) use ( $figure ) {
+				return $paragraphs[1] . "\n<figure>" . $figure[1] . '<figcaption>' . $paragraphs[2] . '</figcaption></figure>';
+			}, $body, 1 );
+		}
+		return $section[1] . $body . $section[3];
+	}, $html, 1 );
+}
+
+
 function stateart_render_urdu( $html, $path, $origin, $assets ) {
+	$html = stateart_ur_guide_body( $html );
 	if ( false !== strpos( $html, 'id="calcLocale"' ) ) {
 		$css = stateart_ur_escape( $assets . '/css/urdu.css?v=' . filemtime( __DIR__ . '/../assets/css/urdu.css' ) );
 		$font = stateart_ur_escape( $assets . '/fonts/noto-nastaliq-urdu-v1.woff2' );

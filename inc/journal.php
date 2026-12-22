@@ -38,6 +38,22 @@ function stateart_journal_seeds() {
 			'How to Choose a Sign Board for Your Shop',
 			'Seven steps to choosing a shop sign board: viewing distance, wording, material, lighting, colour, approval and the final drawing. With an Urdu version.',
 		),
+		'smd-screen-size-for-events-lahore' => array(
+			'What Size SMD Screen Fits Your Lahore Event?',
+			'Size an SMD screen for a Lahore event. Use a 6 m stage screen to check cabinet count, slide fit and the details to ask for in a rental quote.',
+		),
+		'flex-printing-square-feet-cost-lahore' => array(
+			'How to Calculate Flex Printing Cost in Lahore',
+			'Work out flex banner sizes in feet and inches, add up a mixed order and compare Lahore printing quotes for materials, eyelets, delivery and fitting.',
+		),
+		'shop-signage-site-survey-lahore' => array(
+			'How to Measure a Shopfront for Signage in Lahore',
+			'Measure your shop opening, mark a photo and send a clear signage brief. See a worked Lahore example and what to confirm before the board is made.',
+		),
+		'business-card-printing-prices-lahore' => array(
+			'Business Card Printing Prices in Lahore',
+			'Compare business card printing prices in Lahore for one name or a whole team. Check card stock, sides, finish and quantity before you order.',
+		),
 	);
 }
 
