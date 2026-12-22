@@ -13,6 +13,15 @@ function reply($choice,$text=''){
  return stateart_wa_reply('fixture-user',['interactive'=>['list_reply'=>['id'=>$choice]],'text'=>['body'=>$text],'timestamp'=>time()]);
 }
 function ensure($ok){if(!$ok)throw new RuntimeException('Menu assertion failed');}
+$welcome=reply('','Hi')['interactive'];
+ensure($welcome['type']==='list' && $welcome['action']['button']==='Choose an option');
+$message=$welcome['body']['text'];
+ensure(str_starts_with($message,'Assalam o Alaikum!') && strlen($message)<=1024);
+ensure(substr_count($message,'• ')===7 && str_contains($message,home_url('/services/')));
+ensure(array_column($welcome['action']['sections'][0]['rows'],'id')===['services','quote','calculator','portfolio','status','team','ur']);
+foreach(['HELLO!','hey','MENU','start'] as $word)ensure(reply('',$word)['interactive']===$welcome);
+ensure(reply('ur')['interactive']['body']['text']==='اسٹیٹ آرٹ میں خوش آمدید۔ ہم آپ کی کیا مدد کر سکتے ہیں؟');
+ensure(reply('en')['interactive']===$welcome);
 foreach(['en','ur'] as $language){
  $main=reply($language)['interactive']['action']['sections'][0]['rows'];
  ensure(in_array('calculator',array_column($main,'id'),true));

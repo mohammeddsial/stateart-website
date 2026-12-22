@@ -53,6 +53,22 @@ function stateart_wa_list( $body, $options, $ur ) {
 	);
 }
 
+// Keep the English menu in sync with the WhatsApp Business /welcome quick reply.
+function stateart_wa_welcome() {
+	return "Assalam o Alaikum! 👋\n\n"
+		. "Welcome to Stateart Pakistan. Thank you for contacting us.\n\n"
+		. "To prepare your quotation, please share the following details.\n\n"
+		. "• Your name and company\n"
+		. "• Required service\n"
+		. "• Size and quantity\n"
+		. "• Reference pictures, artwork or PDF\n"
+		. "• Delivery or installation location\n"
+		. "• Required completion date\n"
+		. "• Email address\n\n"
+		. "Our estimation team will review your requirements and prepare a quotation.\n\n"
+		. "Explore our services\n" . home_url( '/services/' ) . "\n\nStateart Pakistan";
+}
+
 // The main menu and service shortcuts use the same private, expiring chat reference.
 function stateart_wa_estimator( $from, $key, $message, $ur, $slug = '', $name = '' ) {
 	$expires = (int) ( $message['timestamp'] ?? 0 ) + 23 * HOUR_IN_SECONDS;
@@ -143,7 +159,7 @@ function stateart_wa_reply( $from, $message ) {
 		}
 	}
 	return stateart_wa_list(
-		$ur ? 'اسٹیٹ آرٹ میں خوش آمدید۔ ہم آپ کی کیا مدد کر سکتے ہیں؟' : 'Welcome to Stateart Pakistan! How can we help you today?',
+		$ur ? 'اسٹیٹ آرٹ میں خوش آمدید۔ ہم آپ کی کیا مدد کر سکتے ہیں؟' : stateart_wa_welcome(),
 		array(
 			'services' => $ur ? 'ہماری سروسز' : 'Explore services',
 			'quote' => $ur ? 'کوٹیشن لیں' : 'Get a quotation',
