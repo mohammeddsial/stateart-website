@@ -36,6 +36,8 @@ foreach ( array( 'albums', 'custom-calligraphy', 'medals', 'sculptures-monuments
 	check_link( isset( $translations[ $label ], $translations[ $summary ] ), 'Missing Urdu copy for ' . $slug );
 	check_link( isset( stateart_case_service_links( $case )[ $slug ] ), 'Missing return link for ' . $target );
 }
+$pylon = stateart_case_service_links( stateart_case( 'kfc' ) );
+check_link( isset( $pylon['signage'], $pylon['project-execution'], $pylon['3d-sign-boards'] ), 'Missing KFC links' );
 foreach ( stateart_topics() as $slug => $topic ) {
 	$case = stateart_case( $topic['project'][0] );
 	check_link( $case && isset( $translations[ $topic['title'] ] ), 'Missing topic project or translation for ' . $slug );
