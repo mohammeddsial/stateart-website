@@ -87,6 +87,24 @@ add_action(
 	}
 );
 
+// Bind contact listeners before LiteSpeed replays delayed scripts after the first tap.
+add_filter(
+	'script_loader_tag',
+	static function ( $tag, $handle ) {
+		if ( 'stateart-tracking' !== $handle ) {
+			return $tag;
+		}
+		foreach ( array( 'data-no-optimize', 'data-no-defer' ) as $attribute ) {
+			if ( false === strpos( $tag, $attribute . '=' ) ) {
+				$tag = str_replace( '<script ', '<script ' . $attribute . '="1" ', $tag );
+			}
+		}
+		return $tag;
+	},
+	30,
+	2
+);
+
 add_action(
 	'wp_head',
 	function () {

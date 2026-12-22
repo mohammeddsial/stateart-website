@@ -133,6 +133,7 @@ function stateart_seo_page() {
 		$summary = stateart_page_summary( $p->post_name );
 		return array(
 			'type'  => 'page',
+			'topic' => ! $p->post_password ? stateart_topic() : null,
 			'title' => wp_get_document_title(),
 			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : ( $summary ? $summary : ( trim( wp_strip_all_tags( $p->post_content ) ) ? $p->post_content : $desc ) ) ),
 			'url'   => get_permalink( $p ),
@@ -222,6 +223,7 @@ add_action(
 function stateart_schema( $p ) {
 	$home  = home_url( '/' );
 	$org   = $home . '#organization';
+	$topic = $p['topic'] ?? null;
 	$name  = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Stateart';
 	$lines = stateart_lines( stateart_mod( 'office' ) );
 	$city  = trim( (string) stateart_mod( 'seo_city' ) );
@@ -314,6 +316,12 @@ function stateart_schema( $p ) {
 		if ( $p['image'] ) {
 			$page['primaryImageOfPage'] = array( '@type' => 'ImageObject', 'url' => $p['image'] );
 		}
+		if ( $topic || in_array( $p['type'], array( 'service', 'area' ), true ) ) {
+			$page['mainEntity'] = array( '@id' => $p['url'] . '#service' );
+		}
+		if ( 'area' === $p['type'] && ! empty( $p['area']['faq'] ) ) {
+			$page['hasPart'] = array( '@id' => $p['url'] . '#faq' );
+		}
 		if ( 'faq' === $p['type'] ) {
 			$page['@type'] = 'FAQPage';
 			$page['mainEntity'] = array();
@@ -381,9 +389,26 @@ function stateart_schema( $p ) {
 		);
 	}
 
+	// Topic pages share a template, but the H1 and lead identify a distinct service.
+	if ( $topic && $p['url'] ) {
+		$graph[] = array(
+			'@type'            => 'Service',
+			'@id'              => $p['url'] . '#service',
+			'name'             => $topic['title'],
+			'serviceType'      => preg_replace( '/ in Lahore$/', '', $topic['title'] ),
+			'description'      => $topic['lead'],
+			'url'              => $p['url'],
+			'provider'         => array( '@id' => $org ),
+			'areaServed'       => array( '@type' => 'City', 'name' => 'Lahore' ),
+			'mainEntityOfPage' => array( '@id' => $p['url'] . '#webpage' ),
+		);
+	}
+
 	$faq = array();
 	if ( 'service' === $p['type'] ) {
 		$faq = $p['service']['faq'];
+	} elseif ( 'area' === $p['type'] ) {
+		$faq = $p['area']['faq'] ?? array();
 	} elseif ( 'home' === $p['type'] ) {
 		$faq = stateart_home_faq();
 	}
@@ -670,17 +695,21 @@ function stateart_llms_txt() {
 	}
 	$o .= '- How to start a project: send a brief at ' . home_url( '/#contact' ) . "\n";
 	$o .= "\n## Services\n\n";
-	foreach ( stateart_services() as $sv ) {
-		$o .= '- [' . $sv['name'] . '](' . $sv['url'] . '): ' . $sv['desc'] . "\n";
+	foreach ( stateart_agent_services() as $sv ) {
+		$o .= '- [' . $plain( $sv['name'] ) . '](' . $sv['url'] . '): ' . $plain( $sv['desc'] ) . "\n";
 	}
 	$areas = stateart_area_links();
 	if ( $areas ) {
 		$o .= "\n## Areas in Lahore\n\n";
+		$index = stateart_page_url( 'areas', '' );
+		if ( $index ) {
+			$o .= '- [All areas served](' . $index . ")\n";
+		}
 		foreach ( $areas as $a ) {
 			$o .= '- [' . $a[0] . '](' . $a[1] . ")\n";
 		}
 	}
-	$guides = get_posts( array( 'numberposts' => 20 ) );
+	$guides = get_posts( array( 'numberposts' => 20, 'has_password' => false ) );
 	if ( $guides ) {
 		$o .= "\n## Guides\n\n";
 		foreach ( $guides as $guide ) {
@@ -691,7 +720,7 @@ function stateart_llms_txt() {
 	if ( $topics ) {
 		$o .= "\nAlso: " . implode( ', ', $topics ) . ".\n";
 	}
-	$faq = stateart_home_faq();
+	$faq = stateart_agent_faq_rows( stateart_home_faq(), stateart_agent_edits( (int) get_option( 'page_on_front' ) ) );
 	if ( $faq ) {
 		$o .= "\n## Frequently asked questions\n\n";
 		foreach ( $faq as $qa ) {

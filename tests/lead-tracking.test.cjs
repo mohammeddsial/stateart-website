@@ -3,16 +3,20 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = process.argv[2] || path.resolve(__dirname, '..');
-const source = readFileSync(path.join(root, 'assets/js/lead-tracking.js'), 'utf8');
-function setup(host='stateart.pk', pathname='/contact/', standalone=false, iframe=false) {
+const trackingRoot = process.argv[3] || root;
+const source = readFileSync(path.join(trackingRoot, 'assets/js/lead-tracking.js'), 'utf8');
+function setup(host='stateart.pk', pathname='/contact/', standalone=false, iframe=false, options={}) {
  const events=[], listeners={}, scripts=[];
- const document={referrer:'https://example.com/?email=private@example.com', head:{appendChild:s=>scripts.push(s)}, createElement:()=>({}),
+ const document={referrer:options.referrer || 'https://example.com/private/token?email=private@example.com', head:{appendChild:s=>scripts.push(s)}, createElement:()=>({}),
   addEventListener:(name,fn)=>(listeners[name] ||= []).push(fn)};
- const window={frameElement:iframe?{}:null, gtag:standalone?undefined:(...args)=>events.push(args)};
- const parent={gtag:(...args)=>events.push(args)};
- const context=vm.createContext({window,document,parent,URL,Date,location:{hostname:host,pathname,href:`https://${host}${pathname}?email=private@example.com#secret`}});
+ if(options.delayed)document.querySelector=selector=>selector==='script#google_gtagjs-js-after[type="litespeed/javascript"]'?{}:null;
+ const window={frameElement:iframe?{}:null, gtag:standalone||options.delayed?undefined:(...args)=>events.push(args),document,Event};
+ const parent=options.parent || {gtag:(...args)=>events.push(args)};
+ const location=new URL(`https://${host}${pathname}?email=private@example.com${options.hash || '#secret'}`);
+ const context=vm.createContext({window,document,parent,URL,Date,location});
  vm.runInContext(source,context);
  const emit=(name,value={})=>(listeners[name]||[]).forEach(fn=>fn(value));
+ document.dispatchEvent=event=>emit(event.type,event);
  const click=(href,id='')=>emit('click',{button:0,target:{closest:()=>({href,id})}});
  return {events,window,scripts,context,emit,click};
 }
@@ -34,10 +38,63 @@ function setup(host='stateart.pk', pathname='/contact/', standalone=false, ifram
  assert.equal(app.events.filter(e=>e[1]==='call_click').length,2,'repeated initialization adds no duplicate listener');
  assert(!JSON.stringify(app.events).includes('private'));
  assert(app.events.every(e=>e[2].page_location==='https://stateart.pk/contact/'));
+ assert(app.events.every(e=>e[2].page_referrer==='https://example.com'));
+ assert(app.events.every(e=>e[2].contact_source==='website' && e[2].site_language==='en'));
+ assert(app.events.every(e=>(e[2].form_id==='project_brief')===(e[2].contact_method==='form')));
+}
+{
+ const app=setup('stateart.pk','/urdu/contact/');
+ for(const number of ['+923117778601','03117778601','00923117778601','+923314214942;ext=2','03314214942','1234'])app.click('tel:'+number);
+ app.click('https://web.whatsapp.com/send/?phone=%2B923117778601&text=private');
+ app.click('https://wa.me.example.com/923117778601');
+ app.click('ftp://wa.me/923117778601');
+ app.click('tel:');
+ assert.deepEqual(app.events.map(e=>e[2].contact_destination),['office','office','office','printing_press','printing_press','other','office']);
+ assert(app.events.every(e=>e[2].site_language==='ur' && !('form_id' in e[2])));
+ assert(!/private|3117778601|3314214942|1234/.test(JSON.stringify(app.events)));
 }
 for(const host of ['localhost','127.0.0.1','stateart-website.vercel.app']) {
  const app=setup(host);app.click('tel:+923117778601');app.emit('stateart:brief-sent');
  assert.equal(app.events.length,0);
+}
+{
+ const page=setup('stateart.pk','/services/printing/',false,false,{delayed:true});
+ page.click('tel:+923117778601');
+ page.click('https://wa.me/923117778601?text=private');
+ assert.equal(page.scripts.length,0,'Site Kit continues to own its delayed tag');
+ assert.equal(page.events.length,0);
+ page.window.gtag=(...args)=>page.events.push(args);
+ page.emit('DOMContentLiteSpeedLoaded');
+ page.emit('DOMContentLiteSpeedLoaded');
+ assert.deepEqual(page.events.map(e=>e[1]),['call_click','whatsapp_click']);
+ assert(!/private|3117778601/.test(JSON.stringify(page.events)));
+ const brief=setup('stateart.pk','/contact/',false,false,{delayed:true});
+ brief.emit('focusin',{target:{closest:()=>true}});
+ brief.window.gtag=(...args)=>brief.events.push(args);
+ brief.emit('stateart:brief-sent');
+ brief.emit('DOMContentLiteSpeedLoaded');
+ assert.deepEqual(brief.events.map(e=>e[1]),['quotation_start','generate_lead'],'preserve ordering when the tag becomes ready before LiteSpeed completes');
+ const blocked=setup('stateart.pk','/',false,false,{delayed:true});
+ blocked.click('tel:+923117778601');
+ assert.doesNotThrow(()=>blocked.emit('DOMContentLiteSpeedLoaded'));
+ assert.equal(blocked.scripts.length,0);
+}
+async function workerTest(prefix) {
+ const src=readFileSync(path.join(trackingRoot,'assets/calculator/sw.js'),'utf8');
+ const scope='https://stateart.pk'+prefix+'/calculator/', listeners={}, removed=[];
+ const key=prefix?'stateart-calculator-ur-v':'stateart-calculator-v';
+ let installed;
+ const self={registration:{scope},addEventListener:(name,fn)=>listeners[name]=fn,clients:{claim(){}},skipWaiting(){}};
+ const caches={open:async name=>{assert.equal(name,key+'7');return {addAll:files=>installed=files,match:path=>path}},delete:name=>removed.push(name)};
+ vm.runInNewContext(src,{self,caches,fetch:async()=>{throw Error('mock offline')}});
+ let completion;
+ const event={waitUntil:promise=>completion=promise};
+ listeners.install(event);await completion;
+ listeners.activate(event);await completion;
+ assert(installed.includes('tracking.js'));
+ assert(removed.includes(key+'6')&&removed.every(name=>name.startsWith(key)&&name!==key+'7'),'clear only old caches in the active locale');
+ listeners.fetch({request:{url:scope+'tracking.js',method:'GET'},respondWith:promise=>completion=promise});
+ assert.equal(await completion,'tracking.js');
 }
 {
  const app=setup('stateart.pk','/calculator/',true);
@@ -47,6 +104,39 @@ for(const host of ['localhost','127.0.0.1','stateart-website.vercel.app']) {
  app.click('https://wa.me/923117778601','whatsapp');
  assert.equal(app.window.dataLayer.length,2,'invalid calculator chat attempt is not tracked');
  app.emit('stateart:whatsapp-open');assert.equal(app.window.dataLayer[2][1],'whatsapp_click');
+ assert.equal(app.window.dataLayer[2][2].contact_source,'calculator');
+}
+{
+ const focus={target:{closest:()=>true}};
+ for(const prefix of ['','/urdu']){
+  const source=setup('stateart.pk',prefix+'/calculator/');
+  source.emit('stateart:quotation-start');
+  const handoff={referrer:source.context.location.href,hash:'#calc-quote=Flex&summary=private&emailRef=private'};
+  const contact=setup('stateart.pk',prefix+'/contact/',false,false,handoff);
+  contact.emit('focusin',focus);
+  contact.emit('stateart:brief-sent');
+  const events=source.events.concat(contact.events);
+  assert.deepEqual(events.map(e=>e[1]),['quotation_start','generate_lead']);
+  assert(events.every(e=>e[2].contact_source==='calculator'));
+  assert(!JSON.stringify(events).includes('private'));
+  contact.emit('focusin',focus);
+  assert.equal(contact.events.at(-1)[1],'quotation_start');
+  assert.equal(contact.events.at(-1)[2].contact_source,'website');
+ }
+ const preview=setup('stateart.pk','/contact/',false,false,{referrer:'https://stateart-website.vercel.app/calculator/',hash:'#calc-quote=Flex&summary=private'});
+ preview.emit('focusin',focus);
+ assert.equal(preview.events[0][1],'quotation_start','Preview redirects have no production start yet');
+ const page=setup('stateart.pk','/services/flex-printing/');
+ page.window.stateartQuote=()=>{};
+ const frame=setup('stateart.pk','/calculator/',true,true,{parent:page.window});
+ for(let i=0;i<2;i++){
+  frame.emit('stateart:quotation-start');
+  page.emit('focusin',focus);
+  page.emit('stateart:brief-sent');
+ }
+ assert.deepEqual(page.events.map(e=>e[1]),['quotation_start','generate_lead','quotation_start','generate_lead']);
+ assert(page.events.every(e=>e[2].contact_source==='embedded_calculator' && e[2].page_location==='https://stateart.pk/services/flex-printing/'));
+ assert.equal(frame.events.length,0);
 }
 {
  const app=setup('stateart.pk','/urdu/calculator/',true,true);
@@ -77,6 +167,7 @@ async function formTest(file, action, response, expected, failed=false) {
  assert.equal(done,expected);assert.equal(reset,expected);
 }
 (async()=>{
+ await workerTest('');await workerTest('/urdu');
  for(const file of ['assets/js/site.js','assets/js/case.js']) {
   const cf='https://stateart.pk/wp-json/contact-form-7/v1/contact-forms/1/feedback';
   const first='https://stateart.pk/wp-json/stateart/v1/brief';

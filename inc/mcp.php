@@ -21,6 +21,92 @@ function stateart_mcp_url() {
 	return rest_url( 'stateart/v1/mcp' );
 }
 
+/**
+ * Read only plain text overrides for the exact, published source page. A
+ * repeated label is ambiguous here, so never apply it to an unrelated field.
+ */
+function stateart_agent_edits( $id ) {
+	if ( ! $id || 'publish' !== get_post_status( $id ) || get_post_field( 'post_password', $id, 'raw' ) ) {
+		return array();
+	}
+	$values = get_post_meta( $id, '_stateart_editor_values', true );
+	if ( ! is_array( $values ) || ! $values ) {
+		return array();
+	}
+	$edits = $seen = array();
+	foreach ( (array) get_post_meta( $id, '_stateart_editor_fields', true ) as $field ) {
+		if ( 'text' !== ( $field['type'] ?? '' ) ) {
+			continue;
+		}
+		$original = $field['default'];
+		if ( isset( $seen[ $original ] ) ) {
+			unset( $edits[ $original ] );
+		} elseif ( isset( $values[ $field['id'] ] ) ) {
+			$edits[ $original ] = stateart_agent_text( $values[ $field['id'] ] );
+		}
+		$seen[ $original ] = true;
+	}
+	return $edits;
+}
+
+function stateart_agent_faq_rows( $rows, $edits ) {
+	$out = array();
+	foreach ( $rows as $qa ) {
+		$q = $edits[ $qa[0] ] ?? $qa[0];
+		$a = $edits[ $qa[1] ] ?? $qa[1];
+		if ( '' !== trim( $q ) && '' !== trim( $a ) ) {
+			$out[] = array( $q, $a );
+		}
+	}
+	return $out;
+}
+
+/** Same published service URLs for the tool schema, MCP responses and /llms.txt. */
+function stateart_agent_services( $with_edits = true ) {
+	$services = stateart_services();
+	$parent   = stateart_services_page();
+	if ( ! $parent ) {
+		return $services; // Legacy virtual routes with no Services page.
+	}
+	$pages = get_posts( array(
+		'post_type'              => 'page',
+		'post_parent'            => $parent->ID,
+		'post_status'            => 'publish',
+		'has_password'           => false,
+		'numberposts'            => -1,
+		'update_post_meta_cache' => $with_edits,
+		'update_post_term_cache' => false,
+	) );
+	$ids = array_column( $pages, 'ID', 'post_name' );
+	$services = array_intersect_key( $services, $ids );
+	foreach ( array_intersect_key( stateart_topics(), $ids ) as $slug => $topic ) {
+		$services[ $slug ] = array(
+			'slug' => $slug,
+			'name' => preg_replace( '/ in Lahore$/', '', $topic['title'] ),
+			'desc' => $topic['lead'],
+			'url'  => home_url( '/services/' . $slug . '/' ),
+		);
+	}
+	if ( ! $with_edits ) {
+		return $services;
+	}
+	foreach ( $services as $slug => $service ) {
+		$edits = stateart_agent_edits( $ids[ $slug ] );
+		if ( ! $edits ) {
+			continue;
+		}
+		$service['name'] = $edits[ $service['name'] ] ?? $service['name'];
+		$lead = $service['lead'] ?? $service['desc'];
+		$service['desc'] = $edits[ $lead ] ?? $service['desc'];
+		$service['faq'] = stateart_agent_faq_rows( $service['faq'] ?? array(), $edits );
+		foreach ( $service['items'] ?? array() as $i => $item ) {
+			$service['items'][ $i ] = $edits[ $item ] ?? $item;
+		}
+		$services[ $slug ] = $service;
+	}
+	return $services;
+}
+
 /** Tool definitions: name, title, description, inputSchema, annotations. */
 function stateart_agent_tools() {
 	$query = array(
@@ -34,7 +120,7 @@ function stateart_agent_tools() {
 			'get_service',
 			'Get one service',
 			'Get what one Stateart service includes, with its questions and answers.',
-			array( 'service' => array( 'type' => 'string', 'description' => 'Service to look up.', 'enum' => array_keys( stateart_services() ) ) ),
+			array( 'service' => array( 'type' => 'string', 'description' => 'Service to look up.', 'enum' => array_keys( stateart_agent_services( false ) ) ) ),
 			array( 'service' ),
 		),
 		array( 'search_projects', 'Search projects', 'Search Stateart case studies by client, industry or type of work. Design concepts are labelled as concepts.', array( 'query' => $query ), array( 'query' ) ),
@@ -122,23 +208,36 @@ function stateart_agent_projects( $query ) {
 /** Markdown for "search_faqs". */
 function stateart_agent_faqs( $query ) {
 	$all = array();
-	foreach ( stateart_faq_groups() as $group ) {
-		foreach ( $group['faq'] as $qa ) {
-			if ( ! empty( $qa[0] ) && ! empty( $qa[1] ) ) {
-				$all[ $qa[0] ] = array( $group['name'], stateart_agent_text( $qa[0] ), stateart_agent_text( $qa[1] ) );
+	$directory = stateart_page( 'faq' );
+	if ( $directory && ! $directory->post_password ) {
+		$edits = stateart_agent_edits( $directory->ID );
+		$url = get_permalink( $directory );
+		foreach ( stateart_faq_groups() as $slug => $group ) {
+			foreach ( stateart_agent_faq_rows( $group['faq'], $edits ) as $qa ) {
+				$all[] = array( $group['name'], stateart_agent_text( $qa[0] ), stateart_agent_text( $qa[1] ), $url . '#faq-' . $slug );
 			}
+		}
+	}
+	foreach ( stateart_areas() as $slug => $area ) {
+		$page = stateart_page( 'areas/' . $slug );
+		if ( ! $page || $page->post_password ) {
+			continue;
+		}
+		$url = get_permalink( $page );
+		foreach ( stateart_agent_faq_rows( $area['faq'], stateart_agent_edits( $page->ID ) ) as $qa ) {
+			$all[] = array( $area['name'], stateart_agent_text( $qa[0] ), stateart_agent_text( $qa[1] ), $url );
 		}
 	}
 	$hits  = stateart_agent_search(
 		$query,
 		$all,
 		function ( $qa ) {
-			return implode( ' ', $qa );
+			return $qa[0] . ' ' . $qa[1] . ' ' . $qa[2];
 		}
 	);
 	$parts = array_map(
 		function ( $qa ) {
-			return '### ' . $qa[1] . "\n" . $qa[2];
+			return '### ' . $qa[1] . "\n" . $qa[2] . "\n\nSource: " . $qa[3];
 		},
 		$hits
 	);
@@ -175,11 +274,11 @@ function stateart_agent_call( $name, $args ) {
 				function ( $s ) {
 					return '- [' . $s['name'] . '](' . $s['url'] . ') (' . $s['slug'] . '): ' . stateart_agent_text( $s['desc'] );
 				},
-				stateart_services()
+				stateart_agent_services()
 			);
 			return array( implode( "\n", $lines ), false );
 		case 'get_service':
-			$services = stateart_services();
+			$services = stateart_agent_services();
 			$slug     = isset( $args['service'] ) && is_string( $args['service'] ) ? $args['service'] : '';
 			return isset( $services[ $slug ] )
 				? array( stateart_agent_service( $services[ $slug ] ), false )

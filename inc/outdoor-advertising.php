@@ -3,8 +3,8 @@
 defined( 'ABSPATH' ) || exit;
 
 function stateart_outdoor_service( $service ) {
-	$service['seo_title'] = 'Outdoor Advertising in Lahore | Billboards & OOH | Stateart';
-	$service['desc'] = 'Plan outdoor advertising in Lahore with Stateart. Compare billboards, pole signs and vehicle graphics, see local projects and request an itemised quote.';
+	$service['seo_title'] = 'Outdoor Advertising in Lahore | OOH Campaigns | Stateart';
+	$service['desc'] = 'Stateart designs, prints and installs outdoor ads in Lahore. Share dates and locations for an itemised quote on billboards, pole signs or vehicle graphics.';
 	$service['lead'] = 'Stateart designs, prints and installs outdoor advertising in Lahore. We adapt your artwork for billboards, pole signs, streamers and vehicles, then send photos of each installation.';
 	$service['cover'] = stateart_asset( 'img/studies/oz-developers-4.webp' );
 	$service['items'] = array( 'Billboards and hoardings', 'Pole signs and streamers', 'Vehicle and fleet graphics', 'Retail and event displays', 'Outdoor campaign design, printing and installation' );

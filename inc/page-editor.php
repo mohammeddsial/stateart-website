@@ -141,22 +141,43 @@ function stateart_editor_output( $html, $post_id, $scope = 'main' ) {
  if ( ! $values ) return $html;
  $new=stateart_editor_replace($main,$fields,$values);
  $html=substr_replace($html,$new,$offset,strlen($main));
- // Keep visible FAQ answers and their JSON-LD consistent after content edits.
+ // Keep visible service introductions and FAQ answers consistent after content edits.
  if ( $new!==$main && class_exists('DOMDocument') ) {
   $dom=new DOMDocument();$old=libxml_use_internal_errors(true);
   $dom->loadHTML('<?xml encoding="utf-8" ?>'.$new);libxml_clear_errors();libxml_use_internal_errors($old);
   $xpath=new DOMXPath($dom);$questions=array();
+  // Exclude decorative toggle icons, and keep the Urdu reading panel out of the answers.
+  foreach($xpath->query('//summary//*[@aria-hidden="true"]') as $hidden)$hidden->parentNode->removeChild($hidden);
   $has_faq=(bool)$xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," faq ") or @id="faq"]')->length;
-  foreach($xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," faq ") or @id="faq"]//details') as $details) {
+  foreach($xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," faq ") or @id="faq"]//details[not(contains(concat(" ",normalize-space(@class)," ")," jr-urdu "))]') as $details) {
    $summary=$xpath->query('./summary',$details)->item(0);if(!$summary)continue;
    $question=trim($summary->textContent);$answer='';
    foreach($details->childNodes as $child)if($child!==$summary)$answer.=' '.$child->textContent;
    $answer=trim(preg_replace('/\s+/u',' ',$answer));
    if($question&&$answer)$questions[]=array('@type'=>'Question','name'=>$question,'acceptedAnswer'=>array('@type'=>'Answer','text'=>$answer));
   }
-  $html=preg_replace_callback('~(<script\b[^>]*type=["\x27]application/ld\+json["\x27][^>]*>)([\s\S]*?)(</script>)~i',static function($m)use($questions,$has_faq){
+  $topic=(bool)$xpath->query('//div[contains(concat(" ",normalize-space(@class)," ")," service-intro ")]')->length;
+  $service=$topic || $xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," svc-hero ")]')->length;
+  $heading=$service?trim($xpath->evaluate('string(//h1)')):'';
+  $lead=$service?trim($xpath->evaluate('string(//p[contains(concat(" ",normalize-space(@class)," ")," cs-lead ")])')):'';
+  $html=preg_replace_callback('~(<script\b[^>]*type=["\x27]application/ld\+json["\x27][^>]*>)([\s\S]*?)(</script>)~i',static function($m)use($questions,$has_faq,$topic,$heading,$lead){
    $data=json_decode($m[2],true);if(!isset($data['@graph']))return $m[0];
-   foreach($data['@graph'] as &$node)if($has_faq && ($node['@type']??'')==='FAQPage')$node['mainEntity']=$questions;
+   foreach($data['@graph'] as $key=>&$node){
+    if($has_faq && ($node['@type']??'')==='FAQPage'){
+     if($questions)$node['mainEntity']=$questions;
+     elseif(isset($node['url'])){$node['@type']='WebPage';unset($node['mainEntity']);}
+     else unset($data['@graph'][$key]);
+    }
+    if($has_faq && !$questions && str_ends_with($node['hasPart']['@id']??'','#faq'))unset($node['hasPart']);
+    if($heading && ($node['@type']??'')==='Service'){
+     $node['name']=$heading;
+     if($topic)$node['serviceType']=preg_replace('/ in Lahore$/','',$heading);
+     if($lead)$node['description']=$lead;
+     else unset($node['description']);
+    }
+   }
+   unset($node);
+   $data['@graph']=array_values($data['@graph']);
    return $m[1].wp_json_encode($data,JSON_HEX_TAG|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).$m[3];
   },$html);
  }
@@ -171,7 +192,7 @@ function stateart_editor_output( $html, $post_id, $scope = 'main' ) {
   $data=json_decode($m[2],true);if(!isset($data['@graph']))return $m[0];
   foreach($data['@graph']as &$node){
    $type=(array)($node['@type']??array());
-   if(in_array('WebPage',$type,true)){
+   if(in_array('WebPage',$type,true)||(in_array('FAQPage',$type,true)&&isset($node['url']))){
     if(!empty($values['seo_title']))$node['name']=$values['seo_title'];
     if(!empty($values['seo_description']))$node['description']=$values['seo_description'];
    }elseif(array_intersect($type,array('Service','CreativeWork'))&&!empty($values['seo_description']))$node['description']=$values['seo_description'];
@@ -253,6 +274,7 @@ function stateart_editor_purge($meta_id,$id,$key){
  clean_post_cache($id);
  $path=get_post_meta($id,'_stateart_editor_path',true);
  if($path){do_action('litespeed_purge_url',home_url($path));do_action('litespeed_purge_url',home_url('/urdu'.$path));}
+ if('/'===$path||0===strpos((string)$path,'/services/'))do_action('litespeed_purge_url',home_url('/llms.txt'));
 }
 foreach(array('added_post_meta','updated_post_meta','deleted_post_meta')as$hook)add_action($hook,'stateart_editor_purge',10,3);
 

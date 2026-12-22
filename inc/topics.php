@@ -33,11 +33,11 @@ add_filter( 'pre_get_document_title', function ( $title ) {
     return $topic ? ( $topic['seo_title'] ?? $topic['title'] ) . ' | Stateart' : $title;
 }, 31 );
 
-/** Use the visible introduction in search snippets on these service pages. */
+/** Use a topic-specific search excerpt where available. The visible lead stays in the template. */
 add_filter( 'get_the_excerpt', function ( $excerpt, $post ) {
     if ( ! $post || 'page' !== $post->post_type || ! is_page( $post->ID ) || post_password_required( $post ) ) {
         return $excerpt;
     }
     $item = stateart_topics()[ $post->post_name ] ?? null;
-    return ! empty( $item['seo_title'] ) ? $item['lead'] : $excerpt;
+    return $item['seo_description'] ?? ( ! empty( $item['seo_title'] ) ? $item['lead'] : $excerpt );
 }, 15, 2 );
