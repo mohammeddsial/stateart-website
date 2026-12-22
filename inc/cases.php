@@ -190,6 +190,8 @@ function stateart_cases() {
 	}
     $studies = json_decode(file_get_contents(get_template_directory().'/assets/data/studies.json'), true);
     $titles = [
+      'lahore-photo-album'=>['A mosque on the cover and inside the album','Album design concept','print'],
+      'commemorative-medallions'=>['Lettering on oval and round medals','Commemorative awards','print'],
       'ebd-retreat'=>['Unwrapping silk, layer by layer','Packaging concept','build'],
       'forman-christian-college'=>['A college crest on paper and cloth','Stationery concept','build'],
       'fwo'=>['A roadside turn and the 55th Raising Day','Signage','signage'],
@@ -614,7 +616,7 @@ function stateart_case_filter_defs() {
 		'signage'   => array( __( 'Signage & outdoor', 'stateart' ), '\\bsign|shopfront|lightbox|outdoor|billboard|flag' ),
 		'events'    => array( __( 'Events & stages', 'stateart' ), 'event|stage|exhibition|launch|display|booth|road show|gala|unveil|balloon|decor|screen|lighting' ),
 		'models'    => array( __( 'Models & sculptures', 'stateart' ), 'model|sculpture|monument' ),
-		'branding'  => array( __( 'Branding & print', 'stateart' ), 'brand|identity|logo|wordmark|monogram|stationery|print|helmet|workwear' ),
+		'branding'  => array( __( 'Branding & print', 'stateart' ), 'brand|identity|logo|wordmark|monogram|stationery|print|album|helmet|workwear' ),
 		'packaging' => array( __( 'Packaging', 'stateart' ), 'packaging|\\bboxes' ),
 		'gifts'     => array( __( 'Gifts & awards', 'stateart' ), 'gift|award|shield|plaque|kit|desk set' ),
 	);

@@ -247,7 +247,7 @@
   "retail-branding": {
     "parent": "branding",
     "title": "Retail branding in Lahore",
-    "cover": "halka-phulka-1",
+    "cover": "hush-puppies-1",
     "lead": "Plan window graphics, shelf strips and counter displays for a retail rollout. Calculate how many printed pieces each shop needs.",
     "heading": "Build a kit for each shop format",
     "steps": [
@@ -275,6 +275,11 @@
       12,
       4,
       3
+    ],
+    "project": [
+      "hush-puppies",
+      "Hush Puppies storefront and sale screen",
+      "The illuminated name stays above the entrance while the window screen shows changing offers. The mockups use footage from the store."
     ]
   },
   "smd-screens": {

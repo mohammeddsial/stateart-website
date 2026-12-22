@@ -275,5 +275,14 @@
     "printing",
     "packaging",
     "signage"
+  ],
+  "lahore-photo-album": [
+    "albums"
+  ],
+  "commemorative-medallions": [
+    "medals"
+  ],
+  "punjab-government": [
+    "custom-calligraphy"
   ]
 }

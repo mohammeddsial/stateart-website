@@ -73,10 +73,18 @@ function stateart_service_guide_html( $service ) {
 </section>
 <section class="cs-row pad service-guide" aria-labelledby="service-projects-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="projects"<?php endif; ?>>
   <h2 id="service-projects-title"><?php echo esc_html( $guide['projects_title'] ?? __( 'Related case studies', 'stateart' ) ); ?></h2>
-  <div class="cs-body"><ul class="sv-list"><?php if ( ! empty( $guide['example'] ) ) : ?>
-    <li><?php echo esc_html( $guide['example'] ); ?></li>
-    <?php else : ?>
-    <?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Pictures marked AI mockup are visualisations made from our project photos.', 'stateart' ); ?></li><?php endif; ?></ul></div>
+  <div class="cs-body"><ul class="sv-list">
+    <?php if ( ! empty( $guide['example'] ) ) : ?>
+      <li><?php echo esc_html( $guide['example'] ); ?></li>
+    <?php endif; ?>
+    <?php foreach ( $guide['projects'] as $project ) : ?>
+      <?php if ( ! stateart_case( $project[0] ) ) { continue; } ?>
+      <li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li>
+    <?php endforeach; ?>
+    <?php if ( empty( $guide['example'] ) ) : ?>
+      <li><?php esc_html_e( 'Pictures marked AI mockup are visualisations made from our project photos.', 'stateart' ); ?></li>
+    <?php endif; ?>
+  </ul></div>
 </section>
 	<?php
 	return ob_get_clean();
