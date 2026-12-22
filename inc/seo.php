@@ -229,7 +229,7 @@ function stateart_schema( $p ) {
 	$city  = trim( (string) stateart_mod( 'seo_city' ) );
 
 	$business = array(
-		'@type'       => array( 'ProfessionalService', 'Organization' ),
+		'@type'       => array( 'LocalBusiness', 'Organization' ),
 		'@id'         => $org,
 		'name'        => $name,
 		'url'         => $home,
@@ -259,6 +259,9 @@ function stateart_schema( $p ) {
 			'addressRegion'   => 'Punjab',
 			'addressCountry'  => 'PK',
 		);
+		if ( 'Lahore' === $business['address']['addressLocality'] && false !== stripos( $business['address']['streetAddress'], 'Main Canal Road, Gulberg-II' ) ) {
+			$business['address']['postalCode'] = '54660';
+		}
 	}
 	$phone = trim( (string) stateart_mod( 'seo_phone' ) );
 	if ( $phone ) {

@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 function stateart_urdu_label( $text ) {
 	static $labels = array(
-		"Plot No. 90, Suite B-7, 1st Floor\nMain Kanal Road, Gulberg-II, Lahore" => "پلاٹ نمبر ۹۰، سویٹ بی ۷، پہلی منزل\nمین کینال روڈ، گلبرگ ۲، لاہور",
+		"Plot No. 90, Suite B-7, 1st Floor\nMain Canal Road, Gulberg-II, Lahore" => "پلاٹ نمبر ۹۰، سویٹ بی ۷، پہلی منزل\nمین کینال روڈ، گلبرگ ۲، لاہور",
 		"Production: Royal Park, near Jin Plaza\nLakshami Chowk, McLeod Road, Lahore" => "ورکشاپ، رائل پارک، نزد جن پلازہ\nلکشمی چوک، میکلوڈ روڈ، لاہور",
 		'Skip to content' => 'اصل مواد پر جائیں',
 		'Stateart home' => 'اسٹیٹ آرٹ کا مرکزی صفحہ',

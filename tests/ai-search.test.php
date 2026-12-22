@@ -9,8 +9,8 @@ function add_filter( ...$args ) {}
 function __( $s ) { return $s; }
 function stateart_defaults() { return array( 'services' => array() ); }
 function get_bloginfo( $key ) { return $key === 'name' ? 'Stateart' : 'en'; }
-function stateart_mod( $key ) { return ''; }
-function stateart_lines( $s ) { return array(); }
+function stateart_mod( $key ) { global $location; return $location[ $key ] ?? ''; }
+function stateart_lines( $s ) { return array_filter( explode( "\n", $s ) ); }
 function stateart_pairs( $s ) { return array(); }
 function stateart_terms_url() { return ''; }
 function stateart_cases() { return array(); }
@@ -73,6 +73,21 @@ function edited_nodes( $id, $data, $main, $edits ) {
 	preg_match( '~<script[^>]+>(.*?)</script>~s', $new, $match );
 	return search_nodes( json_decode( $match[1], true, 512, JSON_THROW_ON_ERROR ) );
 }
+
+
+$defaults = json_decode( file_get_contents( $theme . '/assets/data/defaults.json' ), true, 512, JSON_THROW_ON_ERROR );
+$location = array( 'office' => $defaults['contact']['office'], 'seo_city' => 'Lahore', 'seo_phone' => '+92 311 7778601' );
+$press = array( 'type' => 'press' ) + stateart_press_details();
+$graph = array_column( stateart_schema( $press )['@graph'], null, '@id' );
+$office = $graph[ home_url( '/#organization' ) ];
+$unit = $graph[ $press['url'] . '#press' ];
+check_search( in_array( 'LocalBusiness', $office['@type'], true ) && '54660' === $office['address']['postalCode'], 'Gulberg office address' );
+check_search( '923117778601' === preg_replace( '/[^0-9]/', '', $office['telephone'] ), 'Gulberg office phone' );
+check_search( '54000' === $unit['address']['postalCode'] && '+923314214942' === $unit['telephone'] && $press['map'] === $unit['hasMap'], 'Royal Park details' );
+$location['office'] = 'Different address, Lahore';
+$graph = array_column( stateart_schema( $press )['@graph'], null, '@id' );
+check_search( ! isset( $graph[ home_url( '/#organization' ) ]['address']['postalCode'] ), 'Stale postcode after office change' );
+$location = array();
 
 $parent = add_page( 'services' );
 add_page( 'areas' );

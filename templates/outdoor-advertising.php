@@ -71,7 +71,7 @@ $s['guide'] = array(
 	'quote_note'       => 'Include a site photo and tell us whether you already have artwork and media space.',
 	'office'           => array(
 		'phone'   => '0311 7778601',
-		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
+		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 		'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 	),
 	'projects_title'   => 'Outdoor campaigns in Lahore',

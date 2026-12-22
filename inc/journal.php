@@ -222,7 +222,10 @@ function stateart_areas_footer() {
 	if ( ! $links && ! $urdu ) {
 		return;
 	}
-	echo '<nav class="foot-col foot-areas" aria-label="' . esc_attr__( 'Areas in Lahore', 'stateart' ) . '"><p class="foot-h">' . esc_html__( 'Areas in Lahore', 'stateart' ) . '</p><ul>';
+	$index = stateart_page_url( 'areas', '' );
+	$label = esc_html__( 'Areas in Lahore', 'stateart' );
+	$heading = $index ? '<a href="' . esc_url( $index ) . '">' . $label . '</a>' : $label;
+	echo '<nav class="foot-col foot-areas" aria-label="' . esc_attr__( 'Areas in Lahore', 'stateart' ) . '"><p class="foot-h">' . $heading . '</p><ul>';
 	foreach ( $links as $l ) {
 		echo '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( stateart_ui_label( $l[0] ) ) . '</a></li>';
 	}

@@ -239,7 +239,7 @@ function stateart_fields() {
 	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Printing\nSignage\nAdvertising\nBranding\nProject execution\nOutdoor advertising\nMedia planning" );
 	$f['faq']             = array( 'seo', __( 'Home page FAQ: one per line, Question | Answer (shown on the page and to Google and AI)', 'stateart' ), 'textarea', implode( "\n", array(
 		'What does Stateart do? | Stateart is a print, signage, advertising and project execution company in Lahore. We design, print, fabricate and install, from business cards and brochures to shop signboards, billboards and full branch rollouts.',
-		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
+		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',
 		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.',

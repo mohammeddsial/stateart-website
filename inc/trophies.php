@@ -32,7 +32,7 @@ function stateart_trophy_service( $service ) {
 		'quote_note'       => 'For example, a six-piece cricket order could include a winners’ cup, a runners-up cup and four player awards. Tell us which names will only be known on match day.',
 		'office'           => array(
 			'phone'   => '0311 7778601',
-			'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
+			'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 			'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 		),
 		'projects_title'   => 'Trophies and awards we have made',
