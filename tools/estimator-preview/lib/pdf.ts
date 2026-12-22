@@ -41,20 +41,41 @@ export async function downloadQuote(
   const details: [string, string][] = [];
   if (contact?.name.trim()) details.push(['Prepared for', clean(contact.name)]);
   if (contact?.contact.trim()) details.push(['Contact', clean(contact.contact)]);
-  details.push(['Service', clean(service.name)], ['Quantity', selection.quantity.toLocaleString('en-US')]);
+  const unit = clean(service.unitLabel || 'unit');
+  const factors = service.factors ?? [];
+  const multipliers = selection.factors ?? [];
+  if (multipliers.length !== factors.length || multipliers.some(n => !Number.isSafeInteger(n) || n < 1)) {
+    throw new Error('Please check the service quantities.');
+  }
+  details.push(['Service', clean(service.name)],
+    [clean(service.quantityLabel || 'Quantity'), selection.quantity.toLocaleString('en-US')]);
+  factors.forEach(({label}, i) => {
+    details.push([clean(label), multipliers[i].toLocaleString('en-US')]);
+  });
+  if (factors.length) {
+    const counts = [selection.quantity, ...multipliers];
+    const total = fixed && quote.usage ? clean(quote.usage) : counts.reduce((a,b) => a * b).toLocaleString('en-US');
+    details.push(['Billable units', counts.map(n => n.toLocaleString('en-US')).join(' x ') + ' = ' + total]);
+  }
   if (!fixed) {
-    let size = clean(selection.size);
-    if (!sheet || /^custom$/i.test(size)) {
+    if (!sheet || selection.size === 'Custom') {
       if (![selection.width, selection.height].every(n => Number.isFinite(n) && n > 0)) {
         throw new Error('Please check the custom dimensions.');
       }
-      size = 'Custom / ' + selection.width + ' x ' + selection.height + (sheet ? ' mm' : ' ft');
     }
-    details.push(['Size', size], ['Material', clean(material!.name)]);
+    if (sheet && !(selection.size === 'Custom' && (service.widthLabel || service.heightLabel))) {
+      details.push(['Size', selection.size === 'Custom' ?
+        'Custom / ' + selection.width + ' x ' + selection.height + ' mm' : clean(selection.size)]);
+    } else {
+      const lengthUnit = sheet ? 'mm' : service.dimensionUnit || 'ft';
+      details.push([clean(service.widthLabel || 'Width'), selection.width + ' ' + lengthUnit],
+        [clean(service.heightLabel || 'Height'), selection.height + ' ' + lengthUnit]);
+    }
+    details.push(['Material', clean(material!.name)]);
     if (sheet) details.push(['Print sides', selection.double ? 'Double-sided' : 'Single-sided']);
   }
   if (quote.process) details.push(['Process', clean(quote.process)]);
-  if (quote.usage) details.push(['Usage', clean(quote.usage)]);
+  if (quote.usage && !(fixed && factors.length)) details.push(['Usage', clean(quote.usage)]);
   details.push(['Add-ons', addons.join(', ') || 'None']);
 
   const { jsPDF } = await import('jspdf');
@@ -121,21 +142,22 @@ export async function downloadQuote(
   for (const [label, value] of details) {
     doc.setFont('helvetica', 'normal').setFontSize(10.5);
     const rows: string[] = doc.splitTextToSize(value || '-', right - valueX - 6);
-    for (const [index, row] of rows.entries()) {
+    const labels: string[] = doc.splitTextToSize(label, valueX - left - 12);
+    for (let index = 0; index < Math.max(rows.length, labels.length); index++) {
       space(20);
-      if (index === 0) text(label, left, y, 10, false, slate);
-      renderValue(row);
+      if (labels[index]) text(labels[index], left, y, 10, false, slate);
+      if (rows[index]) renderValue(rows[index]);
       y += 19;
     }
     line(y - 10);
-    y += 8;
+    y += details.length > 11 ? 5 : 8;
   }
 
-  const charges: [string, number][] = [[fixed ? 'Design fee' : 'Production', quote.base]];
+  const charges: [string, number][] = [[fixed ? 'Service fee' : 'Production', quote.base]];
   if (quote.extras || selection.addons.some(id => id !== 'design')) charges.push(['Add-ons', quote.extras]);
   if (quote.design || selection.addons.includes('design')) charges.push(['Design service', quote.design]);
   charges.push(['Tax (' + card.tax + '%)', quote.tax]);
-  space(244);
+  space(159 + charges.length * 21);
   y += 10;
   text('Price breakdown', left, y, 15, true);
   text('AMOUNT IN PKR', right, y, 9, true, slate, true);
@@ -149,7 +171,7 @@ export async function downloadQuote(
   y += 16;
   doc.setFillColor(navy).roundedRect(left, y, body, 58, 6, 6, 'F');
   text('Estimated total', left + 14, y + 23, 13, true, white);
-  text('PKR ' + money.format(quote.unit) + ' per unit', left + 14, y + 42, 10, false, '#d8e6fa');
+  text('PKR ' + money.format(quote.unit) + ' per ' + unit, left + 14, y + 42, 10, false, '#d8e6fa');
   text('PKR ' + money.format(quote.total), right - 14, y + 36, 19, true, white, true);
   y += 82;
   text('Sample rates only', left, y, 10, true);

@@ -1,6 +1,6 @@
 # Stateart estimator preview
 
-A standalone React / Next.js and Tailwind demo. Run with Node 24 and npm.
+A standalone React / Next.js and Tailwind demo with all 26 Stateart services in six groups, plus business cards as a printing option. Use ?tab= followed by a service slug for a direct link. The existing WordPress calculator handles official WhatsApp sessions. Run with Node 24 and npm.
 
 1. Run `npm ci` and `npm run dev`.
 2. Open http://localhost:3000/estimator-preview/ and choose Estimator or Rate manager.

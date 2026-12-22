@@ -1,10 +1,11 @@
 // node --experimental-strip-types --test lib/calculateQuote.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {calculateQuote, defaults, validateCard} from './calculateQuote.ts';
+import {calculateQuote, defaults, totalUnits, validateCard} from './calculateQuote.ts';
 import card from './mock-card.json' with {type:'json'};
 
-const [flyers,cards,banners,,design]=card.services;
+const byId = Object.fromEntries(card.services.map(row=>[row.id,row]));
+const {printing:flyers,cards,flex:banners,branding:design}=byId;
 const quote=(change={},service=flyers)=>calculateQuote(card,{...defaults(service),...change});
 
 test('published mock defaults and line rounding',()=>{
@@ -45,9 +46,51 @@ test('reject unavailable choices and malformed drafts before publication',()=>{
     c=>c.tax=101, c=>c.validDays=-1, c=>c.services[0].tiers[0].min=2,
     c=>c.services[0].tiers[0].discount=100, c=>c.services[0].materials[0].cost=-1,
     c=>c.services[0].materials=[], c=>c.services[0].addons[0].cost=NaN,
-    c=>c.services[1].id='flyers', c=>c.services.forEach(s=>s.active=false),
+    c=>c.services[1].id='printing', c=>c.services.forEach(s=>s.active=false),
   ]) {
     const draft=structuredClone(card); mutate(draft);
     assert.ok(validateCard(draft).length);
   }
+});
+
+test('all 26 services and the card option have usable defaults',()=>{
+  const canonical = 'printing flex packaging albums signage 3d-sign-boards smd lights exhibition-stands exhibition-stall-fabrication events-stages festive-decor branding retail-branding vehicle-branding outdoor-advertising billboard-advertising flags interiors-fit-outs architectural-models sculptures-monuments custom-calligraphy project-execution corporate-gifts medals trophies'.split(' ');
+  assert.deepEqual(Object.keys(byId).sort(), [...canonical,'cards'].sort());
+  assert.equal(new Set(card.services.map(s=>s.group)).size,6);
+  for(const s of card.services) {
+    const input=defaults(s), result=calculateQuote(card,input);
+    assert.equal(result.error,undefined,s.id);
+    assert.ok(Array.isArray(input.factors));
+    assert.equal(result.unit,Number((result.total/totalUnits(input)).toFixed(2)),s.id);
+    assert.ok(quote({quantity:0},s).error);
+    assert.ok(quote({addons:['invalid']},s).error);
+    assert.ok(quote({factors:[0]},s).error);
+    assert.ok(quote({factors:[1000001]},s).error);
+    if(s.factors) {
+      assert.ok(quote({factors:[]},s).error);
+      assert.ok(quote({quantity:1000000,factors:s.factors.map(()=>2)},s).error);
+    }
+  }
+});
+test('crew days and shelf strips price multiplied units at the correct tier',()=>{
+  const crew=byId['project-execution'];
+  const price=quote({quantity:2,factors:[3,2],addons:['travel-allowance']},crew);
+  assert.equal(price.usage,'12 crew days');
+  assert.equal(price.base,74100);
+  assert.equal(price.extras,14400);
+  assert.equal(price.unit,8702.5);
+  const retail=quote({quantity:12,factors:[4,3]},byId['retail-branding']);
+  assert.equal(retail.usage,'144 shelf strips');
+  assert.equal(retail.base,16416);
+  for(const factor of [1.5,0,-1,NaN,Infinity]) assert.ok(quote({factors:[1,factor]},crew).error);
+});
+test('metric screen pricing and area limits',()=>{
+  const screen=byId.smd;
+  assert.equal(quote({},screen).usage,'9 m²');
+  assert.equal(quote({},screen).base,76500);
+  assert.equal(quote({width:0.1,height:100},screen).usage,'10 m²');
+  assert.ok(quote({width:0.09},screen).error);
+  assert.ok(quote({width:100.01},screen).error);
+  assert.ok(quote({width:0.1},banners).error);
+  assert.ok(quote({height:0.25},banners).total>0);
 });

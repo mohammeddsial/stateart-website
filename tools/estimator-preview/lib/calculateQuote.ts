@@ -4,7 +4,7 @@ const sizes: Record<string, [number,number]> = {
   A4:[210,297], A5:[148,210], A6:[105,148], DL:[99,210], Card:[89,51],
 };
 const B = BigInt;
-const zero=B(0), one=B(1), hundred=B(100), thousand=B(1000), scale=B(10000);
+const zero=B(0), one=B(1), thousand=B(1000), scale=B(10000);
 const ceil = (a:bigint,b:bigint) => (a+b-one)/b;
 const round = (a:bigint,b:bigint) => (a+b/B(2))/b;
 const money = (paisa:bigint) => Number(paisa)/100;
@@ -17,12 +17,28 @@ export function defaults(service:Service):Selection {
   const sheet = service.pricingModel==='SHEET_BASED';
   const area = service.pricingModel==='AREA_BASED';
   const size = !sheet ? (area?'Custom':'Fixed') : service.id==='cards'?'Card':service.id==='packaging'?'Custom':'A4';
-  const [width,height] = sizes[size] ?? (area ? [6,3] : sheet ? [300,200] : [0,0]);
+  const areaDefaults:Record<string,[number,number]> = {
+    'architectural-models':[1.5,1], 'exhibition-stands':[3,3], 'exhibition-stall-fabrication':[3,3],
+    smd:[4,2.25], 'events-stages':[16,10], 'billboard-advertising':[30,10],
+    'interiors-fit-outs':[12,10], flags:[3,2], 'sculptures-monuments':[2,2],
+  };
+  const [width,height] = sizes[size] ?? (area ? (Object.hasOwn(areaDefaults,service.id)?areaDefaults[service.id]:[6,3]) : sheet ? [300,200] : [0,0]);
   const stocks = service.materials.filter(row=>row.active);
   const stock = stocks.find(row=>row.id==='art150') ?? stocks[0];
   return {service:service.id, quantity:Math.max(service.moq,sheet?1000:1), size,width,height,
-    material:stock?.id ?? '', double:sheet,
-    addons:service.id==='flyers' && service.addons.some(a=>a.active && a.id==='matte') ? ['matte'] : []};
+    factors:(service.factors??[]).map(f=>f.initial), material:stock?.id ?? '', double:sheet,
+    addons:service.id==='printing' && service.addons.some(a=>a.active && a.id==='matte') ? ['matte'] : []};
+}
+
+export function totalUnits(selection:Selection):number {
+  const factors=selection.factors??[];
+  if (!Array.isArray(factors) || !count(selection.quantity)) return 0;
+  let units=selection.quantity;
+  for (const factor of factors) {
+    if (!count(factor) || units*factor>1_000_000) return 0;
+    units*=factor;
+  }
+  return units;
 }
 
 export function validateCard(card:Card):string[] {
@@ -48,6 +64,10 @@ export function validateCard(card:Card):string[] {
     const fail=(msg:string)=>errors.push(s.name+' — '+msg);
     if (!['SHEET_BASED','AREA_BASED','FIXED_DESIGN'].includes(s.pricingModel)) fail('Choose a pricing model.');
     if (!count(s.moq)) fail('Minimum order must be a whole number from 1 to 1,000,000.');
+    if (s.dimensionUnit!==undefined && !['ft','m'].includes(s.dimensionUnit)) fail('Choose feet or metres.');
+    if (s.factors!==undefined && (!Array.isArray(s.factors) ||
+      s.factors.some(f=>!f || typeof f.label!=='string' || !f.label.trim() || !count(f.initial)) ||
+      s.factors.reduce((n,f)=>n*f.initial,s.moq)>1_000_000)) fail('Check multiplier labels, whole counts and maximum combined quantity.');
     if (!num(s.waste,100)) fail('Waste must be between 0 and 100%.');
     if (![s.tiers,s.materials,s.addons].every(Array.isArray)) {fail('Incomplete service configuration.');continue;}
     if (!checkRows(s.tiers,s.name+' tiers') || !checkRows(s.materials,s.name+' materials') || !checkRows(s.addons,s.name+' extras')) continue;
@@ -57,7 +77,7 @@ export function validateCard(card:Card):string[] {
     if (s.active && !tiers.some(t=>t.min<=s.moq)) fail('An active rate must cover the minimum order.');
     if (new Set(tiers.map(t=>t.min)).size!==tiers.length) fail('Active tier thresholds must be unique.');
     if (s.tiers.some(t=>!count(t.min)||!num(t.setup)||!num(t.rate)||!num(t.discount,99.99)||(t.active && !t.setup && !t.rate))) fail('Check tier quantity, setup, rate and discount.');
-    if (s.addons.some(a=>!num(a.cost)||!['job','piece','sqft'].includes(a.per)||(a.per==='sqft'&&s.pricingModel!=='AREA_BASED'))) fail('Check extra prices and billing units.');
+    if (s.addons.some(a=>!num(a.cost)||!['job','piece','sqft'].includes(a.per)||(a.per==='sqft'&&(s.pricingModel!=='AREA_BASED'||s.dimensionUnit==='m')))) fail('Check extra prices and billing units.');
   }
   return errors;
 }
@@ -66,14 +86,17 @@ export function validateCard(card:Card):string[] {
 // hundredths of mm or ft. Round just once per displayed line, then compute tax.
 function price(card:Card,s:Service,x:Selection):Quote {
   if (!count(x.quantity)) return error('Enter a whole quantity between 1 and 1,000,000.');
-  if (x.quantity<s.moq) return error('Minimum order: '+s.moq+'.');
-  const tier=s.tiers.filter(t=>t.active && t.min<=x.quantity).sort((a,b)=>b.min-a.min)[0];
+  if (x.quantity<s.moq) return error('Minimum order: '+s.moq+' '+(s.quantityLabel||'items').toLowerCase()+'.');
+  if ((s.factors?.length??0)!==(x.factors?.length??0)) return error('Complete each required quantity.');
+  const units=totalUnits(x);
+  if (!units) return error('Use positive whole numbers, up to 1,000,000 units in total.');
+  const tier=s.tiers.filter(t=>t.active && t.min<=units).sort((a,b)=>b.min-a.min)[0];
   if (!tier) return error('No active pricing tier covers this quantity.');
   const stock=s.materials.find(m=>m.id===x.material && m.active);
   const fixed=s.pricingModel==='FIXED_DESIGN';
   if (!fixed && !stock) return error('Select an available material.');
   if (!Array.isArray(x.addons) || new Set(x.addons).size!==x.addons.length) return error('Check selected extras.');
-  const qty=B(x.quantity);
+  const qty=B(units);
   const discount=scale-hundredths(tier.discount);
   const waste=scale+hundredths(s.waste);
   const marked=stock ? hundredths(stock.cost)*(scale+hundredths(stock.markup)) : zero;
@@ -94,14 +117,17 @@ function price(card:Card,s:Service,x:Selection):Quote {
     base+=round(marked*sheets*divisor+hundredths(tier.rate)*sheets*discount,scale*divisor);
     usage=up+' up · '+sheets+' sheets incl. '+s.waste+'% waste';
   } else if (s.pricingModel==='AREA_BASED') {
-    if ([x.width,x.height].some(d=>!num(d,100)||d<0.25)) return error('Use dimensions from 0.25 to 100 ft.');
+    const metric=s.dimensionUnit==='m';
+    const min=metric?0.1:0.25;
+    if ([x.width,x.height].some(d=>!num(d,100)||d<min)) return error('Use dimensions from '+min+' to 100 '+(metric?'m':'ft')+' with up to two decimals.');
     area=hundredths(x.width)*hundredths(x.height)*qty;
     const rate=marked*waste+hundredths(tier.rate)*discount*scale;
     base+=round(area*rate,scale*scale*scale);
-    usage=Number(area)/10000+' sq ft';
+    usage=Number(area)/10000+(metric?' m²':' sq ft');
   } else {
     base+=round(qty*hundredths(tier.rate)*discount,scale);
-    usage=x.quantity+(x.quantity===1?' design':' designs');
+    const label=s.unitLabel||'item';
+    usage=units+' '+(units===1?label:label.endsWith('y')&&!label.endsWith('ay')?label.slice(0,-1)+'ies':label+'s');
   }
   let extras=zero,design=zero;
   for (const id of x.addons) {

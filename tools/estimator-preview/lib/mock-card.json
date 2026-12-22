@@ -4,87 +4,30 @@
   "validDays": 7,
   "services": [
     {
-      "id": "flyers",
-      "name": "Flyers",
+      "id": "printing",
+      "name": "Printing",
       "pricingModel": "SHEET_BASED",
       "active": true,
       "waste": 8,
       "moq": 1,
       "materials": [
-        {
-          "id": "art130",
-          "name": "Art Paper 130 GSM",
-          "cost": 28,
-          "markup": 35,
-          "active": true
-        },
-        {
-          "id": "art150",
-          "name": "Art Paper 150 GSM",
-          "cost": 34,
-          "markup": 35,
-          "active": true
-        },
-        {
-          "id": "card300",
-          "name": "Art Card 300 GSM",
-          "cost": 68,
-          "markup": 40,
-          "active": true
-        }
+        {"id": "art130", "name": "Art Paper 130 GSM", "cost": 28, "markup": 35, "active": true},
+        {"id": "art150", "name": "Art Paper 150 GSM", "cost": 34, "markup": 35, "active": true},
+        {"id": "card300", "name": "Art Card 300 GSM", "cost": 68, "markup": 40, "active": true}
       ],
       "tiers": [
-        {
-          "id": "digital",
-          "name": "Digital",
-          "min": 1,
-          "setup": 0,
-          "rate": 18000,
-          "discount": 0,
-          "active": true
-        },
-        {
-          "id": "offset",
-          "name": "Offset",
-          "min": 501,
-          "setup": 4500,
-          "rate": 6200,
-          "discount": 0,
-          "active": true
-        },
-        {
-          "id": "bulk",
-          "name": "Bulk offset",
-          "min": 5001,
-          "setup": 4500,
-          "rate": 6200,
-          "discount": 5,
-          "active": true
-        }
+        {"id": "digital", "name": "Digital", "min": 1, "setup": 0, "rate": 18000, "discount": 0, "active": true},
+        {"id": "offset", "name": "Offset", "min": 501, "setup": 4500, "rate": 6200, "discount": 0, "active": true},
+        {"id": "bulk", "name": "Bulk offset", "min": 5001, "setup": 4500, "rate": 6200, "discount": 5, "active": true}
       ],
       "addons": [
-        {
-          "id": "matte",
-          "name": "Matte Lamination",
-          "cost": 2.5,
-          "per": "piece",
-          "active": true
-        },
-        {
-          "id": "uv",
-          "name": "Spot UV",
-          "cost": 4000,
-          "per": "job",
-          "active": true
-        },
-        {
-          "id": "design",
-          "name": "Design service",
-          "cost": 3000,
-          "per": "job",
-          "active": true
-        }
-      ]
+        {"id": "matte", "name": "Matte Lamination", "cost": 2.5, "per": "piece", "active": true},
+        {"id": "uv", "name": "Spot UV", "cost": 4000, "per": "job", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "group": "Print & packaging",
+      "unitLabel": "copy",
+      "quantityLabel": "Copies"
     },
     {
       "id": "cards",
@@ -94,234 +37,677 @@
       "waste": 8,
       "moq": 100,
       "materials": [
-        {
-          "id": "card300",
-          "name": "Art Card 300 GSM",
-          "cost": 68,
-          "markup": 40,
-          "active": true
-        },
-        {
-          "id": "card350",
-          "name": "Art Card 350 GSM",
-          "cost": 85,
-          "markup": 40,
-          "active": true
-        }
+        {"id": "card300", "name": "Art Card 300 GSM", "cost": 68, "markup": 40, "active": true},
+        {"id": "card350", "name": "Art Card 350 GSM", "cost": 85, "markup": 40, "active": true}
       ],
       "tiers": [
-        {
-          "id": "digital",
-          "name": "Digital",
-          "min": 1,
-          "setup": 0,
-          "rate": 18000,
-          "discount": 0,
-          "active": true
-        },
-        {
-          "id": "offset",
-          "name": "Offset",
-          "min": 501,
-          "setup": 4500,
-          "rate": 6200,
-          "discount": 0,
-          "active": true
-        },
-        {
-          "id": "bulk",
-          "name": "Bulk offset",
-          "min": 5001,
-          "setup": 4500,
-          "rate": 6200,
-          "discount": 5,
-          "active": true
-        }
+        {"id": "digital", "name": "Digital", "min": 1, "setup": 0, "rate": 18000, "discount": 0, "active": true},
+        {"id": "offset", "name": "Offset", "min": 501, "setup": 4500, "rate": 6200, "discount": 0, "active": true},
+        {"id": "bulk", "name": "Bulk offset", "min": 5001, "setup": 4500, "rate": 6200, "discount": 5, "active": true}
       ],
       "addons": [
-        {
-          "id": "matte",
-          "name": "Matte Lamination",
-          "cost": 2.5,
-          "per": "piece",
-          "active": true
-        },
-        {
-          "id": "uv",
-          "name": "Spot UV",
-          "cost": 4000,
-          "per": "job",
-          "active": true
-        },
-        {
-          "id": "design",
-          "name": "Design service",
-          "cost": 3000,
-          "per": "job",
-          "active": true
-        }
-      ]
+        {"id": "matte", "name": "Matte Lamination", "cost": 2.5, "per": "piece", "active": true},
+        {"id": "uv", "name": "Spot UV", "cost": 4000, "per": "job", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "group": "Print & packaging",
+      "unitLabel": "card",
+      "quantityLabel": "Cards"
     },
     {
-      "id": "banners",
-      "name": "Banners",
+      "id": "flex",
+      "name": "Flex printing",
       "pricingModel": "AREA_BASED",
       "active": true,
       "waste": 0,
       "moq": 1,
       "materials": [
-        {
-          "id": "flex",
-          "name": "Frontlit Flex",
-          "cost": 20,
-          "markup": 25,
-          "active": true
-        },
-        {
-          "id": "vinyl",
-          "name": "Vinyl",
-          "cost": 45,
-          "markup": 30,
-          "active": true
-        }
+        {"id": "flex", "name": "Frontlit Flex", "cost": 20, "markup": 25, "active": true},
+        {"id": "vinyl", "name": "Vinyl", "cost": 45, "markup": 30, "active": true}
       ],
       "tiers": [
-        {
-          "id": "large",
-          "name": "Large format",
-          "min": 1,
-          "setup": 0,
-          "rate": 30,
-          "discount": 0,
-          "active": true
-        }
+        {"id": "large", "name": "Large format", "min": 1, "setup": 0, "rate": 30, "discount": 0, "active": true}
       ],
       "addons": [
-        {
-          "id": "eyelets",
-          "name": "Eyelets",
-          "cost": 100,
-          "per": "piece",
-          "active": true
-        },
-        {
-          "id": "coating",
-          "name": "Protective coating",
-          "cost": 10,
-          "per": "sqft",
-          "active": true
-        },
-        {
-          "id": "design",
-          "name": "Design service",
-          "cost": 3000,
-          "per": "job",
-          "active": true
-        }
-      ]
+        {"id": "eyelets", "name": "Eyelets", "cost": 100, "per": "piece", "active": true},
+        {"id": "coating", "name": "Protective coating", "cost": 10, "per": "sqft", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "group": "Print & packaging",
+      "unitLabel": "banner",
+      "quantityLabel": "Banners",
+      "dimensionUnit": "ft",
+      "widthLabel": "Banner width",
+      "heightLabel": "Banner height"
     },
     {
       "id": "packaging",
-      "name": "Packaging",
+      "name": "Packaging design",
       "pricingModel": "SHEET_BASED",
       "active": true,
       "waste": 8,
       "moq": 100,
       "materials": [
-        {
-          "id": "card300",
-          "name": "Art Card 300 GSM",
-          "cost": 68,
-          "markup": 40,
-          "active": true
-        },
-        {
-          "id": "kraft",
-          "name": "Kraft Board",
-          "cost": 80,
-          "markup": 35,
-          "active": true
-        }
+        {"id": "card300", "name": "Art Card 300 GSM", "cost": 68, "markup": 40, "active": true},
+        {"id": "kraft", "name": "Kraft Board", "cost": 80, "markup": 35, "active": true}
       ],
       "tiers": [
-        {
-          "id": "digital",
-          "name": "Digital",
-          "min": 1,
-          "setup": 0,
-          "rate": 18000,
-          "discount": 0,
-          "active": true
-        },
-        {
-          "id": "offset",
-          "name": "Offset",
-          "min": 501,
-          "setup": 4500,
-          "rate": 6200,
-          "discount": 0,
-          "active": true
-        },
-        {
-          "id": "bulk",
-          "name": "Bulk offset",
-          "min": 5001,
-          "setup": 4500,
-          "rate": 6200,
-          "discount": 5,
-          "active": true
-        }
+        {"id": "digital", "name": "Digital", "min": 1, "setup": 0, "rate": 18000, "discount": 0, "active": true},
+        {"id": "offset", "name": "Offset", "min": 501, "setup": 4500, "rate": 6200, "discount": 0, "active": true},
+        {"id": "bulk", "name": "Bulk offset", "min": 5001, "setup": 4500, "rate": 6200, "discount": 5, "active": true}
       ],
       "addons": [
+        {"id": "matte", "name": "Matte Lamination", "cost": 2.5, "per": "piece", "active": true},
+        {"id": "uv", "name": "Spot UV", "cost": 4000, "per": "job", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "group": "Print & packaging",
+      "unitLabel": "box",
+      "quantityLabel": "Boxes",
+      "widthLabel": "Flat width",
+      "heightLabel": "Flat height"
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Photo printing", "min": 1, "setup": 0, "rate": 320, "discount": 0, "active": true},
+        {"id": "batch", "name": "Photo printing · volume", "min": 50, "setup": 0, "rate": 320, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "hardcover-upgrade", "name": "Hardcover upgrade", "cost": 1800, "per": "job", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "albums",
+      "name": "Albums",
+      "group": "Print & packaging",
+      "unitLabel": "spread",
+      "quantityLabel": "Albums",
+      "factors": [
         {
-          "id": "matte",
-          "name": "Matte Lamination",
-          "cost": 2.5,
-          "per": "piece",
-          "active": true
-        },
-        {
-          "id": "uv",
-          "name": "Spot UV",
-          "cost": 4000,
-          "per": "job",
-          "active": true
-        },
-        {
-          "id": "design",
-          "name": "Design service",
-          "cost": 3000,
-          "per": "job",
-          "active": true
+          "label": "Spreads per album",
+          "initial": 20
         }
       ]
     },
     {
-      "id": "design",
-      "name": "Design",
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Acrylic", "cost": 480, "markup": 25, "active": true},
+        {"id": "premium", "name": "Brushed metal", "cost": 700, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Sign fabrication", "min": 1, "setup": 0, "rate": 650, "discount": 0, "active": true},
+        {"id": "batch", "name": "Sign fabrication · volume", "min": 5, "setup": 0, "rate": 650, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "led-backlighting", "name": "LED backlighting", "cost": 3000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "signage",
+      "name": "Signage",
+      "group": "Signs & screens",
+      "unitLabel": "sign",
+      "quantityLabel": "Signs",
+      "dimensionUnit": "ft",
+      "widthLabel": "Width",
+      "heightLabel": "Height"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Raised acrylic", "cost": 800, "markup": 25, "active": true},
+        {"id": "premium", "name": "Stainless steel", "cost": 1400, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Raised lettering", "min": 1, "setup": 0, "rate": 1200, "discount": 0, "active": true},
+        {"id": "batch", "name": "Raised lettering · volume", "min": 5, "setup": 0, "rate": 1200, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "halo-lighting", "name": "Halo lighting", "cost": 4800, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "3d-sign-boards",
+      "name": "3D sign boards",
+      "group": "Signs & screens",
+      "unitLabel": "board",
+      "quantityLabel": "Boards",
+      "dimensionUnit": "ft",
+      "widthLabel": "Fascia width",
+      "heightLabel": "Fascia height"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Indoor LED", "cost": 4000, "markup": 25, "active": true},
+        {"id": "premium", "name": "Outdoor LED", "cost": 5200, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Screen rental", "min": 1, "setup": 0, "rate": 3500, "discount": 0, "active": true},
+        {"id": "batch", "name": "Screen rental · volume", "min": 5, "setup": 0, "rate": 3500, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "video-processor-rental", "name": "Video processor rental", "cost": 7500, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "smd",
+      "name": "SMD screens",
+      "group": "Signs & screens",
+      "unitLabel": "screen",
+      "quantityLabel": "Screens",
+      "dimensionUnit": "m",
+      "widthLabel": "Screen width",
+      "heightLabel": "Screen height"
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Lighting installation", "min": 1, "setup": 0, "rate": 1600, "discount": 0, "active": true},
+        {"id": "batch", "name": "Lighting installation · volume", "min": 20, "setup": 0, "rate": 1600, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "weatherproof-casing", "name": "Weatherproof casing", "cost": 350, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "lights",
+      "name": "Lights",
+      "group": "Signs & screens",
+      "unitLabel": "light fitting",
+      "quantityLabel": "Zones",
+      "factors": [
+        {
+          "label": "Fittings per zone",
+          "initial": 4
+        }
+      ]
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Modular panels", "cost": 12000, "markup": 25, "active": true},
+        {"id": "premium", "name": "Custom joinery", "cost": 20000, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Stand assembly", "min": 1, "setup": 0, "rate": 10000, "discount": 0, "active": true},
+        {"id": "batch", "name": "Stand assembly · volume", "min": 5, "setup": 0, "rate": 10000, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "reception-desk", "name": "Reception desk", "cost": 15000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "exhibition-stands",
+      "name": "Exhibition stands",
+      "group": "Exhibitions & events",
+      "unitLabel": "stand",
+      "quantityLabel": "Stands",
+      "dimensionUnit": "m",
+      "widthLabel": "Stand width",
+      "heightLabel": "Stand depth"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Shell scheme", "cost": 10000, "markup": 25, "active": true},
+        {"id": "premium", "name": "Timber frame", "cost": 16000, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Stall fabrication", "min": 1, "setup": 0, "rate": 8500, "discount": 0, "active": true},
+        {"id": "batch", "name": "Stall fabrication · volume", "min": 5, "setup": 0, "rate": 8500, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "illuminated-fascia", "name": "Illuminated fascia", "cost": 12000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "exhibition-stall-fabrication",
+      "name": "Stall fabrication",
+      "group": "Exhibitions & events",
+      "unitLabel": "stall",
+      "quantityLabel": "Stalls",
+      "dimensionUnit": "m",
+      "widthLabel": "Stall width",
+      "heightLabel": "Stall depth"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Modular platform", "cost": 300, "markup": 25, "active": true},
+        {"id": "premium", "name": "Timber platform", "cost": 460, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Stage setup", "min": 1, "setup": 0, "rate": 275, "discount": 0, "active": true},
+        {"id": "batch", "name": "Stage setup · volume", "min": 5, "setup": 0, "rate": 275, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "backdrop-frame", "name": "Backdrop frame", "cost": 9000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "events-stages",
+      "name": "Events & stages",
+      "group": "Exhibitions & events",
+      "unitLabel": "stage",
+      "quantityLabel": "Stages",
+      "dimensionUnit": "ft",
+      "widthLabel": "Stage width",
+      "heightLabel": "Stage depth"
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Seasonal decor", "min": 1, "setup": 0, "rate": 950, "discount": 0, "active": true},
+        {"id": "batch", "name": "Seasonal decor · volume", "min": 25, "setup": 0, "rate": 950, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "led-trim", "name": "LED trim", "cost": 300, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "festive-decor",
+      "name": "Festive & Ramadan decor",
+      "group": "Exhibitions & events",
+      "unitLabel": "decor piece",
+      "quantityLabel": "Display areas",
+      "factors": [
+        {
+          "label": "Pieces per area",
+          "initial": 3
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "name": "Branding",
       "pricingModel": "FIXED_DESIGN",
       "active": true,
       "waste": 0,
       "moq": 1,
       "materials": [],
       "tiers": [
-        {
-          "id": "fixed",
-          "name": "Fixed design",
-          "min": 1,
-          "setup": 0,
-          "rate": 3000,
-          "discount": 0,
-          "active": true
-        }
+        {"id": "fixed", "name": "Fixed design", "min": 1, "setup": 0, "rate": 3000, "discount": 0, "active": true}
       ],
       "addons": [
+        {"id": "express", "name": "Express delivery", "cost": 1000, "per": "job", "active": true}
+      ],
+      "group": "Branding & advertising",
+      "unitLabel": "design",
+      "quantityLabel": "Brands",
+      "factors": [
         {
-          "id": "express",
-          "name": "Express delivery",
-          "cost": 1000,
-          "per": "job",
-          "active": true
+          "label": "Designs per brand",
+          "initial": 1
+        }
+      ]
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Shelf graphics", "min": 1, "setup": 0, "rate": 120, "discount": 0, "active": true},
+        {"id": "batch", "name": "Shelf graphics · volume", "min": 100, "setup": 0, "rate": 120, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "clip-on-holder", "name": "Clip-on holder", "cost": 35, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "retail-branding",
+      "name": "Retail branding",
+      "group": "Branding & advertising",
+      "unitLabel": "shelf strip",
+      "quantityLabel": "Outlets",
+      "factors": [
+        {
+          "label": "Shelves per outlet",
+          "initial": 4
+        },
+        {
+          "label": "Strips per shelf",
+          "initial": 3
+        }
+      ]
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Printed vinyl", "cost": 120, "markup": 25, "active": true},
+        {"id": "premium", "name": "Cast vinyl", "cost": 240, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Vehicle graphics", "min": 1, "setup": 0, "rate": 120, "discount": 0, "active": true},
+        {"id": "batch", "name": "Vehicle graphics · volume", "min": 5, "setup": 0, "rate": 120, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "surface-preparation", "name": "Surface preparation", "cost": 600, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "vehicle-branding",
+      "name": "Vehicle branding",
+      "group": "Branding & advertising",
+      "unitLabel": "panel",
+      "quantityLabel": "Matching panels",
+      "dimensionUnit": "ft",
+      "widthLabel": "Panel width",
+      "heightLabel": "Panel height"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Outdoor flex", "cost": 40, "markup": 25, "active": true},
+        {"id": "premium", "name": "Mesh banner", "cost": 65, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Outdoor graphics", "min": 1, "setup": 0, "rate": 40, "discount": 0, "active": true},
+        {"id": "batch", "name": "Outdoor graphics · volume", "min": 5, "setup": 0, "rate": 40, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "mounting-kit", "name": "Mounting kit", "cost": 850, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "outdoor-advertising",
+      "name": "Outdoor advertising",
+      "group": "Branding & advertising",
+      "unitLabel": "display",
+      "quantityLabel": "Displays",
+      "dimensionUnit": "ft",
+      "widthLabel": "Width",
+      "heightLabel": "Height"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Heavy flex", "cost": 40, "markup": 25, "active": true},
+        {"id": "premium", "name": "Backlit flex", "cost": 75, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Billboard production", "min": 1, "setup": 0, "rate": 60, "discount": 0, "active": true},
+        {"id": "batch", "name": "Billboard production · volume", "min": 5, "setup": 0, "rate": 60, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "rigging", "name": "Rigging", "cost": 8000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "billboard-advertising",
+      "name": "Billboards",
+      "group": "Branding & advertising",
+      "unitLabel": "face",
+      "quantityLabel": "Printed faces",
+      "dimensionUnit": "ft",
+      "widthLabel": "Face width",
+      "heightLabel": "Face height"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Polyester", "cost": 60, "markup": 25, "active": true},
+        {"id": "premium", "name": "Satin", "cost": 95, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Fabric printing", "min": 1, "setup": 0, "rate": 55, "discount": 0, "active": true},
+        {"id": "batch", "name": "Fabric printing · volume", "min": 5, "setup": 0, "rate": 55, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "flag-pole", "name": "Flag pole", "cost": 650, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "flags",
+      "name": "Flags",
+      "group": "Branding & advertising",
+      "unitLabel": "flag",
+      "quantityLabel": "Flags",
+      "dimensionUnit": "ft",
+      "widthLabel": "Flag width",
+      "heightLabel": "Flag height"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Laminate", "cost": 800, "markup": 25, "active": true},
+        {"id": "premium", "name": "Timber veneer", "cost": 1400, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Fit-out", "min": 1, "setup": 0, "rate": 800, "discount": 0, "active": true},
+        {"id": "batch", "name": "Fit-out · volume", "min": 5, "setup": 0, "rate": 800, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "site-survey", "name": "Site survey", "cost": 5000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "interiors-fit-outs",
+      "name": "Interiors & fit-outs",
+      "group": "Interiors & production",
+      "unitLabel": "room",
+      "quantityLabel": "Matching rooms",
+      "dimensionUnit": "ft",
+      "widthLabel": "Room width",
+      "heightLabel": "Room depth"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Acrylic model", "cost": 32000, "markup": 25, "active": true},
+        {"id": "premium", "name": "Resin model", "cost": 42500, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Scale model fabrication", "min": 1, "setup": 0, "rate": 20000, "discount": 0, "active": true},
+        {"id": "batch", "name": "Scale model fabrication · volume", "min": 5, "setup": 0, "rate": 20000, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "display-case", "name": "Display case", "cost": 10000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "architectural-models",
+      "name": "Architectural models",
+      "group": "Interiors & production",
+      "unitLabel": "model",
+      "quantityLabel": "Models",
+      "dimensionUnit": "m",
+      "widthLabel": "Model base width",
+      "heightLabel": "Model base depth"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Fibreglass", "cost": 1600, "markup": 25, "active": true},
+        {"id": "premium", "name": "Cast resin", "cost": 2300, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Sculpture fabrication", "min": 1, "setup": 0, "rate": 1500, "discount": 0, "active": true},
+        {"id": "batch", "name": "Sculpture fabrication · volume", "min": 5, "setup": 0, "rate": 1500, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "plinth", "name": "Plinth", "cost": 6000, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "sculptures-monuments",
+      "name": "Sculptures & monuments",
+      "group": "Interiors & production",
+      "unitLabel": "sculpture",
+      "quantityLabel": "Sculptures",
+      "dimensionUnit": "ft",
+      "widthLabel": "Base width",
+      "heightLabel": "Base depth"
+    },
+    {
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [
+        {"id": "standard", "name": "Acrylic paint", "cost": 240, "markup": 25, "active": true},
+        {"id": "premium", "name": "Metallic paint", "cost": 400, "markup": 25, "active": true}
+      ],
+      "tiers": [
+        {"id": "standard", "name": "Hand lettering", "min": 1, "setup": 0, "rate": 900, "discount": 0, "active": true},
+        {"id": "batch", "name": "Hand lettering · volume", "min": 5, "setup": 0, "rate": 900, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "surface-priming", "name": "Surface priming", "cost": 1500, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "custom-calligraphy",
+      "name": "Custom calligraphy",
+      "group": "Interiors & production",
+      "unitLabel": "mural",
+      "quantityLabel": "Murals",
+      "dimensionUnit": "ft",
+      "widthLabel": "Mural width",
+      "heightLabel": "Mural height"
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "On-site crew", "min": 1, "setup": 0, "rate": 6500, "discount": 0, "active": true},
+        {"id": "batch", "name": "On-site crew · volume", "min": 10, "setup": 0, "rate": 6500, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "travel-allowance", "name": "Travel allowance", "cost": 1200, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "project-execution",
+      "name": "Project execution",
+      "group": "Interiors & production",
+      "unitLabel": "crew day",
+      "quantityLabel": "Sites",
+      "factors": [
+        {
+          "label": "Days per site",
+          "initial": 1
+        },
+        {
+          "label": "Crews per site",
+          "initial": 1
+        }
+      ]
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Gift production", "min": 1, "setup": 0, "rate": 1500, "discount": 0, "active": true},
+        {"id": "batch", "name": "Gift production · volume", "min": 50, "setup": 0, "rate": 1500, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "individual-gift-box", "name": "Individual gift box", "cost": 300, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "corporate-gifts",
+      "name": "Corporate gifts & awards",
+      "group": "Gifts & awards",
+      "unitLabel": "gift item",
+      "quantityLabel": "Gift sets",
+      "factors": [
+        {
+          "label": "Items per set",
+          "initial": 1
+        }
+      ]
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Medal casting", "min": 1, "setup": 0, "rate": 450, "discount": 0, "active": true},
+        {"id": "batch", "name": "Medal casting · volume", "min": 100, "setup": 0, "rate": 450, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "printed-ribbon", "name": "Printed ribbon", "cost": 90, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "medals",
+      "name": "Medals",
+      "group": "Gifts & awards",
+      "unitLabel": "medal",
+      "quantityLabel": "Categories",
+      "factors": [
+        {
+          "label": "Medals per category",
+          "initial": 3
+        }
+      ]
+    },
+    {
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "moq": 1,
+      "waste": 0,
+      "materials": [],
+      "tiers": [
+        {"id": "standard", "name": "Trophy assembly", "min": 1, "setup": 0, "rate": 2200, "discount": 0, "active": true},
+        {"id": "batch", "name": "Trophy assembly · volume", "min": 20, "setup": 0, "rate": 2200, "discount": 5, "active": true}
+      ],
+      "addons": [
+        {"id": "name-engraving", "name": "Name engraving", "cost": 250, "per": "piece", "active": true},
+        {"id": "design", "name": "Design service", "cost": 3000, "per": "job", "active": true}
+      ],
+      "id": "trophies",
+      "name": "Trophies",
+      "group": "Gifts & awards",
+      "unitLabel": "trophy",
+      "quantityLabel": "Categories",
+      "factors": [
+        {
+          "label": "Trophies per category",
+          "initial": 1
         }
       ]
     }
