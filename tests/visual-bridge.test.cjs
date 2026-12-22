@@ -1,0 +1,22 @@
+const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+let route;
+const wp = {apiFetch:{use:fn=>route=fn},element:{},components:{},editor:{}};
+const saVisualEditor={id:175,restBase:'pages',postType:'page'};
+const saVisualSections=[{part:0},{part:1}];
+vm.runInNewContext(fs.readFileSync(require.resolve('../inc/visual-editor/bridge.js'),'utf8'),{window:{wp,saVisualEditor,saVisualSections},Headers,Response});
+(async()=>{
+ const post={id:175,type:'page',content:{raw:'Original native text',rendered:'live'},meta:{other:1}};
+ const options={path:'/wp/v2/pages/175?context=edit'};
+ const result=await route(options,()=>post);
+ assert.match(result.content.raw,/visual-section.*"part":1/);
+ assert.equal(post.content.raw,'Original native text');
+ const http=await route(options,()=>new Response(JSON.stringify(post)));
+ assert.equal((await http.json()).content.raw,result.content.raw);
+ const save={...options,data:{meta:{keep:1},content:result.content.raw}};
+ const send=opt=>{assert(!('content' in opt.data));assert.equal(opt.data.meta.keep,1);return post};
+ await route(save,send);
+ await route({...save,path:'/wp/v2/pages/175/autosaves'},send);
+ assert.equal((await route({path:'/wp/v2/pages/176'},()=>post)).content.raw,post.content.raw);
+ assert.equal((await route(options,()=>({...post,id:176}))).content.raw,post.content.raw);
+ console.log('PASS scoped preload, response and autosave preserve native data');
+})().catch(e=>{console.error(e);process.exitCode=1;});

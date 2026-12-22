@@ -12,13 +12,16 @@ function stateart_editor_path() {
 }
 
 function stateart_editor_id() {
+ // A query-string preview must never be mistaken for the home page.
+ if ( function_exists('is_preview') && is_preview() && '/' === stateart_editor_path()
+  && (int) get_queried_object_id() !== (int) get_option('page_on_front') ) return 0;
  $pages = stateart_editor_registry();
  return (int) ( $pages[ stateart_editor_path() ] ?? 0 );
 }
 
 /** Byte offsets let us replace values without reserializing or changing the layout. */
 function stateart_editor_fields( $html, $calculator = false ) {
- $fields = array(); $stack = array(); $counts = array(); $heading = 'Page introduction';
+ $picture_sources = array(); $fields = array(); $stack = array(); $counts = array(); $heading = 'Page introduction';
  $pattern = '~<!--[\s\S]*?-->|<(script|style|noscript|svg|form|canvas)\b[^>]*>[\s\S]*?</\1\s*>|<(?:[^>"\x27]|"[^"]*"|\x27[^\x27]*\x27)+>|[^<]+|<~i';
  preg_match_all( $pattern, $html, $tokens, PREG_OFFSET_CAPTURE | PREG_SET_ORDER );
  foreach ( $tokens as $token ) {
@@ -32,12 +35,16 @@ function stateart_editor_fields( $html, $calculator = false ) {
   }
   if ( preg_match( '~^<([a-z0-9:-]+)\b~i', $raw, $open ) ) {
    $tag = strtolower( $open[1] );
+   if ( 'picture' === $tag ) $picture_sources = array();
    $parent = implode( '/', array_column( $stack, 'key' ) );
    $position_key = $parent . '/' . $tag;
    $counts[$position_key] = ( $counts[$position_key] ?? 0 ) + 1;
    $key = $position_key . '[' . $counts[$position_key] . ']';
-   preg_match_all( '~\b(src|href|alt|poster|srcset)\s*=\s*(["\x27])(.*?)\2~is', $raw, $attrs, PREG_OFFSET_CAPTURE | PREG_SET_ORDER );
+   preg_match_all( '~(?<![\w:-])(src|href|alt|poster|srcset)\s*=\s*(["\x27])(.*?)\2~is', $raw, $attrs, PREG_OFFSET_CAPTURE | PREG_SET_ORDER );
    $set = array(); foreach ( $attrs as $attr ) $set[strtolower($attr[1][0])] = $attr;
+   if ( 'source' === $tag && isset( $set['srcset'] ) && 'picture' === ( end($stack)['tag'] ?? '' ) ) {
+    $picture_sources[] = array( $set['srcset'][3][1] + $offset, strlen( $set['srcset'][3][0] ) );
+   }
    foreach ( $set as $name => $attr ) {
     if ( 'srcset' === $name || ! in_array( $tag, array('a','img','video','source'), true ) ) continue;
     if ( 'href' === $name && ( 'a' !== $tag || preg_match( '~\bdata-brief\b~', $raw ) ) ) continue;
@@ -47,6 +54,12 @@ function stateart_editor_fields( $html, $calculator = false ) {
     $type = 'alt' === $name ? 'text' : ( in_array($name,array('src','poster'),true) ? 'image' : 'url' );
     $field = array('id'=>$id,'type'=>$type,'label'=>ucfirst($name).' · '.$tag,'group'=>$heading,'default'=>$default,'offset'=>$offset+$attr[3][1],'length'=>strlen($attr[3][0]));
     if ( 'src' === $name && isset($set['srcset']) ) $field['srcset'] = array($offset+$set['srcset'][3][1],strlen($set['srcset'][3][0]));
+    if ( 'src' === $name && 'img' === $tag && 'picture' === ( end($stack)['tag'] ?? '' ) ) {
+     $field['alternates'] = $picture_sources; $picture_sources = array();
+    }
+    if ( 'poster' === $name && preg_match( '~\sdata-mobile-poster=(["\x27])(.*?)\1~i', $raw, $mobile, PREG_OFFSET_CAPTURE ) ) {
+     $field['alternates'][] = array( $offset + $mobile[2][1], strlen( $mobile[2][0] ) );
+    }
     $fields[] = $field;
    }
    if ( ! in_array($tag,array('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'),true) && ! preg_match('~/\s*>$~',$raw) ) {
@@ -88,6 +101,7 @@ function stateart_editor_replace( $html, $fields, $values ) {
    $value = stateart_editor_safe_url($value);
    if ( null === $value ) continue;
    $value = esc_attr($value);
+   foreach ( $field['alternates'] ?? array() as $alternate ) $changes[] = array( $alternate[0], $alternate[1], $value );
    if ( isset($field['srcset']) ) $changes[] = array($field['srcset'][0],$field['srcset'][1],'');
   } else {
    $value = ($field['prefix']??'').esc_html($value).($field['suffix']??'');
@@ -103,7 +117,7 @@ function stateart_editor_clean_values( $value ) {
  if ( ! is_array($value) || count($value)>2000 ) return array();
  $clean=array();
  foreach($value as $key=>$text) {
-  if ( ! is_scalar($text) || ! preg_match('/^(?:[a-f0-9]{24}(?:-\d+)?|seo_title|seo_description)$/D',(string)$key) ) continue;
+  if ( ! is_scalar($text) || ! preg_match('/^(?:[a-f0-9]{24}(?:-\d+)?|media_[a-f0-9]{24}|seo_title|seo_description)$/D',(string)$key) ) continue;
   $clean[$key]=mb_substr(sanitize_textarea_field((string)$text),0,12000);
  }
  return $clean;
@@ -116,6 +130,7 @@ function stateart_editor_output( $html, $post_id, $scope = 'main' ) {
  $main=$match[0][0]; $offset=$match[0][1];
  $fields=stateart_editor_fields($main,'body'===$scope);
  $hash=hash('sha256',$main);
+ if ( function_exists( 'sa_visual_capture' ) ) sa_visual_capture( $post_id, $html, $main, $scope, $hash );
  if ( get_post_meta($post_id,'_stateart_editor_source_hash',true)!==$hash ) {
   $public=array_map(static function($field){return array_intersect_key($field,array_flip(array('id','type','label','group','default')));},$fields);
   update_post_meta($post_id,'_stateart_editor_fields',$public);

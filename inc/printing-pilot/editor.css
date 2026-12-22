@@ -31,3 +31,4 @@ body.sa-print-editor {
 .sa-print-editor .cs-row a {color:inherit}
 .sa-print-editor .faq-item summary {cursor:pointer}
 .sa-print-editor .svc-work {scroll-margin-top:64px}
+body.sa-print-editor *,body.sa-print-editor *::before,body.sa-print-editor *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}

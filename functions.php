@@ -32,6 +32,7 @@ require get_template_directory() . '/inc/markdown.php';
 require get_template_directory() . '/inc/page-editor.php';
 require get_template_directory() . '/inc/editor-sync.php';
 require get_template_directory() . '/inc/printing-pilot/pilot.php';
+require get_template_directory() . '/inc/visual-editor/editor.php';
 
 // Install once. Respect existing pages and subsequent editorial changes.
 add_action( 'init', function () {

@@ -1,0 +1,150 @@
+/* Gutenberg content iframe only. No public theme files import these rules. */
+body.sa-visual-editor .ticker-track .tk-pass ~ .tk-pass { display: none !important; }
+body.sa-visual-editor,
+body.sa-visual-editor *,
+body.sa-visual-editor::before,
+body.sa-visual-editor::after,
+body.sa-visual-editor *::before,
+body.sa-visual-editor *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+body.sa-visual-editor:not(.sa-calculator) {
+	margin: 0 auto;
+	padding: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: 16px/1.25 'Inter Tight', Arial, sans-serif;
+	letter-spacing: -.005em;
+}
+body.sa-visual-editor :is(.editor-visual-editor__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper, .wp-block-post-title, .block-editor-default-block-appender) {
+	display: none;
+}
+body.sa-visual-editor .is-root-container {
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+}
+body.sa-visual-editor [data-sa-section] {
+	scroll-margin-block: 64px;
+	max-width: none !important;
+	min-width: 0;
+}
+body.sa-visual-editor [data-sa-section]:not(.cs-outcome, .cs-pair, .cs-img, main) {
+	margin: 0 !important;
+}
+body.sa-visual-editor .sa-run {
+	display: inline;
+	white-space: normal !important;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	cursor: text;
+	pointer-events: auto;
+	overflow-wrap: anywhere;
+}
+body.sa-visual-editor .sa-run:empty { display: inline-block; min-width: 1ch; }
+body.sa-visual-editor :is(.sa-run,img[role="button"]):hover {
+	outline: 1px dashed var(--cyan);
+	outline-offset: 2px;
+}
+body.sa-visual-editor :is(.sa-run:focus,img[role="button"]:focus-visible) {
+	outline: 2px solid var(--cyan);
+	outline-offset: 3px;
+}
+body.sa-visual-editor img[role="button"] { cursor: pointer; pointer-events: auto; }
+body.sa-visual-editor :is(.ar-index,.jr-text) h2 a::after,
+body.sa-visual-editor :is(.hero-shade,.slider-ui,.svc-cap) { pointer-events: none; }
+body.sa-visual-editor .svc-cap .sa-run { pointer-events: auto; }
+body.sa-visual-editor :is(.loader,.wipe,.cursor,.svc-stack,.index-peek,.next-peek,.sa-cross,.lb,.hero-pause) {
+	display: none !important;
+}
+
+/* Display final reveal states without running frontend scripts or motion. */
+body.sa-visual-editor :is(
+	.rv, .ln>span, .wm>span, .svc a, .names .n span, .hero-word .ch,
+	.hero-word .logo-svg, .hero-tag, .hero-foot>a, .hero-media img,
+	.card .media, .card .media img, .card .media.type-card>*, .card .cap .ln>span,
+	.cap p, .cap .circle, .row-img img, .cs-tags li, .cs-cover img, .cs-img .frame,
+	.cs-img img, .cs-next-list a, .slide, .svc-shot img, .jr-pic img
+) {
+	transform: none !important;
+	translate: none !important;
+	opacity: 1 !important;
+	clip-path: none !important;
+}
+body.sa-visual-editor .card .media::after { display: none !important; }
+body.sa-visual-editor :is(.w,.cs-next-list:hover a) { color: inherit; }
+body.sa-visual-editor :is(.ar-index article:hover h2,.view-all:hover span,.proof-link:hover span,.card:active) { transform: none; }
+body.sa-visual-editor :is(.cs-tags,.svc-grid,.sv-steps,.sv-list,.cs-next-list,.cs-stats,.ar-work,.svc,.logo-grid) { padding-inline-start: 0; }
+body.sa-visual-editor .cs-title { margin: 0; }
+body.sa-visual-editor .cs-row a { color: inherit; }
+body.sa-visual-editor .svc-work { scroll-margin-top: 64px; }
+body.sa-visual-editor details summary { cursor: pointer; }
+body.sa-visual-editor .list-work .card[hidden] { display: block !important; }
+body.sa-visual-editor .list-work .cap p { white-space: normal; overflow: visible; }
+body.sa-visual-editor .list-work .cap p .go { display: inline; }
+body.sa-visual-editor .cap p .sa-run:first-child { color: inherit; margin-right: 0; }
+body.sa-visual-editor .cs-stats b .sa-run,
+body.sa-visual-editor .score b .sa-run { margin: 0; font: inherit; color: inherit; }
+
+/* Keep all slides accessible without a running carousel or a sticky hero. */
+body.sa-visual-editor.home .hero { position: relative; }
+body.sa-visual-editor .slides { gap: 40px; }
+body.sa-visual-editor .slide { grid-area: auto; pointer-events: auto; }
+body.sa-visual-editor :is(.logo-row,.ticker-track,.tk-pass) { flex-wrap: wrap; width: auto; }
+body.sa-visual-editor .ticker-track .sa-run { padding: 0; color: inherit; }
+body.sa-visual-editor .ticker-track .tk-pass>span { white-space: normal; }
+body.sa-visual-editor .hero-media:has(>img:nth-of-type(2)) { overflow: auto; }
+body.sa-visual-editor .hero-media:has(>img:nth-of-type(2)) img { position: relative; }
+@media (orientation: landscape) {
+	body.sa-visual-editor .hero-media img[data-stateart-reel] { object-fit: cover !important; }
+}
+
+/* Render each calculator panel inline so its labels can be selected. */
+body.sa-visual-editor.sa-calculator {
+	font-family: Inter, system-ui, sans-serif;
+	background: var(--bg);
+	color: var(--ink);
+	padding-bottom: 0;
+}
+body.sa-visual-editor.sa-calculator main[data-sa-section] { max-width: 640px !important; margin: 0 auto; }
+body.sa-visual-editor.sa-calculator :is(.tabs,.install,.cta .b1) { display: flex !important; }
+body.sa-visual-editor.sa-calculator :is(.pane,#sResult,#emailError) { display: block !important; }
+body.sa-visual-editor.sa-calculator .install { gap: 12px; padding: 12px 14px; align-items: center; }
+body.sa-visual-editor.sa-calculator .cta { position: static; }
+body.sa-visual-editor.sa-calculator :is(input,select) { pointer-events: none; }
+body.sa-visual-editor.sa-calculator .sa-run { margin: 0; }
+
+/* Gutenberg replaces the public main element. Mirror its service hero rules here. */
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="architectural-models/"]){--work-photo:url("../../assets/img/work/architectural-models/03.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="branding/"]){--work-photo:url("../../assets/img/work/branding/03.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="corporate-gifts/"]){--work-photo:url("../../assets/img/work/corporate-gifts/02.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="events-stages/"]){--work-photo:url("../../assets/img/work/events-stages/02.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="exhibition-stands/"]){--work-photo:url("../../assets/img/work/exhibition-stands/03.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="festive-decor/"]){--work-photo:url("../../assets/img/work/festive-decor/03.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="interiors-fit-outs/"]){--work-photo:url("../../assets/img/work/interiors-fit-outs/01.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="outdoor-advertising/"]){--work-photo:url("../../assets/img/work/outdoor-advertising/04.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="packaging/"]){--work-photo:url("../../assets/img/work/packaging/02.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="printing/"]){--work-photo:url("../../assets/img/work/printing/02.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="project-execution/"]){--work-photo:url("../../assets/img/work/project-execution/03.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="sculptures-monuments/"]){--work-photo:url("../../assets/img/work/sculptures-monuments/03.webp")}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="signage/"]){--work-photo:url("../../assets/img/work/signage/08.webp")}
+
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work){display:grid;grid-template-columns:51% 49%}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work)>*{grid-column:1/-1;min-width:0}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work)>.svc-hero{grid-column:1;grid-row:1;padding-bottom:0;gap:26px}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work)>.cs-statement{grid-column:1;grid-row:2;padding-block:clamp(40px,4vw,76px) 36px}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-work)>.svc-hero .cs-title{font-size:clamp(44px,5.1vw,94px);overflow-wrap:anywhere}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work)::before{content:"";grid-column:2;grid-row:1/3;margin:150px var(--pad) 36px 0;background:var(--work-photo) center/cover no-repeat}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(.svc-work img[src*="branding/"])::before{background-size:contain}
+@media(max-width:900px){
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work){grid-template-columns:100%}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work)::before{grid-column:1;grid-row:2;aspect-ratio:1.5;margin:32px var(--pad) 0}
+body.sa-visual-editor :is(.is-root-container, [data-sa-main]):has(>.svc-hero + .cs-statement + .svc-work)>.cs-statement{grid-row:3;padding-bottom:0}
+}
