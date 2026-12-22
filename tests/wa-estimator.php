@@ -14,6 +14,8 @@ function reply($choice,$text=''){
 }
 function ensure($ok){if(!$ok)throw new RuntimeException('Menu assertion failed');}
 $welcome=reply('','Hi')['interactive'];
+foreach(stateart_wa_sources() as $slug) ensure(reply('',"Hi [SA:$slug]")['interactive']===$welcome);
+ensure(reply('','Hi Stateart, I would like to discuss a project. [SA:website]')['interactive']===$welcome);
 ensure($welcome['type']==='list' && $welcome['action']['button']==='Choose an option');
 $message=$welcome['body']['text'];
 ensure(str_starts_with($message,'Assalam o Alaikum!') && strlen($message)<=1024);

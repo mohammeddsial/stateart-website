@@ -2,6 +2,37 @@
 /** Stateart Calculator. Credentials live in wp-config.php, never in the public calculator. */
 defined( 'ABSPATH' ) || exit;
 
+// Only public channel names and a fixed destination. Never put a client identifier in a link.
+function stateart_wa_sources() {
+	return array( 'facebook', 'instagram', 'youtube', 'x', 'linkedin', 'tiktok', 'pinterest', 'threads', 'behance', 'google', 'bing', 'website', 'google_ads', 'bing_ads', 'facebook_ads', 'instagram_ads', 'meta_ads', 'google_business' );
+}
+
+add_action( 'parse_request', static function() {
+	$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	if ( ! preg_match( '~^/wa/([a-z_]+)/?$~D', (string) $path, $match )
+		|| ! in_array( $match[1], stateart_wa_sources(), true )
+		|| ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) return;
+	$url = 'https://wa.me/923117778601?text=' . rawurlencode( 'Hi [SA:' . $match[1] . ']' );
+	$script = '/assets/js/lead-tracking.js';
+	status_header( 200 );
+	nocache_headers();
+	header( 'X-Robots-Tag: noindex, nofollow' );
+	header( 'Referrer-Policy: no-referrer' );
+	header( 'Content-Type: text/html; charset=UTF-8' );
+	if ( 'HEAD' === $_SERVER['REQUEST_METHOD'] ) exit;
+	?>
+	<!doctype html><html lang="en"><head>
+	<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>WhatsApp Stateart Pakistan</title>
+	<style>body{font:1rem/1.6 system-ui;color:#17294f;display:grid;place-items:center;min-height:90vh;text-align:center}a{display:inline-block;padding:.8rem 1.3rem;background:#17294f;color:white;border-radius:.5rem}</style>
+	</head><body><main><strong>Stateart Pakistan</strong><p>Opening WhatsApp…</p>
+	<a id="sa-chat" rel="nofollow noreferrer" href="<?php echo esc_url( $url ); ?>">Continue to WhatsApp</a></main>
+	<script data-no-defer="1" data-no-optimize="1" src="<?php echo esc_url( get_template_directory_uri() . $script . '?v=' . filemtime( get_template_directory() . $script ) ); ?>"></script>
+	</body></html>
+	<?php
+	exit;
+}, -110 );
+
 function stateart_wa_catalog() {
 	return array(
 		'print' => array( 'Print & packaging', 'پرنٹنگ اور پیکیجنگ', array(
@@ -88,6 +119,11 @@ function stateart_wa_reply( $from, $message ) {
 	$key = 'sa_wa_' . hash_hmac( 'sha256', $from, wp_salt() );
 	$choice = $message['interactive']['list_reply']['id'] ?? '';
 	$text = strtolower( trim( $message['text']['body'] ?? '' ) );
+	// Let tagged greetings open the menu without auto-replying to free text.
+	if ( preg_match( '/^(.*?)\s*\[sa:([a-z_]+)\]$/D', $text, $tag ) && in_array( $tag[2], stateart_wa_sources(), true ) ) {
+		$text = trim( $tag[1] );
+		if ( 'hi stateart, i would like to discuss a project.' === $text ) $text = 'hi';
+	}
 	if ( ! $choice ) {
 		$commands = array(
 			'hi' => 'menu', 'hello' => 'menu', 'hey' => 'menu', 'menu' => 'menu', 'start' => 'menu',
@@ -327,6 +363,15 @@ function stateart_ycloud_webhook( $request ) {
 		'from' => substr( $msg['from'], 1 ),
 		'timestamp' => strtotime( $msg['sendTime'] ),
 	);
+	// Normalize the signed provider's ad/post metadata. Discard click IDs and URL paths.
+	if ( is_array( $msg['referral'] ?? null ) ) {
+		$ref = $msg['referral'];
+		$ref_url = $ref['source_url'] ?? $ref['sourceUrl'] ?? '';
+		$message['referral'] = array(
+			'source_type' => $ref['source_type'] ?? $ref['sourceType'] ?? '',
+			'source_url'  => is_string( $ref_url ) ? 'https://' . wp_parse_url( $ref_url, PHP_URL_HOST ) : '',
+		);
+	}
 	if ( 'text' === $msg['type'] && is_string( $msg['text']['body'] ?? null ) ) {
 		$message['text'] = array( 'body' => $msg['text']['body'] );
 	} elseif ( 'interactive' === $msg['type'] && is_string( $msg['interactive']['list_reply']['id'] ?? null ) ) {

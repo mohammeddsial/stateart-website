@@ -14,6 +14,12 @@ function setup(host='stateart.pk', pathname='/contact/', standalone=false, ifram
  const parent=options.parent || {gtag:(...args)=>events.push(args)};
  const location=new URL(`https://${host}${pathname}?email=private@example.com${options.hash || '#secret'}`);
  const context=vm.createContext({window,document,parent,URL,Date,location});
+ document.querySelectorAll=()=>options.links||[];
+ document.getElementById=()=>options.bridge;
+ window.setTimeout=fn=>fn();
+ location.replace=href=>window.destination=href;
+ window.sessionStorage=options.storage;
+ if(options.query)location.search=options.query;
  vm.runInContext(source,context);
  const emit=(name,value={})=>(listeners[name]||[]).forEach(fn=>fn(value));
  document.dispatchEvent=event=>emit(event.type,event);
@@ -85,18 +91,36 @@ async function workerTest(prefix) {
  const key=prefix?'stateart-calculator-ur-v':'stateart-calculator-v';
  let installed;
  const self={registration:{scope},addEventListener:(name,fn)=>listeners[name]=fn,clients:{claim(){}},skipWaiting(){}};
- const caches={open:async name=>{assert.equal(name,key+'12');return {addAll:files=>installed=files,match:path=>path}},delete:name=>removed.push(name)};
+ let activeVersion;
+ const caches={open:async name=>{activeVersion=Number(name.slice(key.length));assert(name.startsWith(key)&&Number.isInteger(activeVersion)&&activeVersion>=14);return {addAll:files=>installed=files,match:path=>path}},delete:name=>removed.push(name)};
  vm.runInNewContext(src,{self,caches,fetch:async()=>{throw Error('mock offline')}});
  let completion;
  const event={waitUntil:promise=>completion=promise};
  listeners.install(event);await completion;
  listeners.activate(event);await completion;
  for (const file of ['tracking.js','print-catalog.js','print-products.js','print-products.css']) assert(installed.includes(file));
- assert(removed.includes(key+'11')&&removed.every(name=>name.startsWith(key)&&name!==key+'12'),'clear only old caches in the active locale');
+ assert(removed.includes(key+(activeVersion-1))&&removed.every(name=>name.startsWith(key)&&name!==key+activeVersion),'clear only old caches in the active locale');
  listeners.fetch({request:{url:scope+'tracking.js',method:'GET'},respondWith:promise=>completion=promise});
  assert.equal(await completion,'tracking.js');
 }
 {
+ for(const [query,referrer,expected] of [['?utm_source=ig','','instagram'],['?utm_source=facebook&utm_medium=cpc','','facebook_ads'],['?msclkid=private','','bing_ads'],['','https://www.google.com.pk/','google'],['','https://bing.com/','bing'],['','https://fakeinstagram.com/','website']]){
+  const storage={getItem(){return this.value},setItem(k,v){this.value=v}};
+  const links=[{href:'https://wa.me/923117778601?text=Hi%20%5BSA%3Awebsite%5D'},{href:'https://wa.me/1234567'}];
+  const site=setup('stateart.pk','/',false,false,{query,referrer,links,storage});
+  assert.equal(new URL(links[0].href).searchParams.get('text'),'Hi [SA:'+expected+']');
+  assert.equal(links[1].href,'https://wa.me/1234567');
+  const next=setup('stateart.pk','/contact/',false,false,{referrer:'https://stateart.pk/',storage});
+  next.click(links[0].href);
+  assert.equal(next.events[0][2].sa_enquiry_source,expected);
+  assert(!JSON.stringify(next.events).includes('private'));
+ }
+ const bridge={href:'https://wa.me/923117778601?text=Hi%20%5BSA%3Ax%5D',addEventListener(){}};
+ const link=setup('stateart.pk','/wa/x/',true,false,{bridge});
+ assert.equal(link.window.destination,bridge.href);
+ assert.equal(link.window.dataLayer[2][1],'whatsapp_click');
+ assert.equal(link.window.dataLayer[2][2].sa_enquiry_source,'x');
+ assert(!JSON.stringify(link.window.dataLayer).includes('923117778601'));
  const app=setup('stateart.pk','/calculator/',true);
  assert.equal(app.scripts.length,1);
  assert.equal(app.window.dataLayer[1][0],'config');

@@ -23,7 +23,7 @@ foreach ( array( 'nav-whatsapp', 'cp-btn cp-wa' ) as $class ) {
 	ob_start();
 	stateart_whatsapp_link( $class, 'WhatsApp Stateart' );
 	$link = ob_get_clean();
-	check_mobile( str_contains( $link, 'href="https://wa.me/923117778601?text=A%20%26%20B%3F"' ), 'Unexpected WhatsApp number or message' );
+	check_mobile( str_contains( $link, 'href="https://wa.me/923117778601?text=A%20%26%20B%3F%20%5BSA%3Awebsite%5D"' ), 'Unexpected WhatsApp number or message' );
 	check_mobile( str_contains( $link, 'aria-label="WhatsApp Stateart"' ) && str_contains( $link, 'rel="noopener"' ), 'Unnamed or unsafe link' );
 }
 ob_start();
