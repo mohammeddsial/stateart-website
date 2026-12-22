@@ -21,19 +21,22 @@ foreach ( stateart_error_messages() as $code => $copy ) {
 	ob_start();
 	?>
 <!doctype html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<title><?php echo $code . ' ' . $copy[0]; ?> | Stateart</title>
+<title><?php echo $code . ' ' . $copy[2]; ?> | اسٹیٹ آرٹ</title>
 <style>
 :root{--paper:#fff;--navy:#1a2a5e;--ink:#0f1a36;--ink-3:#26335e;--cyan:#00aeef;--pad:clamp(20px,4vw,70px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:16px/1.25 'Inter Tight',Arial,sans-serif;color:var(--ink)}
 a{color:inherit;text-decoration:none}
 .pad{padding-inline:var(--pad)}
-header{position:absolute;top:24px;left:0;right:0;max-width:1920px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;top:24px;left:0;right:0;max-width:1920px;margin:auto}
+header button{font:inherit;background:none;color:inherit;border:0;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+header button:lang(en){font-family:Arial,sans-serif}
+header button:lang(ur){font-family:Nastaliq,Tahoma,serif;line-height:2.3}
 header img{width:clamp(90px,17vw,132px)}
 .btn{background:var(--navy);color:#fff;padding:12px 24px;border-radius:2px}
 .u{border-bottom:1px solid;padding-bottom:2px}
@@ -43,20 +46,32 @@ html:lang(ur) body{font-family:Nastaliq,Tahoma,serif}
 </style>
 </head>
 <body>
-<header class="pad"><a href="/"><img src="<?php echo $base; ?>/assets/img/logo/stateart-logo.svg" alt="Stateart"></a></header>
-<?php stateart_error_panel( $code, false, '/', '/services/' ); ?>
+<header class="pad">
+	<a href="/urdu/"><img src="<?php echo $base; ?>/assets/img/logo/stateart-logo.svg" alt="اسٹیٹ آرٹ"></a>
+	<button hidden type="button" lang="en" dir="ltr">English</button>
+</header>
+<?php stateart_error_panel( $code, true, '/urdu/', '/urdu/services/' ); ?>
+<template><?php stateart_error_panel( $code, false, '/', '/services/' ); ?></template>
 <script>
-if (/^\/urdu(?:\/|$)/.test(location.pathname)) {
-  document.documentElement.lang='ur';
-  document.documentElement.dir='rtl';
-  const [title,lead]=<?php echo json_encode( array_slice( $copy, 2 ), JSON_UNESCAPED_UNICODE ); ?>;
-  document.title='<?php echo $code; ?> '+title+' | اسٹیٹ آرٹ';
-  document.querySelector('h1').lastChild.textContent=title;
-  document.querySelector('main p').textContent=lead;
-  document.querySelector('.btn').lastChild.textContent='مرکزی صفحہ';
-  document.querySelector('.u').textContent='<?php echo ( $code >= 500 || 429 === $code ) ? 'ای میل کریں' : 'خدمات دیکھیں'; ?>';
-  document.querySelectorAll('a[href^="/"]').forEach(a=>a.href='/urdu'+a.pathname);
-}
+const switcher = document.querySelector('header button');
+const alternate = document.querySelector('template').content;
+switcher.hidden = false;
+switcher.addEventListener('click', () => {
+  const urdu = switcher.lang === 'ur';
+  const root = document.documentElement;
+  root.lang = switcher.lang;
+  root.dir = switcher.dir;
+  const current = document.querySelector('main');
+  current.replaceWith(alternate.querySelector('main'));
+  alternate.append(current);
+  const brand = urdu ? 'اسٹیٹ آرٹ' : 'Stateart';
+  document.title = document.querySelector('h1').textContent + ' | ' + brand;
+  document.querySelector('header a').href = urdu ? '/urdu/' : '/';
+  document.querySelector('header img').alt = brand;
+  switcher.lang = urdu ? 'en' : 'ur';
+  switcher.dir = urdu ? 'ltr' : 'rtl';
+  switcher.textContent = urdu ? 'English' : 'اردو';
+});
 </script>
 </body>
 </html>

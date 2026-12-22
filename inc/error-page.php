@@ -23,7 +23,7 @@ function stateart_error_messages() {
 	);
 }
 
-function stateart_error_panel( $code, $urdu, $home, $services ) {
+function stateart_error_panel( $code, $urdu, $home, $services, $language_link = false ) {
 	$copy = stateart_error_messages()[ $code ];
 	$title = $copy[ $urdu ? 2 : 0 ];
 	$lead = $copy[ $urdu ? 3 : 1 ];
@@ -44,6 +44,13 @@ function stateart_error_panel( $code, $urdu, $home, $services ) {
 					<a class="u" href="mailto:info@stateart.pk"><?php echo $urdu ? 'ای میل کریں' : 'Email Stateart'; ?></a>
 				<?php else : ?>
 					<a class="u" href="<?php echo $escape( $services ); ?>"><?php echo $urdu ? 'خدمات دیکھیں' : 'Explore services'; ?></a>
+				<?php endif; ?>
+				<?php if ( $language_link ) : ?>
+					<?php if ( $urdu ) : ?>
+						<a class="u" href="?error_lang=en" lang="en" dir="ltr" hreflang="en">English</a>
+					<?php else : ?>
+						<a class="u" href="?error_lang=ur" lang="ur" dir="rtl" hreflang="ur">اردو</a>
+					<?php endif; ?>
 				<?php endif; ?>
 			</div>
 		</div>
