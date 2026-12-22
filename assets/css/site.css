@@ -998,6 +998,11 @@ body .nav.sa-scrolled,body.home .nav.show-logo {
 .social a:hover,.social a:focus-visible{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .social svg{width:18px;height:18px}
 .foot-social{margin:0}
+/* Keep the seven social icons together on narrow screens. */
+@media (max-width:440px){
+ .social:has(>li:nth-child(7):last-child){display:grid;grid-template-columns:repeat(7,minmax(0,44px));gap:clamp(4px,(100% - 308px)/6,10px)}
+ .social:has(>li:nth-child(7):last-child) a{width:100%;height:auto;aspect-ratio:1}
+}
 @media (max-width:700px){.foot-bar .foot-social{order:3;width:100%}}
 /* 901-1180px: hero logo sits on the same line as the menu, left-aligned, so the links never cover it */
 @media (min-width:901px) and (max-width:1180px){
