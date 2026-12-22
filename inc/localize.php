@@ -161,6 +161,9 @@ function stateart_ur_head( $html, $path ) {
 		$desc = 'لاہور میں اسٹیٹ آرٹ کی ٹیم ڈیزائن سے پرنٹنگ، سائن بورڈ کی تیاری اور تنصیب تک آپ کے منصوبے پر کام کرتی ہے۔ ہم پورے پاکستان میں خدمات فراہم کرتے ہیں۔';
 	} elseif ( preg_match( '~<p\b[^>]*(?:class="[^"]*(?:cs-lead|jr-lead|page-lead)|data-t="intro)[^>]*>(.*?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
+	} elseif ( false !== strpos( $html, 'class="jr-body pad"' ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
+		// Use the translated post excerpt instead of the back link above the headline.
+		$desc = $plain( $lead[1] ) ?: $title;
 	} elseif ( preg_match( '~<main\b.*?<p\b[^>]*>(.{18,900}?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
 	}

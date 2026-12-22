@@ -27,6 +27,11 @@ foreach ( $slugs as $slug ) {
 	guide_assert( str_contains( $body, 'https://example.test/case-studies/' ) && str_contains( $body, 'AI mockup' ), $slug . ' credit' );
 	guide_assert( stateart_ur_text( $title ) !== $title && stateart_ur_text( $excerpt ) !== $excerpt, $slug . ' index translation' );
 	$main = '<main><article><h1>' . $title . '</h1><div class="jr-body pad">' . $body . '</div></article></main>';
+	$preview = '<meta name="description" content="' . $excerpt . '"><meta property="og:description" content="' . $excerpt . '"><meta name="twitter:description" content="' . $excerpt . '">';
+	$preview .= str_replace( '<article>', '<article><p><a href="/blog/">← All guides</a></p>', $main );
+	$preview = stateart_render_urdu( $preview, '/' . $slug . '/', home_url(), get_template_directory_uri() . '/assets' );
+	guide_assert( 3 === substr_count( $preview, 'content="' . stateart_ur_text( $excerpt ) . '"' ), $slug . ' Urdu search and sharing previews' );
+	guide_assert( stateart_ur_text( $title . ' &#8211; Stateart' ) === stateart_ur_text( $title ) . ' | اسٹیٹ آرٹ', $slug . ' Urdu page name' );
 	$fields = stateart_editor_fields( $main );
 	guide_assert( stateart_editor_replace( $main, $fields, array() ) === $main, $slug . ' markup' );
 	$model = sa_visual_model( $main );
