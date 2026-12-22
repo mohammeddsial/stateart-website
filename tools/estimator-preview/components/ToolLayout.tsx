@@ -43,11 +43,11 @@ type FooterProps={
 export function ToolFooter({copy,urdu=false,order,onShare,disabled=false}:FooterProps){
   const href=copy ? (urdu?'/urdu/contact/':'/contact/') : order;
   return <>
-    <footer className="tool-footer">
+    <footer className="tool-footer tool-width" dir={urdu?'rtl':'ltr'}>
       <a href={urdu?'/urdu/privacy-policy/':'/privacy-policy/'} target="_blank" rel="noopener">
         {urdu?'رازداری کی پالیسی':'Privacy policy'}
       </a> · <span data-t="foot">{copy?.foot??'Made by Stateart, Lahore. Printing, signage and advertising since 2006.'}</span>
-      <br/><a href={urdu?'/urdu/':'/'} target="_top">stateart.pk</a>
+      {' · '}<a href={urdu?'/urdu/':'/'} target="_top" dir="ltr">stateart.pk</a>
     </footer>
     <nav className="tool-actions" aria-label={urdu?'اسٹیٹ آرٹ سے رابطہ':'Contact Stateart'}>
       <div>
