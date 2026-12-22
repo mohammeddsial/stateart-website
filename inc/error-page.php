@@ -23,7 +23,7 @@ function stateart_error_messages() {
 	);
 }
 
-function stateart_error_panel( $code, $urdu, $home, $services, $language_link = false ) {
+function stateart_error_panel( $code, $urdu, $home, $services, $language_link = '' ) {
 	$copy = stateart_error_messages()[ $code ];
 	$title = $copy[ $urdu ? 2 : 0 ];
 	$lead = $copy[ $urdu ? 3 : 1 ];
@@ -47,9 +47,9 @@ function stateart_error_panel( $code, $urdu, $home, $services, $language_link = 
 				<?php endif; ?>
 				<?php if ( $language_link ) : ?>
 					<?php if ( $urdu ) : ?>
-						<a class="u" href="?error_lang=en" lang="en" dir="ltr" hreflang="en">English</a>
+						<a class="u" href="<?php echo $escape( $language_link ); ?>" lang="en" dir="ltr" hreflang="en">English</a>
 					<?php else : ?>
-						<a class="u" href="?error_lang=ur" lang="ur" dir="rtl" hreflang="ur">اردو</a>
+						<a class="u" href="<?php echo $escape( $language_link ); ?>" lang="ur" dir="rtl" hreflang="ur">اردو</a>
 					<?php endif; ?>
 				<?php endif; ?>
 			</div>
