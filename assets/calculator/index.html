@@ -379,6 +379,14 @@ $('calcLocale').addEventListener('click',e=>{
  dest.searchParams.set('tab',tab);
  e.currentTarget.href=dest;
  if(calcUrdu)calcStorage.setItem('sa-lang','en');
+ // Transfer the short-lived chat reference only during same-site language navigation.
+ // The destination consumes the fragment immediately. Never put it in a shareable href.
+ if(waRef && !useLiveForm && dest.origin===location.origin &&
+    dest.pathname===(calcUrdu?'/calculator/':'/urdu/calculator/')){
+   e.preventDefault();
+   dest.hash='wa='+waRef;
+   location.assign(dest.href);
+ }
 });
 let L=!calcUrdu&&calcStorage.getItem('sa-lang')==='ur'?'ur':'en';
 const t=k=>T[L][k]||T.en[k]||k;
