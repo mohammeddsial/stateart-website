@@ -31,6 +31,21 @@ const host='https://preview.invalid';
     const href=document.querySelector('a.official')?.href;
     return href && new URL(href).searchParams.get('tab')===tab && (id!=='cards'||href.includes('business-card'));
    },{tab,id});
+   if(id==='printing'){
+     for(const width of [1280,960,390]){
+       await page.setViewportSize({width,height:844});
+       const grid=await page.locator('.services').boundingBox();
+       const main=await page.locator('main.shell').boundingBox();
+       const controls=await page.locator('.options').boundingBox();
+       const result=await page.locator('.estimate').boundingBox();
+       assert(Math.abs(grid.width-main.width)<2,'full-width service grid at '+width);
+       assert(controls.y>=grid.y+grid.height,'details follow service selection');
+       if(width>850){
+         assert(Math.abs(result.y-controls.y)<2,'estimate starts next to details');
+         assert(result.x>=controls.x+controls.width,'separate results column');
+       }else assert(await page.locator('.drawer').isVisible());
+     }
+   }
    const href=await page.locator('a.official').getAttribute('href');
    const data=JSON.parse(decodeURIComponent(href.split('#estimate=')[1]));
    assert.equal(await page.locator('.back-home').getAttribute('href'),'/');

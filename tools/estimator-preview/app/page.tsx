@@ -118,11 +118,11 @@ export default function Home(){
  {notice&&<div className="shell note flex items-center justify-between gap-3" role="status">{notice}<button aria-label="Dismiss message" onClick={()=>say('')}><X size={18}/></button></div>}
  <main className="shell" hidden={admin}>
  <ToolIntro><h1>Print &amp; design <span>estimator</span></h1><p>Choose a service to see a sample price. Your estimate updates as you change the details.</p></ToolIntro>
+ <Step n="01" title="Choose a service">
+   <ServicePicker current={s} services={services} choose={choose}/>
+ </Step>
  <div className="workspace">
  <div className="options">
- <Step n="01" title="Choose a service">
- <ServicePicker current={s} services={services} choose={choose}/>
- </Step>
  <Step n="02" title={fixed?'Project quantities':'Size & quantity'}>
  <div className="sizes">
  {sheet&&<label> {s.id==='packaging'?'Flat dieline size':'Finished size'}
