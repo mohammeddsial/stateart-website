@@ -87,6 +87,8 @@ body.sa-visual-editor .cs-row a { color: inherit; }
 body.sa-visual-editor .svc-work { scroll-margin-top: 64px; }
 body.sa-visual-editor details summary { cursor: pointer; }
 body.sa-visual-editor .list-work .card[hidden] { display: block !important; }
+/* Expose the project count and button even when the template hides them without JS. */
+body.sa-visual-editor .cs-more { display: flex !important; }
 body.sa-visual-editor .list-work .cap p { white-space: normal; overflow: visible; }
 body.sa-visual-editor .list-work .cap p .go { display: inline; }
 body.sa-visual-editor .cap p .sa-run:first-child { color: inherit; margin-right: 0; }
