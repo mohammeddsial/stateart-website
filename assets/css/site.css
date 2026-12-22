@@ -393,7 +393,37 @@ body:not(.home) .nav-logo .lg-bar{display:inline}
 .menu-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;opacity:0;transition:opacity .5s .5s}
 .menu.open .menu-foot{opacity:1}
 @media (max-width:900px){.nav-menu{display:flex;margin-left:auto;margin-right:20px}.nav nav{gap:18px}}
-@media (max-width:420px){.nav-brief .u{display:none}}
+/* Keep both contact routes in the existing mobile header, clear of the form. */
+.nav-whatsapp{display:none}
+.nav.hide:focus-visible,.nav.hide:has(:focus-visible){transform:none}
+.nav-logo:focus-visible{opacity:1;transform:none}
+@media (max-width:900px){
+ html #nav{padding-block:14px}
+ #nav.hide{transform:none}
+ #nav nav{gap:10px}
+ #nav .nav-menu{margin-inline:auto 10px;min-height:44px;min-width:44px;justify-content:center}
+ #nav .menu-ico{width:44px;height:44px}
+ #nav .nav-whatsapp{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid currentColor;border-radius:50%}
+ .nav-whatsapp svg{width:26px;height:26px}
+ #nav .nav-brief{min-height:44px;justify-content:center;padding-inline:16px;border-radius:30px;border:1px solid currentColor}
+ #nav .nav-brief .arrow-circle{display:none}
+ #nav .nav-brief .u{background:none;padding:0}
+ #nav .nav-logo{display:flex;align-items:center;min-height:44px}
+ #nav .nav-logo .logo-svg{max-width:100%}
+}
+@media (max-width:520px){
+ #nav{padding-inline:clamp(10px,4vw,20px)}
+ #nav nav{gap:6px}
+ #nav .nav-menu{margin-inline-end:6px}
+ #nav .nav-menu .u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #nav .nav-logo .logo-svg{width:clamp(76px,27vw,128px)}
+ #nav .nav-brief{padding-inline:10px;font-size:.9375rem}
+}
+@media (max-width:345px){
+ #nav{padding-inline:10px}
+ #nav .nav-logo .logo-svg{width:78px}
+ #nav .nav-brief{padding-inline:8px}
+}
 @media (prefers-reduced-motion:reduce){.menu,.menu nav a span,.menu-foot{transition:none!important}}
 
 /* ---------- hero tagline under the logo, in the logo's typeface (Jost) ---------- */

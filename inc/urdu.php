@@ -83,6 +83,7 @@ function stateart_urdu_label( $text ) {
 		'Talk to our team:' => 'ہماری ٹیم سے بات کریں',
 		'Call %s' => '%s کو فون کریں',
 		'Email %s' => '%s کو ای میل کریں',
+		'WhatsApp Stateart' => 'اسٹیٹ آرٹ سے واٹس ایپ پر بات کریں',
 		'WhatsApp %s' => '%s سے واٹس ایپ پر بات کریں',
 		'Stateart Client Servicing' => 'اسٹیٹ آرٹ کی رابطہ ٹیم',
 		'Project desk, Gulberg Lahore' => 'پروجیکٹ ڈیسک، گلبرگ لاہور',

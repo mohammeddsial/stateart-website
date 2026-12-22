@@ -42,6 +42,7 @@ if (!saSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <?php stateart_nav_desktop(); ?>
     <?php stateart_booking_link( 'u nav-call' ); ?>
     <?php stateart_language_home_link(); ?>
+    <?php stateart_whatsapp_link( 'nav-whatsapp', __( 'WhatsApp Stateart', 'stateart' ) ); ?>
     <?php stateart_brief_button(); ?>
   </nav>
 </header>
