@@ -2,10 +2,10 @@
   "flex-printing": {
     "parent": "printing",
     "title": "Flex & panaflex printing in Lahore",
-    "seo_title": "Flex Printing Rates in Lahore | Panaflex Banners",
-    "seo_description": "Compare flex printing rates per square foot in Lahore. Calculate banner area and check panaflex grade, rounding, eyelets, delivery and fitting charges.",
+    "seo_title": "Flex Printing in Lahore | Shop & Event Banners",
+    "seo_description": "Order panaflex printing in Lahore for shop signs, lightboxes and event banners. Get a quote for the print, eyelets, delivery and fitting.",
     "cover": "metco-1",
-    "lead": "Plan panaflex printing in Lahore for shop signs, backlit displays and event banners. Calculate square feet and compare print and fitting costs.",
+    "lead": "Stateart prints flex banners and backlit shop signs in Lahore. For a quote, send the finished size, quantity, deadline and a photo of the display site.",
     "heading": "Will the print hang freely or sit inside a lit frame?",
     "steps": [
       [
@@ -13,8 +13,8 @@
         "Use frontlit flex for daylight or lamps aimed at the banner. For a lightbox, send the frame size and the visible opening. Check a backlit sample with the light on before approving the colours."
       ],
       [
-        "For a shop opening",
-        "Measure the clear space between the fixing points. Tell us where the ropes will run so the eyelets and folded edges stay clear of your logo."
+        "Where should the eyelets go?",
+        "Mark the fixing points on a photo of the shopfront or event stage. Ask for a proof showing the folded edges and eyelets. Check that the folds and rings clear your logo, phone number and QR code."
       ],
       [
         "Flex printing rates per square foot",
@@ -56,7 +56,7 @@
       ],
       [
         "Front-lit or halo-lit?",
-        "An acrylic face carries light through the letter. A halo-lit letter throws light onto the wall behind it. Check the halo against the actual wall colour and texture at night."
+        "For front lighting, check a sample acrylic letter at night for bright spots and dark edges. For a halo, test the glow on your own wall so you can see how its colour and texture affect the light."
       ],
       [
         "Ask for a maintenance drawing",
@@ -81,17 +81,17 @@
       "Compare the sign layout and night views in the installation study."
     ],
     "seo_title": "3D Sign Board Makers in Lahore | Acrylic & LED Signs",
-    "seo_description": "Compare acrylic panels, raised letters and LED shop signs in Lahore. Measure your fascia and request a fabrication and installation quote from Stateart.",
+    "seo_description": "Compare acrylic sign boards in Lahore for your shop. Choose a printed panel or raised LED letters and ask Stateart for a fabrication and installation quote.",
     "buying": [
       "What changes a 3D sign board quote?",
       [
         [
-          "One acrylic sign board",
-          "A printed face can carry a detailed logo and several colours on one panel. Confirm the acrylic thickness, frame and lighting, then ask whether you can replace the face when the artwork changes."
+          "Printed acrylic sign boards",
+          "A single printed panel keeps fine Urdu lettering, dots and small logo details together. Ask for the sheet thickness in millimetres and the cost of replacing just the face if the artwork changes."
         ],
         [
-          "Individual 3D letters",
-          "Two shops can have the same fascia width and very different quotes. A longer name needs more letters to cut, finish, wire and fit. Ask the sign maker to show letter height and return depth on the drawing."
+          "Cut acrylic or built-up letters?",
+          "Cut letters get their depth from the acrylic sheet. A hollow 3D letter has a separate face and sides with room for LEDs. Ask the maker to mark both the face thickness and the side depth on the drawing."
         ],
         [
           "LED lighting and access",
@@ -248,20 +248,20 @@
     "parent": "branding",
     "title": "Retail branding in Lahore",
     "cover": "hush-puppies-1",
-    "lead": "Plan window graphics, shelf strips and counter displays for a retail rollout. Calculate how many printed pieces each shop needs.",
+    "lead": "Stateart prints and fits window graphics, shelf strips and point-of-sale displays for shops and retail chains in Lahore.",
     "heading": "Build a kit for each shop format",
     "steps": [
       [
-        "Start with the smallest branch",
-        "Record the available glass, shelf edges and till space. Test the headline at the entrance and the product offer at arm’s length before scaling up."
+        "Window, shelf or counter?",
+        "Announce the sale on the window. Use a shelf strip to mark which pack is on offer and a counter display for small items shoppers can add at checkout."
       ],
       [
-        "Choose the right surface",
-        "Ask for a removable sample on the actual glass for short promotions. Check shelf strips against the holder profile and allow for labels that staff need to replace."
+        "Test one shop first",
+        "Try removable film on the actual glass. Fit a sample strip in the shelf holder and ask staff to change a price label. Check that the strip stays in place."
       ],
       [
-        "Pack by branch",
-        "Give each kit a store code and a packing list. Include a reference photo and ask the installer to send the same view after fitting."
+        "Request a quote by branch",
+        "Send the branch code, window size, shelf count and fitting date for each shop. Ask for printing, packing and installation costs per outlet."
       ]
     ],
     "labels": [
@@ -280,7 +280,9 @@
       "hush-puppies",
       "Hush Puppies storefront and sale screen",
       "The illuminated name stays above the entrance while the window screen shows changing offers. The mockups use footage from the store."
-    ]
+    ],
+    "seo_title": "Retail Branding in Lahore | In-Store Displays",
+    "seo_description": "Plan retail branding in Lahore with window graphics, shelf strips and counter displays. Calculate quantities per shop and get a print and fitting quote."
   },
   "smd-screens": {
     "parent": "events-stages",
