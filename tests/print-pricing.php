@@ -18,6 +18,7 @@ function check_print( $condition, $message ) {
 	++$checks;
 }
 function add_action( $hook, $callback ) { $GLOBALS['actions'][ $hook ][] = $callback; }
+function do_action( $hook, $value ) { $GLOBALS['print_hooks'][ $hook ] = $value; }
 function get_option( $name, $fallback = false ) { return $GLOBALS['options'][ $name ] ?? $fallback; }
 function update_option( $name, $value ) { $GLOBALS['options'][ $name ] = $value; return true; }
 function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }
@@ -123,12 +124,16 @@ class PrintRequest {
 class WP_REST_Response {
 	public function __construct( public array $data, public int $status, public array $headers ) {}
 }
+require_once dirname( __DIR__ ) . '/inc/quotation-rates.php';
 foreach ( $actions['rest_api_init'] as $install ) $install();
+$rates_response = call_user_func( $routes['stateart/v1/quotation-rates']['callback'] );
+check_print( 'quotation-rates' === $print_hooks['litespeed_control_set_nocache'] && 'no-cache' === $rates_response->headers['X-LiteSpeed-Cache-Control'], 'Skip server-side rate cache' );
 $route = $routes['stateart/v1/print-estimate'];
 check_print( 'GET' === $route['methods'] && '__return_true' === $route['permission_callback'], 'Read-only public route' );
 $query = array( 'product' => 'flyer', 'spec' => json_encode( $spec ), 'designs' => '1', 'copies' => '1000' );
 $read = static function ( $params ) use ( $route ) {
 	$response = call_user_func( $route['callback'], new PrintRequest( $params ) );
+	check_print( 'print-estimate' === $GLOBALS['print_hooks']['litespeed_control_set_nocache'] && 'no-cache' === $response->headers['X-LiteSpeed-Cache-Control'], 'Skip server-side estimate cache' );
 	check_print( 200 === $response->status && str_contains( $response->headers['Cache-Control'], 'no-store' ), 'Do not cache prices' );
 	return $response->data;
 };

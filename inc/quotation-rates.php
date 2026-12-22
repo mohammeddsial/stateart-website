@@ -43,7 +43,8 @@ add_action( 'rest_api_init', static function () {
 		'methods' => 'GET',
 		'permission_callback' => '__return_true',
 		'callback' => static function () {
-			return new WP_REST_Response( stateart_rate_data(), 200, array( 'Cache-Control' => 'no-store' ) );
+			do_action( 'litespeed_control_set_nocache', 'quotation-rates' );
+			return new WP_REST_Response( stateart_rate_data(), 200, array( 'Cache-Control' => 'private, no-store, max-age=0', 'X-LiteSpeed-Cache-Control' => 'no-cache' ) );
 		},
 	) );
 } );

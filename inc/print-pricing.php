@@ -110,10 +110,12 @@ add_action( 'rest_api_init', static function () {
 		'methods' => 'GET',
 		'permission_callback' => '__return_true',
 		'callback' => static function ( $request ) {
+			// LiteSpeed may otherwise replay a stale price or a different origin's headers.
+			do_action( 'litespeed_control_set_nocache', 'print-estimate' );
 			$json = $request->get_param( 'spec' );
 			$spec = is_string( $json ) && strlen( $json ) <= 1500 ? json_decode( $json, true, 3 ) : null;
 			$result = stateart_print_estimate( $request->get_param( 'product' ), $spec, $request->get_param( 'designs' ), $request->get_param( 'copies' ) );
-			return new WP_REST_Response( $result, 200, array( 'Cache-Control' => 'no-store, max-age=0' ) );
+			return new WP_REST_Response( $result, 200, array( 'Cache-Control' => 'private, no-store, max-age=0', 'X-LiteSpeed-Cache-Control' => 'no-cache' ) );
 		},
 	) );
 } );
