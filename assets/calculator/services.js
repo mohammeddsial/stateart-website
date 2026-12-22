@@ -147,7 +147,7 @@ const calcLabels = {
   "Events, concerts, weddings": "تقریبات، کنسرٹ اور شادیاں"
 };
 function calcLabel(value) {
-  return calcUrdu && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
+  return document.documentElement.lang === 'ur' && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
 }
 // Each calculator describes the measurements needed for one quote.
 function createServicePlanner(pricing) {

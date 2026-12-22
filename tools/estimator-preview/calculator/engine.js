@@ -20,33 +20,64 @@ T.ur.email='Client ka email (quote ke liye zaroori)';
 T.ur.sRate='Aap ka rate fi m² (Rs, ikhtiyari)';
 T.ur.emailHint='Quote ki darkhwast bhejne se Stateart ko aap ka email milta hai. Share button se email nahin jata.';
 T.ur.emailError='Durust email likhein, jaise name@company.com.';
-document.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent);
-T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
+let calcUrdu=document.documentElement.lang==='ur';
 const calcStorage = {
  getItem(key){try{return localStorage.getItem(key)}catch{return null}},
  setItem(key,value){try{localStorage.setItem(key,value)}catch{}}
 };
-if(calcUrdu){
+function setCopy(source){
+ source.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent);
+ T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
+ if(!calcUrdu){
+   $('estimateSource').querySelector('summary').textContent='Original estimator details';
+   $('clearSpec').textContent='Remove reference';
+   return;
+ }
  Object.assign(T.en,{lang:'English',quote:'آرڈر کی درخواست',addRate:'ریٹ درج کریں',cabs:'کیبنٹ',shared:'کاپی ہو گیا',dimensions:'سائز دیکھنے کے لیے چوڑائی اور اونچائی صفر سے زیادہ درج کریں۔'});
  $('lang').hidden=true;
  $('estimateSource').querySelector('summary').textContent='تخمینے کی اصل تفصیل';
  $('clearSpec').textContent='حوالہ ہٹائیں';
 }
-$('calcLocale').addEventListener('click',e=>{
- const dest=new URL(e.currentTarget.href);
- if(estimate && !$('estimateSource').hidden && !waRef)dest.hash='estimate='+encodeURIComponent(JSON.stringify(estimate));
- else dest.hash='';
- dest.searchParams.set('tab',tab);
- e.currentTarget.href=dest;
- if(calcUrdu)calcStorage.setItem('sa-lang','en');
- // Transfer the short-lived chat reference only during same-site language navigation.
- // The destination consumes the fragment immediately. Never put it in a shareable href.
- if(waRef && !useLiveForm && dest.origin===location.origin &&
-    dest.pathname===(calcUrdu?'/calculator/':'/urdu/calculator/')){
-   e.preventDefault();
-   dest.hash='wa='+waRef;
-   location.assign(dest.href);
- }
+setCopy($('calculator-copy').content);
+// Fetch only the public language template. Keep the mounted planners, upload
+// input, contact field, chat reference and edited estimates in this document.
+$('calcLocale').addEventListener('click',async e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
+ e.preventDefault();
+ const link=e.currentTarget;
+ if(link.hasAttribute('aria-busy'))return;
+ link.setAttribute('aria-busy','true');
+ const next=calcUrdu?'en':'ur';
+ const dest=new URL(next==='ur'?'/urdu/calculator/':'/calculator/',location.origin);
+ try{
+   const response=await fetch(dest,{mode:'same-origin',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('Missing translation');
+   const page=new DOMParser().parseFromString(await response.text(),'text/html');
+   const source=page.getElementById('calculator-copy')?.content;
+   if(page.documentElement.lang!==next||!source?.querySelector('[data-t="title"]'))throw Error('Invalid translation');
+   const css=page.querySelector('link[href*="/css/urdu.css"]');
+   if(css&&!document.querySelector('link[href*="/css/urdu.css"]')){
+     const sheet=document.createElement('link');
+     sheet.rel='stylesheet';sheet.href=css.href;document.head.append(sheet);
+   }
+   dest.searchParams.set('tab',tab);
+   if(tab==='printing'&&$('printProduct'))dest.searchParams.set('product',$('printProduct').value);
+   history.replaceState(history.state,'',dest);
+   document.documentElement.lang=next;
+   calcUrdu=next==='ur';
+   document.documentElement.dir=calcUrdu?'rtl':'ltr';
+   document.title=page.title;
+   const canonical=document.querySelector('link[rel=canonical]');
+   if(canonical)canonical.href=dest.pathname;
+   setCopy(source);
+   L='en';
+   calcStorage.setItem('sa-lang',L);
+   applyLang();
+   if(estimate)showReferenceHelp(estimate.tab);
+   refreshPhone();
+ }catch{
+   window.alert(calcUrdu?'زبان تبدیل نہیں ہو سکی۔ دوبارہ کوشش کریں۔':'Could not switch languages. Please try again.');
+ }finally{link.removeAttribute('aria-busy')}
 });
 let L=!calcUrdu&&calcStorage.getItem('sa-lang')==='ur'?'ur':'en';
 const t=k=>T[L][k]||T.en[k]||k;
@@ -91,7 +122,7 @@ function showTab(id) {
     button.setAttribute('aria-selected',button.getAttribute('aria-controls') === tab);
   });
   planner.render(tab,calcUrdu?'ur-PK':L);
-  onService(tab, L);
+  onService(tab, calcUrdu?'ur-PK':L, T.en.title);
   syncEstimate();
 }
 function selectTab(id) {
@@ -188,7 +219,8 @@ const requested = qs.get('tab') || location.hash.slice(1);
 // Keep the original chat reference in memory only. Shared links omit it.
 const waRef = location.hash.match(/^#wa=([a-f0-9]{32})$/)?.[1];
 if (waRef) history.replaceState(null,'',location.pathname+location.search);
-if (waRef && !useLiveForm) {
+function refreshPhone(){
+  if (!waRef || useLiveForm) return;
   const hint = $('linkedPhone');
   fetch('/wp-json/stateart/v1/quote-chat',{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:waRef}),
@@ -200,6 +232,7 @@ if (waRef && !useLiveForm) {
     hint.hidden = false;
   }).catch(() => {}); // Keep manual entry available offline.
 }
+refreshPhone();
 if (planner.has(requested)) tab = requested;
 let estimate;
 function syncEstimate() {
@@ -266,14 +299,17 @@ function importEstimate(){
   refresh();
   estimate=data;
   $('originalSpec').textContent=data.summary;
+  $('estimateSource').open=showReferenceHelp(tab);
+  syncEstimate();
+}
+function showReferenceHelp(tab){
   const notes={
     packaging:['Enter finished box dimensions below. Your flat sheet size is included above.','نیچے تیار ڈبے کی پیمائش درج کریں۔'],
     'architectural-models':['The model dimensions are shown at 1:1. Enter actual dimensions and scale if needed.','ماڈل کی پیمائش اصل سائز پر ہے۔'],
     'sculptures-monuments':['Add the sculpture height below.','نیچے مجسمے کی اونچائی درج کریں۔']
   };
   $('estimateHelp').textContent=notes[tab]?.[calcUrdu?1:0] || (calcUrdu?'تفصیل چیک کریں۔':'Review the fields below. Extra options are included with your quote request.');
-  $('estimateSource').open=!!notes[tab];
-  syncEstimate();
+  return !!notes[tab];
 }
 ready = true;
 applyLang();

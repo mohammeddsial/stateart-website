@@ -14,7 +14,6 @@ import '../../../assets/css/stateart-apps.css';
 
 const source=document.querySelector<HTMLTemplateElement>('#calculator-copy')!.content;
 const copy=Object.fromEntries(Array.from(source.querySelectorAll<HTMLElement>('[data-t]'),el=>[el.dataset.t!,el.textContent]));
-const urdu=document.documentElement.lang==='ur';
 const embedded=document.documentElement.classList.contains('embedded');
 
 function ProjectCalculator({children}:{children:ReactNode}){
@@ -164,15 +163,16 @@ function Calculator(){
     if(!drafts.current.has(id))drafts.current.set(id,emptyChoices());
     return drafts.current.get(id)!;
   }
-  const [selection,select]=useState({id:'flex',language:'en',names:{} as Record<string,string>});
+  const [selection,select]=useState({id:'flex',language:document.documentElement.lang==='ur'?'ur-PK':'en',title:copy.title,names:{} as Record<string,string>});
   useLayoutEffect(()=>{
-    controller.current=connectCalculator((id:string,language:string)=>{
+    controller.current=connectCalculator((id:string,language:string,title:string)=>{
       const picker=document.querySelector<HTMLSelectElement>('#service')!;
-      select({id,language,names:Object.fromEntries(Array.from(picker.options,o=>[o.value,o.text]))});
+      select({id,language,title,names:Object.fromEntries(Array.from(picker.options,o=>[o.value,o.text]))});
     },options,
       (id:string)=>describe(id,options(id),'en'));
   },[]);
   const {id,language}=selection;
+  const urdu=language==='ur-PK';
   const choose=(slug:string)=>controller.current?.selectTab(slug);
   const active=services.find(s=>s.id===id)??services[0];
   const locale:Locale=urdu?'ur-PK':language==='ur'?'ur':'en';
@@ -194,7 +194,7 @@ function Calculator(){
     {embedded && <div hidden><a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'}>Language</a><button id="lang"/></div>}
     <main id="calculator" className="sa-wrap" data-pane={pane}>
       {!embedded && <ToolIntro calculator urdu={urdu}>
-        <h1>{urdu?copy.title:<>Stateart Smart <span>Estimator</span></>}</h1>
+        <h1>{urdu?selection.title:<>Stateart Smart <span>Estimator</span></>}</h1>
         <p data-t="tag">{copy.tag}</p>
       </ToolIntro>}
       <p className="sample-disclosure">{t('Sample rates only. Stateart confirms the final price after reviewing your specifications.',
