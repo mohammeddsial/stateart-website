@@ -275,7 +275,12 @@ function stateart_ycloud_webhook( $request ) {
 	}
 	$event = json_decode( $raw, true );
 	$ok = new WP_REST_Response( array( 'ok' => true ), 200 );
-	// Never import conversation history, contacts, status updates or app echoes.
+	// Status callbacks never enter the chat handler or generate outbound messages.
+	if ( 'whatsapp.message.updated' === ( $event['type'] ?? '' ) ) {
+		return stateart_wa_delivery_event( $event['whatsappMessage'] ?? null )
+			? $ok : new WP_REST_Response( null, 503 );
+	}
+	// Never import conversation history, contacts or app echoes.
 	if ( 'whatsapp.inbound_message.received' !== ( $event['type'] ?? '' ) ) return $ok;
 	$msg = $event['whatsappInboundMessage'] ?? array();
 	if ( (string) STATEART_YCLOUD_WABA_ID !== ( $msg['wabaId'] ?? '' )
@@ -387,6 +392,49 @@ function stateart_wa_receipt( $id, $ref ) {
 	$body = $ur ? "آپ کی کوٹیشن کی درخواست موصول ہو گئی ہے۔ حوالہ $number\nبراہ کرم تصدیق کے لیے اپنی ای میل چیک کریں۔\nہماری ٹیم تفصیلات کا جائزہ لے گی۔ مینیو پر واپس جانے کے لیے MENU لکھیں۔"
 		: "Stateart has received your quotation request.\nReference $number\nPlease check your email for confirmation.\nOur team will review your details. Type MENU to return.";
 	set_transient( $chat . '_last', $number, 7 * DAY_IN_SECONDS );
-	$sent = stateart_wa_send( $recipient, stateart_wa_text( $body ) );
+	$payload = stateart_wa_text( $body );
+	if ( stateart_ycloud_ready() ) {
+		// Correlate even if the callback arrives before the send response.
+		// This identifier is independent of the private, single-use chat reference.
+		$tracking = 'sa-receipt-' . (int) $id . '-' . bin2hex( random_bytes( 12 ) );
+		update_post_meta( $id, '_sa_wa_tracking', $tracking );
+		$payload['externalId'] = $tracking;
+	}
+	$sent = stateart_wa_send( $recipient, $payload );
 	update_post_meta( $id, 'sa_wa_receipt', $sent ? 'accepted' : 'failed' );
 }
+
+/** Handle only callbacks for our own quotation receipts after signature validation. */
+function stateart_wa_delivery_event( $msg ) {
+	if ( ! is_array( $msg ) || (string) STATEART_YCLOUD_WABA_ID !== ( $msg['wabaId'] ?? '' )
+		|| '+923117778601' !== ( $msg['from'] ?? '' ) ) return true;
+	$tracking = $msg['externalId'] ?? '';
+	$status   = $msg['status'] ?? '';
+	if ( ! is_string( $tracking ) || ! preg_match( '/^sa-receipt-([1-9][0-9]{0,17})-[0-9a-f]{24}$/D', $tracking, $match )
+		|| ! in_array( $status, array( 'sent', 'delivered', 'read', 'failed' ), true ) ) return true;
+	$id = (int) $match[1];
+	if ( 'sa_brief' !== get_post_type( $id ) || get_post_meta( $id, '_sa_wa_tracking', true ) !== $tracking ) return true;
+	// Separate milestones tolerate duplicate, delayed and concurrent callbacks.
+	// Keep only the time first observed. Never store the event, phone or message text.
+	$key = '_sa_wa_' . $status;
+	if ( get_post_meta( $id, $key, true ) ) return true;
+	return add_post_meta( $id, $key, time(), true ) || (bool) get_post_meta( $id, $key, true );
+}
+
+function stateart_wa_receipt_status( $id ) {
+	foreach ( array( 'read', 'delivered', 'failed', 'sent' ) as $status ) {
+		if ( get_post_meta( $id, '_sa_wa_' . $status, true ) ) return $status;
+	}
+	$initial = get_post_meta( $id, 'sa_wa_receipt', true );
+	return in_array( $initial, array( 'accepted', 'failed' ), true ) ? $initial : '';
+}
+
+add_filter( 'manage_sa_brief_posts_columns', static function ( $columns ) {
+	$columns['sa_wa_delivery'] = 'WhatsApp receipt';
+	return $columns;
+}, 20 );
+add_action( 'manage_sa_brief_posts_custom_column', static function ( $column, $id ) {
+	if ( 'sa_wa_delivery' !== $column ) return;
+	$status = stateart_wa_receipt_status( $id );
+	echo $status ? esc_html( ucfirst( $status ) ) : '—';
+}, 20, 2 );
