@@ -73,3 +73,20 @@ a.tool-quote{color:var(--ink);font-size:16px;gap:12px;min-height:44px;text-decor
 @media(max-width:400px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}a.tool-quote{font-size:15px;gap:6px}.tool-quote .arrow-circle{width:30px;height:30px}}
 @media(max-width:355px){.tool-header nav>*{font-size:13px}.tool-header img{width:108px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* The compact estimate drawer sits directly above the shared action bar. */
+:root{--tool-bar-height:calc(69px + env(safe-area-inset-bottom,0px))}
+.tool-footer{text-align:center;font-size:13px;color:var(--mute);padding:24px 16px;line-height:1.65}
+.tool-footer a{color:var(--navy);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.tool-actions{position:fixed;inset:auto 0 0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.tool-actions>div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center}
+.tool-actions .tool-action{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:2px;min-height:48px;padding:0 8px;font:500 14px/1.4 "Inter Tight",Arial,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;background:var(--panel);color:var(--ink)}
+.tool-actions .tool-action:disabled{opacity:.55;cursor:not-allowed}
+.tool-actions .tool-action:not(:disabled):hover{background:var(--navy);color:white}
+.tool-actions .tool-action svg{flex:none}
+.tool-actions .tool-quote{min-height:48px}
+.embedded .tool-actions{position:static}
+.embedded .tool-footer{display:none}
+@media(max-width:850px){.tool-actions>div{gap:10px}}
+@media(max-width:380px){.tool-actions>div{gap:7px}.tool-actions .tool-action{padding-inline:4px}.tool-actions .tool-action svg{display:none}}
+@media print{.tool-actions,.tool-footer{display:none!important}}

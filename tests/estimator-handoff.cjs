@@ -24,6 +24,21 @@ const host='https://preview.invalid';
    return route.fulfill({path:file});
   });
   page.setDefaultTimeout(5000);
+  async function checkFooter(label){
+    const footer=page.locator('footer.tool-footer');
+    assert(await footer.isVisible());
+    assert.equal(await footer.locator('a').count(),2);
+    assert.equal(await footer.locator('a[href="/privacy-policy/"]').count(),1);
+    assert.equal(await footer.locator('a[href="/"]').count(),1);
+    assert.equal(await page.locator('.tool-actions [href="tel:+923117778601"]').count(),1);
+    assert(await page.locator('.tool-actions #share').isVisible());
+    assert((await page.locator('.tool-actions #quote').textContent()).includes(label));
+    assert(!/0311 7778601|Share with Stateart on WhatsApp/.test(await page.locator('body').innerText()));
+    const bar=await page.locator('.tool-actions').boundingBox();
+    assert(Math.abs(bar.y+bar.height-page.viewportSize().height)<1);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    return bar;
+  }
   for(const {id} of services){
    await page.goto(host+'/estimator-preview/?tab='+id);
    const tab=id==='cards'?'printing':id;
@@ -32,8 +47,13 @@ const host='https://preview.invalid';
     return href && new URL(href).searchParams.get('tab')===tab && (id!=='cards'||href.includes('business-card'));
    },{tab,id});
    if(id==='printing'){
-     for(const width of [1280,960,390]){
+     for(const width of [1280,960,320,390]){
        await page.setViewportSize({width,height:844});
+       const bar=await checkFooter('Request order');
+       if(width<=850){
+         const drawer=await page.locator('.drawer').boundingBox();
+         assert(Math.abs(drawer.y+drawer.height-bar.y)<1,'no gap or overlap above actions');
+       }
        const grid=await page.locator('.services').boundingBox();
        const main=await page.locator('main.shell').boundingBox();
        const controls=await page.locator('.options').boundingBox();
@@ -51,7 +71,11 @@ const host='https://preview.invalid';
    assert.equal(await page.locator('.back-home').getAttribute('href'),'/');
    assert.equal(await page.locator('.tool-quote').getAttribute('href').then(h=>new URLSearchParams(h.split('#')[1]).get('summary')),data.summary);
    if(id==='printing'){
+    await page.locator('#share').click();
+    await page.locator('dialog[open]').getByRole('button',{name:'Done'}).click();
     await page.getByRole('button',{name:/View estimate/}).click();
+    const box=await page.locator('.receipt').boundingBox();
+    assert(box.y+box.height<=(await checkFooter('Request order')).y+1);
     await page.locator('.official').click();
    }else await page.goto(host+href);
    await page.waitForSelector('#estimateSource');
@@ -66,6 +90,13 @@ const host='https://preview.invalid';
    if(['flex','smd'].includes(id))assert.equal(await page.inputValue('#'+id[0]+'W'),String(data.values.width));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow');
    if(id==='printing'){
+     await checkFooter('Get a quote');
+     assert.equal(await page.locator('#whatsapp,a[href*="wa.me/"]').count(),0);
+     await page.fill('#clientEmail','test@example.invalid');
+     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async payload=>{window.sampleShare=payload.text}}));
+     await page.locator('#share').click();
+     const shared=await page.evaluate(()=>window.sampleShare);
+     assert(shared && !shared.includes('test@example.invalid'));
      assert.equal(actual.copies,'1000');
      assert.equal(actual.finish,'matte');
      await page.emulateMedia({media:'print'});

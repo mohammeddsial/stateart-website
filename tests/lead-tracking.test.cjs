@@ -85,14 +85,14 @@ async function workerTest(prefix) {
  const key=prefix?'stateart-calculator-ur-v':'stateart-calculator-v';
  let installed;
  const self={registration:{scope},addEventListener:(name,fn)=>listeners[name]=fn,clients:{claim(){}},skipWaiting(){}};
- const caches={open:async name=>{assert.equal(name,key+'10');return {addAll:files=>installed=files,match:path=>path}},delete:name=>removed.push(name)};
+ const caches={open:async name=>{assert.equal(name,key+'11');return {addAll:files=>installed=files,match:path=>path}},delete:name=>removed.push(name)};
  vm.runInNewContext(src,{self,caches,fetch:async()=>{throw Error('mock offline')}});
  let completion;
  const event={waitUntil:promise=>completion=promise};
  listeners.install(event);await completion;
  listeners.activate(event);await completion;
  for (const file of ['tracking.js','print-catalog.js','print-products.js','print-products.css']) assert(installed.includes(file));
- assert(removed.includes(key+'9')&&removed.every(name=>name.startsWith(key)&&name!==key+'10'),'clear only old caches in the active locale');
+ assert(removed.includes(key+'10')&&removed.every(name=>name.startsWith(key)&&name!==key+'11'),'clear only old caches in the active locale');
  listeners.fetch({request:{url:scope+'tracking.js',method:'GET'},respondWith:promise=>completion=promise});
  assert.equal(await completion,'tracking.js');
 }

@@ -1,7 +1,7 @@
 'use client';
 import {useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ToolHeader, ToolIntro, QuoteLink} from '../components/ToolLayout';
+import {ToolHeader, ToolIntro, ToolFooter} from '../components/ToolLayout';
 import {ServicePicker} from '../components/ServicePicker';
 import {connectCalculator} from './engine';
 import catalogue from '../lib/mock-card.json';
@@ -144,7 +144,7 @@ function ScreenCalculator(){
 }
 
 function Contact(){
-  return <>
+  return (
   <div className="card">
     <label className="f" htmlFor="clientEmail"><span data-t="email">{copy.email}</span></label>
     <input id="clientEmail" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck="false" required maxLength={254} placeholder="name@company.com" aria-describedby="emailHint emailError"/>
@@ -152,24 +152,6 @@ function Contact(){
     <p className="note" id="linkedPhone" role="status" hidden></p>
     <p className="note" id="emailError" data-t="emailError" role="alert" hidden>{copy.emailError}</p>
   </div>
-
-  <footer>
-    <a className="u" href={urdu?"/urdu/privacy-policy/":"/privacy-policy/"} target="_blank" rel="noopener">Privacy policy</a> ·
-    <span data-t="foot">{copy.foot}</span><br/>
-    <a href="https://stateart.pk/?utm_source=calculator-app" target="_blank" rel="noopener">stateart.pk</a> · <a href="tel:+923117778601">0311 7778601</a> · <a className="u" id="whatsapp" href="https://wa.me/923117778601" target="_blank" rel="noopener" data-t="whatsapp">{copy.whatsapp}</a>
-  </footer>
-  </>
-}
-
-function QuoteActions(){
-  return (
-<nav className="cta" aria-label="Contact Stateart">
-  <div>
-    <a className="btn b1" href="tel:+923117778601"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span data-t="call">{copy.call}</span></a>
-    <button className="btn b2" type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16a3 3 0 00-2.4 1.2l-6.7-3.4a3 3 0 000-1.6l6.7-3.4A3 3 0 1015 7a3 3 0 00.1.8L8.4 11.2a3 3 0 100 1.6l6.7 3.4A3 3 0 1018 16z"/></svg><span data-t="share">{copy.share}</span></button>
-    <QuoteLink id="quote" href={urdu?'/urdu/contact/':'/contact/'} urdu={urdu}><span data-t="quote">{copy.quote}</span></QuoteLink>
-  </div>
-</nav>
   );
 }
 
@@ -222,7 +204,7 @@ function Calculator(){
       <ScreenCalculator/>
       <Contact/>
     </main>
-    <QuoteActions/>
+    <ToolFooter copy={copy} urdu={urdu}/>
   </>;
 }
 createRoot(document.getElementById('calculator-root')!).render(<Calculator/>);

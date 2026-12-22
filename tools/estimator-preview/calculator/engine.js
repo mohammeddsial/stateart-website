@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
 const M2FT=10.7639, FT=0.3048, IN=0.0254;
 const T={
- ur:{whatsapp:'WhatsApp par Stateart ko bhejein',service:'Service chunein',units:'Paimaish',dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Stateart Smart Calculator',tag:'Size, tadaad ya kharchay ka andaza laganay ke liye service chunein.',tFlex:'Square feet',tSmd:'Screen size',
+ ur:{service:'Service chunein',units:'Paimaish',dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Stateart Smart Calculator',tag:'Size, tadaad ya kharchay ka andaza laganay ke liye service chunein.',tFlex:'Square feet',tSmd:'Screen size',
   instT:'App install karein',instD:'Stateart Calculator ko home screen par lagayein.',instB:'Install',
   size:'Banner ka size',w:'Chauraai (width)',h:'Unchaai (height)',copies:'Kitne piece',rate:'Rate fi sq ft (Rs, optional)',
   p1:'Banner 6×3',p2:'Dukaan board 10×4',p3:'Standee 2.5×6',p4:'Billboard 40×20',total:'Kul area',each:'sq ft fi piece',m2:'kul square metre',run:'frame ke liye kinara (kul)',cost:'printing ka andaza',addRate:'Rate likhein',
@@ -17,7 +17,7 @@ const T={
 };
 T.ur.email='Client ka email (quote ke liye zaroori)';
 T.ur.sRate='Aap ka rate fi m² (Rs, ikhtiyari)';
-T.ur.emailHint='Quote ki darkhwast ya Stateart ko WhatsApp par seedha bhejne se aap ka email bhi milta hai. Share button se email nahin jata.';
+T.ur.emailHint='Quote ki darkhwast bhejne se Stateart ko aap ka email milta hai. Share button se email nahin jata.';
 T.ur.emailError='Durust email likhein, jaise name@company.com.';
 document.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent);
 T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
@@ -388,16 +388,6 @@ window.requestStateartQuote = function() {
 $('quote').addEventListener('click',event => {
   event.preventDefault();
   window.requestStateartQuote();
-});
-$('whatsapp').addEventListener('click', event => {
-  event.preventDefault();
-  const brief = currentBrief();
-  if (!brief) return;
-  const email = quoteEmail();
-  if (!email) return;
-  document.dispatchEvent(new Event('stateart:whatsapp-open'));
-  const text = brief.summary + '\nClient email: ' + email;
-  window.open('https://wa.me/923117778601?text=' + encodeURIComponent(text),'_blank','noopener,noreferrer');
 });
 $('share').onclick = async () => {
   const brief = currentBrief();

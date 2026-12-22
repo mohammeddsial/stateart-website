@@ -1,11 +1,11 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight, Check, ChevronDown, Download, Link2, MessageCircle, Minus, Plus, RotateCcw, X, TrendingDown} from 'lucide-react';
+import {ArrowUpRight, Check, ChevronDown, Download, MessageCircle, Minus, Plus, RotateCcw, X, TrendingDown} from 'lucide-react';
 import {ServicePicker} from '../components/ServicePicker';
 import Admin from '../components/Admin';
 import {handoff} from '../lib/handoff';
-import {ToolHeader,ToolIntro,QuoteLink} from '../components/ToolLayout';
+import {ToolHeader,ToolIntro,ToolFooter} from '../components/ToolLayout';
 import seed from '../lib/mock-card.json';
 import {calculateQuote, defaults, validateCard, totalUnits} from '../lib/calculateQuote';
 import type {Card,Selection,Service} from '../lib/types';
@@ -59,6 +59,7 @@ export default function Home(){
  const dialog=useRef<HTMLDialogElement>(null);
  const [pdfError,fail]=useState('');
  const [link,setLink]=useState('');
+ const shareDialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{
    const live=localCard();
    function restore(){
@@ -105,7 +106,11 @@ export default function Home(){
  const help='https://wa.me/923117778601?text='+encodeURIComponent('Please review my project request. '+description);
  async function share(){
    const url=location.origin+location.pathname+'#spec='+encodeURIComponent(JSON.stringify(x));
-   try{await navigator.clipboard.writeText(url);say('Configuration link copied. Prices recalculate when opened.')}catch{setLink(url)}
+   try{
+     await navigator.clipboard.writeText(url);
+     setLink('');
+   }catch{setLink(url)}
+   shareDialog.current?.showModal();
  }
  function requestPDF(){fail('');dialog.current?.showModal()}
  return <>
@@ -155,14 +160,19 @@ export default function Home(){
  <div className="breakdown">{[[fixed?'Base price':area?'Production & material':'Printing & paper',result.base],['Add-ons',result.extras],...(!fixed?[['Design / pre-press',result.design]]:[]),['Tax ('+card.tax+'%)',result.tax]].map(([k,v])=><div className="line" key={k}><span>{k}</span><strong>{rs(Number(v))}</strong></div>)}</div>
  <div className="total" aria-live="polite"><p>Total estimate</p><h3>{rs(total)}</h3><span>{rs(result.unit)} per {per}</span></div></>}
  <button className="primary" disabled={!!error} onClick={requestPDF}><Download size={18}/>Download PDF Quote</button>
- <div className="links"><button disabled={!!error} onClick={share}><Link2 size={16}/>Share link</button>{links&&<QuoteLink href={links.order}>Request order</QuoteLink>}</div>
- {link&&<input aria-label="Copy this configuration link" readOnly value={link} onFocus={e=>e.target.select()}/>}
  {links&&<a className="official" href={links.official}>Open the official calculator <ArrowUpRight size={14}/></a>}
  <p className="fine">Phone and email required on the quote form.<br/>Sample pricing · {card.validDays}-day example validity<br/>Final price subject to production review.</p>
  </div></aside></div>
  {error&&<div className="mobileError" role="alert">{error}</div>}
+ <ToolFooter order={links?.order} onShare={share} disabled={!!error}/>
  </main>
  <div hidden={!admin}>{ready&&<Admin card={card} publish={publish}/>}</div>
+ <dialog ref={shareDialog} aria-labelledby="share-heading">
+   <h2 id="share-heading">{link?'Copy this configuration link':'Configuration link copied'}</h2>
+   {link&&<input aria-label="Configuration link" readOnly value={link} onFocus={e=>e.target.select()}/>}
+   <p>Prices recalculate when the link is opened.</p>
+   <button type="button" className="primary mt-5" onClick={()=>shareDialog.current?.close()}>Done</button>
+ </dialog>
  <dialog ref={dialog} aria-labelledby="pdf-heading">
  <form onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const data=new FormData(form);const contact=String(data.get('contact')).trim();const name=String(data.get('name')).trim();
  if(!name||!(/^\S+@\S+\.\S+$/.test(contact)||/^\+?[\d ()-]{7,25}$/.test(contact)&&contact.replace(/\D/g,'').length>=7)){fail('Enter a name and valid email or WhatsApp number.');return}

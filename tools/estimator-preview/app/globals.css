@@ -4,10 +4,12 @@
 button,select,a,input[type=checkbox],input[type=radio]{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .shell{width:min(1180px,calc(100% - 80px));margin:auto}
-.links>button,.reset,.primary,.nudge{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500}
+.reset,.primary,.nudge{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500}
 .help svg{display:none}
 dialog p{color:var(--mute);margin-top:7px}
-.workspace{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(340px,1fr);align-items:start;gap:clamp(24px,4vw,60px);padding-bottom:65px}
+main.shell{padding-bottom:var(--tool-bar-height)}
+main.shell :is(input,select,button,a){scroll-margin-block-end:calc(92px + var(--tool-bar-height))}
+.workspace{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(340px,1fr);align-items:start;gap:clamp(24px,4vw,60px);padding-bottom:0}
 .options,.estimate{min-width:0}
 .shell>.step{border-top:1px solid var(--line);padding-block:24px}
 @media(min-width:851px){.workspace{padding-top:24px}.options>.step:first-child{padding-top:0}}
@@ -59,9 +61,7 @@ dialog p{color:var(--mute);margin-top:7px}
 .total span,.fine{color:var(--mute);font-size:13px}
 .primary{width:100%;padding:15px 6px;border-radius:2px;transition:background-color .15s;font-size:15px}
 .primary:hover{background:var(--magenta)}
-.links{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:16px 0 12px;color:var(--ink)}
-.links>*{font-size:13px;min-height:32px}
-.links>button:hover,.reset:hover{text-decoration:underline}
+.reset:hover{text-decoration:underline}
 .fine{text-align:center;font-size:12px}
 .problem,.mobileError{padding:13px;border-radius:7px;background:var(--soft);color:var(--warning);margin-block:15px}
 .drawer,.mobileError{display:none}
@@ -72,9 +72,9 @@ dialog label{margin-top:15px}
 @media(max-width:850px){
 .shell{width:calc(100% - 40px)}.shell>.step{padding-block:18px}
 .workspace{display:block;padding-bottom:12px}.intro{padding:22px 0 18px;align-items:start;flex-direction:column;gap:10px}.intro p{font-size:14px}.tag{font-size:12px;padding:4px 8px}.step{padding:19px 0}.step h2{font-size:19px}.services{gap:7px}.service{font-size:12px;padding-inline:3px}.art{height:49px}
-main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.estimate{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:5;background:var(--white);border-radius:16px 16px 0 0;box-shadow:0 -5px 25px #1327541a;padding-bottom:env(safe-area-inset-bottom)}
+main.shell{padding-bottom:calc(80px + var(--tool-bar-height))}.estimate{position:fixed;top:auto;bottom:var(--tool-bar-height);left:0;right:0;z-index:5;background:var(--white);border-radius:16px 16px 0 0;box-shadow:0 -5px 25px #1327541a;padding-bottom:0}
 .drawer{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;color:white;background:var(--navy);border-radius:15px 15px 0 0;font-size:14px;gap:10px}.drawer strong{font-size:18px;overflow-wrap:anywhere}.drawer span{display:flex;align-items:center;gap:6px;flex:none}.drawer[aria-expanded=false] svg{transform:rotate(180deg)}
-.estimate:not(.expanded) .receipt{display:none}.receipt{border-radius:0;max-height:calc(82dvh - 62px);overflow:auto;overscroll-behavior:contain;padding-inline:6vw}.mobileError{display:block}.pill{padding:0 9px}.counter button{width:30px}.counter input[type=number]{width:51px}.step .choice{font-size:14px}.sides button{font-size:13px}.step input[type=number],.step select,dialog input{font-size:16px}
+.estimate:not(.expanded) .receipt{display:none}.receipt{border-radius:0;max-height:calc(90dvh - 68px - var(--tool-bar-height));overflow:auto;overscroll-behavior:contain;padding-inline:6vw}.mobileError{display:block}.pill{padding:0 9px}.counter button{width:30px}.counter input[type=number]{width:51px}.step .choice{font-size:14px}.sides button{font-size:13px}.step input[type=number],.step select,dialog input{font-size:16px}
 }
 @media(max-width:380px){.services{grid-template-columns:repeat(2,1fr)}.pill{padding-inline:7px}.drawer{padding-inline:12px}.drawer strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
