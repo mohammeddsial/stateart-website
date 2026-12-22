@@ -10,6 +10,13 @@ vm.runInNewContext(fs.readFileSync(require.resolve('../inc/visual-editor/bridge.
  const result=await route(options,()=>post);
  assert.match(result.content.raw,/visual-section.*"part":1/);
  assert.equal(post.content.raw,'Original native text');
+ const empty={...post,meta:{other:1,_stateart_editor_values:[]}};
+ const cleared=await route(options,()=>empty);
+ assert.equal(JSON.stringify(cleared.meta._stateart_editor_values),'{}');
+ assert.equal(cleared.meta.other,1);
+ assert.ok(Array.isArray(empty.meta._stateart_editor_values));
+ const edited={...post,meta:{_stateart_editor_values:{seo_title:'Keep'}}};
+ assert.equal((await route(options,()=>edited)).meta,edited.meta);
  const http=await route(options,()=>new Response(JSON.stringify(post)));
  assert.equal((await http.json()).content.raw,result.content.raw);
  const save={...options,data:{meta:{keep:1},content:result.content.raw}};

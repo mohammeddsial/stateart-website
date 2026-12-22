@@ -9,7 +9,13 @@
 	const endpoint = '/wp/v2/' + restBase + '/' + id;
 	function project( record ) {
 		if ( record?.id !== id || record.type !== postType || typeof record.content?.raw !== 'string' ) return record;
-		return { ...record, content: { ...record.content, raw: blockMarkup } };
+		// WP serializes an empty associative array as []. Compare like with
+		// like when the last local edit is reverted, including SEO fields.
+		const overrides = record.meta?._stateart_editor_values;
+		const meta = Array.isArray( overrides ) && ! overrides.length
+			? { ...record.meta, _stateart_editor_values: {} }
+			: record.meta;
+		return { ...record, meta, content: { ...record.content, raw: blockMarkup } };
 	}
 	// Cover both the core REST preload middleware and subsequent native saves.
 	// Never send projected block data to WordPress as authored content.
