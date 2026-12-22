@@ -119,6 +119,9 @@ add_action(
 		$email    = sanitize_email( (string) ( $d['your-email'] ?? '' ) );
 		$services = sanitize_text_field( (string) ( $d['your-services'] ?? '' ) );
 		$message  = sanitize_textarea_field( (string) ( $d['your-message'] ?? '' ) );
+		if ( ! empty( $sub->uploaded_files()['gift-design'] ) ) {
+			$message .= "\nDesign file attached to Stateart’s enquiry email.";
+		}
 		$phone    = sanitize_text_field( (string) ( $d['your-phone'] ?? '' ) );
 		$city     = sanitize_text_field( (string) ( $d['your-city'] ?? '' ) );
 		$services = $services ? $services : 'Not specified';

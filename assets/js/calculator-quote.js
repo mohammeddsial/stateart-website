@@ -7,6 +7,66 @@
  const options=form.querySelector('.chips');
  if(!field||!options||!emailField)return;
  let last='';
+ const giftType='Corporate gifts & awards';
+ let designInput, designHint, designClear;
+ function showDesign(file,expected=false){
+  if(!designInput){
+   const label=document.createElement('label');
+   const title=document.createElement('span');
+   title.className='field-label';
+   title.textContent=urQuote?'ڈیزائن فائل (اختیاری)':'Design file (optional)';
+   designInput=document.createElement('input');
+   designInput.name='gift-design';
+   designInput.type='file';
+   designInput.accept='.pdf,.jpg,.jpeg,.png';
+   designInput.setAttribute('aria-describedby','gift-file-hint');
+   designHint=document.createElement('span');
+   designHint.id='gift-file-hint';
+   designHint.className='field-hint';
+   designHint.setAttribute('role','status');
+   designClear=document.createElement('button');
+   designClear.type='button';
+   designClear.className='u';
+   designClear.onclick=()=>{designInput.value='';showDesign();designInput.focus()};
+   designInput.onchange=()=>showDesign();
+   label.append(title,designInput,designHint);
+   field.closest('label').after(label,designClear);
+   function updateService(){
+    if(!designInput)return;
+    const active=[...options.querySelectorAll('input:checked')].some(el=>el.value===giftType);
+    designInput.disabled=!active;
+    if(!active){designInput.value='';showDesign()}
+    designInput.closest('label').hidden=!active;
+   }
+   options.addEventListener('change',updateService);
+   form.addEventListener('reset',()=>{
+    options.removeEventListener('change',updateService);
+    label.remove();designClear.remove();designInput=null;
+   },{once:true});
+  }
+  if(file && !designInput.files.length){
+   try{
+    const transfer=new DataTransfer();
+    transfer.items.add(file);
+    designInput.files=transfer.files;
+   }catch{} // Older mobile browsers can reselect the original below.
+  }
+  const item=designInput.files[0];
+  const missing=expected&&!item;
+  const invalid=item&&(!/\.(pdf|png|jpe?g)$/i.test(item.name)||!item.size||item.size>5242880);
+  const error=missing?(urQuote?'فائل دوبارہ منتخب کریں یا فائل کے بغیر جاری رکھیں۔':'Reselect the design file or continue without it.'):
+   invalid?(urQuote?'۵ ایم بی تک پی ڈی ایف، جے پی جی یا پی این جی منتخب کریں۔':'Choose a PDF, JPG or PNG up to 5 MB.'):'';
+  designInput.setCustomValidity(error);
+  designHint.textContent=error||(urQuote?'پی ڈی ایف، جے پی جی یا پی این جی، زیادہ سے زیادہ ۵ ایم بی۔':'PDF, JPG or PNG up to 5 MB.');
+  designClear.hidden=!item&&!missing;
+  designClear.textContent=missing?(urQuote?'فائل کے بغیر جاری رکھیں':'Continue without file'):(urQuote?'فائل ہٹائیں':'Remove file');
+ }
+ form.addEventListener('submit',event=>{
+  if(designInput&&!designInput.reportValidity()){
+   event.preventDefault();
+   event.stopImmediatePropagation();
+  }
+ },true);
  function fillEmail(email){
   if(typeof email!=='string'||email.length>254||!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email))return;
   emailField.value=email;
@@ -24,8 +84,8 @@
    return;
   }
   const opener=window.opener;
-  if(!opener||location.origin!=='https://stateart.pk'||
-     !/^https:\/\/stateart-website(?:-[a-z0-9-]+-zahidshersial)?\.vercel\.app$/.test(origin))return;
+  if(!opener || (origin!==location.origin && (location.origin!=='https://stateart.pk'||
+     !/^https:\/\/stateart-website(?:-[a-z0-9-]+-zahidshersial)?\.vercel\.app$/.test(origin))))return;
   function stop(){
    window.removeEventListener('message',receive);
    emailField.removeEventListener('input',stop);
@@ -37,6 +97,7 @@
       event.data?.type!=='sa-quote-email'||event.data.ref!==ref)return;
    stop();
    fillEmail(event.data.email);
+   if(designInput && !designInput.disabled && event.data.design instanceof File)showDesign(event.data.design,true);
   }
   const timeout=setTimeout(stop,60000);
   window.addEventListener('message',receive);
@@ -102,7 +163,7 @@
    if(hint)hint.textContent=urQuote?'واٹس ایپ لنک دستیاب نہیں۔ اپنا فون نمبر لکھیں یا نیا لنک حاصل کریں۔':'WhatsApp link unavailable. Enter your phone number or request a new link.';
   }
  }
- function openQuote(type,description,waRef,email){
+ function openQuote(type,description,waRef,email,design,expected=false){
   if (!description) return;
   const special = ['Flex','SMD'].includes(type);
   const service = Array.from(options.querySelectorAll('input[name=service]'))
@@ -130,6 +191,7 @@
   }
   box.checked = true;
   box.dispatchEvent(new Event('change',{bubbles:true}));
+  if(type===giftType)showDesign(design,expected);
   clearContact();
   if (/^[a-f0-9]{32}$/.test(waRef)) {
     const receipt = document.createElement('label');
@@ -164,7 +226,7 @@
  if(location.hash.startsWith('#calc-quote=')){
   const data=new URLSearchParams(location.hash.slice(1));
   history.replaceState(null,'',location.pathname+location.search);
-  if(openQuote(data.get('calc-quote'),data.get('summary'),data.get('wa'))){
+  if(openQuote(data.get('calc-quote'),data.get('summary'),data.get('wa'),null,null,data.get('design')==='1')){
    receiveEmail(data.get('emailRef'),data.get('from'));
   }
  }

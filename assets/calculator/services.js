@@ -83,6 +83,19 @@ const calcLabels = {
   "Corporate gifts & awards": "کاروباری تحائف اور اعزازات",
   "Gift items": "تحائف کی تعداد",
   "Gift sets": "تحائف کے سیٹ",
+  "Choose products for each set": "ہر سیٹ کی اشیا منتخب کریں",
+  "Mug": "مگ",
+  "Temperature display water bottle": "درجہ حرارت دکھانے والی پانی کی بوتل",
+  "Diary": "ڈائری",
+  "Pen": "قلم",
+  "Keychain": "کی چین",
+  "Cardholder": "کارڈ ہولڈر",
+  "Rigid box": "مضبوط ڈبہ",
+  "Design file (optional)": "ڈیزائن فائل (اختیاری)",
+  "PDF, JPG or PNG up to 5 MB. Sent only with your request.": "پی ڈی ایف، جے پی جی یا پی این جی، زیادہ سے زیادہ ۵ ایم بی۔ فائل صرف درخواست کے ساتھ بھیجی جائے گی۔",
+  "Choose a PDF, JPG or PNG up to 5 MB.": "۵ ایم بی تک کی پی ڈی ایف، جے پی جی یا پی این جی فائل منتخب کریں۔",
+  "Remove file": "فائل ہٹائیں",
+  "Each selection adds one item. Increase the count for extra pieces.": "ہر انتخاب سے ایک شے شامل ہوتی ہے۔ اضافی اشیا کے لیے تعداد بڑھائیں۔",
   "Items per set": "ہر سیٹ میں اشیا",
   "Products and logo": "مصنوعات اور لوگو",
   "Packaging design": "پیکیجنگ ڈیزائن",
@@ -250,6 +263,72 @@ function createServicePlanner(pricing) {
   const drafts = new Map();
   let selected, unit, language, summary;
   const label = text => languages(text, language);
+  const giftProducts = [
+    'Mug|Mug', 'Temperature display water bottle|Temperature dikhane wali pani ki bottle',
+    'Diary|Diary', 'Pen|Pen', 'Keychain|Keychain', 'Cardholder|Cardholder', 'Rigid box|Rigid box'
+  ];
+  const gifts = new Set();
+  // No name on the artwork control. A file must never enter pricing data, drafts or shares.
+  const artwork = document.createElement('input');
+  artwork.type = 'file';
+  artwork.accept = '.pdf,.png,.jpg,.jpeg';
+  artwork.id = 'giftDesign';
+  function renderGiftPicker() {
+    const group = document.createElement('fieldset');
+    group.className = 'full gift-choices';
+    const title = document.createElement('legend');
+    title.textContent = label('Choose products for each set|Har set ki cheezain chunein');
+    const hint = document.createElement('small');
+    hint.textContent = label('Each selection adds one item. Increase the count for extra pieces.|Har intikhab se aik cheez shamil hoti hai. Mazeed cheezon ke liye tadaad barhayein.');
+    const grid = document.createElement('div');
+    group.append(title,hint,grid);
+    const count = form.elements.namedItem('items');
+    count.min = Math.max(1,gifts.size);
+    for (const product of giftProducts) {
+      const wrap = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = gifts.has(product);
+      box.oninput = () => {
+        const extra = Math.max(0,(count.valueAsNumber || 0) - Math.max(1,gifts.size));
+        if (box.checked) gifts.add(product);
+        else gifts.delete(product);
+        count.min = Math.max(1,gifts.size);
+        count.value = Number(count.min) + extra;
+      };
+      wrap.append(box,document.createTextNode(label(product)));
+      grid.append(wrap);
+    }
+    form.prepend(group);
+    const file = document.createElement('div');
+    file.className = 'full gift-art';
+    const caption = document.createElement('label');
+    caption.htmlFor = artwork.id;
+    caption.textContent = label('Design file (optional)|Design file (ikhtiyari)');
+    const help = document.createElement('small');
+    help.id = 'giftDesignHelp';
+    artwork.setAttribute('aria-describedby',help.id);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = label('Remove file|File hatayein');
+    remove.onclick = () => {
+      artwork.value = '';
+      artwork.dispatchEvent(new Event('input',{bubbles:true}));
+      artwork.focus();
+    };
+    artwork.oninput = () => {
+      const item = artwork.files[0];
+      const invalid = item && (!/\.(pdf|png|jpe?g)$/i.test(item.name) || !item.size || item.size>5*1024*1024);
+      const message = invalid ? label('Choose a PDF, JPG or PNG up to 5 MB.|5 MB tak ki PDF, JPG ya PNG chunein.') : '';
+      artwork.setCustomValidity(message);
+      artwork.setAttribute('aria-invalid',String(Boolean(invalid)));
+      help.textContent = message || label('PDF, JPG or PNG up to 5 MB. Sent only with your request.|5 MB tak PDF, JPG ya PNG. Sirf darkhwast ke saath bheji jaye gi.');
+      remove.hidden = !item;
+    };
+    artwork.oninput();
+    file.append(caption,artwork,help,remove);
+    form.append(file);
+  }
 
   function render(slug, lang) {
     language = lang;
@@ -298,6 +377,7 @@ function createServicePlanner(pricing) {
       wrap.append(caption,control);
       form.append(wrap);
     }
+    if (slug === 'corporate-gifts') renderGiftPicker();
     if (slug === 'printing') printProducts?.render(lang);
     update();
   }
@@ -324,6 +404,9 @@ function createServicePlanner(pricing) {
     }
     const numbers = {};
     const lines = [languages(spec.name,'en')];
+    if (selected === 'corporate-gifts' && gifts.size) {
+      lines.push('Products per set: ' + giftProducts.filter(p=>gifts.has(p)).map(p=>languages(p,'en')).join(', '));
+    }
     for (const field of spec.fields) {
       let value = values[field.name];
       if (!value) continue;
@@ -390,7 +473,8 @@ function createServicePlanner(pricing) {
     brief() {
       if (printProducts?.active()) return printProducts.brief();
       if (!form.reportValidity() || !summary) return null;
-      return {type:languages(catalog[parent[selected] || selected].name,'en'),summary};
+      const design = selected === 'corporate-gifts' ? artwork.files[0] : undefined;
+      return {type:languages(catalog[parent[selected] || selected].name,'en'),summary,design};
     }
   };
 }

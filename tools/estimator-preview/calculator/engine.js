@@ -252,7 +252,7 @@ function importEstimate(){
     // Only fill existing specification controls. Never accept a price via the link.
     for(const input of form.elements){
       const value=values[input.name];
-      if(input.name==='rate' || !['string','number'].includes(typeof value))continue;
+      if(!input.name || input.type==='file' || input.name==='rate' || !['string','number'].includes(typeof value))continue;
       if(input.tagName==='SELECT' && !Array.from(input.options).some(o=>o.value===String(value)))continue;
       if(input.type==='number' && (!Number.isFinite(value) || value<=0 || value>1000000))continue;
       input.value=String(value).slice(0,60);
@@ -332,9 +332,10 @@ function quoteEmail() {
   clientEmail.scrollIntoView({block:'center'});
   return '';
 }
-// Only the new WordPress window can request the email, once, for this quote.
-function openLiveQuote(params,email,ref) {
-  const origin = 'https://stateart.pk';
+// Transfer the file in memory to the matching quote window, never into a URL or browser storage.
+function openLiveQuote(params,email,ref,design) {
+  const origin = useLiveForm ? 'https://stateart.pk' : location.origin;
+  if (design) params.set('design','1');
   params.set('from',location.origin);
   params.set('emailRef',ref);
   const url = origin + (calcUrdu?'/urdu/contact/#':'/contact/#') + params;
@@ -349,7 +350,7 @@ function openLiveQuote(params,email,ref) {
         event.data?.type !== 'sa-quote-ready' || event.data.ref !== ref) return;
     stop();
     clearTimeout(timeout);
-    popup.postMessage({type:'sa-quote-email',ref,email},origin);
+    popup.postMessage({type:'sa-quote-email',ref,email,design},origin);
   }
   window.addEventListener('message',send);
   const timeout = setTimeout(stop,60000);
@@ -360,16 +361,16 @@ window.requestStateartQuote = function() {
   const email = quoteEmail();
   if (!email) return;
   document.dispatchEvent(new Event('stateart:quotation-start'));
-  const {type,summary} = brief;
+  const {type,summary,design} = brief;
   // The static Vercel preview has no mail backend. Open the protected WordPress form.
   if (!useLiveForm && window.frameElement && typeof parent.stateartQuote === 'function') {
-    parent.stateartQuote(type,summary,waRef,email);
+    parent.stateartQuote(type,summary,waRef,email,design);
     return;
   }
   const params = new URLSearchParams({'calc-quote':type,summary});
   if (waRef) params.set('wa',waRef);
   const ref = Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,'0')).join('');
-  if (useLiveForm) return openLiveQuote(params,email,ref);
+  if (useLiveForm || design) return openLiveQuote(params,email,ref,design);
   try {
     sessionStorage.setItem('sa-quote-email',JSON.stringify({ref,email,expires:Date.now()+120000}));
     params.set('emailRef',ref);

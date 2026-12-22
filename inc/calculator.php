@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/whatsapp.php';
 require_once __DIR__ . '/quotation-rates.php';
 require_once __DIR__ . '/print-pricing.php';
+require_once __DIR__ . '/gift-design.php';
 add_action(
 	'parse_request',
 	static function ( $wp ) {
