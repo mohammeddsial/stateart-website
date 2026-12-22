@@ -90,8 +90,8 @@ function showTab(id) {
   document.querySelectorAll('.tab').forEach(button => {
     button.setAttribute('aria-selected',button.getAttribute('aria-controls') === tab);
   });
-  onService(tab, L);
   planner.render(tab,calcUrdu?'ur-PK':L);
+  onService(tab, L);
   syncEstimate();
 }
 function selectTab(id) {

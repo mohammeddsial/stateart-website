@@ -6,21 +6,24 @@ type Props={children:ReactNode;calculator?:boolean;urdu?:boolean};
 
 export function ToolHeader({children,calculator,urdu}:Props){
   const home=urdu?'/urdu/':'/';
-  return <header className="tool-header">
-    <div className="tool-width">
-      <a href={home} target="_top" aria-label={urdu?'اسٹیٹ آرٹ ہوم':'Stateart home'}>
+  return <header className="tool-header sa-head">
+    <div className="sa-wrap">
+      <a className="sa-logo" href={home} target="_top" aria-label={urdu?'اسٹیٹ آرٹ ہوم':'Stateart home'}>
         <img alt="Stateart" width="146" height="29" src={calculator?'wordmark.svg':'/estimator-preview/wordmark.svg'}/>
       </a>
-      <a className="back-home" href={home} target="_top">
-        <span aria-hidden="true">{urdu?'→':'←'}</span>{urdu?'ویب سائٹ پر واپس جائیں':'Back to website'}
+      <nav aria-label={urdu?'ٹولز':'Tools'}>
+        <a href={home+'services/'} target="_top"><span>{urdu?'خدمات':'Services'}</span></a>
+        {children}
+      </nav>
+      <a className="sa-home back-home" href={home} target="_top">
+        <span>{urdu?'ویب سائٹ پر واپس جائیں':'Back to website'}</span><span className="sa-arrow" aria-hidden="true">{urdu?'←':'→'}</span>
       </a>
-      <nav aria-label={urdu?'ٹولز':'Tools'}>{children}</nav>
     </div>
   </header>
 }
 
 export function ToolIntro({children,calculator,urdu}:Props){
-  return <div className="tool-intro">
+  return <div className="tool-intro sa-intro">
     <div>{children}</div>
     <InstallTool calculator={calculator} urdu={urdu}/>
   </div>
@@ -43,7 +46,7 @@ type FooterProps={
 export function ToolFooter({copy,urdu=false,order,onShare,disabled=false}:FooterProps){
   const href=copy ? (urdu?'/urdu/contact/':'/contact/') : order;
   return <>
-    <footer className="tool-footer tool-width" dir={urdu?'rtl':'ltr'}>
+    <footer className="tool-footer sa-wrap" dir={urdu?'rtl':'ltr'}>
       <a href={urdu?'/urdu/privacy-policy/':'/privacy-policy/'} target="_blank" rel="noopener">
         {urdu?'رازداری کی پالیسی':'Privacy policy'}
       </a> · <span data-t="foot">{copy?.foot??'Made by Stateart, Lahore. Printing, signage and advertising since 2006.'}</span>

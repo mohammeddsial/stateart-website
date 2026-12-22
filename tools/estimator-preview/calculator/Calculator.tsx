@@ -10,6 +10,7 @@ import catalogue from '../lib/mock-card.json';
 const services=catalogue.services.filter(s=>s.id!=='cards').map(({id,name,group})=>({id,name,group}));
 import '../components/tools.css';
 import './calculator.css';
+import '../../../assets/css/stateart-apps.css';
 
 const source=document.querySelector<HTMLTemplateElement>('#calculator-copy')!.content;
 const copy=Object.fromEntries(Array.from(source.querySelectorAll<HTMLElement>('[data-t]'),el=>[el.dataset.t!,el.textContent]));
@@ -163,9 +164,12 @@ function Calculator(){
     if(!drafts.current.has(id))drafts.current.set(id,emptyChoices());
     return drafts.current.get(id)!;
   }
-  const [selection,select]=useState({id:'flex',language:'en'});
+  const [selection,select]=useState({id:'flex',language:'en',names:{} as Record<string,string>});
   useLayoutEffect(()=>{
-    controller.current=connectCalculator((id:string,language:string)=>select({id,language}),options,
+    controller.current=connectCalculator((id:string,language:string)=>{
+      const picker=document.querySelector<HTMLSelectElement>('#service')!;
+      select({id,language,names:Object.fromEntries(Array.from(picker.options,o=>[o.value,o.text]))});
+    },options,
       (id:string)=>describe(id,options(id),'en'));
   },[]);
   const {id,language}=selection;
@@ -180,15 +184,15 @@ function Calculator(){
   },[id,locale]);
   const optionsPanel=<ProductionOptions key={id} id={id} lang={locale} choices={options(id)}
     onChange={value=>{drafts.current.set(id,value);controller.current?.refresh()}}/>;
-  const localized=urdu || language==='ur';
+  const pickerServices=locale==='en'?services:services.map(s=>({...s,name:selection.names[s.id]||s.name}));
   const pane=id==='flex'||id==='smd'?id:'project';
   return <>
     {!embedded && <ToolHeader calculator urdu={urdu}>
-      <a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'} lang={urdu?'en':'ur'} dir={urdu?'ltr':'rtl'}>{urdu?'English':'اردو'}</a>
+      <a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'} lang={urdu?'en':'ur'} dir={urdu?'ltr':'rtl'}><span>{urdu?'English':'اردو'}</span></a>
       <button id="lang" type="button" hidden={urdu}>Roman Urdu</button>
     </ToolHeader>}
     {embedded && <div hidden><a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'}>Language</a><button id="lang"/></div>}
-    <main id="calculator" className="tool-width" data-pane={pane}>
+    <main id="calculator" className="sa-wrap" data-pane={pane}>
       {!embedded && <ToolIntro calculator urdu={urdu}>
         <h1>{urdu?copy.title:<>Stateart Smart <span>Estimator</span></>}</h1>
         <p data-t="tag">{copy.tag}</p>
@@ -197,11 +201,11 @@ function Calculator(){
         'Yeh misali rates hain. Stateart tafseel dekh kar qeemat confirm karega.',
         'یہ نمونہ ریٹ ہیں۔ اسٹیٹ آرٹ تفصیلات دیکھ کر حتمی قیمت بتائے گا۔')}</p>
       <section className="picker">
-        {!localized && !embedded && <>
-          <h2 className="tool-step"><span>01</span>Choose a service</h2>
-          <ServicePicker services={services} current={active} choose={s=>choose(s.id)}/>
+        {!embedded && <>
+          <h2 className="tool-step"><span>01</span>{t('Choose a service','Service chunein','سروس منتخب کریں')}</h2>
+          <ServicePicker services={pickerServices} current={active} choose={s=>choose(s.id)} locale={locale}/>
         </>}
-        <label className="service-picker" hidden={!localized || embedded}>
+        <label className="service-picker" hidden>
           <span data-t="service">{copy.service}</span>
           <select id="service" onChange={e=>choose(e.target.value)}/>
         </label>

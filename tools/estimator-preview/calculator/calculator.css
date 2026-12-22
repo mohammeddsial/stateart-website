@@ -92,6 +92,13 @@ html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!imp
 .directory button{background:none;border:0;padding:6px;cursor:pointer}
 .directory input{font:inherit}
 .directory svg,.service svg{display:block}
+.directory-list button{text-align:start}
+html[lang=ur] :is(.tool-step,.browse,.service,.directory-list h3,.directory-list button,#directory-title){letter-spacing:normal;line-height:2.25}
+html[lang=ur] :is(.service,.browse,.directory-list h3,.directory-list button){font-size:16px}
+html[lang=ur] .directory-list button:not([aria-pressed=true]) svg{transform:scaleX(-1)}
+html[lang=ur] .tool-footer{font-size:15px;line-height:2.3}
+.sa-head nav #lang {text-decoration:underline;text-underline-offset:5px}
+@media(max-width:520px){#calculator .services,#calculator .services:has(>button:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 #estimateSource{margin:15px 0;background:var(--panel)}
 #calculator .pane{display:none}
 #calculator[data-pane=project] #project,#calculator[data-pane=flex] #flex,#calculator[data-pane=smd] #smd{display:grid;align-items:start;grid-template-columns:minmax(0,1.86fr) minmax(340px,1fr);gap:clamp(24px,4vw,60px);margin:24px 0}
