@@ -1,0 +1,66 @@
+.admin {
+  --navy:#192951;--muted:#52647b;--line:#dce3ec;--cyan:#00aeef;
+  color:var(--navy);max-width:1200px;padding:32px 22px 72px;margin:auto;
+  font-size:15px;line-height:1.5;overflow-wrap:anywhere;
+}
+.admin * {box-sizing:border-box}
+.admin :is(h2,h3,p) {margin:0}
+.admin h2 {font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-.03em}
+.admin h3 {font-size:18px;font-weight:650;display:flex;gap:9px;align-items:center}
+.admin p {color:var(--muted);font-size:14px}
+.admin .adm-top,.admin .adm-head,.admin .adm-impact {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.admin .adm-top {margin-bottom:24px}
+.admin button {cursor:pointer;font:inherit;color:inherit}
+.admin button:disabled {cursor:default;opacity:.52}
+.admin :is(button,input,select):focus-visible {outline:3px solid #0080b5;outline-offset:2px}
+.admin .adm-btn {display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:40px;padding:8px 15px;border-radius:7px;border:1px solid #bdcada;background:#fff;font-size:14px;font-weight:600}
+.admin .adm-btn.primary {background:var(--navy);color:#fff;border-color:var(--navy);min-height:44px;width:auto}
+.admin .adm-btn:hover:not(:disabled) {border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.admin .adm-panel {background:white;border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.admin .adm-toolbar {display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.admin .adm-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,31%);gap:20px;align-items:start}
+.admin label {font-weight:600;font-size:13px;display:grid;gap:6px;min-width:0}
+.admin :is(input:not([type=checkbox]),select) {background:#fff;color:var(--navy);font-family:inherit;font-size:15px;font-weight:400;height:41px;border:1px solid #b9c7d8;border-radius:6px;min-width:0;width:100%;padding:7px 9px}
+.admin .adm-check {display:flex;align-items:center;gap:8px;min-height:41px}
+.admin input[type=checkbox] {width:17px;height:17px;accent-color:var(--navy)}
+.admin nav {display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:-8px 0 20px;padding:0;background:transparent;border-radius:0}
+.admin nav button {font-size:14px;font-weight:600;color:var(--muted);padding:9px 0 13px;border-bottom:3px solid transparent}
+.admin nav button[aria-pressed=true] {color:var(--navy);border-color:var(--cyan);box-shadow:none;border-radius:0}
+.admin .adm-head {margin:12px 0}
+.admin .adm-row {padding:18px 0;display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line)}
+.admin .adm-row label {flex:1 0 82px}
+.admin .adm-row .adm-name {flex:2 0 140px}
+.admin .is-off {background:#f6f8fb}
+.admin .adm-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:20px}
+.admin .adm-summary button {text-align:left;border:1px solid var(--line);border-radius:8px;padding:14px}
+.admin .adm-summary button[aria-pressed=true],.admin .adm-summary button:hover {border-color:var(--cyan);background:#f0fbff}
+.admin .adm-summary span {display:block;font-size:13px;color:var(--muted)}
+.admin .adm-bulk {background:#edf8fc;padding:16px;border-radius:8px;margin-top:20px}
+.admin .adm-bulk .adm-head {align-items:flex-end}
+.admin .adm-impact {font-size:14px;margin-top:6px}
+.admin .adm-impact span {display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600}
+.admin .adm-preview {display:grid;gap:13px}
+.admin .adm-preview-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin .adm-preview .adm-check {min-height:26px}
+.admin .adm-total {background:var(--navy);color:white;border-radius:8px;padding:18px;font-size:14px}
+.admin .adm-total>span {color:#7fddff;font-weight:600}
+.admin .adm-total p {color:#d3ddf2;margin:5px 0 12px}
+.admin .adm-total div {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-variant-numeric:tabular-nums}
+.admin .adm-total .adm-price {border-top:1px solid #53668d;padding-top:14px;margin-top:14px}
+.admin .adm-price strong {font-size:19px}
+.admin .adm-notice,.admin .adm-errors {margin-bottom:18px;padding:14px;border-radius:8px;background:#e3f8f5;color:#135c51}
+.admin .adm-notice {display:flex;align-items:center;gap:8px}
+.admin .adm-errors {background:#fff1f1;color:#8e2323}
+@media(max-width:830px) {
+  .admin .adm-layout {grid-template-columns:1fr}
+  .admin .adm-toolbar {grid-template-columns:1fr 1fr}
+  .admin .adm-toolbar label:first-child {grid-column:1/-1}
+}
+@media(max-width:540px) {
+  .admin {padding:22px 12px 56px}
+  .admin .adm-panel {padding:16px}
+  .admin nav {gap:6px;justify-content:space-between;flex-wrap:wrap}
+  .admin nav button {font-size:13px}
+  .admin .adm-row .adm-name {flex-basis:100%}
+  .admin :is(input:not([type=checkbox]),select) {font-size:16px}
+}

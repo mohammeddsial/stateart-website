@@ -1,0 +1,24 @@
+# Stateart estimator preview
+
+A standalone React / Next.js and Tailwind demo. Run with Node 24 and npm.
+
+1. Run `npm ci` and `npm run dev`.
+2. Open http://localhost:3000/estimator-preview/ and choose Estimator or Rate manager.
+3. Run `node --test lib/calculateQuote.test.mjs` for calculation tests and `npm run build` for a typed static export.
+4. Serve only the contents of `out/` under `/estimator-preview/`. The default WordPress calculator and its database are separate.
+
+All pricing data in this bundle is fictional or supplied for illustration. Never place private costs, credentials or customer data in the mock JSON. Anyone can inspect the demonstration data. Publish to preview saves only in the current browser's local storage. A shared URL contains the chosen specification and uses the recipient's copy of the rates. The PDF is generated locally. The WhatsApp links open a draft and require manual sending.
+
+## Pricing conventions
+
+The selected quantity chooses the press tier. The double-sided run fee uses parent sheets per thousand. Single-sided press runs use half the rate in this example. A 23 × 36 inch parent sheet allows rotation and 3 mm bleed per edge. Waste applies to the number of sheets, rounded up. Stock markup is applied to stock only. This demo does not model gripper losses, machine minimums, mixed imposition, delivery or proof approval.
+
+At the sample A4 flyer settings the 180 parent sheets cost PKR 8,262 including stock markup, the setup costs 4,500 and the run costs 1,116. Matte finishing adds 2,500. An illustrative 18% tax adds 2,948.04 and the total is 19,326.04. The seven-day validity is an example.
+
+## Design
+
+The customer form uses Stateart's navy, CMY ink strip and Jost Light headline with Arial controls on a 4 px spacing grid. The illustrated service picker is the main visual cue. Price changes use a polite live region. Short transitions respect reduced motion. The receipt moves to the bottom drawer on narrow viewports.
+
+## Before live pricing
+
+Use authenticated admin access, server-side rate calculations, approved material and tax schedules, revision checks, immutable quote snapshots and revocable quote links. The demo cannot accept payments or issue binding orders.

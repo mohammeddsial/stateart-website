@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "tax": 18,
+  "validDays": 7,
+  "services": [
+    {
+      "id": "flyers",
+      "name": "Flyers",
+      "pricingModel": "SHEET_BASED",
+      "active": true,
+      "waste": 8,
+      "moq": 1,
+      "materials": [
+        {
+          "id": "art130",
+          "name": "Art Paper 130 GSM",
+          "cost": 28,
+          "markup": 35,
+          "active": true
+        },
+        {
+          "id": "art150",
+          "name": "Art Paper 150 GSM",
+          "cost": 34,
+          "markup": 35,
+          "active": true
+        },
+        {
+          "id": "card300",
+          "name": "Art Card 300 GSM",
+          "cost": 68,
+          "markup": 40,
+          "active": true
+        }
+      ],
+      "tiers": [
+        {
+          "id": "digital",
+          "name": "Digital",
+          "min": 1,
+          "setup": 0,
+          "rate": 18000,
+          "discount": 0,
+          "active": true
+        },
+        {
+          "id": "offset",
+          "name": "Offset",
+          "min": 501,
+          "setup": 4500,
+          "rate": 6200,
+          "discount": 0,
+          "active": true
+        },
+        {
+          "id": "bulk",
+          "name": "Bulk offset",
+          "min": 5001,
+          "setup": 4500,
+          "rate": 6200,
+          "discount": 5,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "matte",
+          "name": "Matte Lamination",
+          "cost": 2.5,
+          "per": "piece",
+          "active": true
+        },
+        {
+          "id": "uv",
+          "name": "Spot UV",
+          "cost": 4000,
+          "per": "job",
+          "active": true
+        },
+        {
+          "id": "design",
+          "name": "Design service",
+          "cost": 3000,
+          "per": "job",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "name": "Business Cards",
+      "pricingModel": "SHEET_BASED",
+      "active": true,
+      "waste": 8,
+      "moq": 100,
+      "materials": [
+        {
+          "id": "card300",
+          "name": "Art Card 300 GSM",
+          "cost": 68,
+          "markup": 40,
+          "active": true
+        },
+        {
+          "id": "card350",
+          "name": "Art Card 350 GSM",
+          "cost": 85,
+          "markup": 40,
+          "active": true
+        }
+      ],
+      "tiers": [
+        {
+          "id": "digital",
+          "name": "Digital",
+          "min": 1,
+          "setup": 0,
+          "rate": 18000,
+          "discount": 0,
+          "active": true
+        },
+        {
+          "id": "offset",
+          "name": "Offset",
+          "min": 501,
+          "setup": 4500,
+          "rate": 6200,
+          "discount": 0,
+          "active": true
+        },
+        {
+          "id": "bulk",
+          "name": "Bulk offset",
+          "min": 5001,
+          "setup": 4500,
+          "rate": 6200,
+          "discount": 5,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "matte",
+          "name": "Matte Lamination",
+          "cost": 2.5,
+          "per": "piece",
+          "active": true
+        },
+        {
+          "id": "uv",
+          "name": "Spot UV",
+          "cost": 4000,
+          "per": "job",
+          "active": true
+        },
+        {
+          "id": "design",
+          "name": "Design service",
+          "cost": 3000,
+          "per": "job",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "banners",
+      "name": "Banners",
+      "pricingModel": "AREA_BASED",
+      "active": true,
+      "waste": 0,
+      "moq": 1,
+      "materials": [
+        {
+          "id": "flex",
+          "name": "Frontlit Flex",
+          "cost": 20,
+          "markup": 25,
+          "active": true
+        },
+        {
+          "id": "vinyl",
+          "name": "Vinyl",
+          "cost": 45,
+          "markup": 30,
+          "active": true
+        }
+      ],
+      "tiers": [
+        {
+          "id": "large",
+          "name": "Large format",
+          "min": 1,
+          "setup": 0,
+          "rate": 30,
+          "discount": 0,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "eyelets",
+          "name": "Eyelets",
+          "cost": 100,
+          "per": "piece",
+          "active": true
+        },
+        {
+          "id": "coating",
+          "name": "Protective coating",
+          "cost": 10,
+          "per": "sqft",
+          "active": true
+        },
+        {
+          "id": "design",
+          "name": "Design service",
+          "cost": 3000,
+          "per": "job",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "name": "Packaging",
+      "pricingModel": "SHEET_BASED",
+      "active": true,
+      "waste": 8,
+      "moq": 100,
+      "materials": [
+        {
+          "id": "card300",
+          "name": "Art Card 300 GSM",
+          "cost": 68,
+          "markup": 40,
+          "active": true
+        },
+        {
+          "id": "kraft",
+          "name": "Kraft Board",
+          "cost": 80,
+          "markup": 35,
+          "active": true
+        }
+      ],
+      "tiers": [
+        {
+          "id": "digital",
+          "name": "Digital",
+          "min": 1,
+          "setup": 0,
+          "rate": 18000,
+          "discount": 0,
+          "active": true
+        },
+        {
+          "id": "offset",
+          "name": "Offset",
+          "min": 501,
+          "setup": 4500,
+          "rate": 6200,
+          "discount": 0,
+          "active": true
+        },
+        {
+          "id": "bulk",
+          "name": "Bulk offset",
+          "min": 5001,
+          "setup": 4500,
+          "rate": 6200,
+          "discount": 5,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "matte",
+          "name": "Matte Lamination",
+          "cost": 2.5,
+          "per": "piece",
+          "active": true
+        },
+        {
+          "id": "uv",
+          "name": "Spot UV",
+          "cost": 4000,
+          "per": "job",
+          "active": true
+        },
+        {
+          "id": "design",
+          "name": "Design service",
+          "cost": 3000,
+          "per": "job",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "pricingModel": "FIXED_DESIGN",
+      "active": true,
+      "waste": 0,
+      "moq": 1,
+      "materials": [],
+      "tiers": [
+        {
+          "id": "fixed",
+          "name": "Fixed design",
+          "min": 1,
+          "setup": 0,
+          "rate": 3000,
+          "discount": 0,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "express",
+          "name": "Express delivery",
+          "cost": 1000,
+          "per": "job",
+          "active": true
+        }
+      ]
+    }
+  ]
+}

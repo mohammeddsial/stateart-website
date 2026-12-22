@@ -1,0 +1,137 @@
+import type {Card, Service, Selection, Quote} from './types';
+
+const sizes: Record<string, [number,number]> = {
+  A4:[210,297], A5:[148,210], A6:[105,148], DL:[99,210], Card:[89,51],
+};
+const B = BigInt;
+const zero=B(0), one=B(1), hundred=B(100), thousand=B(1000), scale=B(10000);
+const ceil = (a:bigint,b:bigint) => (a+b-one)/b;
+const round = (a:bigint,b:bigint) => (a+b/B(2))/b;
+const money = (paisa:bigint) => Number(paisa)/100;
+const hundredths = (n:number) => B(Math.round(n*100));
+const num = (v:number, max=10_000_000) => Number.isFinite(v) && v>=0 && v<=max && Math.abs(v*100 - Math.round(v*100))<1e-6;
+const count = (v:number, max=1_000_000) => Number.isInteger(v) && v>=1 && v<=max;
+const error = (message:string):Quote => ({base:0,extras:0,design:0,tax:0,total:0,unit:0,process:'',usage:'',error:message});
+
+export function defaults(service:Service):Selection {
+  const sheet = service.pricingModel==='SHEET_BASED';
+  const area = service.pricingModel==='AREA_BASED';
+  const size = !sheet ? (area?'Custom':'Fixed') : service.id==='cards'?'Card':service.id==='packaging'?'Custom':'A4';
+  const [width,height] = sizes[size] ?? (area ? [6,3] : sheet ? [300,200] : [0,0]);
+  const stocks = service.materials.filter(row=>row.active);
+  const stock = stocks.find(row=>row.id==='art150') ?? stocks[0];
+  return {service:service.id, quantity:Math.max(service.moq,sheet?1000:1), size,width,height,
+    material:stock?.id ?? '', double:sheet,
+    addons:service.id==='flyers' && service.addons.some(a=>a.active && a.id==='matte') ? ['matte'] : []};
+}
+
+export function validateCard(card:Card):string[] {
+  const errors:string[] = [];
+  if (!card || !Array.isArray(card.services)) return ['A service list is required.'];
+  if (!count(card.version,Number.MAX_SAFE_INTEGER)) errors.push('Set a positive whole version number.');
+  if (!num(card.tax,100)) errors.push('Tax must be between 0 and 100%.');
+  if (!count(card.validDays,365)) errors.push('Quote validity must be 1–365 days.');
+  if (!card.services.some(s=>s?.active)) errors.push('Enable at least one service.');
+  const checkRows = (rows:{id:string;name:string;active:boolean}[], label:string) => {
+    const ids=new Set<string>();
+    for (const row of rows) {
+      if (!row || typeof row.id!=='string' || !row.id.trim() || ids.has(row.id)
+        || typeof row.name!=='string' || !row.name.trim() || typeof row.active!=='boolean') {
+        errors.push(label+' requires unique IDs, names and availability.'); return false;
+      }
+      ids.add(row.id);
+    }
+    return true;
+  };
+  if (!checkRows(card.services,'Services')) return errors;
+  for (const s of card.services) {
+    const fail=(msg:string)=>errors.push(s.name+' — '+msg);
+    if (!['SHEET_BASED','AREA_BASED','FIXED_DESIGN'].includes(s.pricingModel)) fail('Choose a pricing model.');
+    if (!count(s.moq)) fail('Minimum order must be a whole number from 1 to 1,000,000.');
+    if (!num(s.waste,100)) fail('Waste must be between 0 and 100%.');
+    if (![s.tiers,s.materials,s.addons].every(Array.isArray)) {fail('Incomplete service configuration.');continue;}
+    if (!checkRows(s.tiers,s.name+' tiers') || !checkRows(s.materials,s.name+' materials') || !checkRows(s.addons,s.name+' extras')) continue;
+    if (s.active && s.pricingModel!=='FIXED_DESIGN' && !s.materials.some(m=>m.active)) fail('Enable at least one material.');
+    if (s.materials.some(m=>!num(m.cost) || !num(m.markup,1000) || (m.active && m.cost<=0))) fail('Check material costs and markup.');
+    const tiers=s.tiers.filter(t=>t.active);
+    if (s.active && !tiers.some(t=>t.min<=s.moq)) fail('An active rate must cover the minimum order.');
+    if (new Set(tiers.map(t=>t.min)).size!==tiers.length) fail('Active tier thresholds must be unique.');
+    if (s.tiers.some(t=>!count(t.min)||!num(t.setup)||!num(t.rate)||!num(t.discount,99.99)||(t.active && !t.setup && !t.rate))) fail('Check tier quantity, setup, rate and discount.');
+    if (s.addons.some(a=>!num(a.cost)||!['job','piece','sqft'].includes(a.per)||(a.per==='sqft'&&s.pricingModel!=='AREA_BASED'))) fail('Check extra prices and billing units.');
+  }
+  return errors;
+}
+
+// Prices are converted to paisa; percentages to basis points. Dimensions are
+// hundredths of mm or ft. Round just once per displayed line, then compute tax.
+function price(card:Card,s:Service,x:Selection):Quote {
+  if (!count(x.quantity)) return error('Enter a whole quantity between 1 and 1,000,000.');
+  if (x.quantity<s.moq) return error('Minimum order: '+s.moq+'.');
+  const tier=s.tiers.filter(t=>t.active && t.min<=x.quantity).sort((a,b)=>b.min-a.min)[0];
+  if (!tier) return error('No active pricing tier covers this quantity.');
+  const stock=s.materials.find(m=>m.id===x.material && m.active);
+  const fixed=s.pricingModel==='FIXED_DESIGN';
+  if (!fixed && !stock) return error('Select an available material.');
+  if (!Array.isArray(x.addons) || new Set(x.addons).size!==x.addons.length) return error('Check selected extras.');
+  const qty=B(x.quantity);
+  const discount=scale-hundredths(tier.discount);
+  const waste=scale+hundredths(s.waste);
+  const marked=stock ? hundredths(stock.cost)*(scale+hundredths(stock.markup)) : zero;
+  let usage='',area=zero,base=hundredths(tier.setup);
+  if (s.pricingModel==='SHEET_BASED') {
+    const dims=x.size==='Custom'?[x.width,x.height]:Object.hasOwn(sizes,x.size)?sizes[x.size]:null;
+    if (!dims || dims.some(d=>!num(d,900)||d<25)) return error('Use dimensions from 25 to 900 mm.');
+    if (typeof x.double!=='boolean') return error('Select the print sides.');
+    // A 23 × 36 inch parent is 584.2 × 914.4 mm. Reserve 3 mm on all four edges.
+    const [w,h]=dims.map(d=>hundredths(d)+B(600));
+    const yieldFor=(a:bigint,b:bigint)=>(B(58420)/a)*(B(91440)/b);
+    const normal=yieldFor(w,h), turned=yieldFor(h,w);
+    const up=normal>turned?normal:turned;
+    if (!up) return error('This size with bleed does not fit a 23 × 36 inch sheet.');
+    const sheets=ceil(qty*waste,up*scale);
+    // Choose the tier by ordered pieces. Bill impressions per 1,000 parent sheets.
+    const divisor=thousand*(x.double?one:B(2));
+    base+=round(marked*sheets*divisor+hundredths(tier.rate)*sheets*discount,scale*divisor);
+    usage=up+' up · '+sheets+' sheets incl. '+s.waste+'% waste';
+  } else if (s.pricingModel==='AREA_BASED') {
+    if ([x.width,x.height].some(d=>!num(d,100)||d<0.25)) return error('Use dimensions from 0.25 to 100 ft.');
+    area=hundredths(x.width)*hundredths(x.height)*qty;
+    const rate=marked*waste+hundredths(tier.rate)*discount*scale;
+    base+=round(area*rate,scale*scale*scale);
+    usage=Number(area)/10000+' sq ft';
+  } else {
+    base+=round(qty*hundredths(tier.rate)*discount,scale);
+    usage=x.quantity+(x.quantity===1?' design':' designs');
+  }
+  let extras=zero,design=zero;
+  for (const id of x.addons) {
+    const addon=s.addons.find(a=>a.id===id && a.active);
+    if (!addon) return error('Select available extras only.');
+    const cost=hundredths(addon.cost);
+    const amount=addon.per==='piece'?cost*qty:addon.per==='sqft'?round(cost*area,scale):cost;
+    if (id==='design') design+=amount; else extras+=amount;
+  }
+  const subtotal=base+extras+design;
+  const tax=round(subtotal*hundredths(card.tax),scale),total=subtotal+tax;
+  if (total<=zero || total>B(Number.MAX_SAFE_INTEGER)) return error('Please request a custom price.');
+  return {base:money(base),extras:money(extras),design:money(design),tax:money(tax),total:money(total),
+    unit:money(round(total,qty)),process:tier.name,usage};
+}
+
+export function calculateQuote(card:Card, selection:Selection):Quote {
+  const service=card.services.find(s=>s.id===selection.service && s.active);
+  if (!service) return error('Choose an available service.');
+  const issues=validateCard({...card,services:[service]});
+  if (issues.length) return error(issues[0]);
+  const quote=price(card,service,selection);
+  if (quote.error || service.pricingModel!=='SHEET_BASED') return quote;
+  for (const quantity of [...new Set([500,1000,5000,...service.tiers.filter(t=>t.active).map(t=>t.min)])].sort((a,b)=>a-b)) {
+    if (quantity<=selection.quantity || selection.quantity*5<quantity*4) continue;
+    const larger=price(card,service,{...selection,quantity});
+    if (!larger.error && larger.unit<quote.unit) {
+      quote.nudge={quantity,unit:larger.unit,total:larger.total};
+      break;
+    }
+  }
+  return quote;
+}
