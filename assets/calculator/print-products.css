@@ -150,7 +150,8 @@
 @media print {
   /* Print only the current product specification, excluding all customer details. */
   body:has(#printResult:not([hidden])) { background: white; padding: 0; min-height: 0; }
-  body:has(#printResult:not([hidden])) > :not(main),
+  body:has(#printResult:not([hidden])) > :not(main,#calculator-root),
+  #calculator-root:has(#printResult:not([hidden])) > :not(main),
   main:has(#printResult:not([hidden])) > :not(#project),
   #project:has(#printResult:not([hidden])) > :not(#printResult),
   #printPdf { display: none !important; }

@@ -6,8 +6,9 @@ import type {Service} from '../lib/types';
 
 const icons:Record<string,typeof Monitor>={smd:Monitor,signage:PanelsTopLeft,'3d-sign-boards':Box,'outdoor-advertising':MapPinned,'billboard-advertising':PanelTop,'vehicle-branding':Car,'retail-branding':Store,'project-execution':HardHat,'events-stages':Drama,'exhibition-stands':Landmark,'exhibition-stall-fabrication':Hammer,'interiors-fit-outs':Armchair,'architectural-models':Building2,'sculptures-monuments':Shapes,'festive-decor':Sparkles,'corporate-gifts':Gift,'custom-calligraphy':PenTool,medals:Medal,albums:BookOpen,trophies:Trophy,lights:Lightbulb,flags:Flag};
 const aliases:Record<string,string>={printing:'flyer brochure stationery business cards',flex:'banners vinyl',smd:'led display',branding:'graphic design logo',packaging:'carton box boxes'};
-const category=(s:Service)=>s.group||'Other services';
-export function ServicePicker({services,current,choose}:{services:Service[];current:Service;choose:(s:Service)=>void}){
+type Option=Pick<Service,'id'|'name'|'group'>;
+const category=(s:Option)=>s.group||'Other services';
+export function ServicePicker<T extends Option>({services,current,choose}:{services:T[];current:T;choose:(s:T)=>void}){
  const modal=useRef<HTMLDialogElement>(null);
  const [term,search]=useState('');
  const print=services.filter(s=>['printing','cards'].includes(s.id));
@@ -15,7 +16,7 @@ export function ServicePicker({services,current,choose}:{services:Service[];curr
  const active=current.id==='cards'&&print.length>1?'printing':current.id;
  const group=category(list.find(s=>s.id===active)??current);
  const categories=[...new Set(list.map(category))];
- function select(s:Service){choose(s);modal.current?.close();search('')}
+ function select(s:T){choose(s);modal.current?.close();search('')}
  const found=list.filter(s=>[s.name,s.id,aliases[s.id],category(s)].join(' ').toLowerCase().includes(term.trim().toLowerCase()));
  return <>
  <div className="browse"><span>{group}</span><button onClick={()=>{search('');modal.current?.showModal();modal.current?.querySelector('input')?.focus()}}><Search size={16}/> Browse all {list.length} services</button></div>

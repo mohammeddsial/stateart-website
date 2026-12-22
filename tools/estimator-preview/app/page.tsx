@@ -1,9 +1,11 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight, Check, ChevronDown, Download, FileText, Link2, MessageCircle, Minus, Plus, RotateCcw, SlidersHorizontal, X, TrendingDown} from 'lucide-react';
+import {ArrowUpRight, Check, ChevronDown, Download, Link2, MessageCircle, Minus, Plus, RotateCcw, X, TrendingDown} from 'lucide-react';
 import {ServicePicker} from '../components/ServicePicker';
 import Admin from '../components/Admin';
+import {handoff} from '../lib/handoff';
+import {ToolHeader,ToolIntro,QuoteLink} from '../components/ToolLayout';
 import seed from '../lib/mock-card.json';
 import {calculateQuote, defaults, validateCard, totalUnits} from '../lib/calculateQuote';
 import type {Card,Selection,Service} from '../lib/types';
@@ -87,8 +89,6 @@ export default function Home(){
  const per=s.unitLabel??(fixed?'item':'piece');
  const factorRows=(s.factors??[]).map((f,i)=>[f.label,num(x.factors?.[i]??0)]);
  const quantityLabel=s.quantityLabel??'Quantity';
- const canonicalTab=s.id==='cards'?'printing':s.id;
- const official=base.services.some(t=>t.id===canonicalTab)?'/calculator/?tab='+canonicalTab+(s.id==='cards'?'&product=business-card':''):'';
  const dimension=x.size==='Custom'?x.width+' × '+x.height+' '+unit:x.size;
  const result=calculateQuote(card,x);
  const {total,nudge,error}=result;
@@ -101,6 +101,7 @@ export default function Home(){
    history.replaceState(history.state,'',url);
  }
  const description=[s.id==='printing'?'Printing (flyers / brochures)':s.name,quantityLabel+' '+num(x.quantity),...factorRows.map(row=>row.join(' ')),!fixed&&dimension,stock?.name,sheet&&(x.double?'Double-sided':'Single-sided'),...chosen].filter(Boolean).join(' • ');
+ const links=handoff(s,x,result,description);
  const help='https://wa.me/923117778601?text='+encodeURIComponent('Please review my project request. '+description);
  async function share(){
    const url=location.origin+location.pathname+'#spec='+encodeURIComponent(JSON.stringify(x));
@@ -108,15 +109,15 @@ export default function Home(){
  }
  function requestPDF(){fail('');dialog.current?.showModal()}
  return <>
- <header className="top"><div className="shell flex items-center justify-between gap-3">
- <img src="/estimator-preview/wordmark.svg" alt="Stateart" width="146" height="29"/>
- <nav aria-label="Preview pages" className="flex gap-1">{['Estimator','Rate manager'].map((title,i)=><button key={title} aria-pressed={admin===!!i} onClick={()=>{showAdmin(!!i);say('');expand(false);window.scrollTo(0,0)}}>{i?<SlidersHorizontal size={16}/>:<FileText size={16}/>}{title}</button>)}</nav>
+ <ToolHeader>
+ <button aria-pressed={!admin} onClick={()=>{showAdmin(false);say('');expand(false);window.scrollTo(0,0)}}>Estimator</button>
+ <a href={links?.official??'/calculator/'}>Calculator</a>
+ <button aria-pressed={admin} onClick={()=>{showAdmin(true);say('');expand(false);window.scrollTo(0,0)}}>Rate manager</button>
  <a className="help" href={help} target="_blank" rel="noreferrer" aria-label="Get help on WhatsApp"><MessageCircle size={18}/><span>WhatsApp</span><ArrowUpRight size={14}/></a>
- </div></header>
+ </ToolHeader>
  {notice&&<div className="shell note flex items-center justify-between gap-3" role="status">{notice}<button aria-label="Dismiss message" onClick={()=>say('')}><X size={18}/></button></div>}
  <main className="shell" hidden={admin}>
- <div className="intro flex items-center justify-between gap-3"><div><h1>Print &amp; design estimator</h1><p>Configure your project and see the price update as you go.</p></div>
- <span className="tag">Sample rates · v{card.version}</span></div>
+ <ToolIntro><h1>Print &amp; design <span>estimator</span></h1><p>Choose a service to see a sample price. Your estimate updates as you change the details.</p></ToolIntro>
  <div className="workspace">
  <div className="options">
  <Step n="01" title="Choose a service">
@@ -154,10 +155,10 @@ export default function Home(){
  <div className="breakdown">{[[fixed?'Base price':area?'Production & material':'Printing & paper',result.base],['Add-ons',result.extras],...(!fixed?[['Design / pre-press',result.design]]:[]),['Tax ('+card.tax+'%)',result.tax]].map(([k,v])=><div className="line" key={k}><span>{k}</span><strong>{rs(Number(v))}</strong></div>)}</div>
  <div className="total" aria-live="polite"><p>Total estimate</p><h3>{rs(total)}</h3><span>{rs(result.unit)} per {per}</span></div></>}
  <button className="primary" disabled={!!error} onClick={requestPDF}><Download size={18}/>Download PDF Quote</button>
- <div className="links"><button disabled={!!error} onClick={share}><Link2 size={16}/>Share link</button><a href={help} target="_blank" rel="noreferrer">Request order<ArrowUpRight size={16}/></a></div>
+ <div className="links"><button disabled={!!error} onClick={share}><Link2 size={16}/>Share link</button>{links&&<QuoteLink href={links.order}>Request order</QuoteLink>}</div>
  {link&&<input aria-label="Copy this configuration link" readOnly value={link} onFocus={e=>e.target.select()}/>}
- {official&&<a className="official" href={official}>Open the official calculator <ArrowUpRight size={14}/></a>}
- <p className="fine">Sample pricing · {card.validDays}-day example validity<br/>Final price subject to production review.</p>
+ {links&&<a className="official" href={links.official}>Open the official calculator <ArrowUpRight size={14}/></a>}
+ <p className="fine">Phone and email required on the quote form.<br/>Sample pricing · {card.validDays}-day example validity<br/>Final price subject to production review.</p>
  </div></aside></div>
  {error&&<div className="mobileError" role="alert">{error}</div>}
  </main>

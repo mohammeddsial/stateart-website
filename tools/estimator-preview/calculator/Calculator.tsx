@@ -1,0 +1,228 @@
+'use client';
+import {useLayoutEffect, useRef, useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {ToolHeader, ToolIntro, QuoteLink} from '../components/ToolLayout';
+import {ServicePicker} from '../components/ServicePicker';
+import {connectCalculator} from './engine';
+import catalogue from '../lib/mock-card.json';
+const services=catalogue.services.filter(s=>s.id!=='cards').map(({id,name,group})=>({id,name,group}));
+import '../components/tools.css';
+import './calculator.css';
+
+const source=document.querySelector<HTMLTemplateElement>('#calculator-copy')!.content;
+const copy=Object.fromEntries(Array.from(source.querySelectorAll<HTMLElement>('[data-t]'),el=>[el.dataset.t!,el.textContent]));
+const urdu=document.documentElement.lang==='ur';
+const embedded=document.documentElement.classList.contains('embedded');
+
+function ProjectCalculator(){
+  return (
+  <section className="pane" id="project" aria-labelledby="projectTitle">
+    <div className="card">
+      <div className="project-head">
+        <h2 id="projectTitle"></h2>
+        <label id="measure"><span data-t="units">{copy.units}</span>
+          <select id="unit"><option>ft</option><option>m</option><option>cm</option><option>in</option></select>
+        </label>
+      </div>
+      <form id="projectFields"></form>
+      <p className="rate-hint" id="projectRateHint" role="status" hidden></p>
+    </div>
+    <div aria-live="polite">
+      <p id="plannerHint"></p>
+      <div className="card res" id="projectResult" hidden>
+        <h2 id="resultLabel"></h2>
+        <div className="big" id="totalValue"></div>
+        <div className="sub" id="breakdown"></div>
+        <p id="estimateCost"></p>
+        <p className="note" id="resultNote"></p>
+      </div>
+    </div>
+  </section>
+  );
+}
+
+function FlexCalculator(){
+  return (
+  <section className="pane" id="flex" role="tabpanel" aria-label="Flex printing">
+    <div className="card">
+      <h2 data-t="fType">{copy.fType}</h2>
+      <div className="types" id="fT" role="group" aria-label="Flex type"></div>
+      <h2 data-t="size">{copy.size}</h2>
+      <div className="seg" id="fUnit" role="group" aria-label="Unit">
+        <button type="button" data-u="ft" aria-pressed="true">ft</button>
+        <button type="button" data-u="in" aria-pressed="false">inch</button>
+        <button type="button" data-u="m" aria-pressed="false">metre</button>
+      </div>
+      <div className="row">
+        <label className="f"><span data-t="w">{copy.w}</span><input type="number" inputMode="decimal" id="fW" min="0" step="any" defaultValue="6"/></label>
+        <label className="f"><span data-t="h">{copy.h}</span><input type="number" inputMode="decimal" id="fH" min="0" step="any" defaultValue="3"/></label>
+      </div>
+      <div className="row" style={{marginTop:12}}>
+        <label className="f"><span data-t="copies">{copy.copies}</span><input type="number" inputMode="numeric" id="fQ" min="1" step="1" defaultValue="5"/></label>
+        <label className="f"><span data-t="rate">{copy.rate}</span><input type="number" inputMode="decimal" id="fR" min="0.000001" step="any" placeholder="e.g. 45"/></label>
+      </div>
+      <p className="rate-hint" id="fRateHint" role="status" hidden></p>
+      <div className="chips" id="fPresets">
+        <button type="button" className="chip" data-p="6,3,1" data-t="p1">{copy.p1}</button>
+        <button type="button" className="chip" data-p="10,4,1" data-t="p2">{copy.p2}</button>
+        <button type="button" className="chip" data-p="2.5,6,1" data-t="p3">{copy.p3}</button>
+        <button type="button" className="chip" data-p="40,20,1" data-t="p4">{copy.p4}</button>
+      </div>
+    </div>
+    <div className="card res" aria-live="polite">
+      <h2><span data-t="total">{copy.total}</span> · <span id="fTypeName"></span></h2>
+      <div className="big" id="fTot">90<small>sq ft</small></div>
+      <div className="sub" id="fSub">5 × 18 sq ft</div>
+      <div className="preview"><div className="panel" id="fPrev"></div></div>
+      <div className="grid">
+        <div className="stat"><b id="fEach">18</b><span data-t="each">{copy.each}</span></div>
+        <div className="stat"><b id="fM2">8.36</b><span data-t="m2">{copy.m2}</span></div>
+        <div className="stat"><b id="fRun">30 ft</b><span data-t="run">{copy.run}</span></div>
+        <div className="stat hl" id="fCostBox"><b id="fCost">Add rate</b><span data-t="cost">{copy.cost}</span></div>
+      </div>
+      <p className="note" data-t="fNote">{copy.fNote}</p>
+    </div>
+  </section>
+  );
+}
+
+function ScreenCalculator(){
+  return (
+  <section className="pane" id="smd" role="tabpanel" aria-label="SMD screens">
+    <div className="card">
+      <h2 data-t="sModel">{copy.sModel}</h2>
+      <div className="types t3" id="sM" role="group" aria-label="Screen model"></div>
+      <h2 data-t="sSize">{copy.sSize}</h2>
+      <div className="seg" id="sUnit" role="group" aria-label="Unit">
+        <button type="button" data-u="m" aria-pressed="true">metre</button>
+        <button type="button" data-u="ft" aria-pressed="false">ft</button>
+      </div>
+      <div className="row">
+        <label className="f"><span data-t="w">{copy.w}</span><input type="number" inputMode="decimal" id="sW" min="0" step="any" placeholder="4"/></label>
+        <label className="f"><span data-t="h">{copy.h}</span><input type="number" inputMode="decimal" id="sH" min="0" step="any" placeholder="2.25"/></label>
+      </div>
+      <div className="row row3" style={{marginTop:12}}>
+        <label className="f"><span data-t="pitch">{copy.pitch}</span>
+          <select id="sP"></select></label>
+        <label className="f"><span data-t="cab">{copy.cab}</span>
+          <select id="sC">
+            <option value="auto">Auto</option>
+            <option value="640x480">640 × 480</option>
+            <option value="500x500">500 × 500</option>
+            <option value="500x1000">500 × 1000</option>
+            <option value="960x960">960 × 960</option>
+          </select></label>
+        <label className="f"><span data-t="screens">{copy.screens}</span><input type="number" inputMode="numeric" id="sQ" min="1" step="1" defaultValue="1"/></label>
+      </div>
+      <label className="f" style={{marginTop:12}}><span data-t="sRate">{copy.sRate}</span><input type="number" inputMode="decimal" id="sR" min="0.000001" step="any"/></label>
+      <p className="rate-hint" id="sRateHint" role="status" hidden></p>
+      <div className="chips" id="sPresets">
+        <button type="button" className="chip" data-p="3,1.5" data-t="q1">{copy.q1}</button>
+        <button type="button" className="chip" data-p="4,2.25" data-t="q2">{copy.q2}</button>
+        <button type="button" className="chip" data-p="6,3.5" data-t="q3">{copy.q3}</button>
+        <button type="button" className="chip" data-p="9.6,5.76" data-t="q4">{copy.q4}</button>
+      </div>
+    </div>
+    <p id="sPrompt" role="status" data-t="dimensions">{copy.dimensions}</p>
+    <div className="card res" id="sResult" aria-live="polite" hidden>
+      <h2><span data-t="build">{copy.build}</span> · <span id="sModelName"></span></h2>
+      <div className="big" id="sSz">3.84 × 2.4<small>m</small></div>
+      <div className="sub" id="sSub">6 × 5 cabinets</div>
+      <div className="preview"><div className="screen" id="sPrev"></div></div>
+      <div className="grid">
+        <div className="stat hl"><b id="sRes">960 × 600</b><span data-t="res">{copy.res}</span></div>
+        <div className="stat"><b id="sArea">9.2 m²</b><span><span id="sAreaFt"></span><span data-t="area">{copy.area}</span></span></div>
+        <div className="stat"><b id="sRatio">16:10</b><span data-t="ratio">{copy.ratio}</span></div>
+        <div className="stat"><b id="sView">4 m+</b><span data-t="view">{copy.view}</span></div>
+        <div className="stat wide"><b id="sBright">800 – 1,200 nits</b><span data-t="bright">{copy.bright}</span></div>
+      </div>
+      <p id="sCost" hidden></p>
+      <p className="note" data-t="sNote">{copy.sNote}</p>
+    </div>
+  </section>
+  );
+}
+
+function Contact(){
+  return <>
+  <div className="card">
+    <label className="f" htmlFor="clientEmail"><span data-t="email">{copy.email}</span></label>
+    <input id="clientEmail" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck="false" required maxLength={254} placeholder="name@company.com" aria-describedby="emailHint emailError"/>
+    <p className="note" id="emailHint" data-t="emailHint">{copy.emailHint}</p>
+    <p className="note" id="linkedPhone" role="status" hidden></p>
+    <p className="note" id="emailError" data-t="emailError" role="alert" hidden>{copy.emailError}</p>
+  </div>
+
+  <footer>
+    <a className="u" href={urdu?"/urdu/privacy-policy/":"/privacy-policy/"} target="_blank" rel="noopener">Privacy policy</a> ·
+    <span data-t="foot">{copy.foot}</span><br/>
+    <a href="https://stateart.pk/?utm_source=calculator-app" target="_blank" rel="noopener">stateart.pk</a> · <a href="tel:+923117778601">0311 7778601</a> · <a className="u" id="whatsapp" href="https://wa.me/923117778601" target="_blank" rel="noopener" data-t="whatsapp">{copy.whatsapp}</a>
+  </footer>
+  </>
+}
+
+function QuoteActions(){
+  return (
+<nav className="cta" aria-label="Contact Stateart">
+  <div>
+    <a className="btn b1" href="tel:+923117778601"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span data-t="call">{copy.call}</span></a>
+    <button className="btn b2" type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16a3 3 0 00-2.4 1.2l-6.7-3.4a3 3 0 000-1.6l6.7-3.4A3 3 0 1015 7a3 3 0 00.1.8L8.4 11.2a3 3 0 100 1.6l6.7 3.4A3 3 0 1018 16z"/></svg><span data-t="share">{copy.share}</span></button>
+    <QuoteLink id="quote" href={urdu?'/urdu/contact/':'/contact/'} urdu={urdu}><span data-t="quote">{copy.quote}</span></QuoteLink>
+  </div>
+</nav>
+  );
+}
+
+function Calculator(){
+  const controller=useRef<ReturnType<typeof connectCalculator>|null>(null);
+  const [selection,select]=useState({id:'flex',language:'en'});
+  useLayoutEffect(()=>{
+    controller.current=connectCalculator((id:string,language:string)=>select({id,language}));
+  },[]);
+  const {id,language}=selection;
+  const choose=(slug:string)=>controller.current?.selectTab(slug);
+  const active=services.find(s=>s.id===id)??services[0];
+  const localized=urdu || language==='ur';
+  const pane=id==='flex'||id==='smd'?id:'project';
+  return <>
+    {!embedded && <ToolHeader calculator urdu={urdu}>
+      <a href={'/estimator-preview/?tab='+id}>{urdu?'تخمینہ':'Estimator'}</a>
+      <a aria-current="page" href="#calculator">{urdu?'کیلکولیٹر':'Calculator'}</a>
+      <a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'} lang={urdu?'en':'ur'} dir={urdu?'ltr':'rtl'}>{urdu?'English':'اردو'}</a>
+      <button id="lang" type="button" hidden={urdu}>Roman Urdu</button>
+    </ToolHeader>}
+    {embedded && <div hidden><a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'}>Language</a><button id="lang"/></div>}
+    <main id="calculator" className="tool-width" data-pane={pane}>
+      {!embedded && <ToolIntro calculator urdu={urdu}>
+        <h1>{urdu?copy.title:<>Smart <span>calculator</span></>}</h1>
+        <p data-t="tag">{copy.tag}</p>
+      </ToolIntro>}
+      <section className="picker">
+        {!localized && !embedded && <>
+          <h2 className="tool-step"><span>01</span>Choose a service</h2>
+          <ServicePicker services={services} current={active} choose={s=>choose(s.id)}/>
+        </>}
+        <label className="service-picker" hidden={!localized || embedded}>
+          <span data-t="service">{copy.service}</span>
+          <select id="service" onChange={e=>choose(e.target.value)}/>
+        </label>
+  <div className="tabs" role="tablist">
+    <button className="tab" role="tab" id="t-flex" aria-controls="flex" aria-selected="true">Flex <small data-t="tFlex">{copy.tFlex}</small></button>
+    <button className="tab" role="tab" id="t-smd" aria-controls="smd" aria-selected="false">SMD <small data-t="tSmd">{copy.tSmd}</small></button>
+  </div>
+      </section>
+  <details id="estimateSource" hidden>
+    <summary>Original estimator details</summary>
+    <p id="originalSpec" dir="auto"></p>
+    <p id="estimateHelp"></p>
+    <button type="button" id="clearSpec">Remove reference</button>
+  </details>
+      <ProjectCalculator/>
+      <FlexCalculator/>
+      <ScreenCalculator/>
+      <Contact/>
+    </main>
+    <QuoteActions/>
+  </>;
+}
+createRoot(document.getElementById('calculator-root')!).render(<Calculator/>);

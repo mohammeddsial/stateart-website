@@ -1,11 +1,11 @@
 # Stateart estimator preview
 
-A standalone React / Next.js and Tailwind demo with all 26 Stateart services in six groups, plus business cards as a printing option. Use ?tab= followed by a service slug for a direct link. The existing WordPress calculator handles official WhatsApp sessions. Run with Node 24 and npm.
+The estimator and calculator share React, TypeScript, navigation, install controls, service picker, quote link and design tokens. The estimator is a Next.js and Tailwind demo with all 26 Stateart services in six groups, plus business cards as a printing option. Use ?tab= followed by a service slug for a direct link. The existing WordPress calculator handles official WhatsApp sessions. Run with Node 24 and npm.
 
 1. Run `npm ci` and `npm run dev`.
 2. Open http://localhost:3000/estimator-preview/ and choose Estimator or Rate manager.
-3. Run `node --test lib/calculateQuote.test.mjs` for calculation tests and `npm run build` for a typed static export.
-4. Serve only the contents of `out/` under `/estimator-preview/`. The default WordPress calculator and its database are separate.
+3. Run `node --test lib/*.test.mjs` for calculation tests and `npm run build` for a typed static export.
+4. Serve only the contents of `out/` under `/estimator-preview/`. The same build compiles the React calculator separately into the theme’s `assets/calculator/app.js`, `app.css` and `wordmark.svg`. Deploy those with the calculator HTML, service worker, print CSS and PHP asset routes. Run `npm run build:calculator` for a calculator-only build. The WordPress endpoints, pricing adapters and language routes remain in place.
 
 All pricing data in this bundle is fictional or supplied for illustration. Never place private costs, credentials or customer data in the mock JSON. Anyone can inspect the demonstration data. Publish to preview saves only in the current browser's local storage. A shared URL contains the chosen specification and uses the recipient's copy of the rates. The PDF is generated locally. The WhatsApp links open a draft and require manual sending.
 
