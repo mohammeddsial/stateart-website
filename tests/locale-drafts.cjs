@@ -27,6 +27,7 @@ const ur=execFileSync('php',['-r',"require 'inc/localize.php'; echo stateart_ren
   });
   await p.goto(host+(start==='ur'?'/urdu':'')+'/calculator/?tab=printing&product=flyer',{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#printProduct');
+  await p.waitForSelector('#calculator[data-pricing=ready]');
   await p.fill('#clientEmail','draft@example.invalid');
   const amount=()=>p.locator('#printResult').innerText().then(t=>t.match(/Rs [0-9,.]+/)?.[0]);
   const state=()=>p.evaluate(()=>[...document.querySelectorAll('main input,main select,main textarea')].filter(el=>el.offsetWidth).map(el=>[el.id,el.name,el.value,el.checked,el.files?.[0]?.size]));

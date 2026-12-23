@@ -10,7 +10,9 @@ From the theme root, run `php tests/wa-estimator.php`, `php tests/wa-delivery.ph
 
 ## Pricing and privacy
 
-The public app uses illustrative rates only. Never put private data, actual production margins or customer details in the bundled example card. The flyer and business card examples use sheet calculations for supported stock and sizes. Remaining print formats show a flat sample per item. Packaging uses the sample rate per square metre of finished faces. Display no tax until Stateart confirms the service schedule.
+WordPress Quotation Rates supplies published PKR base prices via the read-only quotation-rates endpoint. Only General printing uses its per-copy rate. For a specific print product the app requests selling totals from print-estimate for the matching published specification and quantity. Unmatched or offline jobs retain clearly labelled samples. Service extras, stock changes and separate design work require confirmation. Never add sample charges to published estimates or put private production margins in the bundle. Display no tax until Stateart confirms the service schedule.
+
+The admin preview can use a draft service price as a sample. Draft amounts stay out of shared summaries. Published prices are fetched without browser storage, credentials or referrers and refreshed on reconnect and periodically. Only product IDs, catalogue options, designs and copies enter print lookups. Publishing or withdrawing a profile takes effect on reload. The current box model covers six finished faces only.
 
 The specification print view excludes contact data, chat tokens and pricing. Request order opens the existing WordPress contact form for review. A WhatsApp receipt requires the customer's opt-in and a valid chat reference.
 

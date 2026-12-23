@@ -1,5 +1,4 @@
-import {createSamplePricing} from './sample';
-// The production planners supply quantities. Only the public example card supplies prices.
+import {createPricing} from './productionRates';
 export function connectCalculator(onService,options,describeOptions) {
 const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
@@ -106,7 +105,7 @@ function drawTypes(){
 }
 function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value);$('sP').innerHTML=m.p.map(p=>`<option value="${p}">P${p===3.076?'3':p===2.976?'2.97':p}</option>`).join('');$('sP').value=String(keep&&m.p.includes(cur)?cur:m.dp)}
 
-const pricing=createSamplePricing(options,()=>calcUrdu?'ur-PK':L);
+const pricing=createPricing(options,()=>calcUrdu?'ur-PK':L);
 const useLiveForm = location.hostname === 'stateart-website.vercel.app' ||
   /^stateart-website-[a-z0-9-]+-zahidshersial\.vercel\.app$/.test(location.hostname);
 const planner = createServicePlanner(pricing);
@@ -122,6 +121,7 @@ function showTab(id) {
     button.setAttribute('aria-selected',button.getAttribute('aria-controls') === tab);
   });
   planner.render(tab,calcUrdu?'ur-PK':L);
+  if (dedicated(tab)) refresh();
   onService(tab, calcUrdu?'ur-PK':L, T.en.title);
   syncEstimate();
 }
@@ -319,6 +319,7 @@ function showReferenceHelp(tab){
 ready = true;
 applyLang();
 importEstimate();
+pricing.connect(refresh);
 
 function refresh(){
   if(tab==='flex')calcF();

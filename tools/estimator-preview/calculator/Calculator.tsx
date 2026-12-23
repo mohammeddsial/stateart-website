@@ -261,9 +261,9 @@ function Calculator(){
         <h1>{urdu?selection.title:<>Stateart Smart <span>Estimator</span></>}</h1>
         <p data-t="tag">{copy.tag}</p>
       </ToolIntro>}
-      <p className="sample-disclosure">{t('Sample rates only. Stateart confirms the final price after reviewing your specifications.',
-        'Yeh misali rates hain. Stateart tafseel dekh kar qeemat confirm karega.',
-        'یہ نمونہ ریٹ ہیں۔ اسٹیٹ آرٹ تفصیلات دیکھ کر حتمی قیمت بتائے گا۔')}</p>
+      <p className="sample-disclosure">{t('Sample estimates use example rates. Stateart confirms the final price after reviewing your specifications.',
+        'Misali andazay mein namoona rates hain. Stateart tafseel dekh kar qeemat confirm karega.',
+        'نمونہ تخمینے میں مثالی نرخ استعمال ہوتے ہیں۔ اسٹیٹ آرٹ تفصیلات دیکھ کر حتمی قیمت بتائے گا۔')}</p>
       <section className="picker">
         {!embedded && <>
           <h2 className="tool-step"><span>01</span>{t('Choose a service','Service chunein','سروس منتخب کریں')}</h2>

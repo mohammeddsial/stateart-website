@@ -41,6 +41,7 @@ const ur=live?'':execFileSync('php',['-r',"require 'inc/localize.php'; echo stat
    assert.deepEqual(data.slice(1),['contain',true,true,true]);
    assert(!await page.evaluate(()=>[location.href,JSON.stringify(sessionStorage),JSON.stringify(localStorage)].some(s=>/private-design|blob:/.test(s))));
   }
+  await page.waitForSelector('#calculator[data-pricing=ready]');
   await page.fill('#fW','3');await page.fill('#fH','3');
   const price=await page.locator('#fCost').textContent();
   assert(await page.isVisible('#fPrev'));

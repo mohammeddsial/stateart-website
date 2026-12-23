@@ -45,6 +45,7 @@ const host='https://preview.invalid';
     await page.goto(host+'/estimator-preview/?tab='+id);
     await page.waitForURL('**/calculator/**');
     await page.waitForSelector('#service option',{state:'attached'});
+    await page.waitForSelector('#calculator[data-pricing=ready]');
     assert.equal(await page.inputValue('#service'),slug,id);
     assert.equal(await page.locator('h1').textContent(),'Stateart Smart Estimator');
     assert.equal(await page.locator('.services .service[aria-pressed=true]').count(),1);

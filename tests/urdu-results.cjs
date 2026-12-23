@@ -24,6 +24,7 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
   });
   await p.goto(host+'/urdu/calculator/?tab=printing&product=flyer',{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#printProduct');
+  await p.waitForSelector('#calculator[data-pricing=ready]');
   await p.evaluate(()=>document.fonts.ready);
   assert.equal(await p.evaluate(()=>document.dir),'rtl');
   assert.match(await p.innerText('#printResult'),/ہر شیٹ پر 6 عدد، 8٪ ضیاع سمیت کل 180 شیٹس/);

@@ -127,6 +127,20 @@ class WP_REST_Response {
 require_once dirname( __DIR__ ) . '/inc/quotation-rates.php';
 foreach ( $actions['rest_api_init'] as $install ) $install();
 $rates_response = call_user_func( $routes['stateart/v1/quotation-rates']['callback'] );
+check_print( array() === $rates_response->data['printProducts'], 'Draft print product leaked' );
+$options['stateart_quote_prices'] = array( 'draft' => array( 'flex' => array( 'unit' => 'sq_ft', 'rate' => 901 ) ) );
+check_print( 'off' === stateart_rate_data()['mode'] && ! (array) stateart_rate_data()['rates'], 'Draft service rates leaked' );
+check_print( 901 === stateart_rate_data( true )['rates']['flex']['rate'], 'Admin preview must reflect the draft' );
+$options['stateart_quote_prices']['live'] = array(
+    'flex' => array( 'unit' => 'sq_ft', 'rate' => 72.35, 'internal' => 54 ),
+    'smd' => array( 'unit' => 'sq_ft', 'rate' => 44 ),
+    'unknown' => array( 'unit' => 'unit', 'rate' => 123 ),
+    'printing' => array( 'unit' => 'unit', 'rate' => -3 ),
+);
+check_print( array( 'flex' => array( 'unit' => 'sq_ft', 'rate' => 72.35 ) ) === (array) stateart_rate_data()['rates'], 'Only valid customer fields can leave WordPress' );
+$options['stateart_quote_prices']['live'] = stateart_rate_examples();
+check_print( 26 === count( (array) stateart_rate_data()['rates'] ), 'All published units must pass validation' );
+unset( $options['stateart_quote_prices'] );
 check_print( 'quotation-rates' === $print_hooks['litespeed_control_set_nocache'] && 'no-cache' === $rates_response->headers['X-LiteSpeed-Cache-Control'], 'Skip server-side rate cache' );
 $route = $routes['stateart/v1/print-estimate'];
 check_print( 'GET' === $route['methods'] && '__return_true' === $route['permission_callback'], 'Read-only public route' );
@@ -141,6 +155,8 @@ $off = array( 'mode' => 'off', 'quotes' => array() );
 check_print( $off === $read( $query ), 'Draft exposed via REST' );
 $options[ $option ]['live'][ $key ] = $profile;
 check_print( $live === $read( $query ), 'Public totals do not match saved profile' );
+check_print( array( 'flyer' ) === stateart_rate_data()['printProducts'], 'Print publication independent of service prices' );
+check_print( ! str_contains( json_encode( stateart_rate_data() ), 'costs' ), 'Print costs must stay private' );
 foreach ( array(
 	array( 'spec' => '' ), array( 'spec' => $spec ), array( 'spec' => '{invalid}' ),
 	array( 'spec' => str_repeat( ' ', 1501 ) . json_encode( $spec ) ),

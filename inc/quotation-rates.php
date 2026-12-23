@@ -31,11 +31,24 @@ function stateart_rate_examples() {
 
 function stateart_rate_data( $preview = false ) {
 	$saved = get_option( 'stateart_quote_prices', array() );
-	if ( $preview || ( stateart_turnstile_is_local() && empty( $saved['live'] ) ) ) {
+	if ( $preview ) {
 		return array( 'mode' => 'sample', 'rates' => $saved['draft'] ?? stateart_rate_examples() );
 	}
-	return empty( $saved['live'] ) ? array( 'mode' => 'off', 'rates' => (object) array() )
-		: array( 'mode' => 'live', 'rates' => $saved['live'] );
+	// Expose only customer rates. Never return draft rows or print cost profiles.
+	$rates = array();
+	foreach ( stateart_rate_examples() as $slug => $example ) {
+		$row = $saved['live'][ $slug ] ?? null;
+		if ( is_array( $row ) && is_numeric( $row['rate'] ?? null ) ) {
+			stateart_rate_row( $rates, $slug, $row['unit'] ?? null, (string) $row['rate'] );
+		}
+	}
+	$products = array();
+	$profiles = get_option( 'stateart_print_profiles', array() )['live'] ?? array();
+	foreach ( (array) $profiles as $profile ) {
+		$id = $profile['product'] ?? null;
+		if ( is_string( $id ) && isset( stateart_print_catalog()['products'][ $id ] ) ) $products[ $id ] = true;
+	}
+	return array( 'mode' => $rates ? 'live' : 'off', 'rates' => (object) $rates, 'printProducts' => array_keys( $products ) );
 }
 
 add_action( 'rest_api_init', static function () {
@@ -166,7 +179,9 @@ function stateart_rate_screen() {
 	<table class="widefat striped"><thead><tr><th>Service</th><th>Per</th><th>Draft (PKR)</th><th>Published (PKR)</th><th>Preview</th></tr></thead><tbody>
 	<?php foreach ( $draft as $slug => $row ) :
 		$label = explode( '|', $labels[ $slug ] ?? $slug )[0];
-		$preview = add_query_arg( array( 'rates' => 'sample', 'tab' => $slug ), home_url( '/calculator/' ) );
+		$args = array( 'rates' => 'sample', 'tab' => $slug );
+		if ( 'printing' === $slug ) $args['product'] = 'general';
+		$preview = add_query_arg( $args, home_url( '/calculator/' ) );
 		?>
 		<tr><td><label for="rate-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></label></td>
 		<td><?php echo esc_html( $basis[ $slug ] ?? $units[ $row['unit'] ] ); ?></td>

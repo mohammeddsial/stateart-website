@@ -293,7 +293,7 @@ function stateart_print_admin_screen() {
 	#stateart-print-pricing .button {white-space:normal; height:auto}
 	</style>
 	<h1>Print Pricing</h1>
-	<p>Manage each product and specification separately. Costs stay private. Only published estimates are available to customers. Unpriced combinations need a quote.</p>
+	<p>Only published profiles supply Stateart prices. Other combinations can show a labelled sample estimate. General printing rates do not apply to individual products. Costs stay private.</p>
 	<?php if ( isset( $messages[ $result ] ) ) : ?>
 		<div class="notice notice-success inline" role="status"><p><?php echo esc_html( $messages[ $result ] ); ?></p></div>
 	<?php endif; ?>

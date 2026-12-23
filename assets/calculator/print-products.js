@@ -82,6 +82,11 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
   picker.hidden = panel.hidden = output.hidden = hint.hidden = true;
   const generic = [form,byId('projectRateHint'),byId('plannerHint'),byId('projectResult')];
   let original;
+  let lookup;
+  function cancelLookup() {
+    lookup?.abort();
+    lookup = null;
+  }
 
   function syncProduct() {
     const url = new URL(location.href);
@@ -98,6 +103,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
 
   // Input drafts never enter URLs or persistent storage.
   function mount() {
+    cancelLookup();
     summary = '';
     panel.hidden = !active();
     hint.hidden = output.hidden = true;
@@ -249,7 +255,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
   }
 
   let summary = '';
-  function show(job, quotes) {
+  function show(job, quotes, pending=false) {
     const {designs,copies,spec} = job;
     const quantity = designs * copies;
     const item = products[product];
@@ -295,11 +301,12 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
       suggestion.append(element('bdi','',format.format(saving.copies)),' · ',element('bdi','',currency(saving.total)));
       headline.append(suggestion);
     }
-    const status = price ? price.detail+'\n'+price.note : t('quote');
+    const status = pending ? t('pending') : price ? [price.detail,price.note].filter(Boolean).join('\n') : t('quote');
     note.textContent = [status,t('note')].filter(Boolean).join(' ');
   }
 
   function update() {
+    cancelLookup();
     if (!active()) return;
     const values = Object.fromEntries(new FormData(inputs));
     drafts.set(product,values);
@@ -323,6 +330,30 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
       return;
     }
     const job={spec,designs:Number(designs),copies:Number(copies)};
+    if (pricing.checking?.()) {
+      show(job,[],true);
+      return;
+    }
+    if (pricing.hasProfile?.(product)) {
+      const current = lookup = new AbortController();
+      // Clear the last amount and brief immediately, before debouncing the lookup.
+      show(job,[],true);
+      const start = setTimeout(async () => {
+        const timeout = setTimeout(() => current.abort(),6000);
+        const rows = await pricing.lookup(product,job,current.signal).catch(()=>null);
+        clearTimeout(timeout);
+        if (lookup !== current || !active()) return;
+        lookup = null;
+        if (rows) show(job,rows);
+        else showSamples(job);
+      },180);
+      current.signal.addEventListener('abort',()=>clearTimeout(start),{once:true});
+      return;
+    }
+    showSamples(job);
+  }
+
+  function showSamples(job) {
     const quantities=[...new Set([job.copies,...comparison(product)])].filter(n=>n*job.designs<=limit);
     const quotes=quantities.map(n=>pricing.print(product,job,n)).filter(Boolean);
     const current=quotes.find(row=>row.copies===job.copies);
