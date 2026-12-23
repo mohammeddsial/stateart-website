@@ -22,6 +22,22 @@ function stateart_page_types( $page ) {
 	return stateart_service_types( $slug );
 }
 
+/** A real project photo already published in the theme, with its small copy for phones. */
+function stateart_service_type_photo( $photo ) {
+	if ( ! $photo ) {
+		return;
+	}
+	$base = get_template_directory_uri() . '/assets/img/work/' . $photo['file'];
+	printf(
+		'<img class="sv-photo" src="%1$s.webp" srcset="%1$s-s.webp %2$dw, %1$s.webp %3$dw" sizes="(max-width:800px) 90vw, 760px" width="%3$d" height="%4$d" alt="%5$s" loading="lazy" decoding="async">',
+		esc_url( $base ),
+		(int) $photo['small'],
+		(int) $photo['width'],
+		(int) $photo['height'],
+		esc_attr( $photo['alt'] )
+	);
+}
+
 function stateart_service_type_sections( $slug ) {
 	$group = stateart_service_types( $slug );
 	foreach ( $group['items'] ?? array() as $id => $item ) :
@@ -29,6 +45,7 @@ function stateart_service_type_sections( $slug ) {
 		<section class="cs-row pad service-guide" id="<?php echo esc_attr( $id ); ?>" aria-labelledby="<?php echo esc_attr( $id . '-title' ); ?>">
 			<h2 id="<?php echo esc_attr( $id . '-title' ); ?>"><?php echo esc_html( $item['name'] ); ?></h2>
 			<div class="cs-body">
+				<?php stateart_service_type_photo( $item['photo'] ?? array() ); ?>
 				<ul class="sv-list">
 					<li><?php echo esc_html( $item['description'] ); ?></li>
 					<li><?php echo esc_html( $item['brief'] ); ?></li>

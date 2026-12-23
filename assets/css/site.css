@@ -630,6 +630,7 @@ dialog.drawer.full h2{font-size:clamp(40px,5vw,72px)}
 @keyframes full-out{to{transform:translateY(40px);opacity:0}}
 
 /* Service pages and FAQ (theme 1.12) */
+.sv-photo{width:auto;height:auto;max-width:min(100%,760px);max-height:560px;margin:0 0 28px}
 .sv-list,.sv-steps{margin:0;padding:0;list-style:none;max-width:760px;border-top:1px solid var(--line)}
 .sv-list li,.sv-steps li{padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.4vw,20px);line-height:1.4}
 .sv-steps{counter-reset:st}

@@ -215,7 +215,14 @@
         "related": [
           "printing",
           "calendars-planners"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/notepads-memo-pads",
+          "width": 1280,
+          "height": 843,
+          "small": 640,
+          "alt": "OneAir memo box with printed note sheets and page markers"
+        }
       },
       "calendars-planners": {
         "name": "Calendars and planners",
@@ -414,7 +421,14 @@
         "related": [
           "corporate-gifts",
           "lanyards"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/conference-kits",
+          "width": 1280,
+          "height": 1233,
+          "small": 640,
+          "alt": "Starline box with a branded notebook, pen and key ring"
+        }
       },
       "employee-welcome-kits": {
         "name": "Employee onboarding kits",
@@ -423,7 +437,14 @@
         "related": [
           "corporate-gifts",
           "conference-kits"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/employee-welcome-kits",
+          "width": 960,
+          "height": 738,
+          "small": 640,
+          "alt": "Indus Logistics staff box with a named bottle, notebook and pen"
+        }
       },
       "charging-accessories": {
         "name": "Branded charging accessories and USB gift sets",
@@ -432,7 +453,14 @@
         "related": [
           "corporate-gifts",
           "employee-welcome-kits"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/charging-accessories",
+          "width": 1280,
+          "height": 1274,
+          "small": 640,
+          "alt": "GM gift set with a charging cable, diary, pen and key ring"
+        }
       },
       "ramadan-eid-hampers": {
         "name": "Ramadan and Eid corporate gift hampers",
@@ -545,7 +573,14 @@
         "related": [
           "signage",
           "acp-cladding"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/rooftop-signs",
+          "width": 600,
+          "height": 700,
+          "small": 480,
+          "alt": "Toppy rooftop sign lit by a border of bulbs at night"
+        }
       },
       "acp-cladding": {
         "name": "ACP facade cladding",
@@ -554,7 +589,14 @@
         "related": [
           "signage",
           "rooftop-signs"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/acp-cladding",
+          "width": 1280,
+          "height": 960,
+          "small": 640,
+          "alt": "Red cladding being fitted on the Toppy building"
+        }
       }
     }
   },
@@ -649,7 +691,14 @@
         "related": [
           "outdoor-advertising",
           "digital-pole-streamers"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/video-walls",
+          "width": 1280,
+          "height": 960,
+          "small": 640,
+          "alt": "Wide video wall behind the Haier seminar stage"
+        }
       },
       "digital-menu-boards": {
         "name": "Digital menu boards for restaurants",
@@ -667,7 +716,14 @@
         "related": [
           "smd-screens",
           "video-walls"
-        ]
+        ],
+        "photo": {
+          "file": "service-types/conference-displays",
+          "width": 720,
+          "height": 845,
+          "small": 480,
+          "alt": "Large stage screen at the Alfa OZ Sports event in a hotel hall"
+        }
       },
       "transparent-led-screens": {
         "name": "Transparent LED screens",

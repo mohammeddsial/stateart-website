@@ -4,6 +4,7 @@ define( 'ABSPATH', __DIR__ );
 function esc_html( $s ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
 function esc_attr( $s ) { return esc_html( $s ); }
 function esc_url( $s ) { return esc_html( $s ); }
+function get_template_directory_uri() { return 'https://example.test/theme'; }
 function home_url( $path ) { return 'https://example.test' . $path; }
 function get_permalink( $p ) { return home_url( '/' . $p->path . '/' ); }
 function post_password_required() { return $GLOBALS['locked']; }
@@ -16,6 +17,7 @@ function check_product( $ok, $where ) {
 require dirname( __DIR__ ) . '/inc/service-types.php';
 require dirname( __DIR__ ) . '/inc/localize.php';
 $locked = false;
+$photos = 0;
 foreach ( array( 'printing' => 28, 'packaging' => 16, 'corporate-gifts' => 13, 'signage' => 6, 'retail-branding' => 3,
 	'outdoor-advertising' => 5, 'smd-screens' => 11, 'project-execution' => 2, 'interiors-fit-outs' => 1, 'flags' => 4,
 	'brand-activations' => 8, 'digital-marketing' => 6, 'video-production' => 6, 'flex-printing' => 2, '3d-sign-boards' => 3,
@@ -43,6 +45,16 @@ foreach ( array( 'printing' => 28, 'packaging' => 16, 'corporate-gifts' => 13, '
 		foreach ( array( 'name', 'description', 'brief' ) as $field ) {
 			check_product( str_contains( $html, esc_html( $item[ $field ] ) ) && preg_match( '/\p{Arabic}/u', stateart_ur_text( $item[ $field ] ) ), $id . ' ' . $field );
 		}
+		if ( isset( $item['photo'] ) ) {
+			$photo = $item['photo'];
+			$file  = dirname( __DIR__ ) . '/assets/img/work/' . $photo['file'];
+			$size  = getimagesize( $file . '.webp' );
+			$small = getimagesize( $file . '-s.webp' );
+			check_product( array( $photo['width'], $photo['height'], $photo['small'] ) === array( $size[0], $size[1], $small[0] ), 'Photo size ' . $id );
+			check_product( str_contains( $html, '/assets/img/work/' . $photo['file'] . '.webp"' ) && str_contains( $html, 'alt="' . esc_attr( $photo['alt'] ) . '"' ), 'Photo ' . $id );
+			check_product( 1 === preg_match( '/\\p{Arabic}/u', stateart_ur_text( $photo['alt'] ) ), 'Photo alt ' . $id );
+			++$photos;
+		}
 		if ( isset( $item['related'] ) ) {
 			list( $parent, $anchor ) = $item['related'];
 			check_product( isset( stateart_service_types( $parent )['items'][ $anchor ] ), 'Target ' . $id );
@@ -50,6 +62,7 @@ foreach ( array( 'printing' => 28, 'packaging' => 16, 'corporate-gifts' => 13, '
 		}
 	}
 }
+check_product( 8 === $photos && 8 === substr_count( file_get_contents( dirname( __DIR__ ) . '/assets/data/service-types.json' ), '"photo"' ), 'Photo count' );
 $locked = true;
 check_product( ! stateart_page_types( $page ), 'Locked page' );
 $locked = false;
