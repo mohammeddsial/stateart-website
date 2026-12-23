@@ -1,6 +1,6 @@
 {
   "printing": {
-    "meta": "Get a Lahore printing quote for school prospectuses, notebooks, postcards, menus and wedding cards. Compare digital, offset and screen printing for your design.",
+    "meta": "Get a printing quote in Lahore for NCR books, school diaries, answer sheets, forms and tickets. Compare digital and offset printing for your quantity.",
     "items": {
       "booklet-printing": {
         "name": "Booklet and bound book printing",
@@ -75,11 +75,75 @@
           "printing",
           "booklet-printing"
         ]
+      },
+      "ncr-books": {
+        "name": "Carbonless NCR pads and bill books",
+        "description": "If the customer, accounts team and store each keep a copy, choose a three-part NCR set. Write on the top sheet and check the last copy for clarity.",
+        "brief": "Send a blank bill, the finished size, sets per book and number of books. Specify two, three or four sheets per set.",
+        "related": [
+          "printing",
+          "invoice-books"
+        ]
+      },
+      "student-diaries": {
+        "name": "Student diary printing",
+        "description": "Try a week of homework entries on the sample layout. Leave room for a parent to sign each day.",
+        "brief": "Share the term dates, page size, page count, binding and quantity per class.",
+        "related": [
+          "printing",
+          "school-notebooks"
+        ]
+      },
+      "exam-answer-sheets": {
+        "name": "Exam answer sheets and booklets",
+        "description": "Choose loose sheets for extra working space or stapled booklets for a complete paper.",
+        "brief": "Send a blank sample showing the roll number box and margins. Specify pages per booklet and copies per exam."
+      },
+      "admission-forms": {
+        "name": "School and college admission forms",
+        "description": "Try filling in the longest address by hand. A two-sided form can leave more room for signatures and a photograph.",
+        "brief": "Send the blank form, paper size, language and quantity for each campus.",
+        "related": [
+          "printing",
+          "school-prospectus"
+        ]
+      },
+      "fee-slips": {
+        "name": "School fee slips and fee cards",
+        "description": "Use a separate slip for each payment or a term card with a row for each month and space for a stamp.",
+        "brief": "Share a blank layout, the copies needed per payment and the total number of slips or cards.",
+        "related": [
+          "printing",
+          "ncr-books"
+        ]
+      },
+      "result-cards": {
+        "name": "Blank school result cards",
+        "description": "Check the longest subject name against the marks columns. Leave space for handwritten comments and signatures.",
+        "brief": "Send a blank template for each class, the open and folded sizes, and card quantities.",
+        "related": [
+          "printing",
+          "certificate-printing"
+        ]
+      },
+      "bookmarks": {
+        "name": "Custom bookmark printing",
+        "description": "For a book launch, try a paper strip inside the smallest book before choosing the bookmark length.",
+        "brief": "Send the width, length, quantity and artwork for each printed side. Mark any space you want to leave for a dedication.",
+        "related": [
+          "printing",
+          "booklet-printing"
+        ]
+      },
+      "vouchers-and-tickets": {
+        "name": "Printed vouchers, coupons and event tickets",
+        "description": "Put the offer and expiry date together on a coupon. On an event ticket, give the date, entrance and seating area room to stand out.",
+        "brief": "Share the size and quantity per design. If you need serial numbers, list the range for each ticket or voucher type."
       }
     }
   },
   "packaging": {
-    "meta": "Request custom packaging in Lahore for tuck-end cartons, jewellery boxes, perfume bottles and corrugated mailers. Check product fit and printed samples.",
+    "meta": "Plan custom packaging in Lahore for window cartons, tuck-end boxes, corrugated mailers and jewellery boxes. Check the fit and artwork on a folded sample.",
     "items": {
       "corrugated-boxes": {
         "name": "Corrugated boxes and mailers",
@@ -125,11 +189,20 @@
           "printing",
           "thank-you-cards"
         ]
+      },
+      "window-cartons": {
+        "name": "Die-cut window cartons",
+        "description": "A window can show the shade of a product while the carton carries the brand name. Check the opening with the product in place to see whether it shifts out of view.",
+        "brief": "Send the packed dimensions, quantity and a photo with the opening marked. If you need a clear cover, ask about material options before approving the cut.",
+        "related": [
+          "packaging",
+          "tuck-end-cartons"
+        ]
       }
     }
   },
   "corporate-gifts": {
-    "meta": "Get a corporate gift quote in Lahore for employee welcome kits, branded charging accessories, conference packs, printed apparel and award shields.",
+    "meta": "Plan corporate gifts in Lahore for Ramadan, Eid, staff welcomes and conferences. Choose branded merchandise, gift boxes and cards for each team.",
     "items": {
       "printed-apparel": {
         "name": "Printed T-shirts and hoodies",
@@ -183,6 +256,15 @@
         "related": [
           "corporate-gifts",
           "employee-welcome-kits"
+        ]
+      },
+      "ramadan-eid-hampers": {
+        "name": "Ramadan and Eid corporate gift hampers",
+        "description": "Pair a branded diary and pen with a mug or bottle. A separate greeting card lets you change the message for Ramadan and Eid while keeping the same box.",
+        "brief": "Send the item list, logo, card wording, box count per office and handover date. Check how each piece fits before approving the insert.",
+        "related": [
+          "printing",
+          "thank-you-cards"
         ]
       }
     }

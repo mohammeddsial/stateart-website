@@ -16,7 +16,7 @@ function check_product( $ok, $where ) {
 require dirname( __DIR__ ) . '/inc/service-types.php';
 require dirname( __DIR__ ) . '/inc/localize.php';
 $locked = false;
-foreach ( array( 'printing' => 10, 'packaging' => 5, 'corporate-gifts' => 6, 'signage' => 1, 'retail-branding' => 2,
+foreach ( array( 'printing' => 18, 'packaging' => 6, 'corporate-gifts' => 7, 'signage' => 1, 'retail-branding' => 2,
 	'outdoor-advertising' => 1, 'smd-screens' => 3, 'project-execution' => 1, 'interiors-fit-outs' => 1, ) as $slug => $count ) {
 	$url   = home_url( '/services/' . $slug . '/' );
 	$page  = array( 'type' => in_array( $slug, array( 'retail-branding', 'smd-screens' ), true ) ? 'page' : 'service', 'url' => $url );
@@ -50,4 +50,4 @@ check_product( ! stateart_page_types( $page ), 'Locked page' );
 $locked = false;
 $page['url'] = home_url( '/articles/printing/' );
 check_product( ! stateart_page_types( $page ), 'Unrelated page' );
-echo "All thirty bilingual service types and offers passed.\n";
+echo "All forty bilingual service types and offers passed.\n";
