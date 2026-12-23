@@ -349,7 +349,7 @@
  }
 
  /* Capabilities, values and industries: square tiles tilt up into place as the page scrolls. */
- const groups=[...document.querySelectorAll('.home :is(.proof-metrics,.proof-principles,.tiles)')];
+ const groups=[...document.querySelectorAll('.home :is(.proof-metrics,.proof-principles)')];
  groups.forEach(group=>{
   group.classList.add('pop');
   [...group.children].forEach((tile,i)=>tile.style.setProperty('--side',i%2?1:-1));
