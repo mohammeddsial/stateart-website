@@ -1,6 +1,6 @@
 {
   "printing": {
-    "meta": "Get a printing quote in Lahore for booklets, bound books, certificates and invoice pads. Compare digital and offset printing for your size and quantity.",
+    "meta": "Get a printing quote in Lahore for wedding invitations, restaurant menus, office stamps, booklets and stationery. Share your size, quantity and artwork.",
     "items": {
       "booklet-printing": {
         "name": "Booklet and bound book printing",
@@ -20,11 +20,30 @@
         "name": "Invoice books and bill pads",
         "description": "Tell us how many invoices you issue in a month and who keeps each copy. A book with 50 numbered sets and two sheets per set contains 100 sheets but covers 50 transactions.",
         "brief": "Send a blank layout, the starting number and the number of books. Mark which sheet tears out and which stays bound for your records."
+      },
+      "stamps-and-seals": {
+        "name": "Office stamps and seals",
+        "description": "For a company stamp, mark the space available on your invoice or receipt. A round seal may fit a certificate, while a rectangular stamp leaves more room for an address.",
+        "brief": "Send the exact Urdu or English wording, logo, impression size and ink colour. Tell us if you prefer a self-inking stamp or a separate ink pad so we can check refill options.",
+        "related": [
+          "printing",
+          "invoice-books"
+        ]
+      },
+      "restaurant-menus": {
+        "name": "Restaurant menu printing",
+        "description": "A folded takeaway menu needs prices that stay clear of the creases. For table menus, compare a wipeable finish with a cover that takes replaceable price sheets.",
+        "brief": "Share the dish list, languages, open and folded sizes, and copies per branch. Flag any prices that change by location so each branch receives the right proof."
+      },
+      "wedding-invitations": {
+        "name": "Wedding cards and invitations",
+        "description": "A single invitation may cover the whole wedding, or you can add separate inserts for the mehndi, nikah and walima. Count the households invited to each occasion before choosing an envelope.",
+        "brief": "Send the wording in Urdu, English or both, the number of cards and inserts, and your preferred paper. Check the names, dates and venue map on the proof before printing."
       }
     }
   },
   "packaging": {
-    "meta": "Request custom packaging in Lahore for corrugated boxes, mailers, hang tags and garment labels. Compare sizes, materials and print finishes for your order.",
+    "meta": "Request custom packaging in Lahore for perfume bottles, cosmetics, corrugated mailers and garment tags. Compare box sizes, inserts and print finishes.",
     "items": {
       "corrugated-boxes": {
         "name": "Corrugated boxes and mailers",
@@ -43,11 +62,20 @@
           "corporate-gifts",
           "printed-apparel"
         ]
+      },
+      "cosmetics-packaging": {
+        "name": "Perfume and cosmetics packaging",
+        "description": "Measure the bottle with the cap or pump fitted. A tall perfume bottle may need an insert to hold the neck, while a short cream jar needs enough space to lift it out.",
+        "brief": "Share a product sample or its dimensions, quantity per variant and label artwork. Ask to check the fit, barcode position and space for the batch number on a folded sample.",
+        "related": [
+          "packaging",
+          "corrugated-boxes"
+        ]
       }
     }
   },
   "corporate-gifts": {
-    "meta": "Order corporate gifts in Lahore, from branded T-shirts and hoodies to lanyards, badge reels, lapel pins and award shields. Request a quote for your team.",
+    "meta": "Plan corporate gifts in Lahore for staff and conferences. Get a quote for delegate kits, printed apparel, lanyards, lapel pins and award shields.",
     "items": {
       "printed-apparel": {
         "name": "Printed T-shirts and hoodies",
@@ -75,6 +103,15 @@
           "printing",
           "certificate-printing"
         ]
+      },
+      "conference-kits": {
+        "name": "Conference merchandise kits",
+        "description": "A delegate kit can pair a branded notebook and pen with a badge, lanyard and programme. Separate speaker packs from general registration kits if the contents differ.",
+        "brief": "Send the event date, kit contents, delegate count and number of spare packs. Tell us which items need individual names and which can carry the same event logo.",
+        "related": [
+          "corporate-gifts",
+          "lanyards"
+        ]
       }
     }
   },
@@ -93,7 +130,7 @@
     }
   },
   "retail-branding": {
-    "meta": "Plan retail branding in Lahore with one-way vision window graphics, shelf strips and counter displays. Request a printing and fitting quote for each shop.",
+    "meta": "Plan retail branding in Lahore with floor graphics, directional decals, one-way vision window film and displays. Get a fitting quote for each shop.",
     "items": {
       "one-way-vision": {
         "name": "One-way vision window graphics",
@@ -103,7 +140,72 @@
           "signage",
           "nameplates"
         ]
+      },
+      "floor-graphics": {
+        "name": "Floor graphics and directional decals",
+        "description": "Mark the route from the entrance to a promotion, checkout or collection desk on a floor plan. Number the arrows so the installer can match each decal to the correct turn.",
+        "brief": "Send floor photos, surface material, graphic sizes and campaign dates. Ask for an adhesion test and a slip-resistance check on the actual surface before fitting the full set.",
+        "related": [
+          "retail-branding",
+          "one-way-vision"
+        ]
       }
     }
+  },
+  "outdoor-advertising": {
+    "items": {
+      "digital-pole-streamers": {
+        "name": "Digital pole streamers",
+        "description": "For a campaign on existing roadside screens, specify the route, dates, clip length and preferred hours. Ask which locations are approved and available, how often the clip will run and what playback records are available.",
+        "brief": "If you need screens supplied for a site, send a pole photo, display dimensions and power details. Screen supply and installation need a separate quote from advertising time.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ]
+      }
+    },
+    "meta": "Compare outdoor advertising in Lahore across billboards, printed pole signs and digital pole streamers. Request a quote by route and campaign dates."
+  },
+  "smd-screens": {
+    "items": {
+      "video-walls": {
+        "name": "Video walls and controllers",
+        "description": "A stage backdrop may show one presentation across the full wall. A control room may need several camera feeds at once. Sketch the screen layout and label each source to help size the controller.",
+        "brief": "Send the wall dimensions, nearest viewing distance, input connections and rental dates or installation address. Ask which processor, cabling, setup and operator time the quote covers.",
+        "related": [
+          "outdoor-advertising",
+          "digital-pole-streamers"
+        ]
+      }
+    },
+    "meta": "Compare SMD screen rental and installation in Lahore. Get a video wall quote with display size, pixel pitch, controller inputs and on-site support."
+  },
+  "project-execution": {
+    "items": {
+      "laser-cutting": {
+        "name": "Laser cutting and metal marking",
+        "description": "A cut-out logo needs an outline for each piece. A metal nameplate may only need lettering on the surface. Mark the areas to cut and the areas to engrave on separate layers of your drawing.",
+        "brief": "Send a vector file, material type, thickness, largest piece size and quantity. We can check material compatibility and whether you need loose parts or fitting as part of the installation.",
+        "related": [
+          "signage",
+          "nameplates"
+        ]
+      }
+    },
+    "meta": "Get a branding installation quote in Lahore for shop and office projects, including laser-cut details, metal marking, site measurements and fitting."
+  },
+  "interiors-fit-outs": {
+    "items": {
+      "custom-wallpaper": {
+        "name": "Custom wallpaper printing",
+        "description": "For a café mural or office feature wall, mark doors, sockets and counters on a straight-on photo. This helps place the logo clear of joins and keeps the main illustration above the furniture.",
+        "brief": "Send the width, height and surface condition of each wall along with the artwork. Ask to review the panel order, pattern alignment and any wall preparation needed before the first strip goes up.",
+        "related": [
+          "retail-branding",
+          "floor-graphics"
+        ]
+      }
+    },
+    "meta": "Plan an office, shop or restaurant fit-out in Lahore. Request custom wallpaper printing and fitting with a layout for doors, counters and feature walls."
   }
 }
