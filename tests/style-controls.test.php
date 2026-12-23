@@ -38,6 +38,7 @@ $bar = stateart_style_switcher_html( $palettes, 'https://x.test/wp-admin/customi
 foreach ( array_keys( $palettes ) as $slug ) { check( str_contains( $bar, 'data-palette="' . $slug . '"' ), "switcher has $slug" ); }
 check( str_contains( $bar, '"--navy":"#0f3d33"' ) && str_contains( $bar, 'data-palette=""' ), 'colours and reset' );
 check( str_contains( $bar, 'a=1&amp;b=2' ), 'link escaped' );
+check( str_contains( stateart_style_css( array( 'palette' => 'emerald' ) ), '--panel:#e8f1ec;--tint:#e8f1ec' ), 'estimator panels follow' );
 echo "PASS style controls\n";
 
 

@@ -739,7 +739,7 @@ function stateart_service_gallery( $s ) {
 			array( '09', 'Wise Wheels', 73, 27 ),
 		);
 		$o .= '<h3 id="brand-logos" style="margin:3rem 0 1.5rem">' . esc_html__( 'Logos', 'stateart' ) . '</h3>';
-		$o .= '<ul aria-labelledby="brand-logos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:#DFCDC9;padding:0;list-style:none">';
+		$o .= '<ul aria-labelledby="brand-logos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:var(--line,#DFCDC9);padding:0;list-style:none">';
 		foreach ( $logos as list( $id, $name, $width, $height ) ) {
 			$file = '/uploads/2026/12/stateart-img-logos-' . $id . '.webp';
 			$url  = file_exists( WP_CONTENT_DIR . $file ) ? content_url( $file ) : get_template_directory_uri() . '/assets/img/logos/' . $id . '.webp';

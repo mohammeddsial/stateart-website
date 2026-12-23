@@ -69,6 +69,10 @@ function stateart_style_css( array $mods ) {
 			$vars .= ( $vars ? ';' : '' ) . "--$name:$color";
 		}
 	}
+	// The Estimator keeps two panel shades of its own; they follow the soft background.
+	if ( preg_match( '/--soft:(#[0-9a-f]+)/i', $vars, $soft ) ) {
+		$vars .= ";--panel:{$soft[1]};--tint:{$soft[1]}";
+	}
 	$css = $vars ? ":root{{$vars}}" : '';
 
 	foreach ( array_keys( stateart_style_levels() ) as $tag ) {

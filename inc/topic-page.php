@@ -29,17 +29,17 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <?php if ( $calc_tab ) : ?>
 <style>
 
-.service-intro .calc-jump{position:absolute;z-index:3;right:var(--pad);top:52%;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 20px;background:#FFE600;color:#451638;border:2px solid #FFF8EF;border-radius:40px;box-shadow:0 6px 24px #4516383d;font:600 17px/1.15 'Inter Tight',Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+.service-intro .calc-jump{position:absolute;z-index:3;right:var(--pad);top:52%;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 20px;background:#FFE600;color:var(--navy,#451638);border:2px solid var(--paper,#FFF8EF);border-radius:40px;box-shadow:0 6px 24px #4516383d;font:600 17px/1.15 'Inter Tight',Arial,sans-serif;letter-spacing:0;white-space:nowrap}
 .calc-jump::before{content:"";position:absolute;inset:-2px;border:3px solid #FFE600;border-radius:inherit;opacity:0;pointer-events:none}
 .calc-jump:hover{background:#FFF08A}
-.calc-jump:focus-visible{outline:3px solid #451638;outline-offset:4px}
+.calc-jump:focus-visible{outline:3px solid var(--navy,#451638);outline-offset:4px}
 @keyframes calc-pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.6)}}
 @media(prefers-reduced-motion:no-preference){.ready .calc-jump::before{animation:calc-pulse 1.65s ease-out .5s 2}}
 @media(max-width:960px){.service-intro .calc-jump{font-size:15px;gap:7px;min-height:48px;padding:11px 14px}}
 @media(max-width:720px){.service-intro .calc-jump{top:calc(53vw + 48px)}}
 .calc-panel{scroll-margin-top:100px;min-width:0}
-.calc-panel iframe{display:block;width:100%;height:1120px;border:0;border-radius:18px;background:#F6EDE6;box-shadow:0 8px 36px #45163812}
-.calc-full{display:inline-block;margin-top:16px;font-size:16px;color:#451638;text-decoration:underline;text-underline-offset:4px}
+.calc-panel iframe{display:block;width:100%;height:1120px;border:0;border-radius:18px;background:var(--soft,#F6EDE6);box-shadow:0 8px 36px #45163812}
+.calc-full{display:inline-block;margin-top:16px;font-size:16px;color:var(--navy,#451638);text-decoration:underline;text-underline-offset:4px}
 .calc-layout{display:grid;gap:32px;padding-block:clamp(36px,5vw,84px)}
 .calc-layout .cs-row.service-guide{display:block;padding:28px 0;margin:0}
 .calc-layout .cs-row.service-guide:first-child{padding-top:0}

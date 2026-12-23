@@ -5,7 +5,7 @@
   overflow:hidden;
   background:var(--paper);
   --scene-position:75% 50%;
-  --shade:linear-gradient(90deg,rgba(255,248,239,.98),rgba(255,248,239,.94) 30%,rgba(255,248,239,.86) 49%,rgba(255,248,239,.06) 73%,transparent 90%);
+  --shade:linear-gradient(90deg,color-mix(in srgb,var(--paper) 98%,transparent),color-mix(in srgb,var(--paper) 94%,transparent) 30%,color-mix(in srgb,var(--paper) 86%,transparent) 49%,color-mix(in srgb,var(--paper) 6%,transparent) 73%,transparent 90%);
 }
 .service-intro::before,.service-intro::after {
   content:"";position:absolute;inset:84px 0 0;z-index:-2;
