@@ -134,10 +134,11 @@
   };
   const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
   /* a section taller than the screen pins only once its end is in view */
-  const pin=()=>{about.style.top=Math.min(0,innerHeight-about.offsetHeight)+'px';queue()};
+  const pin=()=>{[about,stageBox].forEach(box=>{box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px'});queue()};
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',pin);
-  new ResizeObserver(pin).observe(about);
+  const sizes=new ResizeObserver(pin);
+  sizes.observe(about);sizes.observe(stageBox);
   pin();
  }
 
