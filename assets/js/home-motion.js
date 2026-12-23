@@ -241,6 +241,15 @@
   settle();
  }
 
+ /* Service slides: each video plays only while its slide is on screen. */
+ const films=document.querySelectorAll('.svc-slide>video');
+ if(films.length&&!reduced.matches){
+  const watch=new IntersectionObserver(seen=>seen.forEach(({target,isIntersecting})=>{
+   if(isIntersecting)target.play().catch(()=>{});else target.pause();
+  }),{threshold:.35});
+  films.forEach(film=>watch.observe(film));
+ }
+
  /* Services: "( )" opens and the service pills fly in one by one. */
  document.querySelectorAll('.home .services .svc li').forEach((li,i)=>li.style.setProperty('--i',i));
 })();

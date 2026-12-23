@@ -110,6 +110,59 @@ get_header();
 
 </div>
 
+<!-- One full screen for each main service, then the case studies. -->
+<section class="svc-full" data-nav="dark" aria-label="<?php esc_attr_e( 'Our main services', 'stateart' ); ?>">
+<?php
+$short = array(
+	'signage'              => 'Shop signboards, 3D letters, LED signs and wayfinding, made and installed.',
+	'outdoor-advertising'  => 'Billboards, streamers and mall branding, planned, printed and put up.',
+	'events-stages'        => 'Stages, backdrops, screens and lighting for launches and ceremonies.',
+	'architectural-models' => 'Scale models for housing schemes, towers, malls and sales offices.',
+	'festive-decor'        => 'Seasonal decor for malls, hotels and housing societies.',
+	'project-execution'    => 'Site survey, design, production and installation with one team.',
+);
+/* our own project footage and photos; "tall" marks upright video */
+$media  = array(
+	'signage'              => array( 'video/services/signage.mp4', true ),
+	'outdoor-advertising'  => array( 'img/services/outdoor.webp', false ),
+	'events-stages'        => array( 'video/services/events.mp4', false ),
+	'architectural-models' => array( 'video/services/models.mp4', false ),
+	'festive-decor'        => array( 'img/services/festive.webp', false ),
+	'project-execution'    => array( 'video/services/execution.mp4', true ),
+);
+$slides = array();
+for ( $i = 1; $i <= 6; $i++ ) {
+	$title = trim( (string) stateart_mod( "svc_{$i}_title" ) );
+	$photo = stateart_mod( "svc_{$i}_img_1" );
+	if ( ! $title || ! $photo ) {
+		continue;
+	}
+	foreach ( stateart_services() as $sv ) {
+		if ( 0 === strcasecmp( trim( $sv['name'] ), $title ) ) {
+			$slides[] = array( $title, $photo, $sv['url'], isset( $short[ $sv['slug'] ] ) ? $short[ $sv['slug'] ] : $sv['desc'], isset( $media[ $sv['slug'] ] ) ? $media[ $sv['slug'] ] : null );
+			break;
+		}
+	}
+}
+foreach ( $slides as $n => $slide ) :
+	$src   = $slide[4] ? stateart_asset( $slide[4][0] ) : $slide[1];
+	$video = '.mp4' === substr( $src, -4 ); ?>
+  <article class="svc-slide<?php echo $slide[4] && $slide[4][1] ? ' tall' : ''; ?>">
+<?php if ( $video ) : ?>
+    <video src="<?php echo esc_url( $src ); ?>#t=0.1" muted loop playsinline preload="none" aria-hidden="true"></video>
+<?php else : ?>
+    <img src="<?php echo esc_url( $src ); ?>" alt="" loading="lazy">
+<?php endif; ?>
+    <div class="svc-slide-copy pad">
+      <p class="svc-slide-count"><?php echo esc_html( sprintf( '%02d / %02d', $n + 1, count( $slides ) ) ); ?></p>
+      <h2><?php echo esc_html( $slide[0] ); ?></h2>
+      <p class="svc-slide-text"><?php echo esc_html( $slide[3] ); ?></p>
+      <a href="<?php echo esc_url( $slide[2] ); ?>"><?php esc_html_e( 'View service', 'stateart' ); ?> <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+<?php endforeach; ?>
+</section>
+
 <!-- 6–7. Portfolio cards -->
 <section class="work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
   <div class="grid">
