@@ -129,7 +129,7 @@ function stateart_fields() {
 
 	$f['hero_title'] = array( 'hero', __( 'Hero headline (new line = line break)', 'stateart' ), 'textarea', $d['hero']['title'] );
 	$f['hero_link']  = array( 'hero', __( 'Scroll link text', 'stateart' ), 'text', $d['hero']['link'] );
-	$f['hero_tagline'] = array( 'hero', __( 'Line under the hero logo (empty = hidden)', 'stateart' ), 'text', 'Print · Signage · Advertising' );
+	$f['hero_tagline'] = array( 'hero', __( 'Line under the hero logo (empty = hidden)', 'stateart' ), 'text', 'Advertising · Media · Print' );
 	$f['hero_video'] = array( 'hero', __( 'Hero video (MP4, optional). When set it plays instead of the slideshow; image 1 is shown while it loads.', 'stateart' ), 'video', '' );
 	for ( $i = 1; $i <= 8; $i++ ) {
 		/* translators: %d: slide number */
@@ -215,7 +215,7 @@ function stateart_fields() {
 	$f['person_role']  = array( 'footer', __( 'Brief form: contact person role', 'stateart' ), 'text', $d['contact']['person_role'] );
 	$f['person_line']  = array( 'footer', __( 'Brief form: short line on the contact card (empty = hidden)', 'stateart' ), 'text', $d['contact']['person_line'] ?? '' );
 	$f['person_photo'] = array( 'footer', __( 'Brief form: contact card photo (square). Empty = Stateart A mark on navy', 'stateart' ), 'image', '' );
-	$f['person_whatsapp'] = array( 'footer', __( 'Brief form: WhatsApp number with country code, e.g. +92 300 1234567 (empty = no WhatsApp button)', 'stateart' ), 'text', '' );
+	$f['person_whatsapp'] = array( 'footer', __( 'Mobile header and brief form: WhatsApp number with country code, e.g. +92 300 1234567 (empty = no WhatsApp button)', 'stateart' ), 'text', '' );
 	$f['person_whatsapp_text'] = array( 'footer', __( 'WhatsApp: first message the client sees typed', 'stateart' ), 'text', 'Hi Stateart, I would like to discuss a project.' );
 	$f['booking_url'] = array( 'footer', __( 'Book a call: booking link (Cal.com, Calendly or Google Calendar appointment page). Empty = no Book a call buttons', 'stateart' ), 'text', '' );
 	$f['booking_title'] = array( 'footer', __( 'Book a call: section headline', 'stateart' ), 'textarea', "Prefer to talk?\nBook a call with us." );
@@ -227,19 +227,19 @@ function stateart_fields() {
 	$f['cases_title']   = array( 'cases', __( 'Case studies page: grey words of the headline', 'stateart' ), 'text', $d['cases']['title'] );
 
 
-	$f['seo_title']       = array( 'seo', __( 'Home page title in Google (about 60 letters)', 'stateart' ), 'text', 'Stateart | Print, Signage & Advertising Company in Lahore' );
-	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is a print, signage, advertising and project execution company in Lahore, Pakistan. Branding, signage, printing and campaigns, from concept to concrete.' );
+	$f['seo_title']       = array( 'seo', __( 'Home page title in Google (about 60 letters)', 'stateart' ), 'text', 'Advertising & Media Agency in Lahore | Stateart' );
+	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is an advertising and media agency in Lahore. Book billboards and digital screen airtime or get a TV commercial, signage or printing quote.' );
 	$f['seo_image']       = array( 'seo', __( 'Share image for WhatsApp, Facebook, LinkedIn (1200 x 630)', 'stateart' ), 'image', stateart_asset( 'img/social-preview.png' ) );
 	$f['seo_city']        = array( 'seo', __( 'City', 'stateart' ), 'text', 'Lahore' );
 	$f['seo_phone']       = array( 'seo', __( 'Business phone with country code, e.g. +92 42 1234567 (shown on the Contact page and to Google and AI)', 'stateart' ), 'text', '+92 311 7778601' );
 	$f['seo_hours']       = array( 'seo', __( 'Opening hours, e.g. Mo-Sa 10:00-19:00', 'stateart' ), 'text', 'Mo-Fr 10:00-19:00' );
 	$f['seo_founded']     = array( 'seo', __( 'Year founded, e.g. 2009', 'stateart' ), 'text', '2006' );
 	$f['seo_alt_name']    = array( 'seo', __( 'Other name people search for, e.g. Stateart Pakistan', 'stateart' ), 'text', 'Stateart Pakistan' );
-	$f['seo_social']      = array( 'seo', __( 'Profile links, one per line (Facebook, X, LinkedIn, YouTube, Instagram, TikTok, Google Business Profile). Shown as icons in the footer and on the Contact page', 'stateart' ), 'textarea', "https://www.facebook.com/stateartpk/\nhttps://x.com/stateartpk\nhttps://www.linkedin.com/company/145615256/\nhttps://www.youtube.com/@stateartpk\nhttps://www.instagram.com/stateartpk/\nhttps://www.tiktok.com/@stateartpk" );
-	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Printing\nSignage\nAdvertising\nBranding\nProject execution\nOutdoor advertising\nMedia planning" );
+	$f['seo_social']      = array( 'seo', __( 'Profile links, one per line (Facebook, X, LinkedIn, YouTube, Instagram, TikTok, Pinterest, Google Business Profile). Shown as icons in the footer and on the Contact page', 'stateart' ), 'textarea', "https://www.facebook.com/stateartpk/\nhttps://x.com/stateartpk\nhttps://www.linkedin.com/company/145615256/\nhttps://www.youtube.com/@stateartpk\nhttps://www.instagram.com/stateartpk/\nhttps://www.tiktok.com/@stateartpk\nhttps://www.pinterest.com/stateartpakistan/" );
+	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Advertising\nMedia planning\nBillboard booking\nDigital screen airtime\nTVC and DVC production\nNewspaper and magazine advertising\nDigital marketing\nSocial media management\nVideo production\nBrand activations\nPR and influencer campaigns\nCampaign reporting\nPrinting\nSignage\nBranding\nProject execution\nOutdoor advertising" );
 	$f['faq']             = array( 'seo', __( 'Home page FAQ: one per line, Question | Answer (shown on the page and to Google and AI)', 'stateart' ), 'textarea', implode( "\n", array(
-		'What does Stateart do? | Stateart is a print, signage, advertising and project execution company in Lahore. We design, print, fabricate and install, from business cards and brochures to shop signboards, billboards and full branch rollouts.',
-		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
+		'What does Stateart do? | Stateart books billboards and digital screen airtime, produces TV and digital commercials, and runs brand activations. Our Lahore team also prints and installs signs and retail displays.',
+		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',
 		'Which industries do you work with? | Real estate, retail, food and beverage, healthcare, education, finance, government, hospitality and more. Our clients include Toppy, OZ Developers, KFC and the Government of Punjab.',
@@ -288,6 +288,66 @@ function stateart_mod( $key ) {
 				$v = $f[ $key ][3];
 				break;
 			}
+		}
+	}
+	// Keep the two company pages independent of the homepage and respect saved Customizer values.
+	if ( did_action( 'wp' ) && isset( $f[ $key ] ) && $v === $f[ $key ][3] && is_page( array( 'about', 'how-we-work' ) ) ) {
+		static $company_copy = array(
+			'about' => array(
+				'intro_kicker' => 'Our agency',
+				'intro_title' => 'An advertising and media agency in Lahore.',
+				'intro_text' => 'Since 2006, Stateart has worked with more than 3,000 clients across Pakistan, including KFC, Pepsi and the Government of Punjab.' . "\n" . 'We plan campaigns around the people you want to reach. Our designers adapt the same idea for a phone screen, a roadside billboard or a shop window.' . "\n" . 'Our Lahore workshop prints and builds the displays. Our crews install them on site.',
+				'proof_title' => 'Our work in Pakistan.' . "\n" . 'What you can expect.',
+				'proof_2_title' => 'Stateart at a glance',
+				'proof_2_items' => 'Serving clients since | 2006' . "\n" . 'Clients served | 3k+' . "\n" . 'Studio and workshop | Lahore' . "\n" . 'Point of contact | One',
+				'proof_3_title' => 'Working with us',
+				'proof_3_items' => 'We agree on the audience, goal and launch date. | A clear brief' . "\n" . 'You see media and production costs separately. | An itemised estimate' . "\n" . 'You approve the design before we make it. | Your sign-off' . "\n" . 'We check dimensions and materials against the approved artwork. | Production checks' . "\n" . 'Our crew shares photos of the finished installation. | A record of the work',
+				'cta_title' => 'Have a campaign in mind?' . "\n" . 'Let’s talk.',
+			),
+			'how-we-work' => array(
+				'proof_title' => 'A shop opening' . "\n" . 'in Lahore.',
+				'proof_1_title' => 'The launch plan',
+				'proof_1_items' => 'Set the goal | Bring nearby shoppers in on opening day' . "\n" . 'Pick the locations | Choose screens along the main approach road' . "\n" . 'Make the offer clear | Show the opening date, offer and address' . "\n" . 'Prepare the shopfront | Print window graphics and fit the sign' . "\n" . 'Check the launch | Confirm screen timings and photograph the storefront',
+				'proof_2_title' => 'What shoppers see',
+				'proof_2_items' => 'Social ads | Date' . "\n" . 'Roadside screens | Route' . "\n" . 'Shopfront sign | Name' . "\n" . 'Window graphics | Offer',
+				'cta_title' => 'What are you launching?' . "\n" . 'Tell us about it.',
+			),
+		);
+		$page_slug = get_queried_object()->post_name;
+		return $company_copy[ $page_slug ][ $key ] ?? $v;
+	}
+	// Homepage copy only. Preserve saved Customizer edits and the defaults used by inner pages.
+	if ( did_action( 'wp' ) && is_front_page() && isset( $f[ $key ] ) && $v === $f[ $key ][3] ) {
+		static $home_copy = array(
+			'hero_tagline' => 'Advertising & Media Agency',
+			'hero_title' => 'From Creative Strategy' . "\n" . 'to Real-World Execution.',
+			'hero_link' => 'Meet Stateart',
+			'ticker_1' => 'Campaign strategy. Media planning.',
+			'ticker_2' => 'Design. Print. Install.',
+			'intro_kicker' => 'Our agency',
+			'intro_title' => 'One campaign, from screen to street.',
+			'intro_text' => 'Stateart is an advertising and media agency in Lahore. We’ve worked with brands across Pakistan since 2006.' . "\n" . 'For a product launch, we plan where to reach your customers and adapt one idea for social ads, billboards and shop displays.' . "\n" . 'Our team designs, prints, builds and installs the displays. Our clients include KFC, Pepsi, Toppy and the Government of Punjab.',
+			'proof_title' => 'How we run a campaign.' . "\n" . 'From brief to launch.',
+			'proof_1_items' => '01 Campaign brief | Audience, goals and budget' . "\n" . '02 Media plan | Channels, locations and dates' . "\n" . '03 Creative approval | Message, copy and artwork' . "\n" . '04 Ad production | Film, print and fabrication' . "\n" . '05 Launch and checks | Check placements and installations',
+			'solutions_title' => 'What does your' . "\n" . 'campaign need?',
+			'cta_title' => 'Planning a campaign?' . "\n" . 'Let’s talk.',
+		);
+		if ( isset( $home_copy[ $key ] ) ) {
+			return $home_copy[ $key ];
+		}
+		if ( 'faq' === $key ) {
+			$answers = array(
+				'What does Stateart do?' => 'What does Stateart do? | Stateart plans advertising campaigns, develops the creative idea and produces the ads. We also book billboards, digital screen slots and newspaper ads, and run roadshows and product sampling.',
+				'Do you design and produce in-house?' => 'Which services do you handle in-house? | Our Lahore team handles design, printing, fabrication and installation. We work with specialist partners on paid search and social ads, social media management, market research, SEO and animation.',
+				'What signage do you make?' => 'Do you produce TV and digital commercials? | Yes. We produce commercials for television and digital platforms. We do not plan or buy TV or radio airtime.',
+				'How do I get a quote?' => 'What should I include in a campaign brief? | Tell us what you’re promoting, who you want to reach, the cities you have in mind and your launch date. Include a budget range if you have one. We’ll use it to recommend media and estimate production costs.',
+			);
+			$rows = stateart_lines( $v );
+			foreach ( $rows as $i => $row ) {
+				$question = trim( explode( '|', $row, 2 )[0] );
+				$rows[ $i ] = $answers[ $question ] ?? $row;
+			}
+			return implode( "\n", $rows );
 		}
 	}
 	if ( 'email' === $key && ! $v ) {
@@ -534,8 +594,21 @@ function stateart_booking_link( $class = 'u', $inner = '' ) {
 	echo '<a class="' . esc_attr( $class ) . '" href="' . stateart_home() . '#book">' . ( $inner ? $inner : esc_html( $label ) ) . '</a>';
 }
 
+function stateart_whatsapp_link( $class, $label ) {
+	$number = preg_replace( '/\D/', '', (string) stateart_mod( 'person_whatsapp' ) );
+	if ( ! $number ) {
+		return;
+	}
+	$text = (string) stateart_mod( 'person_whatsapp_text' );
+	if ( '923117778601' === $number ) $text = ( trim( $text ) ?: 'Hi' ) . ' [SA:website]';
+	$url = 'https://wa.me/' . $number . '?text=' . rawurlencode( $text );
+	?>
+	<a class="<?php echo esc_attr( $class ); ?>" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $label ); ?>"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
+	<?php
+}
+
 function stateart_brief_button() {
-	echo '<button class="nav-brief" data-brief><span class="u">' . esc_html__( 'Get a quote', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<button type="button" class="nav-brief" data-brief aria-label="' . esc_attr__( 'Get a quote', 'stateart' ) . '" aria-haspopup="dialog" aria-controls="brief-dialog"><span class="u">' . esc_html__( 'Get a quote', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 
@@ -548,6 +621,7 @@ function stateart_social_links( $class = 'social' ) {
 		'linkedin.com'  => array( 'LinkedIn', '<path d="M4.5 9h3v11h-3zM6 3.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.5c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2 3.7 4.7V20h-3v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20h-3z"/>' ),
 		'youtube.com'   => array( 'YouTube', '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>' ),
 		'tiktok.com'    => array( 'TikTok', '<path d="M14 2h3c.2 3.3 2.1 5.2 5 5.5v3.6a9 9 0 0 1-5-1.6V16a7 7 0 1 1-8-6.9v3.8A3.3 3.3 0 1 0 13.2 16V2z"/>' ),
+		'pinterest.com' => array( 'Pinterest', '<path d="M12.4 2C6.9 2 3.8 5.8 3.8 9.3c0 2.4.9 4.5 2.8 5.3.4.2.6 0 .7-.3l.3-1.3c.1-.3 0-.5-.2-.7-.6-.7-1-1.6-1-2.8 0-3.4 2.5-5.5 5.8-5.5 3 0 5.2 1.9 5.2 4.9 0 3.6-1.6 6.1-3.9 6.1-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.1 1.1-4.2 0-.9-.5-1.7-1.6-1.7-1.3 0-2.3 1.3-2.3 3 0 1 .4 1.8.4 1.8l-1.5 6.3c-.3 1.4-.1 3.3 0 4.1.1.2.3.2.4 0 .5-.6 1.6-2.1 2-3.5l.8-3.1c.5 1 1.8 1.7 3.1 1.7 3.9 0 6.4-3.6 6.4-8.4 0-3.5-3.1-6.7-8-6.7z"/>' ),
 		'instagram.com' => array( 'Instagram', '<path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.8 6 6 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.8 0-3.7.1C5.1 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.2 2 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.2-.1 5.1-2 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7C20.8 5.1 18.9 3.2 15.7 3.1 14.8 3 14.4 3 12 3z"/>' ),
 	);
 	$out = '';

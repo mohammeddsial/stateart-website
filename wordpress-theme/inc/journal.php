@@ -32,11 +32,27 @@ function stateart_journal_seeds() {
 	return array(
 		'3d-sign-board-price-lahore'    => array(
 			'3D Sign Board Price in Lahore: What You Pay For',
-			'What changes the price of a 3D sign board in Lahore, how to work out your size, and how to compare two quotes fairly. With an Urdu version.',
+			'Compare 3D sign board prices in Lahore for a 12 × 3 ft shopfront. Work out panel area, price raised letters and check LED lighting and installation costs.',
 		),
 		'how-to-choose-shop-sign-board' => array(
 			'How to Choose a Sign Board for Your Shop',
 			'Seven steps to choosing a shop sign board: viewing distance, wording, material, lighting, colour, approval and the final drawing. With an Urdu version.',
+		),
+		'smd-screen-size-for-events-lahore' => array(
+			'What Size SMD Screen Fits Your Lahore Event?',
+			'Size an SMD screen for a Lahore event. Use a 6 m stage screen to check cabinet count, slide fit and the details to ask for in a rental quote.',
+		),
+		'flex-printing-square-feet-cost-lahore' => array(
+			'How to Calculate Flex Printing Cost in Lahore',
+			'Work out flex banner sizes in feet and inches, add up a mixed order and compare Lahore printing quotes for materials, eyelets, delivery and fitting.',
+		),
+		'shop-signage-site-survey-lahore' => array(
+			'How to Measure a Shopfront for Signage in Lahore',
+			'Measure your shop opening, mark a photo and send a clear signage brief. See a worked Lahore example and what to confirm before the board is made.',
+		),
+		'business-card-printing-prices-lahore' => array(
+			'Business Card Printing Prices in Lahore',
+			'Compare business card printing prices in Lahore for one name or a whole team. Check card stock, sides, finish and quantity before you order.',
 		),
 	);
 }
@@ -196,10 +212,12 @@ function stateart_journal_links( $service ) {
 
 /** Pair each public page with the same route in the other language. */
 function stateart_language_home_link() {
-	if ( is_404() || is_search() || is_preview() ) {
+	if ( is_404() || is_search() ) {
 		return;
 	}
-	$path = stateart_is_urdu() ? STATEART_URDU_PATH : stateart_public_path();
+	$path = is_preview()
+		? apply_filters( 'stateart_preview_language_path', '' )
+		: ( stateart_is_urdu() ? STATEART_URDU_PATH : stateart_public_path() );
 	if ( ! preg_match( '~^/(?:[a-z0-9-]+/){0,2}$~D', $path ) ) {
 		return;
 	}
@@ -220,7 +238,10 @@ function stateart_areas_footer() {
 	if ( ! $links && ! $urdu ) {
 		return;
 	}
-	echo '<nav class="foot-col foot-areas" aria-label="' . esc_attr__( 'Areas in Lahore', 'stateart' ) . '"><p class="foot-h">' . esc_html__( 'Areas in Lahore', 'stateart' ) . '</p><ul>';
+	$index = stateart_page_url( 'areas', '' );
+	$label = esc_html__( 'Areas in Lahore', 'stateart' );
+	$heading = $index ? '<a href="' . esc_url( $index ) . '">' . $label . '</a>' : $label;
+	echo '<nav class="foot-col foot-areas" aria-label="' . esc_attr__( 'Areas in Lahore', 'stateart' ) . '"><p class="foot-h">' . $heading . '</p><ul>';
 	foreach ( $links as $l ) {
 		echo '<li><a class="u" href="' . esc_url( $l[1] ) . '">' . esc_html( stateart_ui_label( $l[0] ) ) . '</a></li>';
 	}

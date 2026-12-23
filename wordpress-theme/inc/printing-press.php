@@ -8,6 +8,7 @@ function stateart_press_details() {
 		'desc'    => 'State Art Printing Press is open 24 hours a day, seven days a week at Office F14, City Tower, Royal Park, Lahore. Call 0331 4214942 for printing and pickup.',
 		'url'     => home_url( '/printing-press/' ),
 		'address' => 'Office F14, 1st Floor, City Tower, Royal Park',
+		'map'     => 'https://www.google.com/maps/search/?api=1&query=State+Art+Printing+Press+Royal+Park+Lahore&query_place_id=ChIJAWRykGEbGTkRLDCxBd65yMM',
 		'phone'   => '+923314214942',
 		'display' => '0331 4214942',
 		'image'   => stateart_asset( 'img/studies/metco-1.webp' ),
@@ -43,11 +44,12 @@ function stateart_press_graph( $graph, $p ) {
 	unset( $node );
 	$graph[] = array(
 		'@type' => 'LocalBusiness', '@id' => $ref['@id'], 'name' => 'State Art Printing Press',
+		'hasMap' => $p['map'],
 		'openingHours' => 'Mo-Su 00:00-23:59',
 		'url' => $url, 'telephone' => $p['phone'], 'description' => $p['desc'],
 		'address' => array(
 			'@type' => 'PostalAddress', 'streetAddress' => $p['address'],
-			'addressLocality' => 'Lahore', 'addressRegion' => 'Punjab', 'addressCountry' => 'PK',
+			'addressLocality' => 'Lahore', 'addressRegion' => 'Punjab', 'addressCountry' => 'PK', 'postalCode' => '54000',
 		),
 	);
 	$graph[] = array(

@@ -1,6 +1,25 @@
 // Keep quote IDs and summaries in the original language. Only localize controls.
 const calcUrdu = document.documentElement.lang === 'ur';
+// Isolate equations so Urdu direction never reverses width, height or count.
+function calcNumber(value) {
+  return document.documentElement.lang === 'ur' ? '\u2066'+value+'\u2069' : value;
+}
 const calcLabels = {
+  "Campaign goal":"مہم کا مقصد","Target audience":"ہدف کے صارفین","Target cities":"مطلوبہ شہر",
+  "Campaign duration": "مہم کا دورانیہ", "One day": "ایک دن", "One week": "ایک ہفتہ", "Two weeks": "دو ہفتے", "One month": "ایک ماہ", "Three months": "تین ماہ", "Other duration": "دیگر دورانیہ", "Transit advertising": "ٹرانزٹ ایڈورٹائزنگ", "Newspapers": "اخبارات", "In-store or event": "دکان یا تقریب", "Outdoor comparison": "آؤٹ ڈور ذرائع کا موازنہ", "Route, site or landmark": "راستہ، جگہ یا قریبی نشان", "Billboard and digital screen": "بل بورڈ اور ڈیجیٹل اسکرین", "Digital screen and transit": "ڈیجیٹل اسکرین اور گاڑی پر اشتہار", "Billboard and transit": "بل بورڈ اور گاڑی پر اشتہار", "All three formats": "تینوں ذرائع", "No comparison needed": "موازنہ درکار نہیں", "Compare the rental period with the number of screen plays.": "جگہ کے کرایے کی مدت کا اسکرین پر اشتہار چلنے کی تعداد سے موازنہ کریں۔", "Compare screen hours with vehicle routes and stops.": "اسکرین کے اوقات کا گاڑی کے راستوں اور قیام سے موازنہ کریں۔", "Compare a fixed site with the areas a vehicle covers.": "ایک مقررہ جگہ کا گاڑی کے راستے میں آنے والے علاقوں سے موازنہ کریں۔", "Compare site rent, screen slots and approved vehicle space.": "جگہ کے کرایے، اسکرین کے وقت اور گاڑی کی منظور شدہ جگہ کا موازنہ کریں۔",
+  "Preferred channel":"ترجیحی ذریعہ","Outdoor advertising and digital screens":"بل بورڈز اور ڈیجیٹل اسکرینیں",
+  "Digital media":"ڈیجیٹل میڈیا","Radio":"ریڈیو","Print media":"پرنٹ میڈیا","Multiple channels":"متعدد ذرائع",
+  "Launch date":"مہم شروع کرنے کی تاریخ","Budget in PKR":"بجٹ روپے میں",
+  "Project details":"منصوبے کی تفصیلات","Required by":"تکمیل کی تاریخ",
+  "Pricing":"قیمت","On request":"درخواست پر",
+  "Send your requirements for a custom quotation.":"قیمت معلوم کرنے کے لیے اپنی ضروریات بھیجیں۔",
+  "Enter a budget greater than zero or leave it blank.":"صفر سے زیادہ بجٹ درج کریں یا خانہ خالی چھوڑ دیں۔",
+  "ft":"فٹ", "in":"انچ", "m":"میٹر", "cm":"سینٹی میٹر", "mm":"ملی میٹر",
+  "sq ft":"مربع فٹ", "m²":"مربع میٹر", "screens":"اسکرینیں", "nits":"نٹس",
+  "Products per set":"ہر سیٹ کی اشیا","Original specification":"اصل تفصیل","Requested":"مطلوبہ سائز","Screens":"اسکرینوں کی تعداد",
+  "Cabinet layout":"کیبنٹ کی ترتیب","Total area":"کل رقبہ","Area per piece":"فی عدد رقبہ",
+  "Total frame edge":"فریم کے تمام کناروں کی لمبائی","Aspect ratio":"تناسب","Viewing distance":"دیکھنے کا فاصلہ",
+  "Typical brightness":"عمومی چمک","Stateart Smart Estimator":"اسٹیٹ آرٹ اسمارٹ ایسٹیمیٹر",
   "Width": "چوڑائی",
   "Height": "اونچائی",
   "Depth": "گہرائی",
@@ -83,6 +102,19 @@ const calcLabels = {
   "Corporate gifts & awards": "کاروباری تحائف اور اعزازات",
   "Gift items": "تحائف کی تعداد",
   "Gift sets": "تحائف کے سیٹ",
+  "Choose products for each set": "ہر سیٹ کی اشیا منتخب کریں",
+  "Mug": "مگ",
+  "Temperature display water bottle": "درجہ حرارت دکھانے والی پانی کی بوتل",
+  "Diary": "ڈائری",
+  "Pen": "قلم",
+  "Keychain": "کی چین",
+  "Cardholder": "کارڈ ہولڈر",
+  "Rigid box": "مضبوط ڈبہ",
+  "Design file (optional)": "ڈیزائن فائل (اختیاری)",
+  "PDF, JPG or PNG up to 5 MB. Sent only with your request.": "پی ڈی ایف، جے پی جی یا پی این جی، زیادہ سے زیادہ ۵ ایم بی۔ فائل صرف درخواست کے ساتھ بھیجی جائے گی۔",
+  "Choose a PDF, JPG or PNG up to 5 MB.": "۵ ایم بی تک کی پی ڈی ایف، جے پی جی یا پی این جی فائل منتخب کریں۔",
+  "Remove file": "فائل ہٹائیں",
+  "Each selection adds one item. Increase the count for extra pieces.": "ہر انتخاب سے ایک شے شامل ہوتی ہے۔ اضافی اشیا کے لیے تعداد بڑھائیں۔",
   "Items per set": "ہر سیٹ میں اشیا",
   "Products and logo": "مصنوعات اور لوگو",
   "Packaging design": "پیکیجنگ ڈیزائن",
@@ -134,51 +166,13 @@ const calcLabels = {
   "Events, concerts, weddings": "تقریبات، کنسرٹ اور شادیاں"
 };
 function calcLabel(value) {
-  return calcUrdu && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
+  return document.documentElement.lang === 'ur' && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
 }
-// A configured rate is a fallback, never a value in an editable field or saved draft.
-function createQuotePricing() {
-  const units = {sq_ft:'sq ft', sq_m:'m²', unit:'unit'};
-  const demo = 'DEMO ONLY - not a quotation';
-  const format = value => value.toLocaleString('en-PK', value < 0.01
-    ? {maximumSignificantDigits:4} : {maximumFractionDigits:2});
-  let config;
-  function rate(slug, manual, billingUnit, lang, hint) {
-    const item = config?.rates?.[slug];
-    const supplied = manual !== '' && manual != null;
-    const source = supplied ? 'customer' : config?.mode;
-    const base = supplied ? billingUnit : units[item?.unit];
-    const value = supplied ? Number(manual) : item?.rate;
-    hint.hidden = true;
-    hint.textContent = '';
-    if (!['customer','sample','live'].includes(source) || !base || !Number.isFinite(value) ||
-        value <= 0 || (base === 'unit') !== (billingUnit === 'unit')) return null;
-    // Use the exact configured rate. Convert the unrounded measured area, not the price.
-    const factor = base === billingUnit ? 1 : base === 'm²' ? 0.3048 ** 2 : 1 / 0.3048 ** 2;
-    const price = 'Rs ' + value + '/' + base;
-    const sample = source === 'sample';
-    const notice = sample ? demo + ' · ' : '';
-    hint.hidden = supplied;
-    hint.classList.toggle('demo',sample);
-    if (!supplied) hint.textContent = notice + (calcUrdu ? 'ریٹ ' : 'Rate ') + price;
-    return quantity => {
-      const total = 'Rs ' + format(quantity * factor * value);
-      const label = supplied ? 'Customer estimate' : sample ? 'Sample estimate' : 'Estimated total';
-      const local = calcUrdu ? (supplied ? 'آپ کا تخمینہ' : sample ? 'نمونہ تخمینہ' : 'تخمینی لاگت') : lang === 'ur' ? (supplied ? 'Aap ka andaza' : 'Kul andaza') : label;
-      return {
-        amount:notice + total,
-        display:notice + local + ' · ' + total,
-        summary:notice + label + ': ' + total + ' at ' + price
-      };
-    };
-  }
-  return {rate, set: data => {config = data;}};
-}
-
 // Each calculator describes the measurements needed for one quote.
-function createServicePlanner(pricing = createQuotePricing()) {
+function createServicePlanner(pricing, extraServices = []) {
   const byId = id => document.getElementById(id);
   const form = byId('projectFields');
+  const printProducts = window.stateartPrintCatalog && window.createPrintProducts?.({form, onRefresh:update, pricing});
   const picker = byId('service');
   const count = (name, label, initial = '') => ({name, label, type:'count', initial});
   const size = (name, label) => ({name, label, type:'size'});
@@ -273,6 +267,33 @@ function createServicePlanner(pricing = createQuotePricing()) {
     flags:area('Flags|Jhande','Fabric area|Kapray ka raqba',[width,height,qty,
       option('pole','Pole|Danda',['Flag only|Sirf jhanda','Include pole|Danday ke saath']),material])
   };
+  for (const page of extraServices) {
+    if (Object.hasOwn(catalog,page.id)) continue;
+    const fields = page.media ? [
+      text('goal','Campaign goal|Muhim ka maqsad'),
+      option('channel','Preferred channel|Pasandeeda zariya',[
+        'Decide later|Baad mein','Outdoor advertising and digital screens|Billboards aur digital screens',
+        'Digital media|Digital media','Print media|Print media','Multiple channels|Mukhtalif zaraye',
+        'Transit advertising|Gaari par ishtihar','Newspapers|Akhbarat','In-store or event|Dukan ya taqreeb'
+      ]),
+      text('audience','Target audience|Kin logon tak pohanchna hai'),
+      text('city','Target cities|Matlooba shehar'),
+      {...date,label:'Launch date|Muhim shuru karne ki tareekh'},
+      option('duration','Campaign duration|Muhim ki muddat',[
+        'Decide later|Baad mein','One day|Aik din','One week|Aik hafta','Two weeks|Do haftay',
+        'One month|Aik mahina','Three months|Teen mahinay','Other duration|Doosri muddat'
+      ]),
+      ...(['media-planning','digital-outdoor-advertising','transit-advertising','advertising-agency'].includes(page.id) ? [
+        option('compare','Outdoor comparison|Outdoor ka muqabla',[
+          'No comparison needed|Muqabla zaroori nahin','Billboard and digital screen|Billboard aur screen',
+          'Digital screen and transit|Screen aur gaari','Billboard and transit|Billboard aur gaari','All three formats|Teenon zaraye'
+        ]),
+        text('site','Route, site or landmark|Raasta ya jagah')
+      ] : []),
+      {name:'budget',label:'Budget in PKR|Budget rupay mein',type:'rate',optional:true}
+    ] : [text('details','Project details|Kaam ki tafseel'),city,{...date,label:'Required by|Kab tak chahiye'}];
+    catalog[page.id] = {name:page.name,page,fields};
+  }
   const parent = {
     '3d-sign-boards':'signage', 'exhibition-stall-fabrication':'exhibition-stands',
     'billboard-advertising':'outdoor-advertising', 'vehicle-branding':'outdoor-advertising',
@@ -288,33 +309,108 @@ function createServicePlanner(pricing = createQuotePricing()) {
   const drafts = new Map();
   let selected, unit, language, summary;
   const label = text => languages(text, language);
+  const titleFor = spec => spec.page ? (language === 'ur-PK' ? spec.page.ur : spec.name) : label(spec.name);
+  const giftProducts = [
+    'Mug|Mug', 'Temperature display water bottle|Temperature dikhane wali pani ki bottle',
+    'Diary|Diary', 'Pen|Pen', 'Keychain|Keychain', 'Cardholder|Cardholder', 'Rigid box|Rigid box'
+  ];
+  const gifts = new Set();
+  // No name on the artwork control. A file must never enter pricing data, drafts or shares.
+  const artwork = document.createElement('input');
+  artwork.type = 'file';
+  artwork.accept = '.pdf,.png,.jpg,.jpeg';
+  artwork.id = 'giftDesign';
+  function renderGiftPicker() {
+    const group = document.createElement('fieldset');
+    group.className = 'full gift-choices';
+    const title = document.createElement('legend');
+    title.textContent = label('Choose products for each set|Har set ki cheezain chunein');
+    const hint = document.createElement('small');
+    hint.textContent = label('Each selection adds one item. Increase the count for extra pieces.|Har intikhab se aik cheez shamil hoti hai. Mazeed cheezon ke liye tadaad barhayein.');
+    const grid = document.createElement('div');
+    group.append(title,hint,grid);
+    const count = form.elements.namedItem('items');
+    count.min = Math.max(1,gifts.size);
+    for (const product of giftProducts) {
+      const wrap = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = gifts.has(product);
+      box.oninput = () => {
+        const extra = Math.max(0,(count.valueAsNumber || 0) - Math.max(1,gifts.size));
+        if (box.checked) gifts.add(product);
+        else gifts.delete(product);
+        count.min = Math.max(1,gifts.size);
+        count.value = Number(count.min) + extra;
+      };
+      wrap.append(box,document.createTextNode(label(product)));
+      grid.append(wrap);
+    }
+    form.prepend(group);
+    const file = document.createElement('div');
+    file.className = 'full gift-art';
+    const caption = document.createElement('label');
+    caption.htmlFor = artwork.id;
+    caption.textContent = label('Design file (optional)|Design file (ikhtiyari)');
+    const help = document.createElement('small');
+    help.id = 'giftDesignHelp';
+    artwork.setAttribute('aria-describedby',help.id);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = label('Remove file|File hatayein');
+    remove.onclick = () => {
+      artwork.value = '';
+      artwork.dispatchEvent(new Event('input',{bubbles:true}));
+      artwork.focus();
+    };
+    const upload = document.createElement('div');
+    upload.className = 'gift-upload';
+    const titleButton = document.createElement('span');
+    titleButton.textContent = 'فائل منتخب کریں';
+    const filename = document.createElement('bdi');
+    filename.setAttribute('aria-live','polite');
+    artwork.oninput = () => {
+      const item = artwork.files[0];
+      filename.textContent = item?.name || 'کوئی فائل منتخب نہیں کی گئی';
+      const invalid = item && (!/\.(pdf|png|jpe?g)$/i.test(item.name) || !item.size || item.size>5*1024*1024);
+      const message = invalid ? label('Choose a PDF, JPG or PNG up to 5 MB.|5 MB tak ki PDF, JPG ya PNG chunein.') : '';
+      artwork.setCustomValidity(message);
+      artwork.setAttribute('aria-invalid',String(Boolean(invalid)));
+      help.textContent = message || label('PDF, JPG or PNG up to 5 MB. Sent only with your request.|5 MB tak PDF, JPG ya PNG. Sirf darkhwast ke saath bheji jaye gi.');
+      remove.hidden = !item;
+    };
+    artwork.oninput();
+    if(language === 'ur-PK'){
+      upload.append(artwork,titleButton,filename);
+      file.append(caption,upload,help,remove);
+    }else file.append(caption,artwork,help,remove);
+    form.append(file);
+  }
 
   function render(slug, lang) {
     language = lang;
     const spec = catalog[slug];
     picker.replaceChildren();
     for (const [key, item] of Object.entries(catalog)) {
-      picker.add(new Option(label(item.name), key));
+      picker.add(new Option(titleFor(item), key));
     }
     picker.value = slug;
-    if (!spec.calculate) return;
+    if (slug !== 'printing') printProducts?.leave();
+    if (!spec.calculate && !spec.page) return;
     selected = slug;
     const saved = drafts.get(slug) || {};
     unit = saved.unit || spec.unit;
     form.replaceChildren();
-    byId('projectTitle').textContent = label(spec.name);
+    byId('projectTitle').textContent = titleFor(spec);
     byId('measure').hidden = !spec.unit;
     if (spec.unit) byId('unit').value = unit;
-    const fields = [...spec.fields];
-    const rateUnit = unit === 'ft' || unit === 'in' ? 'sq ft' : 'm²';
-    fields.push({name:'rate',type:'rate',optional:true,
-      label:spec.unit ? 'Your rate per '+rateUnit+' (Rs)|Aap ka rate fi '+rateUnit+' (Rs)' : 'Your unit rate (Rs)|Aap ka fi unit rate (Rs)'});
+    const fields = spec.fields.filter(field=>field.name!=='material');
     for (const field of fields) {
       const wrap = document.createElement('label');
       wrap.className = field.type === 'text' || field.type === 'rate' ? 'f full' : 'f';
       const caption = document.createElement('span');
       let title = label(field.label);
-      if (field.type === 'size') title += ' (' + unit + ')';
+      if (field.type === 'size') title += ' (' + calcLabel(unit) + ')';
       const control = document.createElement(field.choices ? 'select' : 'input');
       control.name = field.name;
       if (field.choices) {
@@ -338,10 +434,13 @@ function createServicePlanner(pricing = createQuotePricing()) {
       wrap.append(caption,control);
       form.append(wrap);
     }
+    if (slug === 'corporate-gifts') renderGiftPicker();
+    if (slug === 'printing') printProducts?.render(lang);
     update();
   }
 
   function update() {
+    if (printProducts?.active()) return printProducts.update();
     const spec = catalog[selected];
     const values = Object.fromEntries(new FormData(form));
     drafts.set(selected,{...values,unit,original:drafts.get(selected)?.original || {}});
@@ -351,24 +450,44 @@ function createServicePlanner(pricing = createQuotePricing()) {
     const prompt = byId('plannerHint');
     const imperial = unit === 'ft' || unit === 'in';
     const billingUnit = spec.unit ? (imperial ? 'sq ft' : 'm²') : 'unit';
-    const estimate = pricing.rate(selected,values.rate,billingUnit,language,byId('projectRateHint'));
     const valid = Array.from(form.elements).every(input => input.validity.valid);
     summary = '';
     result.hidden = !valid;
     prompt.hidden = valid;
     byId('share').disabled = !valid;
     if (!valid) {
-      prompt.textContent = label('Fill in the required measurements or quantities to see your result. Use whole numbers for counts.|Nateeja dekhne ke liye size ya tadaad likhein. Tadaad poore adad mein likhein.');
+      prompt.textContent = spec.page ? label('Enter a budget greater than zero or leave it blank.|Budget zero se zyada likhein ya khaali chhorein.') : label('Fill in the required measurements or quantities to see your result. Use whole numbers for counts.|Nateeja dekhne ke liye size ya tadaad likhein. Tadaad poore adad mein likhein.');
       return;
     }
     const numbers = {};
-    const lines = [languages(spec.name,'en')];
+    const summaryLabel = text => languages(text,language==='ur-PK'?'ur-PK':'en');
+    const lines = [spec.page ? titleFor(spec) : summaryLabel(spec.name)];
+    if (selected === 'corporate-gifts' && gifts.size) {
+      lines.push(calcLabel('Products per set')+': ' + giftProducts.filter(p=>gifts.has(p)).map(p=>summaryLabel(p)).join(', '));
+    }
     for (const field of spec.fields) {
       let value = values[field.name];
       if (!value) continue;
-      if (field.choices) value = languages(field.choices[value],'en');
+      if (field.choices) value = summaryLabel(field.choices[value]);
       if (field.type === 'size' || field.type === 'count') numbers[field.name] = Number(value);
-      lines.push(languages(field.label,'en') + ': ' + value + (field.type === 'size' ? ' ' + unit : ''));
+      lines.push(summaryLabel(field.label) + ': ' + value + (field.type === 'size' ? ' ' + calcLabel(unit) : ''));
+    }
+    if (spec.page) {
+      byId('resultLabel').textContent = label('Pricing|Qeemat');
+      byId('totalValue').textContent = label('On request|Darkhwast par');
+      const compareTip = [
+        '', 'Compare the rental period with the number of screen plays.',
+        'Compare screen hours with vehicle routes and stops.',
+        'Compare a fixed site with the areas a vehicle covers.',
+        'Compare site rent, screen slots and approved vehicle space.'
+      ][Number(values.compare)] || '';
+      details.textContent = [values.city, compareTip && label(compareTip)].filter(Boolean).join(' · ');
+      cost.hidden = true;
+      cost.textContent = '';
+      byId('projectRateHint').hidden = true;
+      byId('resultNote').textContent = label('Send your requirements for a custom quotation.|Quote ke liye apni zarooriyat bhejein.');
+      summary = lines.join('\n');
+      return;
     }
     const total = spec.calculate(numbers);
     const areaM = spec.unit ? total * metres[unit] ** 2 : null;
@@ -377,23 +496,23 @@ function createServicePlanner(pricing = createQuotePricing()) {
     let main = format(total);
     const extra = [];
     if (spec.unit) {
-      main = format(billingQuantity) + ' ' + billingUnit;
-      extra.push(imperial ? format(areaM) + ' m²' : format(areaFt) + ' sq ft');
-      if (numbers.qty > 1) extra.push(format(billingQuantity/numbers.qty) + ' ' + billingUnit + label(' each| fi piece'));
+      main = format(billingQuantity) + ' ' + calcLabel(billingUnit);
+      extra.push(imperial ? format(areaM) + ' ' + calcLabel('m²') : format(areaFt) + ' ' + calcLabel('sq ft'));
+      if (numbers.qty > 1) extra.push(format(billingQuantity/numbers.qty) + ' ' + calcLabel(billingUnit) + label(' each| fi piece'));
       if (numbers.scale) {
         const cm = metres[unit] * 100 / numbers.scale;
-        extra.push(format(numbers.width * cm) + ' × ' + format(numbers.depth * cm) + ' cm');
+        extra.push(calcNumber(format(numbers.width * cm) + ' × ' + format(numbers.depth * cm)) + ' ' + calcLabel('cm'));
       }
     } else {
-      extra.push(spec.fields.filter(field => field.type === 'count').map(field => numbers[field.name]).join(' × '));
+      extra.push(calcNumber(spec.fields.filter(field => field.type === 'count').map(field => numbers[field.name]).join(' × ')));
     }
     byId('resultLabel').textContent = label(spec.result);
     byId('totalValue').textContent = main;
     details.textContent = extra.join(' · ');
-    lines.push(languages(spec.result,'en') + ': ' + main + ' (' + extra.join(', ') + ')');
-    cost.hidden = !estimate;
-    if (estimate) {
-      const price = estimate(billingQuantity);
+    lines.push(summaryLabel(spec.result) + ': ' + main + ' (' + extra.join(', ') + ')');
+    const price = pricing.measured(selected,billingUnit,billingQuantity,numbers.qty||1,undefined,values);
+    cost.hidden = !price;
+    if(price){
       cost.textContent = price.display;
       lines.push(price.summary);
     }
@@ -405,14 +524,12 @@ function createServicePlanner(pricing = createQuotePricing()) {
     const next = event.target.value;
     const saved = drafts.get(selected);
     // Convert directly from the last typed value so unit toggles never compound rounding.
-    const basis = u => ['ft','in'].includes(u) ? metres.ft : 1;
     const convert = (key, factor) => {
       if (!saved[key]) return;
       const original = saved.original[key] ??= {unit, value:saved[key]};
       saved[key] = original.unit === next ? original.value :
         String(Number((original.value * factor(original.unit)).toPrecision(8)));
     };
-    convert('rate', from => (basis(next) / basis(from)) ** 2);
     for (const field of catalog[selected].fields) {
       if (field.type === 'size') convert(field.name, from => metres[from] / metres[next]);
     }
@@ -429,8 +546,11 @@ function createServicePlanner(pricing = createQuotePricing()) {
     update,
     has: slug => Object.hasOwn(catalog,slug),
     brief() {
+      if (printProducts?.active()) return printProducts.brief();
       if (!form.reportValidity() || !summary) return null;
-      return {type:languages(catalog[parent[selected] || selected].name,'en'),summary};
+      if (catalog[selected].page) return {type:'service:'+selected,summary};
+      const design = selected === 'corporate-gifts' ? artwork.files[0] : undefined;
+      return {type:languages(catalog[parent[selected] || selected].name,'en'),summary,design};
     }
   };
 }

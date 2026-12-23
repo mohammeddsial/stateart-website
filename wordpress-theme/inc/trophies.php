@@ -5,8 +5,8 @@ defined( 'ABSPATH' ) || exit;
 function stateart_trophy_service( $service ) {
 	$service['title_k']   = 'Custom trophies';
 	$service['title']     = 'in Lahore';
-	$service['seo_title'] = 'Custom Trophies in Lahore | Cricket & Awards | Stateart';
-	$service['desc']      = 'Order custom trophies in Lahore for cricket tournaments, schools and corporate events. Compare cups, player awards and plaques. Get a quote from Stateart.';
+	$service['seo_title'] = 'Custom Cricket Trophies & Awards in Lahore | Stateart';
+	$service['desc']      = 'Order championship cups, player trophies or corporate plaques in Lahore. Send award categories, quantities and your presentation date for a quote.';
 	$service['cover']     = stateart_asset( 'img/studies/oz-champions-trophy-2025-1.webp' );
 	$service['phone']     = '+923117778601';
 	$service['lead']      = 'Stateart designs and makes custom trophies in Lahore for cricket tournaments, schools and corporate events. Choose a championship cup for the team, a cricket bat and ball for a player, or a plaque for a guest of honour.';
@@ -32,7 +32,7 @@ function stateart_trophy_service( $service ) {
 		'quote_note'       => 'For example, a six-piece cricket order could include a winners’ cup, a runners-up cup and four player awards. Tell us which names will only be known on match day.',
 		'office'           => array(
 			'phone'   => '0311 7778601',
-			'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
+			'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 			'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 		),
 		'projects_title'   => 'Trophies and awards we have made',

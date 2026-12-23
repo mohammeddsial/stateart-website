@@ -3,6 +3,8 @@
  * The theme and preview exporter share these pure functions. Only public labels
  * are translated. Never change form values, keys, script code or visitor data.
  */
+require_once __DIR__ . '/snippets.php';
+
 function stateart_ur_key( $text ) {
 	return strtr( trim( preg_replace( '/\s+/u', ' ', $text ) ), array(
 		'’' => "'", '‘' => "'", '“' => '"', '”' => '"', '–' => '-', '—' => '-', '…' => '...',
@@ -13,6 +15,9 @@ function stateart_ur_text( $text ) {
 	static $dict;
 	if ( null === $dict ) {
 		$dict = json_decode( file_get_contents( __DIR__ . '/../assets/data/urdu.json' ), true ) ?: array();
+		if ( defined( 'STATEART_URDU_PATH' ) && in_array( STATEART_URDU_PATH, array( '/about/', '/how-we-work/' ), true ) ) {
+			$dict += json_decode( file_get_contents( __DIR__ . '/../assets/data/urdu-company.json' ), true ) ?: array();
+		}
 	}
 	$key = stateart_ur_key( $text );
 	if ( preg_match( '/^(\d{1,2}) ([A-Z][a-z]+) (\d{4})$/', $key, $date ) ) {
@@ -58,7 +63,7 @@ function stateart_ur_data( $data, $origin ) {
 				}
 			} elseif ( 'inLanguage' === $k ) {
 				$data[ $k ] = 'ur-PK';
-			} elseif ( is_int( $k ) || in_array( $k, array( 'sector','location','s','d','title','desc','text','description','headline','name' ), true ) ) {
+			} elseif ( is_int( $k ) || in_array( $k, array( 'sector','location','s','d','title','desc','text','description','headline','name','alternateName','serviceType' ), true ) ) {
 				$data[ $k ] = stateart_ur_text( $v );
 			}
 		}
@@ -109,7 +114,7 @@ function stateart_ur_markup( $token, $origin ) {
 	}
 	$nav = preg_match( '~^<(?:a|iframe)\b~i', $token ) || preg_match( '~^<link\b[^>]*rel=["\']canonical~i', $token );
 	$meta = preg_match( '~^<meta\b[^>]*(?:name|property)=["\'](?:description|og:(?:locale|title|description|url)|twitter:(?:title|description))["\']~i', $token );
-	return preg_replace_callback( '~(\s)(href|src|aria-label|placeholder|title|alt|data-cursor|content|data-thanks)=(["\'])(.*?)\3~is', static function ( $m ) use ( $origin, $nav, $meta, $token ) {
+	return preg_replace_callback( '~(\s)(href|src|aria-label|placeholder|title|alt|data-cursor|content|data-thanks|data-unit|data-error)=(["\'])(.*?)\3~is', static function ( $m ) use ( $origin, $nav, $meta, $token ) {
 		$key = $m[2];
 		$old = html_entity_decode( $m[4], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		if ( 'href' === $key || 'src' === $key ) {
@@ -126,6 +131,7 @@ function stateart_ur_markup( $token, $origin ) {
 /** Keep the animated title span, using the Urdu order for split headings. */
 function stateart_ur_heading( $html, $path ) {
 	$fixed = array(
+		'/services/advertising-agency/' => array( 'لاہور میں', 'ایڈورٹائزنگ ایجنسی' ),
 		'/about/'       => array( 'اسٹیٹ آرٹ', 'کا تعارف' ),
 		'/contact/'     => array( 'اپنے منصوبے کے لیے', 'ہم سے رابطہ کریں' ),
 		'/how-we-work/' => array( 'اسٹیٹ آرٹ', 'کا طریقۂ کار' ),
@@ -152,18 +158,50 @@ function stateart_ur_head( $html, $path ) {
 	$plain = static function ( $value ) {
 		return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( strip_tags( str_replace( '<br>', ' ', $value ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
 	};
-	$title = '/' === $path ? 'لاہور میں پرنٹنگ، سائن بورڈ اور اشتہارات' : $plain( $heading[1] );
-	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
-		$title .= ' | اسٹیٹ آرٹ';
+	$title = '/' === $path ? 'لاہور میں ایڈورٹائزنگ اور میڈیا ایجنسی' : $plain( $heading[1] );
+	// On the home and About pages the first paragraph is a short section label.
+	$agency_page = in_array( $path, array( '/', '/about/' ), true );
+	// Translated search copy comes first. Other pages fall back to the heading and lead.
+	$case = (bool) preg_match( '~^/case-studies/[^/]+/$~', $path );
+	$original = array(
+		preg_match( '~<title>([^<]*)</title>~i', $html, $found ) ? $plain( $found[1] ) : '',
+		preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*)"~i', $html, $found ) ? $plain( $found[1] ) : '',
+	);
+	$has_title = stateart_mostly_urdu( $original[0] );
+	$has_desc  = stateart_mostly_urdu( $original[1] );
+	if ( $has_title ) {
+		$title = $original[0];
+	}
+	if ( '/how-we-work/' === $path ) {
+		$title = 'اسٹیٹ آرٹ اشتہاری مہم کیسے چلاتا ہے؟';
 	}
 	$desc = $title;
-	if ( '/' === $path ) {
-		$desc = 'لاہور میں اسٹیٹ آرٹ کی ٹیم ڈیزائن سے پرنٹنگ، سائن بورڈ کی تیاری اور تنصیب تک آپ کے منصوبے پر کام کرتی ہے۔ ہم پورے پاکستان میں خدمات فراہم کرتے ہیں۔';
+	if ( $has_desc ) {
+		$desc = $original[1];
+	} elseif ( $agency_page ) {
+		$desc = 'اسٹیٹ آرٹ لاہور کی ایڈورٹائزنگ اور میڈیا ایجنسی ہے۔ ہماری ٹیم اشتہاری مہم کی منصوبہ بندی، ڈیزائن، پرنٹنگ اور تنصیب کا کام خود کرتی ہے۔';
 	} elseif ( preg_match( '~<p\b[^>]*(?:class="[^"]*(?:cs-lead|jr-lead|page-lead)|data-t="intro)[^>]*>(.*?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
 	} elseif ( preg_match( '~<main\b.*?<p\b[^>]*>(.{18,900}?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
 	}
+	$case_name = '';
+	if ( $case ) {
+		list( $case_name, $case_desc ) = stateart_ur_case_snippet( $html, $desc );
+		$title = $has_title ? $title : $case_name;
+		$desc  = $has_desc ? $desc : $case_desc;
+	}
+	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
+		$title .= ' | اسٹیٹ آرٹ';
+	}
+	// Keep the translated service description in search and social previews.
+	if ( function_exists( 'stateart_service_types' ) && 0 === strpos( $path, '/services/' ) ) {
+		$group = stateart_service_types( basename( $path ) );
+		if ( ! empty( $group['meta'] ) && false !== strpos( $html, stateart_ur_escape( stateart_ur_text( $group['meta'] ) ) ) ) {
+			$desc = stateart_ur_text( $group['meta'] );
+		}
+	}
+	$html = stateart_ur_schema( $html, array_filter( array( $original[0] => $title, $original[1] => $desc ) ), $case_name );
 	$html = preg_replace_callback( '~<title>[^<]*</title>~i', static function () use ( $title ) {
 		return '<title>' . stateart_ur_escape( $title ) . '</title>';
 	}, $html, 1 );
@@ -172,12 +210,36 @@ function stateart_ur_head( $html, $path ) {
 	}, $html );
 }
 
+/** Use the editable Urdu copy from these guides for the dedicated language URL.
+ * The original figure stays in place, so changing its image updates both versions.
+ */
+function stateart_ur_guide_body( $html ) {
+	if ( false === strpos( $html, 'data-guide-translation=' ) ) {
+		return $html;
+	}
+	return preg_replace_callback( '~(<div class="jr-body pad">)(.*?)(</div>)~is', static function ( $section ) {
+		if ( ! preg_match( '~<details\b[^>]*data-guide-translation="ur"[^>]*>.*?</summary>\s*<h3>.*?</h3>\s*(.*?)</details>~is', $section[2], $copy ) ) {
+			return $section[0];
+		}
+		$body = str_replace( array( '<h4>', '</h4>' ), array( '<h2>', '</h2>' ), $copy[1] );
+		if ( preg_match( '~<figure>\s*(<img\b[^>]*>)~i', $section[2], $figure ) ) {
+			// The translation's second paragraph describes this same illustration.
+			$body = preg_replace_callback( '~^(<p>.*?</p>)\s*<p>(.*?)</p>~is', static function ( $paragraphs ) use ( $figure ) {
+				return $paragraphs[1] . "\n<figure>" . $figure[1] . '<figcaption>' . $paragraphs[2] . '</figcaption></figure>';
+			}, $body, 1 );
+		}
+		return $section[1] . $body . $section[3];
+	}, $html, 1 );
+}
+
+
 function stateart_render_urdu( $html, $path, $origin, $assets ) {
+	$html = stateart_ur_guide_body( $html );
 	if ( false !== strpos( $html, 'id="calcLocale"' ) ) {
 		$css = stateart_ur_escape( $assets . '/css/urdu.css?v=' . filemtime( __DIR__ . '/../assets/css/urdu.css' ) );
 		$font = stateart_ur_escape( $assets . '/fonts/noto-nastaliq-urdu-v1.woff2' );
 		$html = str_replace( '</head>', '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . $font . '"><link rel="stylesheet" href="' . $css . '"></head>', $html );
-		$html = str_replace( 'href="/urdu/calculator/" lang="ur" dir="rtl">اردو</a>', 'href="/calculator/" lang="en" dir="ltr">English</a>', $html );
+		$html = str_replace( 'href="/urdu/estimator/" lang="ur" dir="rtl">اردو</a>', 'href="/estimator/" lang="en" dir="ltr">English</a>', $html );
 	}
 	// Existing English pages retain their expandable Urdu stories. The Urdu
 	// variant displays those translations in-place without duplicating them.

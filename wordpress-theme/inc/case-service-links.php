@@ -16,6 +16,16 @@ function stateart_case_service_links( $project ) {
 			$links[ $key ] = $services[ $key ];
 		}
 	}
+	// Topic pages have their own registry. Link back only while the page is public.
+	foreach ( stateart_topics() as $slug => $topic ) {
+		if ( ( $topic['project'][0] ?? '' ) !== $project['slug'] ) {
+			continue;
+		}
+		$page = stateart_page( 'services/' . $slug );
+		if ( $page && empty( $page->post_password ) ) {
+			$links[ $slug ] = array( 'name' => $topic['title'], 'url' => get_permalink( $page ) );
+		}
+	}
 	return $links;
 }
 

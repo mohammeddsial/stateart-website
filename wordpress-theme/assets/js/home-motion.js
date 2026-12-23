@@ -1,0 +1,390 @@
+/* Home page motion: logo mosaic, service pills fly-in. */
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const SHAPES=['sq','circle','leaf','arch','tri','quarter','diamond','bite'];
+ const TONES=4,STEP_MS=1100,GAP=2,ROWS=3,NARROW=800,FILLED=.76,MOVES=5,SWAPS=3,RESIZE_EVERY=7,BELOW_LOGOS=480;
+ const pick=n=>Math.floor(Math.random()*n);
+ const el=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;if(tag!=='a')e.setAttribute('aria-hidden','true');return e};
+ const dress=cell=>{cell.dataset.shape=SHAPES[pick(SHAPES.length)];cell.dataset.tone=pick(TONES)};
+ let timer=null,watcher=null;
+ const roomy=matchMedia('(min-width:901px) and (min-height:600px) and (prefers-reduced-motion: no-preference)');
+ const stop=()=>{clearInterval(timer);if(watcher)watcher.disconnect()};
+
+ /* Logo puzzle: three lines with gaps. Tiles slide up, down, left or right into a gap,
+    new ones drop from above, and the block narrows to NARROW px and widens again. */
+ window.stateartMosaic=rows=>{
+  stop();
+  rows.classList.add('mosaic');
+  const logos=[...rows.querySelectorAll('.logo-tile:not([aria-hidden])')];
+  const items=[];
+  logos.forEach((logo,i)=>{
+   items.push(logo);
+   if(i%2){const shape=el('span','logo-tile shape');dress(shape);items.push(shape)}
+  });
+  rows.replaceChildren(...items);
+  /* on a desktop screen the cells shrink so logos, score and slider share one screen */
+  /* phones and tablets show whole columns, so no logo is cut at the edge */
+  const wide=rows.parentElement.clientWidth||innerWidth,per=wide<=900?(wide<600?3:5):0;
+  const cell=per?Math.floor((wide-(per-1)*GAP)/per):roomy.matches?Math.max(84,Math.min(150,Math.floor((innerHeight-BELOW_LOGOS)/ROWS))):150;
+  rows.style.setProperty('--cell',cell+'px');
+  const pitch=cell+GAP;
+  const full=per||Math.max(3,Math.ceil(wide/pitch));
+  const narrow=per||Math.max(3,Math.min(full,Math.floor(NARROW/pitch)));
+  const still=reduced.matches;
+  let cols=full,lines=still?Math.ceil(items.length/full):ROWS;
+  const at=new Map(),queue=[...items];
+  const key=(x,y)=>x+','+y;
+  const taken=()=>new Set([...at.values()].map(p=>key(p.x,p.y)));
+  const gaps=()=>{const t=taken(),out=[];for(let y=0;y<lines;y++)for(let x=0;x<cols;x++)if(!t.has(key(x,y)))out.push({x,y});return out};
+  const place=(item,x,y)=>{item.style.transform=`translate(${x*pitch}px,${y*pitch}px)`};
+  const move=(item,x,y)=>{at.set(item,{x,y});place(item,x,y)};
+  const hide=item=>{item.classList.add('away');at.delete(item);queue.push(item)};
+  const drop=(cell,delay=0)=>{
+   const item=queue.shift();
+   if(!item)return;
+   item.style.transition='none';place(item,cell.x,-1);
+   void item.offsetWidth;
+   item.style.transition='';item.style.transitionDelay=delay+'ms';
+   item.classList.remove('away');move(item,cell.x,cell.y);
+  };
+  const size=()=>{rows.style.width=cols*pitch-GAP+'px';rows.style.height=lines*pitch-GAP+'px'};
+  items.forEach(item=>item.classList.add('away'));
+  size();
+  const share=()=>still?1:FILLED;
+  const fill=stagger=>{
+   const open=gaps().sort(()=>Math.random()-.5);
+   const need=Math.round(cols*lines*share())-at.size;
+   open.slice(0,Math.max(0,need)).forEach((cell,i)=>drop(cell,stagger?i*45:0));
+  };
+  if(still){fill(false);return}
+  let visible=false,held=false,started=false,tick=0;
+  watcher=new IntersectionObserver(es=>{
+   visible=es[0].isIntersecting;
+   if(visible&&!started){started=true;fill(true)}
+  },{threshold:.2});
+  watcher.observe(rows);
+  rows.onpointerenter=rows.onfocusin=()=>{held=true};
+  rows.onpointerleave=rows.onfocusout=()=>{held=false};
+  const slide=()=>{
+   const busy=new Set();
+   gaps().sort(()=>Math.random()-.5).slice(0,MOVES).forEach(gap=>{
+    const near=[...at].filter(([item,p])=>!busy.has(item)&&Math.abs(p.x-gap.x)+Math.abs(p.y-gap.y)===1);
+    if(!near.length||taken().has(key(gap.x,gap.y)))return;
+    const [item]=near[pick(near.length)];
+    busy.add(item);item.style.transitionDelay='0ms';move(item,gap.x,gap.y);
+   });
+  };
+  const swap=()=>{
+   const out=[...at.keys()];
+   for(let n=0;n<SWAPS&&out.length;n++)hide(out.splice(pick(out.length),1)[0]);
+   fill(true);
+  };
+  const resize=()=>{
+   cols=cols===full?narrow:full;
+   size();
+   [...at].forEach(([item,p])=>{if(p.x>=cols)hide(item)});
+   if(at.size>Math.round(cols*lines*FILLED)){const all=[...at.keys()];while(at.size>Math.round(cols*lines*FILLED))hide(all.splice(pick(all.length),1)[0])}
+   fill(true);
+  };
+  timer=setInterval(()=>{
+   if(!started||!visible||held||document.hidden)return;
+   tick++;
+   if(full>narrow&&tick%RESIZE_EVERY===0)resize();
+   else if(tick%3===0)swap();
+   else slide();
+   const shapes=[...at.keys()].filter(i=>i.classList.contains('shape'));
+   for(let n=0;n<2&&shapes.length;n++)dress(shapes[pick(shapes.length)]);
+  },STEP_MS);
+ };
+
+ /* Estimator tour: Next moves a spotlight over the real estimator screen. */
+ const tour=document.querySelector('.tour');
+ if(tour){
+  const stage=tour.querySelector('.tour-stage'),pan=tour.querySelector('.tour-pan'),spot=tour.querySelector('.tour-spot');
+  const steps=[...tour.querySelectorAll('.tour-steps li')],count=tour.querySelector('.tour-count');
+  const tip=tour.querySelector('.tour-tip'),tipTitle=tip.querySelector(':scope>b'),tipText=tip.querySelector('p');
+  const back=tour.querySelector('.tour-back'),next=tour.querySelector('.tour-next'),label=next.textContent;
+  const WIDTH=1280,HEIGHT=1420,EDGE=20,PHONE_VIEW=340;
+  let at=0;
+  /* replaced on desktop, where the page scroll drives the tour */
+  let go=i=>{at=i;show()};
+  /* put the tooltip beside the highlighted area, wherever there is room, with its arrow on it */
+  const GAP_TIP=16,PAD=12;
+  const point=(box,sw,sh)=>{
+   tip.style.left=tip.style.top='';
+   if(sw<700){delete tip.dataset.side;return}
+   const tw=tip.offsetWidth,th=tip.offsetHeight;
+   const within=(v,size,max)=>Math.max(PAD,Math.min(max-size-PAD,v));
+   const cx=box.left+box.width/2,cy=box.top+box.height/2;
+   const spots=[
+    ['below',sh-box.top-box.height>=th+GAP_TIP,cx-tw/2,box.top+box.height+GAP_TIP],
+    ['above',box.top>=th+GAP_TIP,cx-tw/2,box.top-th-GAP_TIP],
+    ['right',sw-box.left-box.width>=tw+GAP_TIP+PAD,box.left+box.width+GAP_TIP,cy-th/2],
+    ['left',box.left>=tw+GAP_TIP+PAD,box.left-tw-GAP_TIP,cy-th/2]
+   ];
+   const [side,,left,top]=spots.find(spot=>spot[1])||['inside',true,sw-tw,sh-th];
+   const l=within(left,tw,sw),t=within(top,th,sh);
+   Object.assign(tip.style,{left:l+'px',top:t+'px'});
+   tip.dataset.side=side;
+   tip.style.setProperty('--ax',within(cx-l,0,tw)+'px');
+   tip.style.setProperty('--ay',within(cy-t,0,th)+'px');
+  };
+  steps.forEach((li,i)=>li.firstElementChild.addEventListener('click',()=>go(i)));
+  const show=()=>{
+   const [x,y,w,h]=steps[at].dataset.rect.split(',').map(Number);
+   /* a pinned phone tour sizes the screenshot so it and the tooltip fit the screen together */
+   const view=tour.closest('.tour-hold')?Math.max(190,Math.min(PHONE_VIEW,innerHeight-470)):PHONE_VIEW;
+   stage.style.setProperty('--view',view+'px');
+   const sw=stage.clientWidth,sh=sw<700?view:stage.clientHeight;
+   const k=sw<700?Math.min(sw/(w+EDGE*2),sh/(h+EDGE*2)):sw/WIDTH;
+   const clamp=(v,min)=>Math.max(min,Math.min(0,v));
+   const tx=clamp(sw/2-(x+w/2)*k,sw-WIDTH*k),ty=clamp(sh/2-(y+h/2)*k,sh-HEIGHT*k);
+   pan.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+   Object.assign(spot.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+   steps.forEach((li,i)=>{li.classList.toggle('on',i===at);li.firstElementChild.setAttribute('aria-current',i===at?'step':'false')});
+   tipTitle.textContent=steps[at].querySelector('b').textContent;
+   tipText.textContent=steps[at].querySelector('span').textContent;
+   count.textContent=(at+1)+' / '+steps.length;
+   back.disabled=!at;
+   next.textContent=at===steps.length-1?next.dataset.again:label;
+   point({left:tx+x*k,top:ty+y*k,width:w*k,height:h*k},sw,sh);
+  };
+  next.addEventListener('click',()=>go((at+1)%steps.length));
+  back.addEventListener('click',()=>go(Math.max(0,at-1)));
+  /* about one mouse wheel notch per step, so the section holds for four notches */
+  /* a finger swipe travels further than a wheel notch */
+  const NOTCH=matchMedia('(pointer:coarse)').matches?220:110;
+  tour.scrollWithPage=(section,hold)=>{
+   hold.style.setProperty('--hold-end',steps.length*NOTCH+'px');
+   const start=()=>hold.getBoundingClientRect().top+scrollY-parseFloat(section.style.top||0);
+   const follow=()=>{
+    const step=Math.max(0,Math.min(steps.length-1,Math.floor((scrollY-start())/NOTCH)));
+    if(step!==at){at=step;show()}
+   };
+   go=i=>{at=i;show();scrollTo({top:start()+i*NOTCH+NOTCH/2,behavior:'instant'})};
+   addEventListener('scroll',follow,{passive:true});
+   follow();
+  };
+  new ResizeObserver(show).observe(stage);
+  tour.classList.add('ready');
+ }
+
+ /* The "Our agency" section stays put and blurs while the black services panel rises over it. */
+ const about=document.querySelector('.reveal-wrap .intro'),stageBox=document.querySelector('.reveal-wrap .stage');
+ if(about&&stageBox){
+  const still=reduced.matches;
+  let queued=false;
+  const paint=()=>{
+   queued=false;
+   const p=Math.max(0,Math.min(1,1-stageBox.getBoundingClientRect().top/innerHeight));
+   if(p>.7)stageBox.classList.add('open');
+   if(still)return;
+   about.style.filter=p>0&&p<1?`blur(${(p*16).toFixed(1)}px)`:'';
+   about.style.opacity=1-p*.6;
+   stageBox.style.clipPath=p<1?`inset(0 ${((1-p)*28).toFixed(1)}px round ${((1-p)*24).toFixed(1)}px)`:'';
+  };
+  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
+  /* a section taller than the screen pins only once its end is in view */
+  const pin=()=>{[about,stageBox].forEach(box=>{box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px'});queue()};
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',pin);
+  const sizes=new ResizeObserver(pin);
+  sizes.observe(about);sizes.observe(stageBox);
+  pin();
+ }
+
+ /* "What does your campaign need?": the cards slide sideways while the section stays put. */
+ const plans=document.querySelector('.home #solutions');
+ if(plans&&matchMedia('(min-height:560px) and (prefers-reduced-motion: no-preference)').matches){
+  const pane=document.createElement('div');
+  pane.className='plans-pane';
+  pane.append(...plans.children);
+  plans.append(pane);
+  plans.classList.add('rail');
+  const track=plans.querySelector('#packs'),view=track.parentElement,REST=110,SPEED=1.7;
+  let travel=0,queued=false;
+  const tabs=[...plans.querySelectorAll('[role=tab]')];
+  const offset=card=>card.offsetLeft-track.children[0].offsetLeft;
+  const firstOf=group=>[...track.children].find(card=>card.dataset.group===group);
+  /* light the tab of the card now at the left edge */
+  const mark=moved=>{
+   const lead=[...track.children].filter(card=>offset(card)<=moved+card.offsetWidth/2).pop();
+   if(lead)tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.tab===lead.dataset.group)));
+  };
+  const slideCards=()=>{queued=false;const moved=Math.max(0,Math.min(travel,(-plans.getBoundingClientRect().top-REST)*SPEED));track.style.translate=-moved+'px';mark(moved)};
+  const show=card=>{if(card)scrollTo({top:plans.getBoundingClientRect().top+scrollY+REST+Math.min(travel,offset(card))/SPEED+1,behavior:'smooth'})};
+  tabs.forEach(tab=>tab.addEventListener('click',()=>show(firstOf(tab.dataset.tab))));
+  track.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(e.target.closest('.pack'))});
+  const queueCards=()=>{if(!queued){queued=true;requestAnimationFrame(slideCards)}};
+  const measure=()=>{
+   /* far enough for the last group to reach the left edge too */
+   const last=tabs.length&&track.children.length?firstOf(tabs[tabs.length-1].dataset.tab):null;
+   travel=Math.max(0,track.scrollWidth-view.clientWidth,last?offset(last):0);
+   plans.style.height=pane.offsetHeight+travel/SPEED+REST*2+'px';
+   slideCards();
+  };
+  addEventListener('scroll',queueCards,{passive:true});
+  addEventListener('resize',measure);
+  const sizes=new ResizeObserver(measure);
+  sizes.observe(track);sizes.observe(view);
+  document.dispatchEvent(new Event('stateart:rail'));
+  measure();
+  track.addEventListener('click',e=>{const card=e.target.closest('.pack');if(card)lift(card)});
+ }
+
+ /* A clicked card comes to the front and the page waits. Scrolling past the end
+    of the card's own content sends it back to its place in the row. */
+ function lift(card){
+  const PUSH_WHEEL=120,PUSH_TOUCH=60,TIME=420,EASE='cubic-bezier(.16,1,.3,1)';
+  const dialog=document.createElement('dialog'),scroller=document.createElement('div'),shut=document.createElement('button');
+  dialog.className='lift';
+  dialog.setAttribute('aria-label',card.querySelector('h3').textContent);
+  scroller.className='lift-scroll';
+  shut.type='button';shut.className='lift-close';shut.textContent='×';
+  shut.setAttribute('aria-label',document.documentElement.lang.startsWith('ur')?'بند کریں':'Close');
+  const copy=card.cloneNode(true);
+  copy.classList.add('open');
+  copy.querySelector('.pack-head').setAttribute('aria-expanded','true');
+  scroller.append(copy);
+  dialog.append(shut,scroller);
+  document.body.append(dialog);
+  dialog.showModal();
+  scroller.tabIndex=0;scroller.focus({preventScroll:true});
+  /* from where the card sits in the row to the middle of the screen */
+  const flight=()=>{
+   const from=card.getBoundingClientRect(),to=dialog.getBoundingClientRect();
+   const x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2;
+   return {transform:`translate(${x}px,${y}px) scale(${from.width/to.width},${from.height/to.height})`,opacity:.4};
+  };
+  dialog.animate([flight(),{transform:'none',opacity:1}],{duration:TIME,easing:EASE});
+  card.style.visibility='hidden';
+  let leaving=false,pushed=0,touchY=null,atEndOnTouch=false;
+  const finish=()=>{if(!dialog.isConnected)return;dialog.close();dialog.remove();card.style.visibility=''};
+  const back=()=>{
+   if(leaving)return;
+   leaving=true;
+   dialog.animate([{transform:'none',opacity:1},flight()],{duration:TIME,easing:EASE,fill:'forwards'}).finished.then(finish,finish);
+  };
+  const atEnd=()=>scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-2;
+  shut.addEventListener('click',back);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();back()});
+  dialog.addEventListener('click',e=>{
+   if(e.target===dialog)back();
+   /* the quote form opens in place of the card */
+   else if(e.target.closest('[data-brief],a[href]'))finish();
+  });
+  dialog.addEventListener('wheel',e=>{
+   const inside=scroller.contains(e.target);
+   if(inside&&((e.deltaY>0&&!atEnd())||(e.deltaY<0&&scroller.scrollTop>0))){pushed=0;return}
+   e.preventDefault();
+   pushed=e.deltaY>0?pushed+e.deltaY:0;
+   if(pushed>PUSH_WHEEL)back();
+  },{passive:false});
+  dialog.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;atEndOnTouch=atEnd()},{passive:true});
+  dialog.addEventListener('touchmove',e=>{
+   if(touchY===null)return;
+   const up=touchY-e.touches[0].clientY,inside=scroller.contains(e.target);
+   if(!inside||(up>0&&atEnd())||(up<0&&scroller.scrollTop<=0))e.preventDefault();
+   if(atEndOnTouch&&up>PUSH_TOUCH){touchY=null;back()}
+  },{passive:false});
+ }
+
+ /* Phones and tablets: only the estimator pins, so its tour can follow the scroll there too. */
+ const flow=document.querySelector('.home .flow'),guide=flow&&flow.querySelector('.tour');
+ if(!roomy.matches&&guide&&guide.scrollWithPage&&matchMedia('(min-height:560px) and (prefers-reduced-motion: no-preference)').matches){
+  const hold=document.createElement('div');
+  hold.className='hold tour-hold';
+  flow.before(hold);hold.append(flow);
+  flow.classList.add('screen');
+  const pinFlow=()=>{flow.style.top=Math.min(0,innerHeight-flow.offsetHeight)+'px'};
+  new ResizeObserver(pinFlow).observe(flow);
+  pinFlow();
+  guide.scrollWithPage(flow,hold);
+ }
+
+ /* Home sections other than the projects fill the screen and hold for about two wheel scrolls. */
+ if(roomy.matches){
+  const screens=document.querySelectorAll('.home main :is(.index,.flow,#proof,.clients,#solutions:not(.rail),#faq,#contact)');
+  const pinAll=new ResizeObserver(()=>screens.forEach(box=>{box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px'}));
+  screens.forEach(box=>{
+   const hold=document.createElement('div');
+   hold.className='hold';
+   box.before(hold);hold.append(box);
+   box.classList.add('screen');
+   pinAll.observe(box);
+   const guided=box.querySelector('.tour');
+   if(guided&&guided.scrollWithPage){
+    box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px';
+    guided.scrollWithPage(box,hold);
+   }
+  });
+ }
+
+ /* "Our process": the steps become cards that ride an arc as the page scrolls. */
+ const process=document.querySelector('.home .proof-process');
+ if(process&&matchMedia('(min-height:560px) and (prefers-reduced-motion: no-preference)').matches){
+  const pane=document.createElement('div'),cards=[...process.querySelectorAll('.proof-steps li')];
+  pane.className='arc-pane';
+  pane.append(...process.children);
+  process.append(pane);
+  process.classList.add('arc');
+  process.style.setProperty('--n',cards.length);
+  cards.forEach((card,i)=>card.style.setProperty('--i',i));
+  const REST=.15,TINTS=['#d9a300','#1494c9','#d0287c','#6d7fd1','#e2761b'];
+  let waiting=false;
+  const turn=()=>{
+   waiting=false;
+   const travel=process.offsetHeight-pane.offsetHeight;
+   const k=Math.max(0,Math.min(1,-process.getBoundingClientRect().top/travel))*(cards.length-1);
+   /* each card rests at the top for a moment before the next one swings in */
+   const step=Math.floor(k),f=Math.max(0,Math.min(1,(k-step-REST)/(1-REST*2)));
+   const at=step+f*f*(3-2*f);
+   pane.style.setProperty('--p',at.toFixed(3));
+   pane.style.setProperty('--tint',TINTS[Math.round(at)%TINTS.length]);
+  };
+  const queueTurn=()=>{if(!waiting){waiting=true;requestAnimationFrame(turn)}};
+  addEventListener('scroll',queueTurn,{passive:true});
+  addEventListener('resize',queueTurn);
+  turn();
+ }
+
+ /* Capabilities, values and industries: square tiles tilt up into place as the page scrolls. */
+ const groups=[...document.querySelectorAll('.home :is(.proof-metrics,.proof-principles)')];
+ groups.forEach(group=>{
+  group.classList.add('pop');
+  [...group.children].forEach((tile,i)=>tile.style.setProperty('--side',i%2?1:-1));
+ });
+ if(groups.length&&!reduced.matches){
+  /* share of the screen a tile travels while settling, and the delay between neighbours */
+  const RUN=.4,LAG=.09;
+  let pending=false;
+  const settle=()=>{
+   pending=false;
+   groups.forEach(group=>{
+    const top=group.getBoundingClientRect().top;
+    [...group.children].forEach(tile=>{
+     const column=Math.round(tile.offsetLeft/(tile.offsetWidth||1));
+     const t=Math.max(0,Math.min(1,(innerHeight-top-tile.offsetTop)/(innerHeight*RUN)-column*LAG));
+     tile.style.setProperty('--t',t.toFixed(3));
+    });
+   });
+  };
+  const queueSettle=()=>{if(!pending){pending=true;requestAnimationFrame(settle)}};
+  groups.forEach(group=>group.classList.add('scrub'));
+  addEventListener('scroll',queueSettle,{passive:true});
+  addEventListener('resize',queueSettle);
+  settle();
+ }
+
+ /* Service slides: each video plays only while its slide is on screen. */
+ const films=document.querySelectorAll('.svc-slide>video');
+ if(films.length&&!reduced.matches){
+  const watch=new IntersectionObserver(seen=>seen.forEach(({target,isIntersecting})=>{
+   if(isIntersecting)target.play().catch(()=>{});else target.pause();
+  }),{threshold:.35});
+  films.forEach(film=>watch.observe(film));
+ }
+
+ /* Services: "( )" opens and the service pills fly in one by one. */
+ document.querySelectorAll('.home .services .svc li').forEach((li,i)=>li.style.setProperty('--i',i));
+})();

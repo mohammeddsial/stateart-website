@@ -17,7 +17,11 @@ get_header();
 		?>
 	<section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Introduction', 'stateart' ); ?></h3><div class="cs-body"><p class="rv"><?php echo esc_html( $project['intro'] ); ?></p></div></section>
 	<?php endif; ?>
-	<?php if(isset($project["study"])) require __DIR__."/study-gallery.php"; else echo stateart_service_gallery( array( 'name' => $project['name'], 'gallery' => $project['gallery'] ) ); ?>
+	<?php
+    require_once get_template_directory() . '/inc/portfolio-notes.php';
+    stateart_portfolio_story( $project['slug'] );
+    ?>
+    <?php if(isset($project["study"])) require __DIR__."/study-gallery.php"; else echo stateart_service_gallery( array( 'name' => $project['name'], 'gallery' => $project['gallery'] ) ); ?>
 	<?php echo stateart_case_service_links_html( $project ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<nav class="pad portfolio-nav" aria-label="Related work">
 		<a class="u" href="<?php echo esc_url( stateart_cases_url() ); ?>">All case studies ↗</a>

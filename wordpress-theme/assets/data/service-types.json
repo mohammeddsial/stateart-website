@@ -1,0 +1,1320 @@
+{
+  "printing": {
+    "meta": "Get a printing quote in Lahore for NCR books, school diaries, answer sheets, forms and tickets. Compare digital and offset printing for your quantity.",
+    "items": {
+      "booklet-printing": {
+        "name": "Booklet and bound book printing",
+        "description": "For a short product booklet, ask about staples through the fold. For a thicker manual, compare a glued spine with wire binding if the pages need to lie flat.",
+        "brief": "Send the finished size, number of copies and inside page count. For example, specify 24 inside pages plus a four-page cover so both quotes include the same paper."
+      },
+      "certificate-printing": {
+        "name": "Certificate printing",
+        "description": "For a convocation or training course, send the certificate size, the number of recipients and the space needed for signatures and seals. We can quote for a single design with a different name on each copy.",
+        "brief": "Check the longest name in the proof. If you plan to frame the certificates, measure the visible opening so the frame leaves the border clear.",
+        "related": [
+          "corporate-gifts",
+          "lapel-pins"
+        ]
+      },
+      "invoice-books": {
+        "name": "Invoice books and bill pads",
+        "description": "Tell us how many invoices you issue in a month and who keeps each copy. A book with 50 numbered sets and two sheets per set contains 100 sheets but covers 50 transactions.",
+        "brief": "Send a blank layout, the starting number and the number of books. Mark which sheet tears out and which stays bound for your records."
+      },
+      "stamps-and-seals": {
+        "name": "Office stamps and seals",
+        "description": "For a company stamp, mark the space available on your invoice or receipt. A round seal may fit a certificate, while a rectangular stamp leaves more room for an address.",
+        "brief": "Send the exact Urdu or English wording, logo, impression size and ink colour. Tell us if you prefer a self-inking stamp or a separate ink pad so we can check refill options.",
+        "related": [
+          "printing",
+          "invoice-books"
+        ]
+      },
+      "restaurant-menus": {
+        "name": "Restaurant menu printing",
+        "description": "A folded takeaway menu needs prices that stay clear of the creases. For table menus, compare a wipeable finish with a cover that takes replaceable price sheets.",
+        "brief": "Share the dish list, languages, open and folded sizes, and copies per branch. Flag any prices that change by location so each branch receives the right proof."
+      },
+      "wedding-invitations": {
+        "name": "Wedding cards and invitations",
+        "description": "A single invitation may cover the whole wedding, or you can add separate inserts for the mehndi, nikah and walima. Count the households invited to each occasion before choosing an envelope.",
+        "brief": "Send the wording in Urdu, English or both, the number of cards and inserts, and your preferred paper. Check the names, dates and venue map on the proof before printing."
+      },
+      "screen-printing": {
+        "name": "Screen printing on branded items",
+        "description": "A logo that reads well on a flat card can wrap out of view on a bottle. Mark the front of the item and measure the space where the whole logo should remain visible.",
+        "brief": "Send a photo, the surface material, print dimensions, number of ink colours and quantity. Ask to check alignment and ink adhesion on a sample before approving the run.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "thank-you-cards": {
+        "name": "Thank-you cards and postcards",
+        "description": "For an order insert, choose a card that lies flat inside the box. If you plan to write a personal note, leave part of the back uncoated and try your pen on the proof.",
+        "brief": "Share the finished size, artwork for both sides and the number of cards per design. Tell us whether each copy carries the same message or a different name.",
+        "related": [
+          "packaging",
+          "corrugated-boxes"
+        ]
+      },
+      "school-notebooks": {
+        "name": "Student notebooks and school registers",
+        "description": "A maths notebook needs a consistent grid. An attendance register needs room for names and a full month of entries. A blank sample page helps us set the ruling and binding margin.",
+        "brief": "Specify the size, number of sheets per book, printing on one or both sides, cover design and quantity by class. Mark any pages that must face each other when the book opens.",
+        "related": [
+          "printing",
+          "school-prospectus"
+        ]
+      },
+      "school-prospectus": {
+        "name": "School and college prospectus printing",
+        "description": "If fees change each term, a separate fee sheet lets you keep the same prospectus for the year. Check the admissions dates and programme names on a folded proof.",
+        "brief": "Send the inside page count, cover specification, number of copies for each campus and admissions deadline. Indicate where a form or fee sheet needs to sit.",
+        "related": [
+          "printing",
+          "booklet-printing"
+        ]
+      },
+      "ncr-books": {
+        "name": "Carbonless NCR pads and bill books",
+        "description": "If the customer, accounts team and store each keep a copy, choose a three-part NCR set. Write on the top sheet and check the last copy for clarity.",
+        "brief": "Send a blank bill, the finished size, sets per book and number of books. Specify two, three or four sheets per set.",
+        "related": [
+          "printing",
+          "invoice-books"
+        ]
+      },
+      "student-diaries": {
+        "name": "Student diary printing",
+        "description": "Try a week of homework entries on the sample layout. Leave room for a parent to sign each day.",
+        "brief": "Share the term dates, page size, page count, binding and quantity per class.",
+        "related": [
+          "printing",
+          "school-notebooks"
+        ]
+      },
+      "exam-answer-sheets": {
+        "name": "Exam answer sheets and booklets",
+        "description": "Choose loose sheets for extra working space or stapled booklets for a complete paper.",
+        "brief": "Send a blank sample showing the roll number box and margins. Specify pages per booklet and copies per exam."
+      },
+      "admission-forms": {
+        "name": "School and college admission forms",
+        "description": "Try filling in the longest address by hand. A two-sided form can leave more room for signatures and a photograph.",
+        "brief": "Send the blank form, paper size, language and quantity for each campus.",
+        "related": [
+          "printing",
+          "school-prospectus"
+        ]
+      },
+      "fee-slips": {
+        "name": "School fee slips and fee cards",
+        "description": "Use a separate slip for each payment or a term card with a row for each month and space for a stamp.",
+        "brief": "Share a blank layout, the copies needed per payment and the total number of slips or cards.",
+        "related": [
+          "printing",
+          "ncr-books"
+        ]
+      },
+      "result-cards": {
+        "name": "Blank school result cards",
+        "description": "Check the longest subject name against the marks columns. Leave space for handwritten comments and signatures.",
+        "brief": "Send a blank template for each class, the open and folded sizes, and card quantities.",
+        "related": [
+          "printing",
+          "certificate-printing"
+        ]
+      },
+      "bookmarks": {
+        "name": "Custom bookmark printing",
+        "description": "For a book launch, try a paper strip inside the smallest book before choosing the bookmark length.",
+        "brief": "Send the width, length, quantity and artwork for each printed side. Mark any space you want to leave for a dedication.",
+        "related": [
+          "printing",
+          "booklet-printing"
+        ]
+      },
+      "vouchers-and-tickets": {
+        "name": "Printed vouchers, coupons and event tickets",
+        "description": "Put the offer and expiry date together on a coupon. On an event ticket, give the date, entrance and seating area room to stand out.",
+        "brief": "Share the size and quantity per design. If you need serial numbers, list the range for each ticket or voucher type."
+      },
+      "sublimation-printing": {
+        "name": "Sublimation printing on fabric and mugs",
+        "description": "Sublimation dyes the surface of light polyester and specially coated items, so a full-colour design has no raised edge. It is not suitable for dark fabric or plain cotton.",
+        "brief": "Send the artwork, item type, base colour and quantity. If you are supplying the fabric or mugs, share one piece for a test print.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "dtf-printing": {
+        "name": "DTF printing for garments",
+        "description": "A DTF transfer carries a white layer under the colours, so a bright logo can sit on a dark cotton shirt. Large solid areas feel heavier than small logos.",
+        "brief": "Share a transparent logo file, print width, fabric and garment colour. Specify whether you need loose transfers or finished garments, with quantities per size.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "soft-touch-lamination": {
+        "name": "Soft-touch lamination",
+        "description": "Soft-touch film gives a card, folder or book cover a velvety matte feel. Hold a sample beside ordinary matte lamination, because colours can look slightly muted.",
+        "brief": "Send the finished size, paper weight, sides to laminate and quantity. Mark any folds and any area that needs spot UV.",
+        "related": [
+          "printing",
+          "premium-business-cards"
+        ]
+      },
+      "premium-business-cards": {
+        "name": "Acrylic and triple-layer business cards",
+        "description": "An acrylic card is rigid and can leave clear areas around the design. A triple-layer card bonds three sheets, so a coloured centre can show along the edge.",
+        "brief": "Share the card size, names, quantity per person and preferred material. For a layered card, choose the centre colour before approving the sample.",
+        "related": [
+          "printing",
+          "soft-touch-lamination"
+        ]
+      },
+      "pvc-id-cards": {
+        "name": "Employee and student PVC ID cards",
+        "description": "Keep the photograph, name and department readable at arm's length. Place the punch slot where it will not cut through the logo.",
+        "brief": "Send the layout first, then a spreadsheet with matching photo file names through an agreed private channel. State the card count and whether you need lanyards or holders.",
+        "related": [
+          "corporate-gifts",
+          "lanyards"
+        ]
+      },
+      "map-and-plan-printing": {
+        "name": "Map, architectural and engineering plan printing",
+        "description": "Print from a PDF at the drawing's stated scale. Measure one known dimension on the first sheet before running the full set.",
+        "brief": "Specify the sheet size, scale, black-and-white or colour output and copies per drawing. Tell us whether the sets should be folded or rolled."
+      },
+      "envelopes": {
+        "name": "Envelopes",
+        "description": "Choose the envelope after fixing the size of the letter or card inside. Keep the logo and return address clear of the flap, window and stamp area.",
+        "brief": "Send the insert size, quantity, paper weight and print colours. State whether you need a window, a self-seal strip or a padded envelope.",
+        "related": [
+          "printing",
+          "presentation-folders"
+        ]
+      },
+      "presentation-folders": {
+        "name": "Presentation folders",
+        "description": "A folder with glued pockets holds A4 sheets firmly. Add a spine if you will insert a thick proposal, because a flat fold bulges and will not close.",
+        "brief": "Tell us the number of sheets, one or two pockets and whether you want card slits. Include the quantity, lamination and any foil or spot UV area.",
+        "related": [
+          "printing",
+          "envelopes"
+        ]
+      },
+      "notepads-memo-pads": {
+        "name": "Notepads and memo pads",
+        "description": "A glued pad lets each sheet tear away cleanly, while a wire-bound pad keeps notes together. Print the logo lightly so there is room to write.",
+        "brief": "Share the page size, sheets per pad, number of pads and glue edge. Ask for a stiff backing board if people will write without a desk.",
+        "related": [
+          "printing",
+          "calendars-planners"
+        ],
+        "photo": {
+          "file": "service-types/notepads-memo-pads-studio",
+          "width": 1152,
+          "height": 864,
+          "small": 640,
+          "alt": "OneAir memo box with printed note sheets and page markers"
+        }
+      },
+      "calendars-planners": {
+        "name": "Calendars and planners",
+        "description": "A desk calendar stays in view on a small stand, while a wall planner gives a team space to write. Check public holidays before approving the pages.",
+        "brief": "Send the format, size, quantity and photos for each month. Place the order well before the new year so proofing and delivery do not run into January.",
+        "related": [
+          "printing",
+          "notepads-memo-pads"
+        ]
+      }
+    }
+  },
+  "packaging": {
+    "meta": "Plan custom packaging in Lahore for window cartons, tuck-end boxes, corrugated mailers and jewellery boxes. Check the fit and artwork on a folded sample.",
+    "items": {
+      "corrugated-boxes": {
+        "name": "Corrugated boxes and mailers",
+        "description": "A folding mailer can hold a single clothing order. For several retail packs travelling together, ask for a shipping carton and specify how the cartons will stack.",
+        "brief": "For a quote, send the inside length, width and height, packed weight and quantity. Test the closure with the product and padding in place before approving the board grade and print.",
+        "related": [
+          "packaging",
+          "hang-tags"
+        ]
+      },
+      "hang-tags": {
+        "name": "Hang tags and garment labels",
+        "description": "Use a swing tag for the price and barcode. For a size or care label that stays on the garment, tell us where it will be attached and how much space the seam takes up.",
+        "brief": "Send quantities for each size, the finished dimensions and artwork for both sides. Mark the punch hole on a paper tag and scan a printed barcode at actual size.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "cosmetics-packaging": {
+        "name": "Perfume and cosmetics packaging",
+        "description": "Measure the bottle with the cap or pump fitted. A tall perfume bottle may need an insert to hold the neck, while a short cream jar needs enough space to lift it out.",
+        "brief": "Share a product sample or its dimensions, quantity per variant and label artwork. Ask to check the fit, barcode position and space for the batch number on a folded sample.",
+        "related": [
+          "packaging",
+          "corrugated-boxes"
+        ]
+      },
+      "tuck-end-cartons": {
+        "name": "Tuck-end cartons",
+        "description": "On a tuck-end carton, the lid closes with a flap that slides inside the box. Mark which panel faces the shopper and whether the top and bottom flaps should tuck towards the same side.",
+        "brief": "Share the packed dimensions, product weight, quantity and print artwork. Check a folded sample with the product inside so the flap closes without catching on the contents.",
+        "related": [
+          "packaging",
+          "cosmetics-packaging"
+        ]
+      },
+      "jewellery-boxes": {
+        "name": "Jewellery and presentation boxes",
+        "description": "An earring insert needs two correctly spaced holes. A necklace needs slots for the chain and space beneath the insert for the clasp. Check the lid clearance with the piece in place.",
+        "brief": "Share a photo beside a ruler, the largest item size and quantity per style. Specify the lining, lid style and logo position, including any mark inside the lid.",
+        "related": [
+          "printing",
+          "thank-you-cards"
+        ]
+      },
+      "window-cartons": {
+        "name": "Die-cut window cartons",
+        "description": "A window can show the shade of a product while the carton carries the brand name. Check the opening with the product in place to see whether it shifts out of view.",
+        "brief": "Send the packed dimensions, quantity and a photo with the opening marked. If you need a clear cover, ask about material options before approving the cut.",
+        "related": [
+          "packaging",
+          "tuck-end-cartons"
+        ]
+      },
+      "courier-flyer-bags": {
+        "name": "Printed courier flyer bags",
+        "description": "Flyer bags suit clothing and other soft items that do not need a rigid box. Leave a clear panel for the courier label so it does not cover your logo.",
+        "brief": "Pack your largest order and measure it flat. Send the bag size, print colours, quantity and whether you need a second adhesive strip for returns.",
+        "related": [
+          "packaging",
+          "corrugated-boxes"
+        ]
+      },
+      "wrapping-paper-ribbons": {
+        "name": "Custom wrapping paper and ribbons",
+        "description": "Wrap your most common box in plain paper first to find the sheet size and logo spacing. A narrow ribbon needs a short name or a simple mark.",
+        "brief": "Specify sheets or rolls, paper size, ribbon width and total length. Share the box dimensions and the number of gifts to wrap.",
+        "related": [
+          "packaging",
+          "jewellery-boxes"
+        ]
+      },
+      "die-cut-roll-labels": {
+        "name": "Die-cut and roll labels",
+        "description": "Choose separate die-cut labels for short runs applied by hand. Rolls are easier to dispense, but a labelling machine needs the correct core and winding direction.",
+        "brief": "Send the label shape, size, quantity per design and surface material. For machine use, include the core diameter, maximum roll diameter and winding diagram.",
+        "related": [
+          "packaging",
+          "tube-labels"
+        ]
+      },
+      "holographic-epoxy-stickers": {
+        "name": "Holographic and epoxy dome stickers",
+        "description": "Holographic film changes colour as the light moves. An epoxy sticker has a clear raised dome that suits a small logo on a flat product.",
+        "brief": "Share the finished size, shape, quantity and a photo of the surface. State whether the sticker will face sun, water or frequent handling so a sample can be tested.",
+        "related": [
+          "packaging",
+          "die-cut-roll-labels"
+        ]
+      },
+      "tube-labels": {
+        "name": "Tube labels and application",
+        "description": "A tube flexes when squeezed, so test the label on a filled one. Check that the edges stay down and the design lines up with the cap.",
+        "brief": "Send sample tubes, the diameter, printable height and total quantity. Tell us whether you need printed labels only or want us to apply them.",
+        "related": [
+          "packaging",
+          "cosmetics-packaging"
+        ]
+      },
+      "pharmaceutical-packaging": {
+        "name": "Pharmaceutical cartons and leaflets",
+        "description": "Medicine cartons carry a batch number, expiry date and small-print directions. Check every line on a printed proof and match the folded leaflet to the carton.",
+        "brief": "Supply final artwork approved by your regulatory team, with a version number. Include the carton size, board, leaflet folds, quantity and any documents your quality team requires.",
+        "related": [
+          "packaging",
+          "tuck-end-cartons"
+        ]
+      },
+      "drawer-boxes": {
+        "name": "Drawer and slide boxes",
+        "description": "A tray slides out of a printed sleeve, which suits jewellery, perfume and small gifts. Test the fit with the final lining, since a tight tray is hard to open.",
+        "brief": "Share the product size and weight, quantity and board thickness. Tell us if you want a ribbon pull, thumb cut or shaped insert.",
+        "related": [
+          "packaging",
+          "printed-cups"
+        ]
+      },
+      "resealable-pouches": {
+        "name": "Stand-up and resealable pouches",
+        "description": "A base fold lets the pouch stand on a shelf, and a zip closes it after opening. Coffee, spices and dry fruit need different barriers against air and moisture.",
+        "brief": "Send the product, fill weight, shelf life and sealing method. Test filled samples and confirm the material is suitable for food before the full order.",
+        "related": [
+          "packaging",
+          "food-cartons"
+        ]
+      },
+      "food-cartons": {
+        "name": "Food cartons and takeaway containers",
+        "description": "Match the carton to the meal. Fried food needs vents to release steam, while gravy needs a lined container with a secure lid.",
+        "brief": "List each dish, portion weight, serving temperature and delivery time. Try a sample with hot food and ask for the food-contact details of the board, coating and ink.",
+        "related": [
+          "packaging",
+          "resealable-pouches"
+        ]
+      },
+      "printed-cups": {
+        "name": "Printed paper cups",
+        "description": "A double-wall cup is easier to hold with hot tea or coffee. A single wall works for cold drinks and costs less to store and ship.",
+        "brief": "Share the drink, cup capacity, quantity and lid size. Keep small text away from the seam and check a printed sample with the matching lid.",
+        "related": [
+          "packaging",
+          "food-cartons"
+        ]
+      }
+    }
+  },
+  "corporate-gifts": {
+    "meta": "Plan corporate gifts in Lahore for Ramadan, Eid, staff welcomes and conferences. Choose branded merchandise, gift boxes and cards for each team.",
+    "items": {
+      "printed-apparel": {
+        "name": "Printed T-shirts and hoodies",
+        "description": "For event staff, a small chest logo identifies the team at the counter. A larger back print helps visitors spot staff across a busy exhibition hall.",
+        "brief": "Share a size breakdown, garment colour and print dimensions for each position. Check the logo on the actual fabric and review a washed sample before ordering the full run.",
+        "related": [
+          "packaging",
+          "hang-tags"
+        ]
+      },
+      "lanyards": {
+        "name": "Lanyards and badge reels",
+        "description": "Choose a printed lanyard for a conference pass that needs to stay visible. A retractable badge reel lets staff bring a card to a reader without removing the clip.",
+        "brief": "Send the card size and orientation, strap width, logo repeat and quantity. Specify whether the quote should include clips, reels and card holders.",
+        "related": [
+          "corporate-gifts",
+          "lapel-pins"
+        ]
+      },
+      "lapel-pins": {
+        "name": "Lapel pins and badges",
+        "description": "A lapel pin works well for a small crest on a blazer. For a volunteer badge that people need to read from a few steps away, allow more room for the role or name.",
+        "brief": "Send the logo, width, finish and preferred fastening. Ask for the setup cost separately so you can compare the first batch with a repeat order.",
+        "related": [
+          "printing",
+          "certificate-printing"
+        ]
+      },
+      "conference-kits": {
+        "name": "Conference merchandise kits",
+        "description": "A delegate kit can pair a branded notebook and pen with a badge, lanyard and programme. Separate speaker packs from general registration kits if the contents differ.",
+        "brief": "Send the event date, kit contents, delegate count and number of spare packs. Tell us which items need individual names and which can carry the same event logo.",
+        "related": [
+          "corporate-gifts",
+          "lanyards"
+        ],
+        "photo": {
+          "file": "service-types/conference-kits-studio",
+          "width": 1152,
+          "height": 864,
+          "small": 640,
+          "alt": "Starline box with a branded notebook, pen and key ring"
+        }
+      },
+      "employee-welcome-kits": {
+        "name": "Employee onboarding kits",
+        "description": "For a first-day welcome kit, start with a notebook, pen and bottle. A separate name card lets you personalise each box while keeping the same printed packaging for later hires.",
+        "brief": "List the items, kits per office, joining dates and spare boxes. Tell us which pieces carry a name and whether the kits need separate packing by department.",
+        "related": [
+          "corporate-gifts",
+          "conference-kits"
+        ],
+        "photo": {
+          "file": "service-types/employee-welcome-kits-studio",
+          "width": 1152,
+          "height": 864,
+          "small": 640,
+          "alt": "Indus Logistics staff box with a named bottle, notebook and pen"
+        }
+      },
+      "charging-accessories": {
+        "name": "Branded charging accessories and USB gift sets",
+        "description": "For a travel kit, match the charging cable to the devices your team uses. If the box also needs a USB drive, list its storage capacity separately from the power bank capacity.",
+        "brief": "Share connector types, quantity and logo size. Ask for the available model, branding area, sample and warranty terms before approving a box insert cut to fit the device.",
+        "related": [
+          "corporate-gifts",
+          "employee-welcome-kits"
+        ],
+        "photo": {
+          "file": "service-types/charging-accessories-studio",
+          "width": 1152,
+          "height": 864,
+          "small": 640,
+          "alt": "GM gift set with a charging cable, diary, pen and key ring"
+        }
+      },
+      "ramadan-eid-hampers": {
+        "name": "Ramadan and Eid corporate gift hampers",
+        "description": "Pair a branded diary and pen with a mug or bottle. A separate greeting card lets you change the message for Ramadan and Eid while keeping the same box.",
+        "brief": "Send the item list, logo, card wording, box count per office and handover date. Check how each piece fits before approving the insert.",
+        "related": [
+          "printing",
+          "thank-you-cards"
+        ]
+      },
+      "food-fruit-baskets": {
+        "name": "Food and seasonal fruit gift baskets",
+        "description": "Fresh fruit should be packed close to the delivery time. For offices in several cities, dry fruit or sealed sweets travel more easily.",
+        "brief": "Send the delivery dates, addresses, number of baskets and budget for each. List any dietary limits and allergies, and check expiry dates before dispatch.",
+        "related": [
+          "corporate-gifts",
+          "ramadan-eid-hampers"
+        ]
+      },
+      "wellness-travel-kits": {
+        "name": "Wellness and travel gift kits",
+        "description": "A travel kit might hold a pouch, bottle and luggage tag. For a wellness kit, choose everyday items such as a towel, tea and notebook.",
+        "brief": "Share the item list, logo, number of kits and budget per person. Mark which items can be replaced if stock changes and which must stay the same.",
+        "related": [
+          "corporate-gifts",
+          "conference-kits"
+        ]
+      },
+      "printed-scarves": {
+        "name": "Printed scarves and bandanas",
+        "description": "Fold the scarf the way people will wear it and see which part of the design stays visible. Repeat a small logo near the corners if the centre will be hidden.",
+        "brief": "Send the finished size, fabric preference, edge finish and quantity. Check the colours and feel on a printed sample before approving the full order.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "printed-cushions": {
+        "name": "Printed cushions and covers",
+        "description": "A removable cover with a zip is easier to wash and change for a new season. Keep small text away from the edges, where the filled cushion curves.",
+        "brief": "Specify the cushion size, one or two printed sides, fabric and quantity. Tell us whether you need covers only or filled cushions.",
+        "related": [
+          "corporate-gifts",
+          "printed-scarves"
+        ]
+      },
+      "desk-mats-mouse-pads": {
+        "name": "Branded desk mats and mouse pads",
+        "description": "A desk mat has room for a calendar or shortcut list beside the keyboard. On a mouse pad, place the logo near an edge so the hand does not cover it.",
+        "brief": "Send the size, artwork, thickness and quantity. Try a sample with your team's mouse and check that the backing grips the desk.",
+        "related": [
+          "corporate-gifts",
+          "employee-welcome-kits"
+        ]
+      },
+      "challenge-coins-cufflinks": {
+        "name": "Custom challenge coins and cufflinks",
+        "description": "A coin has two sides for a crest, date or motto. Cufflinks are much smaller, so use a simple emblem instead of the full company name.",
+        "brief": "Share the diameter, thickness, metal colour, artwork for each side and quantity. Ask for the mould cost separately and choose a pouch or presentation box.",
+        "related": [
+          "corporate-gifts",
+          "lapel-pins"
+        ]
+      }
+    }
+  },
+  "signage": {
+    "meta": "Get a Lahore signage quote for shop signs, LED letters, office door signs and desk nameplates. Share dimensions, wording and mounting details with Stateart.",
+    "items": {
+      "nameplates": {
+        "name": "Door and desk nameplates",
+        "description": "For a clinic door, check that visitors can read the room number from the corridor. On a desk, test the name and designation from the chair opposite.",
+        "brief": "Send one line per person or room, the plate size and a photo of the mounting surface. If staff move between rooms, ask about a holder with a replaceable name strip.",
+        "related": [
+          "retail-branding",
+          "one-way-vision"
+        ]
+      },
+      "fabric-light-boxes": {
+        "name": "Fabric light boxes",
+        "description": "A printed fabric face stretches into the frame and can be changed for the next campaign. View a lit sample from the side to check for dark patches.",
+        "brief": "Send the width, height, available depth and power point location. State whether the box is single or double sided and how often the print will change.",
+        "related": [
+          "signage",
+          "hanging-a-frame-signs"
+        ]
+      },
+      "carved-wooden-signs": {
+        "name": "Carved wooden signs",
+        "description": "Carved lettering suits a cafe, farmhouse or home entrance. Thin strokes can chip, so choose a simple typeface and enough depth to cast a shadow.",
+        "brief": "Share the wording, size, a wall photo and preferred wood tone. Tell us whether the sign will face rain or direct sun so the finish can be selected.",
+        "related": [
+          "signage",
+          "nameplates"
+        ]
+      },
+      "hanging-a-frame-signs": {
+        "name": "Hanging bracket and A-frame signs",
+        "description": "A hanging sign faces people walking along the street. An A-frame can carry a daily offer, but leave a clear path around it and bring it inside after hours.",
+        "brief": "Send a shopfront photo, sign size and wording for each side. For a bracket, include the wall material, mounting height and the landlord's projection limit.",
+        "related": [
+          "signage",
+          "fabric-light-boxes"
+        ]
+      },
+      "rooftop-signs": {
+        "name": "Rooftop signs",
+        "description": "A rooftop sign must be designed around the building's strength and wind exposure. Agree the structure, access route and written permissions before fabrication starts.",
+        "brief": "Share the building height, roof photos, sign size and the direction it should face. Include structural drawings if available and the owner's contact for a site visit.",
+        "related": [
+          "signage",
+          "acp-cladding"
+        ],
+        "photo": {
+          "file": "service-types/rooftop-signs",
+          "width": 600,
+          "height": 700,
+          "small": 480,
+          "alt": "Toppy rooftop sign lit by a border of bulbs at night"
+        }
+      },
+      "acp-cladding": {
+        "name": "ACP facade cladding",
+        "description": "ACP panels can cover an uneven shopfront and give the sign a flat background. Plan the joints around doors and windows so narrow strips do not end up at eye level.",
+        "brief": "Send a straight photo with the height and width, panel colour and number of openings. Ask for the panel core and fire rating in writing before you approve the quote.",
+        "related": [
+          "signage",
+          "rooftop-signs"
+        ],
+        "photo": {
+          "file": "service-types/acp-cladding",
+          "width": 1280,
+          "height": 960,
+          "small": 640,
+          "alt": "Red cladding being fitted on the Toppy building"
+        }
+      }
+    }
+  },
+  "retail-branding": {
+    "meta": "Plan retail branding in Lahore with floor graphics, directional decals, one-way vision window film and displays. Get a fitting quote for each shop.",
+    "items": {
+      "one-way-vision": {
+        "name": "One-way vision window graphics",
+        "description": "Perforated vinyl carries your shop graphic on the outside while the small holes let people inside see out. The effect depends on the light on each side. Check a sample after dark with the shop lights on.",
+        "brief": "Send the width and height of each pane and a straight-on photo. Mark handles, frames and any clear areas so we can quote for printing, fitting and removal of old film separately.",
+        "related": [
+          "signage",
+          "nameplates"
+        ]
+      },
+      "floor-graphics": {
+        "name": "Floor graphics and directional decals",
+        "description": "Mark the route from the entrance to a promotion, checkout or collection desk on a floor plan. Number the arrows so the installer can match each decal to the correct turn.",
+        "brief": "Send floor photos, surface material, graphic sizes and campaign dates. Ask for an adhesion test and a slip-resistance check on the actual surface before fitting the full set.",
+        "related": [
+          "retail-branding",
+          "one-way-vision"
+        ]
+      },
+      "planogram-implementation": {
+        "name": "Planogram implementation",
+        "description": "A planogram shows where each product belongs and how many facings it gets. Set up one shelf first and adjust the plan if a pack does not fit.",
+        "brief": "Send the plan, store list, shelf measurements and visiting hours. Agree who moves the stock and ask for before and after photos from each store.",
+        "related": [
+          "retail-branding",
+          "floor-graphics"
+        ]
+      }
+    }
+  },
+  "outdoor-advertising": {
+    "items": {
+      "digital-pole-streamers": {
+        "name": "Digital pole streamers",
+        "description": "For a campaign on existing roadside screens, specify the route, dates, clip length and preferred hours. Ask which locations are approved and available, how often the clip will run and what playback records are available.",
+        "brief": "If you need screens supplied for a site, send a pole photo, display dimensions and power details. Screen supply and installation need a separate quote from advertising time.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ]
+      },
+      "airport-advertising": {
+        "name": "Airport advertising",
+        "description": "Travellers wait at check-in and baggage belts, so an airport panel can carry more detail than a roadside board. Choose arrivals or departures according to who you want to reach.",
+        "brief": "Send the airport, terminal area, dates and budget. Allow time for the operator to confirm the space and approve the artwork.",
+        "related": [
+          "outdoor-advertising",
+          "street-furniture-advertising"
+        ]
+      },
+      "street-furniture-advertising": {
+        "name": "Bus shelter and street furniture advertising",
+        "description": "A shelter panel sits at eye level beside people who are waiting. Use it for directions to a nearby shop or an offer that needs a few lines to explain.",
+        "brief": "List the streets or stops, number of panels and campaign dates. Ask for a photo of each site and confirmation of who controls the space.",
+        "related": [
+          "outdoor-advertising",
+          "bridge-advertising"
+        ]
+      },
+      "bridge-advertising": {
+        "name": "Bridge and overpass advertising",
+        "description": "Drivers approach a bridge panel head-on but pass under it quickly. Keep to a logo, a few words and one clear direction.",
+        "brief": "Share the road, travel direction and dates. Check the permit, safe fixing method and removal date before printing.",
+        "related": [
+          "outdoor-advertising",
+          "street-furniture-advertising"
+        ]
+      },
+      "mobile-advertising-vans": {
+        "name": "Mobile advertising vans and floats",
+        "description": "A branded van can stop near a market, school or launch venue where a fixed board is unavailable. Plan slow streets and safe stops so people can read it.",
+        "brief": "Send the areas, dates, daily hours and whether you need a screen, sound or promoters. Confirm the driver, fuel, route permission and location record in the quote.",
+        "related": [
+          "outdoor-advertising",
+          "bridge-advertising"
+        ]
+      }
+    },
+    "meta": "Plan outdoor advertising in Lahore with Stateart. Compare billboards, digital screen airtime, pole streamers and vehicle branding by route and budget."
+  },
+  "smd-screens": {
+    "items": {
+      "video-walls": {
+        "name": "Video walls and controllers",
+        "description": "A stage backdrop may show one presentation across the full wall. A control room may need several camera feeds at once. Sketch the screen layout and label each source to help size the controller.",
+        "brief": "Send the wall dimensions, nearest viewing distance, input connections and rental dates or installation address. Ask which processor, cabling, setup and operator time the quote covers.",
+        "related": [
+          "outdoor-advertising",
+          "digital-pole-streamers"
+        ],
+        "photo": {
+          "file": "service-types/video-walls-studio",
+          "width": 1152,
+          "height": 864,
+          "small": 640,
+          "alt": "Wide video wall behind the Haier seminar stage"
+        }
+      },
+      "digital-menu-boards": {
+        "name": "Digital menu boards for restaurants",
+        "description": "Check a sample menu from the back of the ordering queue. Keep each price beside its dish and leave room for longer Urdu names. For several screens, show where each menu category starts.",
+        "brief": "Send a counter photo, wall dimensions, viewing distance and menu file. Tell us how often prices change and who will supply the media player and update the menu.",
+        "related": [
+          "printing",
+          "restaurant-menus"
+        ]
+      },
+      "conference-displays": {
+        "name": "Conference and auditorium displays",
+        "description": "A speaker at the lectern can block the lower part of a slide. Use a photo from a side seat and another from the back row to plan the screen height and position.",
+        "brief": "Share the seating plan, stage width, presentation format and camera inputs. Include the rehearsal time so the team can test the smallest slide text and the switch between speakers.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ],
+        "photo": {
+          "file": "service-types/conference-displays",
+          "width": 720,
+          "height": 845,
+          "small": 480,
+          "alt": "Large stage screen at the Alfa OZ Sports event in a hotel hall"
+        }
+      },
+      "transparent-led-screens": {
+        "name": "Transparent LED screens",
+        "description": "A transparent screen lets shoppers see through the window between the lights. Bright shapes on a black background work best, because black areas stay clear.",
+        "brief": "Send the glass width and height, a daytime photo and the viewing distance. Mark the power point and any door that must open.",
+        "related": [
+          "smd-screens",
+          "flexible-led-screens"
+        ]
+      },
+      "flexible-led-screens": {
+        "name": "Flexible and curved SMD screens",
+        "description": "Flexible modules can follow a column or a curved stage wall. Test the video on the curve, since a face or straight line can look bent from the side.",
+        "brief": "Share the column diameter or curve radius, screen height and nearest viewing distance. State whether it is for rental or permanent installation.",
+        "related": [
+          "smd-screens",
+          "transparent-led-screens"
+        ]
+      },
+      "cob-gob-displays": {
+        "name": "COB and GOB LED displays",
+        "description": "Both types protect the LEDs better than a standard module. COB mounts the chips directly on the board, while GOB adds a clear layer over a finished module.",
+        "brief": "Tell us how close people will stand and whether they may touch the screen. Compare the pixel pitch, repair method and spare module cost in each quote.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ]
+      },
+      "digital-standees": {
+        "name": "Digital standees",
+        "description": "A digital standee is a tall screen on its own base for a lobby, showroom or event entrance. One screen can rotate several offers without a reprint.",
+        "brief": "Send the number of units, screen size, location and dates. State whether you want to rent or buy and how the content will be updated.",
+        "related": [
+          "smd-screens",
+          "interactive-kiosks"
+        ]
+      },
+      "interactive-kiosks": {
+        "name": "Touchscreens and interactive kiosks",
+        "description": "A kiosk can hold a product catalogue, visitor form or building map. Put the first choice on the opening screen so people know where to touch.",
+        "brief": "List each step the user should complete, the languages and any printer or card reader needed. Include the internet connection and who will maintain it.",
+        "related": [
+          "smd-screens",
+          "digital-standees"
+        ]
+      },
+      "hotel-tv-systems": {
+        "name": "Hotel television systems",
+        "description": "A central system can show the hotel name, services and channel list on each room television. Set up one sample room before installing the rest.",
+        "brief": "Share the room count, TV models, cabling and languages. Tell us which channels you are licensed to show and who will update the information.",
+        "related": [
+          "smd-screens",
+          "digital-standees"
+        ]
+      },
+      "projector-tv-rental": {
+        "name": "Projector and TV rental",
+        "description": "A projector gives a large picture in a dim room. In daylight or a small meeting room, a television is usually easier to read.",
+        "brief": "Send the venue, dates, room size, audience and laptop connection. Ask for delivery, setup, an operator and collection as separate costs.",
+        "related": [
+          "smd-screens",
+          "conference-displays"
+        ]
+      },
+      "screen-maintenance": {
+        "name": "Screen maintenance and spare modules",
+        "description": "Keep a few modules from the original batch, because a later batch can show a different colour. Regular cleaning and a check of fans and power supplies help find faults early.",
+        "brief": "Send the screen size, pixel pitch, module label and a photo of the fault. Ask for the visit charge, parts cost and response time separately.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ]
+      }
+    },
+    "meta": "Plan SMD screen rental or installation in Lahore for conferences, auditoriums, digital menu boards and video walls. Compare screen size and playback options."
+  },
+  "project-execution": {
+    "items": {
+      "laser-cutting": {
+        "name": "Laser cutting and metal marking",
+        "description": "A cut-out logo needs an outline for each piece. A metal nameplate may only need lettering on the surface. Mark the areas to cut and the areas to engrave on separate layers of your drawing.",
+        "brief": "Send a vector file, material type, thickness, largest piece size and quantity. We can check material compatibility and whether you need loose parts or fitting as part of the installation.",
+        "related": [
+          "signage",
+          "nameplates"
+        ]
+      },
+      "printer-sales-repairs": {
+        "name": "Printer sales, spare parts and repairs",
+        "description": "Before replacing a printer, compare the repair cost with its age and the price of parts. A test print and error code help identify the fault.",
+        "brief": "Send the brand, model, a photo of the label and a short video of the fault. For a new machine, share the material, print width and monthly volume.",
+        "related": [
+          "project-execution",
+          "laser-cutting"
+        ]
+      }
+    },
+    "meta": "Get a branding installation quote in Lahore for shop and office projects, including laser-cut details, metal marking, site measurements and fitting."
+  },
+  "interiors-fit-outs": {
+    "items": {
+      "custom-wallpaper": {
+        "name": "Custom wallpaper printing",
+        "description": "For a café mural or office feature wall, mark doors, sockets and counters on a straight-on photo. This helps place the logo clear of joins and keeps the main illustration above the furniture.",
+        "brief": "Send the width, height and surface condition of each wall along with the artwork. Ask to review the panel order, pattern alignment and any wall preparation needed before the first strip goes up.",
+        "related": [
+          "retail-branding",
+          "floor-graphics"
+        ]
+      }
+    },
+    "meta": "Plan an office, shop or restaurant fit-out in Lahore. Request custom wallpaper printing and fitting with a layout for doors, counters and feature walls."
+  },
+  "flags": {
+    "items": {
+      "table-flags": {
+        "name": "Table and conference flags",
+        "description": "For two flags on one conference table, mark which design goes on the left as seen by the audience. Check that both logos stay clear of the stitched pole sleeves.",
+        "brief": "Send a photo of the holder, pole diameter, flag dimensions, quantity per design and event date. If you need a base or a twin holder, ask about availability separately.",
+        "related": [
+          "corporate-gifts",
+          "conference-kits"
+        ]
+      },
+      "teardrop-blade-flags": {
+        "name": "Teardrop, blade and L-shaped flags",
+        "description": "A teardrop flag stays taut in light wind, while a blade flag gives more height for a vertical name. An L-shaped pole keeps a rectangular design open.",
+        "brief": "Send the flag height, shape, quantity and artwork for one or both sides. Tell us whether it will stand on grass, sand or a hard floor.",
+        "related": [
+          "flags",
+          "flag-bases"
+        ]
+      },
+      "car-dashboard-flags": {
+        "name": "Car and dashboard flags",
+        "description": "A window flag is seen by other drivers, so print a simple mark on both sides. A dashboard flag needs a small base that does not block the view.",
+        "brief": "Share the flag size, quantity and mounting type. Remove window flags before motorway driving.",
+        "related": [
+          "flags",
+          "table-flags"
+        ]
+      },
+      "flag-bases": {
+        "name": "Flag bases and weights",
+        "description": "Use a ground spike on grass and a cross base with a water bag on hard floors. A taller flag needs a heavier base.",
+        "brief": "Measure the inside of the pole or send a photo beside a ruler. List the flag heights, ground type and number of bases.",
+        "related": [
+          "flags",
+          "teardrop-blade-flags"
+        ]
+      }
+    },
+    "meta": "Get a quote for custom flag printing in Lahore. Compare handheld, outdoor and conference table flags by size, fabric, pole fittings and quantity."
+  },
+  "brand-activations": {
+    "items": {
+      "campus-office-activations": {
+        "name": "Campus and office activations",
+        "description": "A campus sampling counter may be busiest between classes. For an office demonstration, agree on a time with the host team and check how many people can try the product at once.",
+        "brief": "Confirm permission with each venue. Share the available space, dates, hours, staffing needs and sample quantities. Record the number of samples handed out at each location separately."
+      },
+      "brand-ambassadors": {
+        "name": "Brand ambassador recruitment and training",
+        "description": "Our activation partner can recruit and brief promoters for your campaign. Run a short practice where each person explains the product and answers a difficult question.",
+        "brief": "Share the cities, shifts, languages, uniform and number of people. Agree who supervises each site and how absences are covered.",
+        "related": [
+          "brand-activations",
+          "event-lead-capture"
+        ]
+      },
+      "event-lead-capture": {
+        "name": "On-site lead capture",
+        "description": "Our activation partner can collect enquiries at a stall or event using a short form. Ask only for the details your sales team will use, with clear consent to be contacted.",
+        "brief": "Send the questions, languages and event dates. Decide who receives the list, how it is transferred and when the partner deletes its copy.",
+        "related": [
+          "brand-activations",
+          "brand-ambassadors"
+        ]
+      },
+      "door-to-door-promotions": {
+        "name": "Door-to-door and community promotions",
+        "description": "Our partner's field teams can hand out samples or leaflets by street. Try one block first to see how many homes a team reaches in a shift.",
+        "brief": "Mark the streets on a map and share the dates, hours and items. Get permission from the housing society and provide staff with visible identification.",
+        "related": [
+          "brand-activations",
+          "cluster-marketing"
+        ]
+      },
+      "consumer-testing": {
+        "name": "Consumer product testing",
+        "description": "Our partner can invite suitable users to try a product and record their answers. Keep the brand name hidden if you want an opinion on taste or feel alone.",
+        "brief": "Describe the audience, number of participants and decision you need to make. List ingredients, allergies and safety information before anyone tries a sample.",
+        "related": [
+          "brand-activations",
+          "door-to-door-promotions"
+        ]
+      },
+      "cluster-marketing": {
+        "name": "Cluster marketing by neighbourhood",
+        "description": "With our activation partner, one offer can run across a few nearby shops instead of the whole city. Compare those shops with similar ones that did not run it.",
+        "brief": "Send the store list by area, recent sales and stock levels. Choose the dates and the result you will compare before the campaign starts.",
+        "related": [
+          "brand-activations",
+          "door-to-door-promotions"
+        ]
+      },
+      "mall-activations": {
+        "name": "Mall activations",
+        "description": "Shoppers pass a kiosk from several sides, so keep the demonstration visible from each walkway. Give staff one short opening line and a clear next step.",
+        "brief": "Send the preferred malls, dates, floor space and activity. We quote the mall rent, kiosk, staff and samples separately once the mall confirms the space.",
+        "related": [
+          "brand-activations",
+          "venue-permissions"
+        ]
+      },
+      "venue-permissions": {
+        "name": "Venue permissions",
+        "description": "We can apply to a mall, campus or local authority for your activity. The venue makes the final decision, so confirm approval before printing dates on anything.",
+        "brief": "Share the activity plan, dates, layout, sound level and staff count. Official fees and deposits are paid by the client and listed separately in the quote.",
+        "related": [
+          "brand-activations",
+          "mall-activations"
+        ]
+      }
+    },
+    "meta": "Plan brand activations in Lahore for shops, campuses and offices. Compare product sampling and live demos by venue, staffing, display size and shift hours."
+  },
+  "digital-marketing": {
+    "items": {
+      "business-websites": {
+        "name": "Business websites and campaign landing pages",
+        "description": "Stateart builds business websites and landing pages. A clinic website can cover several services, while an ad for one branch can lead to its hours, location and appointment form.",
+        "brief": "Send the page list, languages, available content and form fields. Agree on who will host the site, receive enquiries and update the pages after handover."
+      },
+      "content-writing": {
+        "name": "Blog and article writing",
+        "description": "Our digital partner writes blogs and longer articles in English and Urdu. Start with a question customers ask often and answer it with details from your own work.",
+        "brief": "Send the topics, audience, word count and any facts that need approval. Name the person who will check technical details before publication.",
+        "related": [
+          "digital-marketing",
+          "business-websites"
+        ]
+      },
+      "ecommerce-stores": {
+        "name": "E-commerce store development",
+        "description": "Our digital partner builds online stores with product pages, cart and checkout. Test a cash on delivery order and a return before launch.",
+        "brief": "Share the number of products, sizes or colours, payment methods and courier. State whether stock must match your shop system.",
+        "related": [
+          "digital-marketing",
+          "domains-hosting"
+        ]
+      },
+      "web-mobile-apps": {
+        "name": "Web apps, mobile apps and games",
+        "description": "Our digital partner develops browser apps, Android and iOS apps, and games. If customers will use it only occasionally, a web app saves them an install.",
+        "brief": "List the users, main tasks and systems it must connect to. Agree the first version, test phones and support after launch.",
+        "related": [
+          "digital-marketing",
+          "ui-ux-design"
+        ]
+      },
+      "ui-ux-design": {
+        "name": "UI and UX design",
+        "description": "Our digital partner prepares screens and clickable prototypes before coding starts. Watch a customer try the prototype without help and note where they stop.",
+        "brief": "Send the current site or app, the task people struggle with and your brand files. Specify the screens and editable files you need at handover.",
+        "related": [
+          "digital-marketing",
+          "web-mobile-apps"
+        ]
+      },
+      "domains-hosting": {
+        "name": "Domain registration and web hosting",
+        "description": "Our digital partner can register a domain, set up hosting or move an existing site. Keep the domain in your business name so you control renewals.",
+        "brief": "Share the preferred names, current provider and number of email accounts. Ask for the renewal price, backup schedule and support hours in writing.",
+        "related": [
+          "digital-marketing",
+          "business-websites"
+        ]
+      }
+    },
+    "meta": "Plan digital marketing in Lahore with Stateart and our digital partner. Match Google and social ads to business websites and campaign landing pages."
+  },
+  "video-production": {
+    "items": {
+      "event-photo-video": {
+        "name": "Event photography and video coverage",
+        "description": "For a product launch, mark the exact time of the reveal on the programme. List the photographs you need for the press and the moments you want in the highlights video.",
+        "brief": "Share the venue, crew access times, coverage hours and filming permissions. Specify the length of the edit and whether you need a vertical reel, a wide video or both."
+      },
+      "documentaries-brand-films": {
+        "name": "Documentaries and brand films",
+        "description": "Our production partner can film the people and places behind your business. Record the interviews first, then plan the other shots around what was said.",
+        "brief": "Share the story, people to interview, locations and film length. List old photographs or footage you own and any place that needs permission.",
+        "related": [
+          "video-production",
+          "music-videos-short-films"
+        ]
+      },
+      "live-streaming": {
+        "name": "Multi-camera live streaming",
+        "description": "Our production partner can switch between the speaker, slides and audience during a live event. Run a private test stream from the venue at the same time of day.",
+        "brief": "Send the venue, schedule, platform and number of cameras. Confirm the upload speed, backup connection, music rights and who controls the channel.",
+        "related": [
+          "video-production",
+          "event-photo-video"
+        ]
+      },
+      "recording-studio": {
+        "name": "Audio recording studio booking",
+        "description": "We can book studio time through our production partner for a voice-over, podcast or jingle. Read the script aloud with a timer before the session.",
+        "brief": "Share the date, hours, number of voices and languages. State whether you need an engineer, editing or a voice artist and which file format to deliver.",
+        "related": [
+          "video-production",
+          "live-streaming"
+        ]
+      },
+      "ai-video-ads": {
+        "name": "AI video advertisements",
+        "description": "Our production partner can use AI for imagined scenes or quick versions of an idea. Film the real product when customers need to judge its colour, size or texture.",
+        "brief": "Send the message, video length and approved product images. Agree on usage rights, AI labels and written permission before using a real person's face or voice.",
+        "related": [
+          "video-production",
+          "documentaries-brand-films"
+        ]
+      },
+      "music-videos-short-films": {
+        "name": "Music videos, short films and film facilities",
+        "description": "Our production partner can supply crew and equipment for a music video, short film or feature shoot. Group scenes by location so the crew does not return to the same place twice.",
+        "brief": "Share the script or song, shoot days, locations and cast size. Mark what you already have and what you need, including lights, sound, permits and editing.",
+        "related": [
+          "video-production",
+          "documentaries-brand-films"
+        ]
+      }
+    },
+    "meta": "Plan video production in Lahore for TV commercials, product demos, social reels and brand events. Request a quote for filming, photography and editing."
+  },
+  "flex-printing": {
+    "items": {
+      "mesh-banners": {
+        "name": "Mesh banner printing",
+        "description": "Small holes let some wind pass through a mesh banner, which helps on fences and scaffolding. Fine text loses detail across the holes, so use large lettering.",
+        "brief": "Send the width, height, a photo of the support and the fixing height. Include eyelet spacing if known and state whether you need installation.",
+        "related": [
+          "flex-printing",
+          "fabric-banners"
+        ]
+      },
+      "fabric-banners": {
+        "name": "Fabric banners and backdrops",
+        "description": "Fabric reflects less camera flash than glossy flex, which suits a stage or photo wall. On a wide backdrop, keep faces and logos away from the seams.",
+        "brief": "Share the finished size, event date and frame details. Choose pole pockets, eyelets or a stretched edge, and tell us whether you will reuse it.",
+        "related": [
+          "flex-printing",
+          "mesh-banners"
+        ]
+      }
+    }
+  },
+  "3d-sign-boards": {
+    "items": {
+      "perforated-led-letters": {
+        "name": "Perforated LED letters",
+        "description": "Light passes through small holes in the metal face, so the letter reads as solid by day and as a pattern of dots at night. Narrow strokes may leave too little room for the holes.",
+        "brief": "Send the logo as a vector file with the letter height and viewing distance. Ask to see one letter lit and unlit, and agree how the LEDs will be reached for repairs.",
+        "related": [
+          "3d-sign-boards",
+          "marquee-bulb-letters"
+        ]
+      },
+      "marquee-bulb-letters": {
+        "name": "Marquee letters with bulbs",
+        "description": "Large letters with visible bulbs suit a stage, wedding or shop window. Warm bulbs look softer in photographs than bright white ones.",
+        "brief": "Share the word, letter height, indoor or outdoor location and power supply. For an event, include the setup time and doorway width.",
+        "related": [
+          "3d-sign-boards",
+          "perforated-led-letters"
+        ]
+      },
+      "foam-wooden-letters": {
+        "name": "Foam and wooden 3D letters",
+        "description": "Foam letters are light and work well for indoor walls and short events. Wood is heavier and suits a reception or cafe where the grain can show.",
+        "brief": "Specify the letter height, thickness, colour and wall surface. Tell us whether the letters must come off without marking the wall.",
+        "related": [
+          "signage",
+          "carved-wooden-signs"
+        ]
+      }
+    }
+  },
+  "billboard-advertising": {
+    "items": {
+      "rotating-billboards": {
+        "name": "Rotating and tri-vision billboards",
+        "description": "A tri-vision board turns to show three designs in sequence, so your advert is visible for only part of each cycle. Give each face one message that makes sense on its own.",
+        "brief": "Share the preferred roads, dates and number of faces you want. Ask for the seconds per face, who shares the board and what happens if the mechanism stops.",
+        "related": [
+          "billboard-advertising",
+          "interactive-billboards"
+        ]
+      },
+      "interactive-billboards": {
+        "name": "Interactive billboards",
+        "description": "An interactive billboard needs people close enough to use it. A mall entrance or pedestrian street suits a QR game or motion sensor better than a fast road.",
+        "brief": "Describe the action you want people to take, the location and campaign dates. If the display collects names or phone numbers, agree how consent and storage will work.",
+        "related": [
+          "billboard-advertising",
+          "rotating-billboards"
+        ]
+      }
+    }
+  },
+  "transit-advertising": {
+    "items": {
+      "bus-train-station-advertising": {
+        "name": "Bus, train and station advertising",
+        "description": "The outside of a bus is seen briefly by traffic, while a panel inside stays in view for the whole trip. A station poster reaches people before they board.",
+        "brief": "Send the routes or stations, dates and preferred position. We check the available space with the operator and quote the media charge separately from printing and fitting.",
+        "related": [
+          "outdoor-advertising",
+          "street-furniture-advertising"
+        ]
+      }
+    }
+  },
+  "vehicle-branding": {
+    "items": {
+      "boat-yacht-graphics": {
+        "name": "Boat and yacht graphics",
+        "description": "Boat graphics face water, sun and cleaning, so the film and edge finish matter more than on a van. Place the name high enough to stay clear of the waterline.",
+        "brief": "Share side photos, the hull length and material, and where the boat can be kept dry for fitting. Tell us whether old lettering must be removed."
+      }
+    }
+  },
+  "branding": {
+    "items": {
+      "infographics-presentations": {
+        "name": "Infographics and presentation templates",
+        "description": "An infographic should answer one question at a glance. A presentation template needs editable text, charts and image spaces so your team can reuse it.",
+        "brief": "Send the checked figures, brand files and software you use. List the slide types you need, such as cover, chart, team and contact."
+      },
+      "brand-strategy": {
+        "name": "Brand strategy and consulting",
+        "description": "Decide who the brand serves and why they should choose it before drawing a logo. A short written strategy gives the design team something to test ideas against.",
+        "brief": "Share your customers, competitors, prices and business goals. Agree the interviews, workshops and final document you will receive before work starts.",
+        "related": [
+          "branding",
+          "infographics-presentations"
+        ]
+      }
+    }
+  },
+  "events-stages": {
+    "items": {
+      "event-hosts-emcees": {
+        "name": "Event hosts and emcees",
+        "description": "A bilingual host can move between Urdu and English without repeating every line. Ask for a recording from a similar event before you decide.",
+        "brief": "Share the event type, languages, running order and dress code. Mark difficult names with their pronunciation and include the rehearsal time.",
+        "related": [
+          "events-stages",
+          "speaker-sponsor-management"
+        ]
+      },
+      "wedding-party-coordination": {
+        "name": "Wedding and private party coordination",
+        "description": "Put every supplier on one timeline, from lighting access to the end of service. One coordinator can then see when a late delivery affects the next team.",
+        "brief": "Send the date, venue, guest count and budget. List the suppliers you have booked and the parts you want us to arrange.",
+        "related": [
+          "events-stages",
+          "event-furniture-rental"
+        ]
+      },
+      "event-furniture-rental": {
+        "name": "Event furniture rental",
+        "description": "Draw the aisles and serving area before counting chairs. A round table takes more floor space than its diameter once guests pull their seats back.",
+        "brief": "List the chairs, tables and sofas needed, with the venue access time and floor level. Ask how damage, late collection and spare chairs are charged.",
+        "related": [
+          "events-stages",
+          "branded-tents"
+        ]
+      },
+      "event-generator-rental": {
+        "name": "Backup generator rental for events",
+        "description": "Add up the load of screens, sound, lights and cooling before choosing a generator. Place it away from guests because of noise and exhaust.",
+        "brief": "Send the equipment list with power ratings, event hours and cable distance. Confirm the operator, fuel, earthing and changeover plan in the quote.",
+        "related": [
+          "smd-screens",
+          "projector-tv-rental"
+        ]
+      },
+      "speaker-sponsor-management": {
+        "name": "Speaker and sponsor management",
+        "description": "Keep each speaker's slides, travel and stage time in one list. For sponsors, record every promised logo, booth and mention so nothing is missed on the day.",
+        "brief": "Share the agenda, speaker contacts and sponsorship packages. Set a deadline for logos and slides and name the person who approves changes.",
+        "related": [
+          "events-stages",
+          "event-hosts-emcees"
+        ]
+      },
+      "branded-tents": {
+        "name": "Branded tents, gazebos and canopies",
+        "description": "Print the logo on the valance as well as the roof, because people nearby see the lower edge first. Side walls add shade but catch more wind.",
+        "brief": "Send the tent size, artwork, ground type and dates. State whether you want to rent or buy, and agree the weights or anchors for the site.",
+        "related": [
+          "events-stages",
+          "event-furniture-rental"
+        ]
+      }
+    }
+  },
+  "exhibition-stands": {
+    "items": {
+      "catalogue-stands": {
+        "name": "Portable catalogue and brochure stands",
+        "description": "A folding rack keeps brochures off the counter and packs into a case. Face the covers outward so visitors can choose without asking.",
+        "brief": "Share the brochure size, number of pockets and quantity of stands. Tell us whether staff will carry it by car or air.",
+        "related": [
+          "exhibition-stall-fabrication",
+          "double-decker-stands"
+        ]
+      }
+    }
+  },
+  "exhibition-stall-fabrication": {
+    "items": {
+      "double-decker-stands": {
+        "name": "Double-decker exhibition stands",
+        "description": "An upper floor can hold meetings while products stay at ground level. Stairs and columns use space below, so mark them before placing displays.",
+        "brief": "Send the plot size, hall height limit, organiser's rules and expected upstairs capacity. Structural drawings and venue approval must be complete before the build.",
+        "related": [
+          "exhibition-stands",
+          "catalogue-stands"
+        ]
+      }
+    }
+  },
+  "trade-marketing": {
+    "items": {
+      "distributor-franchise-setup": {
+        "name": "Distributor network and franchise setup",
+        "description": "Our partner can help you find and brief distributors or prepare a franchise launch. Define the territory, stock commitment and support before approaching anyone.",
+        "brief": "Share the target cities, product range, margins and investment expected. Have your lawyer review the distributor or franchise agreement.",
+        "related": [
+          "retail-branding",
+          "planogram-implementation"
+        ]
+      }
+    }
+  },
+  "media-planning": {
+    "items": {
+      "sports-music-partnerships": {
+        "name": "Sports and music partnerships",
+        "description": "A team or concert sponsorship should give people a reason to notice the brand beyond a logo. A kit stall or backstage video can support the main sponsorship.",
+        "brief": "Share the audience, season, cities and budget. Confirm logo positions, content rights, ticket allocation and exclusivity in the written agreement.",
+        "related": [
+          "public-relations",
+          "celebrity-endorsements"
+        ]
+      },
+      "press-ad-booking": {
+        "name": "Newspaper and magazine ad booking",
+        "description": "A front-page strip and an inside half page do different jobs. Compare the edition, page position and publication day as well as the rate.",
+        "brief": "Send the city, publication, ad size, colour and preferred dates. Allow time for artwork approval and keep a copy of the published page.",
+        "related": [
+          "media-planning",
+          "sports-music-partnerships"
+        ]
+      }
+    }
+  },
+  "public-relations": {
+    "items": {
+      "celebrity-endorsements": {
+        "name": "Celebrity endorsements",
+        "description": "Choose someone your customers already trust on the subject. A chef may suit a kitchen brand better than a more famous actor.",
+        "brief": "Share the budget, dates, appearances and posts you need. The contract should cover usage period, territories, competing brands and paid partnership labels.",
+        "related": [
+          "media-planning",
+          "sports-music-partnerships"
+        ]
+      },
+      "reputation-management": {
+        "name": "Reputation management",
+        "description": "Reply to a complaint with the facts and the next step, then move private details off the public page. Look for repeated complaints that point to one cause.",
+        "brief": "Send your business profiles, recent coverage and the person who approves replies. We do not buy reviews or promise to remove genuine ones.",
+        "related": [
+          "public-relations",
+          "celebrity-endorsements"
+        ]
+      }
+    }
+  }
+}

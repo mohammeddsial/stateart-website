@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-stateart-tracking="1">
 <head>
 <meta charset="utf-8">
+<script defer src="tracking.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="canonical" href="https://stateart.pk/calculator/">
+<link rel="canonical" href="https://stateart.pk/estimator/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "@id": "https://stateart.pk/calculator/#app",
-  "url": "https://stateart.pk/calculator/",
-  "name": "Stateart Smart Calculator",
+  "@id": "https://stateart.pk/estimator/#app",
+  "url": "https://stateart.pk/estimator/",
+  "name": "Stateart Smart Estimator",
   "description": "Calculate print and signage areas, SMD resolution, exhibition stand sizes and project quantities. Share your measurements or request a quote from Stateart.",
   "applicationCategory": "UtilitiesApplication",
   "isAccessibleForFree": true,
   "inLanguage": [
     "en",
-    "ur-Latn"
+    "ur-Latn",
+    "ur"
   ],
   "publisher": {
     "@type": "Organization",
@@ -26,654 +28,88 @@
 }
 </script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stateart Smart Calculator">
+<meta property="og:title" content="Stateart Smart Estimator">
 <meta property="og:description" content="Calculate print and signage areas, SMD resolution, exhibition stand sizes and project quantities. Share your measurements or request a quote from Stateart.">
-<meta property="og:image" content="https://stateart.pk/calculator/icons/icon-512.png">
+<meta property="og:image" content="https://stateart.pk/estimator/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<title>Stateart Smart Calculator</title>
+<title>Stateart Smart Estimator</title>
 <meta name="description" content="Calculate print and signage areas, SMD resolution, exhibition stand sizes and project quantities. Share your measurements or request a quote from Stateart.">
-<meta name="theme-color" content="#1a2a5e">
+<meta name="theme-color" content="#451638">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Stateart Calc">
+<meta name="apple-mobile-web-app-title" content="SA Estimator">
+<link rel="stylesheet" href="print-products.css">
+<script src="print-catalog.js"></script>
+<script src="print-products.js"></script>
 <script src="services.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#1a2a5e;--ink:#0f1a36;--cyan:#00aeef;--mag:#ec008c;--yel:#ffe600;--bg:#f3f5fa;--card:#fff;--line:#dfe3ee;--mute:#5b6683;--r:18px}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit;color:inherit}
-.bar{display:flex;height:5px}.bar i{flex:1}.bar i:nth-child(1){background:var(--cyan)}.bar i:nth-child(2){background:var(--mag)}.bar i:nth-child(3){background:var(--yel)}
-header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto}
-.top img{height:26px;width:auto;display:block}
-.lang{background:rgba(255,255,255,.12);border:0;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;color:#fff;cursor:pointer}
-.hero{max-width:640px;margin:0 auto;padding:18px 0 0}
-.hero h1{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
-.hero p{opacity:.8;font-size:14px;margin-top:6px}
-.tabs{display:flex;gap:6px;max-width:640px;margin:18px auto 0}
-.tab{flex:1;border:0;background:rgba(255,255,255,.1);color:#fff;padding:13px 8px;border-radius:14px 14px 0 0;font-weight:700;font-size:15px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--bg);color:var(--navy)}
-.tab small{display:block;font-weight:500;font-size:11px;opacity:.7;margin-top:2px}
-main{max-width:640px;margin:0 auto;padding:16px}
-.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(15,26,54,.06),0 8px 24px rgba(15,26,54,.05);margin-bottom:14px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700;margin-bottom:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.row3{grid-template-columns:1fr 1fr 1fr}
-label.f{display:block;font-size:13px;font-weight:600;color:var(--mute)}
-label.f span{display:block;margin-bottom:6px}
-input[type=number],select{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-size:18px;font-weight:600;color:var(--ink);-moz-appearance:textfield;appearance:none}
-select{font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a2a5e' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px}
-input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,174,239,.18)}
-input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
-.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:4px;gap:2px;margin-bottom:14px}
-.seg button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
-.seg button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,26,54,.12)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
-.chip:active{border-color:var(--cyan)}
-.res{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.res h2{color:rgba(255,255,255,.65)}
-.big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.big small{font-size:18px;font-weight:600;opacity:.75;letter-spacing:0;margin-left:4px}
-.sub{margin-top:6px;opacity:.75;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.stat{background:rgba(255,255,255,.08);border-radius:12px;padding:12px}
-.stat b{display:block;font-size:19px;font-weight:700}
-.stat span{font-size:12px;opacity:.7}
-.stat.hl{background:var(--cyan);color:var(--ink)}.stat.hl span{opacity:.8}
-.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:10px}
-.res .note{color:rgba(255,255,255,.6)}
-.preview{margin-top:16px;display:flex;justify-content:center;align-items:center;height:150px}
-.screen{background:#000;border:3px solid #2b3a6e;border-radius:4px;position:relative;display:grid;max-width:100%;max-height:100%;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-.screen i{border-right:1px solid rgba(0,174,239,.35);border-bottom:1px solid rgba(0,174,239,.35)}
-.panel{background:linear-gradient(135deg,var(--cyan),var(--mag) 55%,var(--yel));border-radius:3px;max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.types.t3{grid-template-columns:1fr 1fr 1fr}
-.type{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 11px;text-align:left;cursor:pointer;line-height:1.25}
-.type b{display:block;font-size:14px;color:var(--ink)}
-.type span{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
-.type[aria-pressed=true]{border-color:var(--cyan);background:#eaf8fe;box-shadow:inset 0 0 0 1px var(--cyan)}
-.stat.wide{grid-column:span 2}
-.pane{display:none}.pane.on{display:block}
-.cta{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
-.cta div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:13px;padding:13px 8px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.b1{background:var(--bg);color:var(--navy)}
-.b2{background:#25d366;color:#fff}
-.b3{background:var(--mag);color:#fff}
-.btn svg{width:17px;height:17px;flex:none}
-.install{display:none;margin:0 auto 14px;max-width:640px}
-.install.show{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px dashed var(--cyan);border-radius:var(--r);padding:12px 14px}
-.install img{width:40px;height:40px;border-radius:10px}
-.install p{flex:1;font-size:13px;line-height:1.35}.install p b{display:block;font-size:14px}
-.install button{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
-.install .x{background:none;color:var(--mute);padding:6px;font-size:20px;line-height:1}
-footer{text-align:center;font-size:12px;color:var(--mute);padding:6px 16px 20px;line-height:1.6}
-footer a{color:var(--navy);font-weight:600}
-@media(max-width:380px){.big{font-size:38px}.row3{grid-template-columns:1fr 1fr}.cta div{grid-template-columns:1fr 1fr}.cta .b1{display:none}}
-.embedded body{min-height:0;padding:0}
-.embedded .cta{position:static}
-.embedded .hero,.embedded footer,.embedded .install{display:none}
-.embedded main{padding:12px}
-
-.service-picker {display:block; max-width:640px; margin:auto; padding:16px 0 18px}
-.service-picker span {display:block; font-size:13px; margin-bottom:6px}
-html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!important}
-#projectFields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px}
-#projectFields .f {display:flex; flex-direction:column; justify-content:flex-end}
-#projectFields input:is([type=text],[type=date]), #clientEmail {
-  font:inherit; font-size:16px; color:var(--ink); background:white; min-height:48px;
-  width:100%; min-width:0; border:1.5px solid var(--line); border-radius:12px; padding:10px
-}
-#projectFields input:focus, #clientEmail:focus {border-color:var(--cyan)}
-#clientEmail {scroll-margin-block:100px}
-#clientEmail[aria-invalid=true] {border-color:var(--mag)}
-#emailError {color:#ac005a;font-weight:600}
-#projectFields .full, #projectFields .f:last-child:nth-child(odd) {grid-column:1/-1}
-#projectFields input:user-invalid {border-color:var(--mag)}
-.project-head {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
-.project-head h2 {margin:0; color:var(--navy); font-size:16px; letter-spacing:0; text-transform:none}
-#unit {width:auto; padding-block:8px}
-#projectResult {overflow-wrap:anywhere}
-#totalValue {font-size:clamp(26px,6vw,38px);line-height:1.15}
-#estimateCost, #sCost {margin-top:16px; color:var(--yel); font-weight:700}
-.rate-hint {margin-top:12px;padding:12px;border-radius:12px;background:#eaf8fe;color:var(--navy);font-size:14px;font-weight:700;line-height:1.5}
-.rate-hint.demo {background:#fff4bc;color:#694100;border:1px solid #e2b62f}
-#fCost, #sCost {overflow-wrap:anywhere}
-#plannerHint {font-size:14px;line-height:1.5;color:var(--mute); margin:0 4px 18px}
-.cta .b2 {background:#097847}
-.cta .b3 {background:#cb0072}
-.cta button:disabled {opacity:.55;cursor:default}
-@media(max-width:480px){
-  #projectFields {gap:14px 10px}
-  #projectFields input, #projectFields select {padding-left:8px;font-size:16px}
-  #projectFields input[type=date] {padding-inline:4px}
-  .types.t3 {grid-template-columns:1fr 1fr}
-}
-@media(max-width:370px){
-  #projectFields {grid-template-columns:minmax(0,1fr)}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <script>if(window.parent!==window && new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
-<link rel="alternate" hreflang="en" href="https://stateart.pk/calculator/">
-<link rel="alternate" hreflang="ur" href="https://stateart.pk/urdu/calculator/">
-<style>.top{gap:8px;flex-wrap:wrap}#calcLocale{margin-inline-start:auto;text-decoration:none;font-family:"Noto Nastaliq Urdu",serif;line-height:2}</style>
+<link rel="alternate" hreflang="en" href="https://stateart.pk/estimator/">
+<link rel="alternate" hreflang="ur" href="https://stateart.pk/urdu/estimator/">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header>
-  <div class="top">
-    <img src="stateart-wordmark-white.svg" alt="Stateart" width="136" height="26">
-    <a class="lang lang-home" id="calcLocale" href="/urdu/calculator/" lang="ur" dir="rtl">اردو</a>
-    <button class="lang" id="lang" type="button">Roman Urdu</button>
-  </div>
-  <div class="hero">
-    <h1 data-t="title">Stateart Smart Calculator</h1>
-    <p data-t="tag">Choose a service to calculate sizes, quantities or costs.</p>
-  </div>
-  <label class="service-picker"><span data-t="service">Service</span>
-    <select id="service"></select>
-  </label>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t-flex" aria-controls="flex" aria-selected="true">Flex <small data-t="tFlex">Square feet</small></button>
-    <button class="tab" role="tab" id="t-smd" aria-controls="smd" aria-selected="false">SMD <small data-t="tSmd">Screen size</small></button>
-  </div>
-</header>
-<div class="bar"><i></i><i></i><i></i></div>
-
-<main>
-  <div class="install" id="install">
-    <img src="icons/icon-192.png" alt="">
-    <p><b data-t="instT">Install the app</b><span data-t="instD" id="instD">Add Stateart Calculator to your home screen.</span></p>
-    <button type="button" id="instBtn" data-t="instB">Install</button>
-    <button type="button" class="x" id="instX" aria-label="Close">×</button>
-  </div>
-
-  <section class="pane" id="project" aria-labelledby="projectTitle">
-    <div class="card">
-      <div class="project-head">
-        <h2 id="projectTitle"></h2>
-        <label id="measure"><span data-t="units">Unit</span>
-          <select id="unit"><option>ft</option><option>m</option><option>cm</option><option>in</option></select>
-        </label>
-      </div>
-      <form id="projectFields"></form>
-      <p class="rate-hint" id="projectRateHint" role="status" hidden></p>
-    </div>
-    <div aria-live="polite">
-      <p id="plannerHint"></p>
-      <div class="card res" id="projectResult" hidden>
-        <h2 id="resultLabel"></h2>
-        <div class="big" id="totalValue"></div>
-        <div class="sub" id="breakdown"></div>
-        <p id="estimateCost"></p>
-        <p class="note" id="resultNote"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FLEX -->
-  <section class="pane on" id="flex" role="tabpanel" aria-label="Flex printing">
-    <div class="card">
-      <h2 data-t="fType">Flex type</h2>
-      <div class="types" id="fT" role="group" aria-label="Flex type"></div>
-      <h2 data-t="size">Banner size</h2>
-      <div class="seg" id="fUnit" role="group" aria-label="Unit">
-        <button type="button" data-u="ft" aria-pressed="true">ft</button>
-        <button type="button" data-u="in" aria-pressed="false">inch</button>
-        <button type="button" data-u="m" aria-pressed="false">metre</button>
-      </div>
-      <div class="row">
-        <label class="f"><span data-t="w">Width</span><input type="number" inputmode="decimal" id="fW" min="0" step="any" value="6"></label>
-        <label class="f"><span data-t="h">Height</span><input type="number" inputmode="decimal" id="fH" min="0" step="any" value="3"></label>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <label class="f"><span data-t="copies">Copies</span><input type="number" inputmode="numeric" id="fQ" min="1" step="1" value="5"></label>
-        <label class="f"><span data-t="rate">Your rate per sq ft (Rs, optional)</span><input type="number" inputmode="decimal" id="fR" min="0.000001" step="any" placeholder="e.g. 45"></label>
-      </div>
-      <p class="rate-hint" id="fRateHint" role="status" hidden></p>
-      <div class="chips" id="fPresets">
-        <button type="button" class="chip" data-p="6,3,1" data-t="p1">Banner 6×3</button>
-        <button type="button" class="chip" data-p="10,4,1" data-t="p2">Shop board 10×4</button>
-        <button type="button" class="chip" data-p="2.5,6,1" data-t="p3">Standee 2.5×6</button>
-        <button type="button" class="chip" data-p="40,20,1" data-t="p4">Billboard 40×20</button>
-      </div>
-    </div>
-    <div class="card res" aria-live="polite">
-      <h2><span data-t="total">Total area</span> · <span id="fTypeName"></span></h2>
-      <div class="big" id="fTot">90<small>sq ft</small></div>
-      <div class="sub" id="fSub">5 × 18 sq ft</div>
-      <div class="preview"><div class="panel" id="fPrev"></div></div>
-      <div class="grid">
-        <div class="stat"><b id="fEach">18</b><span data-t="each">sq ft per piece</span></div>
-        <div class="stat"><b id="fM2">8.36</b><span data-t="m2">square metres total</span></div>
-        <div class="stat"><b id="fRun">30 ft</b><span data-t="run">edge for frame (total)</span></div>
-        <div class="stat hl" id="fCostBox"><b id="fCost">Add rate</b><span data-t="cost">print cost estimate</span></div>
-      </div>
-      <p class="note" data-t="fNote">Estimate only. Flex type, finishing, frame and fitting change the price. Stateart confirms the final quote.</p>
-    </div>
-  </section>
-
-  <!-- SMD -->
-  <section class="pane" id="smd" role="tabpanel" aria-label="SMD screens">
-    <div class="card">
-      <h2 data-t="sModel">Screen model</h2>
-      <div class="types t3" id="sM" role="group" aria-label="Screen model"></div>
-      <h2 data-t="sSize">Screen size</h2>
-      <div class="seg" id="sUnit" role="group" aria-label="Unit">
-        <button type="button" data-u="m" aria-pressed="true">metre</button>
-        <button type="button" data-u="ft" aria-pressed="false">ft</button>
-      </div>
-      <div class="row">
-        <label class="f"><span data-t="w">Width</span><input type="number" inputmode="decimal" id="sW" min="0" step="any" placeholder="4"></label>
-        <label class="f"><span data-t="h">Height</span><input type="number" inputmode="decimal" id="sH" min="0" step="any" placeholder="2.25"></label>
-      </div>
-      <div class="row row3" style="margin-top:12px">
-        <label class="f"><span data-t="pitch">Pixel pitch</span>
-          <select id="sP"></select></label>
-        <label class="f"><span data-t="cab">Cabinet (mm)</span>
-          <select id="sC">
-            <option value="auto">Auto</option>
-            <option value="640x480">640 × 480</option>
-            <option value="500x500">500 × 500</option>
-            <option value="500x1000">500 × 1000</option>
-            <option value="960x960">960 × 960</option>
-          </select></label>
-        <label class="f"><span data-t="screens">Screens</span><input type="number" inputmode="numeric" id="sQ" min="1" step="1" value="1"></label>
-      </div>
-      <label class="f" style="margin-top:12px"><span data-t="sRate">Your rate per m² (Rs, optional)</span><input type="number" inputmode="decimal" id="sR" min="0.000001" step="any"></label>
-      <p class="rate-hint" id="sRateHint" role="status" hidden></p>
-      <div class="chips" id="sPresets">
-        <button type="button" class="chip" data-p="3,1.5" data-t="q1">Shop front 3×1.5 m</button>
-        <button type="button" class="chip" data-p="4,2.25" data-t="q2">Stage 16:9 4×2.25 m</button>
-        <button type="button" class="chip" data-p="6,3.5" data-t="q3">Event 6×3.5 m</button>
-        <button type="button" class="chip" data-p="9.6,5.76" data-t="q4">Billboard 9.6×5.76 m</button>
-      </div>
-    </div>
-    <p id="sPrompt" role="status" data-t="dimensions">Enter a positive width and height to see the screen size.</p>
-    <div class="card res" id="sResult" aria-live="polite" hidden>
-      <h2><span data-t="build">Nearest build size</span> · <span id="sModelName"></span></h2>
-      <div class="big" id="sSz">3.84 × 2.4<small>m</small></div>
-      <div class="sub" id="sSub">6 × 5 cabinets</div>
-      <div class="preview"><div class="screen" id="sPrev"></div></div>
-      <div class="grid">
-        <div class="stat hl"><b id="sRes">960 × 600</b><span data-t="res">resolution (pixels)</span></div>
-        <div class="stat"><b id="sArea">9.2 m²</b><span><span id="sAreaFt"></span><span data-t="area">screen area (total)</span></span></div>
-        <div class="stat"><b id="sRatio">16:10</b><span data-t="ratio">aspect ratio</span></div>
-        <div class="stat"><b id="sView">4 m+</b><span data-t="view">best viewing distance</span></div>
-        <div class="stat wide"><b id="sBright">800 – 1,200 nits</b><span data-t="bright">typical brightness for this model</span></div>
-      </div>
-      <p id="sCost" hidden></p>
-      <p class="note" data-t="sNote">Screens are built from whole cabinets, so the final size snaps to the nearest cabinet grid. Cabinet sizes vary by brand. Stateart confirms size, brightness and resolution with your quote.</p>
-    </div>
-  </section>
-
-  <div class="card">
-    <label class="f" for="clientEmail"><span data-t="email">Client email (required for quotes)</span></label>
-    <input id="clientEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="name@company.com" aria-describedby="emailHint emailError">
-    <p class="note" id="emailHint" data-t="emailHint">Your email goes to Stateart when you submit a quote request or share directly with us on WhatsApp. The Share button leaves it out.</p>
-    <p class="note" id="linkedPhone" role="status" hidden></p>
-    <p class="note" id="emailError" data-t="emailError" role="alert" hidden>Enter a valid email address, such as name@company.com.</p>
-  </div>
-
-  <footer>
-    <a class="u" href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> ·
-    <span data-t="foot">Made by Stateart, Lahore. Printing, signage and advertising since 2006.</span><br>
-    <a href="https://stateart.pk/?utm_source=calculator-app" target="_blank" rel="noopener">stateart.pk</a> · <a href="tel:+923117778601">0311 7778601</a> &middot; <a class="u" id="whatsapp" href="https://wa.me/923117778601" target="_blank" rel="noopener" data-t="whatsapp">Share with Stateart on WhatsApp</a>
-  </footer>
-</main>
-
-<nav class="cta" aria-label="Contact Stateart">
-  <div>
-    <a class="btn b1" href="tel:+923117778601"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span data-t="call">Call</span></a>
-    <button class="btn b2" type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16a3 3 0 00-2.4 1.2l-6.7-3.4a3 3 0 000-1.6l6.7-3.4A3 3 0 1015 7a3 3 0 00.1.8L8.4 11.2a3 3 0 100 1.6l6.7 3.4A3 3 0 1018 16z"/></svg><span data-t="share">Share</span></button>
-    <a class="btn b3" id="quote" href="https://stateart.pk/contact/?utm_source=calculator-app" target="_blank" rel="noopener"><span data-t="quote">Get a quote</span> →</a>
-  </div>
-</nav>
-
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
-const M2FT=10.7639, FT=0.3048, IN=0.0254;
-const T={
- ur:{whatsapp:'WhatsApp par Stateart ko bhejein',service:'Service chunein',units:'Paimaish',dimensions:'Screen ka size dekhne ke liye chauraai aur unchaai dono zero se zyada likhein.',lang:'English',title:'Stateart Smart Calculator',tag:'Size, tadaad ya kharchay ka andaza laganay ke liye service chunein.',tFlex:'Square feet',tSmd:'Screen size',
-  instT:'App install karein',instD:'Stateart Calculator ko home screen par lagayein.',instB:'Install',
-  size:'Banner ka size',w:'Chauraai (width)',h:'Unchaai (height)',copies:'Kitne piece',rate:'Rate fi sq ft (Rs, optional)',
-  p1:'Banner 6×3',p2:'Dukaan board 10×4',p3:'Standee 2.5×6',p4:'Billboard 40×20',total:'Kul area',each:'sq ft fi piece',m2:'kul square metre',run:'frame ke liye kinara (kul)',cost:'printing ka andaza',addRate:'Rate likhein',
-  fNote:'Sirf andaza hai. Flex ki qisam, finishing, frame aur fitting se qeemat badalti hai. Final quote Stateart dega.',
-  sSize:'Screen ka size',fType:'Flex ki qisam',sModel:'Screen ka model',bright:'is model ki aam brightness',pitch:'Pixel pitch',cab:'Cabinet (mm)',screens:'Kitni screens',q1:'Dukaan 3×1.5 m',q2:'Stage 16:9 4×2.25 m',q3:'Event 6×3.5 m',q4:'Billboard 9.6×5.76 m',
-  build:'Qareeb tareen banne wala size',res:'resolution (pixels)',area:'screen area (kul)',ratio:'aspect ratio',view:'behtareen dekhne ka faasla',cabs:'cabinets',
-  sNote:'Screen poore cabinets se banti hai, is liye final size qareebi cabinet grid par aata hai. Cabinet size brand ke hisaab se badalta hai. Size, brightness aur resolution Stateart quote ke saath confirm karega.',
-  foot:'Stateart, Lahore ki taraf se. 2006 se printing, signage aur advertising.',call:'Call',share:'Share',quote:'Quote lein',shared:'Copy ho gaya'},
- en:{dimensions:'Enter a positive width and height to see the screen size.',}
-};
-T.ur.email='Client ka email (quote ke liye zaroori)';
-T.ur.sRate='Aap ka rate fi m² (Rs, ikhtiyari)';
-T.ur.emailHint='Quote ki darkhwast ya Stateart ko WhatsApp par seedha bhejne se aap ka email bhi milta hai. Share button se email nahin jata.';
-T.ur.emailError='Durust email likhein, jaise name@company.com.';
-document.querySelectorAll('[data-t]').forEach(e=>T.en[e.dataset.t]=e.textContent);
-T.en.lang='Roman Urdu';T.en.addRate='Add rate';T.en.cabs='cabinets';T.en.shared='Copied';
-const calcStorage = {
- getItem(key){try{return localStorage.getItem(key)}catch{return null}},
- setItem(key,value){try{localStorage.setItem(key,value)}catch{}}
-};
-if(calcUrdu){
- Object.assign(T.en,{lang:'English',addRate:'ریٹ درج کریں',cabs:'کیبنٹ',shared:'کاپی ہو گیا',dimensions:'سائز دیکھنے کے لیے چوڑائی اور اونچائی صفر سے زیادہ درج کریں۔'});
- $('lang').hidden=true;
-}
-$('calcLocale').addEventListener('click',e=>{
- const dest=new URL(e.currentTarget.href);
- dest.searchParams.set('tab',tab);
- e.currentTarget.href=dest;
- if(calcUrdu)calcStorage.setItem('sa-lang','en');
-});
-let L=!calcUrdu&&calcStorage.getItem('sa-lang')==='ur'?'ur':'en';
-const t=k=>T[L][k]||T.en[k]||k;
-function applyLang(){drawTypes();if(!calcUrdu)document.documentElement.lang=L==='ur'?'ur-Latn':'en';document.querySelectorAll('[data-t]').forEach(e=>{if(T[L][e.dataset.t])e.textContent=T[L][e.dataset.t];else e.textContent=T.en[e.dataset.t]});$('lang').textContent=t('lang');calcF();calcS();showTab(tab)}
-$('lang').onclick=()=>{L=L==='en'?'ur':'en';calcStorage.setItem('sa-lang',L);applyLang()};
-
-
-/* types */
-const FT_TYPES={
- normal:{n:'Normal flex',d:'Frontlit banners and outdoor boards',ud:'Banner aur bahar ke board'},
- star:{n:'Star flex',d:'Thicker, lasts longer outdoors',ud:'Mota, bahar zyada der chalta hai'},
- backlit:{n:'Backlit flex',d:'For lit boxes, light shines through',ud:'Light box ke liye, roshni guzarti hai'},
- vinyl:{n:'Vinyl sticker',d:'Glass, walls and vehicles',ud:'Sheesha, deewar aur gaariyan'},
- oneway:{n:'One-way vision',d:'Shop glass, see out from inside',ud:'Dukaan ka sheesha, andar se bahar nazar'},
- panaflex:{n:'Panaflex sign board',d:'Flex in a lit frame, with fitting',ud:'Frame aur light ke saath, fitting samait'}
-};
-const SM_MODELS={
- indoor:{n:'Indoor fixed',un:'Indoor fixed',d:'Malls, offices, shops',ud:'Mall, office, dukaan',p:[1.86,2.5,3.076,4],dp:2.5,c:'640x480',br:'800 – 1,200 nits'},
- outdoor:{n:'Outdoor fixed',un:'Outdoor fixed',d:'Billboards, shop fronts',ud:'Billboard, dukaan ka bahar',p:[4,5,6.67,8,10],dp:6.67,c:'960x960',br:'5,000 – 7,000 nits'},
- rental:{n:'Rental / stage',un:'Rental / stage',d:'Events, concerts, weddings',ud:'Event, concert, shaadi',p:[2.6,2.976,3.91,4.81],dp:3.91,c:'500x500',br:'1,000 (indoor) – 4,500 (outdoor) nits'}
-};
-let fType='normal', sModel='indoor';
-function drawTypes(){
- $('fT').innerHTML=Object.entries(FT_TYPES).map(([k,v])=>`<button type="button" class="type" data-k="${k}" aria-pressed="${k===fType}"><b>${calcLabel(v.n)}</b><span>${L==='ur'?v.ud:calcLabel(v.d)}</span></button>`).join('');
- $('sM').innerHTML=Object.entries(SM_MODELS).map(([k,v])=>`<button type="button" class="type" data-k="${k}" aria-pressed="${k===sModel}"><b>${calcLabel(v.n)}</b><span>${L==='ur'?v.ud:calcLabel(v.d)}</span></button>`).join('');
-}
-function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value);$('sP').innerHTML=m.p.map(p=>`<option value="${p}">P${p===3.076?'3':p===2.976?'2.97':p}</option>`).join('');$('sP').value=String(keep&&m.p.includes(cur)?cur:m.dp)}
-
-const pricing = createQuotePricing();
-const planner = createServicePlanner(pricing);
-const useLiveForm = location.hostname === 'stateart-website.vercel.app' ||
-  /^stateart-website-[a-z0-9-]+-zahidshersial\.vercel\.app$/.test(location.hostname);
-const embedded = document.documentElement.classList.contains('embedded');
-const dedicated = id => id === 'flex' || id === 'smd';
-let tab = calcStorage.getItem('sa-tab') || 'flex';
-function showTab(id) {
-  tab = planner.has(id) && (!embedded || dedicated(id)) ? id : 'flex';
-  const active = dedicated(tab) ? tab : 'project';
-  $('share').disabled = tab === 'smd' && $('sResult').hidden;
-  if (!embedded) calcStorage.setItem('sa-tab',tab);
-  document.querySelectorAll('.tab').forEach(button => {
-    button.setAttribute('aria-selected',button.getAttribute('aria-controls') === tab);
-  });
-  document.querySelectorAll('.pane').forEach(pane => pane.classList.toggle('on',pane.id === active));
-  planner.render(tab,calcUrdu?'ur-PK':L);
-}
-function selectTab(id) {
-  showTab(id);
-  const url = new URL(location.href);
-  url.searchParams.set('tab',tab);
-  url.hash = '';
-  history.replaceState(null,'',url);
-}
-$('service').onchange = event => selectTab(event.target.value);
-document.querySelectorAll('.tab').forEach(button => {
-  button.onclick = () => selectTab(button.getAttribute('aria-controls'));
-});
-
-function seg(id,cb){const g=$(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.u)})}
-const segVal=id=>$(id).querySelector('[aria-pressed=true]').dataset.u;
-const setSeg=(id,u)=>$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.u===u));
-const num=id=>Math.max(0,parseFloat($(id).value)||0);
-
-/* FLEX */
-const toFt={ft:1,in:1/12,m:1/FT};
-let fUnitPrev='ft', fText='';
-seg('fUnit',u=>{const k=toFt[fUnitPrev]/toFt[u];['fW','fH'].forEach(i=>{const v=parseFloat($(i).value);if(v)$(i).value=+(v*k).toFixed(u==='in'?1:3)});fUnitPrev=u;calcF()});
-function calcF(){
- const u=segVal('fUnit'),w=num('fW')*toFt[u],h=num('fH')*toFt[u],q=Math.max(1,Math.round(num('fQ'))||1);
- const each=w*h,tot=each*q;
- const price=pricing.rate('flex',$('fR').value,'sq ft',L,$('fRateHint'))?.(tot);
- $('fTot').innerHTML=fmt(tot)+'<small>sq ft</small>';
- $('fSub').textContent=q+' × '+fmt(each)+' sq ft  ('+fmt(w)+' × '+fmt(h)+' ft)';
- $('fEach').textContent=fmt(each);
- $('fM2').textContent=fmt(tot/M2FT);
- $('fRun').textContent=fmt(2*(w+h)*q,1)+' ft';
- $('fCost').textContent=price?.amount || t('addRate');
- $('fTypeName').textContent=calcLabel(FT_TYPES[fType].n);
- const p=$('fPrev'),sc=Math.min(240/(w||1),130/(h||1));p.style.width=Math.max(14,w*sc)+'px';p.style.height=Math.max(14,h*sc)+'px';
- p.textContent=fmt(w,1)+' × '+fmt(h,1)+' ft';
- fText=`${FT_TYPES[fType].n}: ${fmt(w)} × ${fmt(h)} ft × ${q} = ${fmt(tot)} sq ft`+(price?'\n'+price.summary:'');
- save();
-}
-['fW','fH','fQ'].forEach(i=>$(i).addEventListener('input',calcF));
-let rates={};try{rates=JSON.parse(calcStorage.getItem('sa-rates')||'{}')}catch(e){}
-$('fR').addEventListener('input',()=>{rates[fType]=$('fR').value;calcStorage.setItem('sa-rates',JSON.stringify(rates));calcF()});
-$('fT').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;fType=b.dataset.k;$('fT').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fR').value=rates[fType]||'';calcF()};
-$('sM').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sModel=b.dataset.k;$('sM').querySelectorAll('.type').forEach(x=>x.setAttribute('aria-pressed',x===b));fillPitch(false);$('sC').value='auto';calcS()};
-$('fPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('fUnit','ft');fUnitPrev='ft';$('fW').value=w;$('fH').value=h;calcF()};
-
-/* SMD */
-let sUnitPrev='m', sText='';
-seg('sUnit',u=>{const k=u==='ft'?1/FT:FT;['sW','sH'].forEach(i=>{const v=parseFloat($(i).value);if(v)$(i).value=+(v*k).toFixed(2)});sUnitPrev=u;calcS()});
-function gcd(a,b){return b?gcd(b,a%b):a}
-function ratio(w,h){const r=w/h,known=[[16,9],[16,10],[4,3],[21,9],[2,1],[3,1],[1,1],[3,2],[5,4],[9,16]];let best=null,bd=1e9;for(const[a,b]of known){const d=Math.abs(r-a/b)/(a/b);if(d<bd){bd=d;best=a+':'+b}}return bd<.03?best:fmt(r,2)+':1'}
-function calcS(){
- const u=segVal('sUnit'),k=u==='ft'?FT:1,W=num('sW')*k*1000,H=num('sH')*k*1000,p=parseFloat($('sP').value),q=Math.max(1,Math.round(num('sQ'))||1);
- const estimate=pricing.rate('smd',$('sR').value,'m²',L,$('sRateHint'));
- const hasSize=W>0 && H>0;
- $('sResult').hidden=!hasSize;
- $('sPrompt').hidden=hasSize;
- $('share').disabled=tab==='smd' && !hasSize;
- if(!hasSize){
-  sText='';
-  save();
-  return;
- }
- let c=$('sC').value; if(c==='auto')c=SM_MODELS[sModel].c;
- const[cw,ch]=c.split('x').map(Number);
- const cols=Math.max(1,Math.round(W/cw)),rows=Math.max(1,Math.round(H/ch));
- const aw=cols*cw,ah=rows*ch;
- const px=Math.round(aw/p),py=Math.round(ah/p);
- const showU=u==='ft'?'ft':'m',cv=v=>u==='ft'?v/1000/FT:v/1000;
- $('sSz').innerHTML=fmt(cv(aw))+' × '+fmt(cv(ah))+'<small>'+showU+'</small>';
- $('sSub').textContent=cols+' × '+rows+' = '+(cols*rows*q)+' '+t('cabs')+(q>1?' ('+q+' screens)':'')+' · '+cw+'×'+ch+' mm';
- $('sRes').textContent=fmt(px,0)+' × '+fmt(py,0);
- const a=aw*ah/1e6*q;$('sArea').textContent=fmt(a)+' m²';$('sAreaFt').textContent=fmt(a*M2FT,0)+' sq ft · ';
- const price=estimate?.(a);
- $('sCost').hidden=!price;
- $('sCost').textContent=price?.display || '';
- $('sRatio').textContent=ratio(aw,ah);
- $('sView').textContent=fmt(p,1)+' – '+fmt(p*3,0)+' m';
- const s=$('sPrev'),mw=240,mh=130,sc=Math.min(mw/aw,mh/ah);s.style.width=aw*sc+'px';s.style.height=ah*sc+'px';
- s.style.gridTemplateColumns=`repeat(${cols},1fr)`;s.style.gridTemplateRows=`repeat(${rows},1fr)`;
- const n=Math.min(cols*rows,600);s.innerHTML='<i></i>'.repeat(n);
- $('sModelName').textContent=calcLabel(SM_MODELS[sModel].n);$('sBright').textContent=SM_MODELS[sModel].br;
- sText=`SMD ${SM_MODELS[sModel].n} P${p}: ${fmt(cv(aw))} × ${fmt(cv(ah))} ${showU}, ${cols}×${rows} cabinets, ${fmt(px,0)}×${fmt(py,0)} px`+(q>1?`, ${q} screens`:'')+(price?'\n'+price.summary:'');
- save();
-}
-['sW','sH','sQ','sR'].forEach(i=>$(i).addEventListener('input',calcS));['sP','sC'].forEach(i=>$(i).addEventListener('change',calcS));
-$('sPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const[w,h]=b.dataset.p.split(',');setSeg('sUnit','m');sUnitPrev='m';$('sW').value=w;$('sH').value=h;const want=+w>=9?'outdoor':(+w>=6?'rental':null);if(want&&want!==sModel){sModel=want;drawTypes();fillPitch(false);$('sC').value='auto'}calcS()};
-
-/* persist */
-const keys=['fW','fH','fQ','sW','sH','sQ','sC'];let ready=false;
-function save(){if(!ready)return;const o={fu:segVal('fUnit'),su:segVal('sUnit'),ft:fType,sm:sModel,sP:$('sP').value};keys.forEach(k=>o[k]=$(k).value);calcStorage.setItem('sa-calc',JSON.stringify(o))}
-let savedP=null;try{const o=JSON.parse(calcStorage.getItem('sa-calc')||'null');if(o){if(FT_TYPES[o.ft])fType=o.ft;if(SM_MODELS[o.sm])sModel=o.sm;savedP=o.sP;keys.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.fu){setSeg('fUnit',o.fu);fUnitPrev=o.fu}if(o.su){setSeg('sUnit',o.su);sUnitPrev=o.su}}}catch(e){}
-fillPitch(false);if(savedP&&SM_MODELS[sModel].p.includes(+savedP))$('sP').value=savedP;$('fR').value=rates[fType]||'';
-const qs = new URLSearchParams(location.search);
-const requested = qs.get('tab') || location.hash.slice(1);
-// Keep the original chat reference in memory only. Shared links omit it.
-const waRef = location.hash.match(/^#wa=([a-f0-9]{32})$/)?.[1];
-if (waRef) history.replaceState(null,'',location.pathname+location.search);
-if (waRef && !useLiveForm) {
-  const hint = $('linkedPhone');
-  fetch('/wp-json/stateart/v1/quote-chat',{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:waRef}),
-    credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'
-  }).then(response => response.ok ? response.json() : null).then(data => {
-    if (!/^\d{4}$/.test(data?.last4)) return;
-    hint.textContent = calcUrdu || L === 'ur' ? 'واٹس ایپ نمبر منتخب ہے۔ آخری ہندسے ' + data.last4 :
-      'WhatsApp •••• ' + data.last4 + ' selected. You can change this number in the quote form.';
-    hint.hidden = false;
-  }).catch(() => {}); // Keep manual entry available offline.
-}
-if (planner.has(requested)) tab = requested;
-ready = true;
-applyLang();
-
-async function loadRates() {
-  let data = window.stateartSampleRates;
-  if (!data) {
-    try {
-      const endpoint = (useLiveForm ? 'https://stateart.pk' : '') + '/wp-json/stateart/v1/quotation-rates';
-      const response = await fetch(endpoint,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
-      if (!response.ok) return;
-      data = await response.json();
-    } catch { return; } // Offline visitors can still enter their own rates.
-  }
-  if (!['sample','live'].includes(data?.mode)) return;
-  pricing.set(data);
-  calcF();
-  calcS();
-  if (!dedicated(tab)) planner.update();
-}
-loadRates();
-
-function currentBrief() {
-  if (!dedicated(tab)) return planner.brief();
-  const flex = tab === 'flex';
-  const inputs = flex ? ['fW','fH','fQ','fR'] : ['sW','sH','sQ','sR'];
-  for (const id of inputs) {
-    const input = $(id);
-    if ((id !== 'fR' && id !== 'sR' && !(input.valueAsNumber > 0)) || !input.validity.valid) {
-      input.setCustomValidity(calcUrdu?'درست پیمائش، ریٹ اور تعداد درج کریں۔':L === 'ur' ? 'Durust size, rate aur tadaad likhein.' : 'Check size, rate and whole quantity.');
-      input.reportValidity();
-      input.setCustomValidity('');
-      return null;
-    }
-  }
-  const prefix = flex ? 'f' : 's';
-  const requested = 'Requested: ' + $(prefix+'W').value + ' × ' + $(prefix+'H').value + ' ' + segVal(prefix+'Unit');
-  const summary = flex
-    ? [requested, fText,
-       'Area per piece: ' + $('fEach').textContent + ' sq ft',
-       'Total area: ' + $('fM2').textContent + ' m²', 'Total frame edge: ' + $('fRun').textContent].join('\n')
-    : [requested, sText, 'Screens: ' + $('sQ').value, 'Cabinet layout: ' + $('sSub').textContent,
-       'Total area: ' + $('sAreaFt').textContent + $('sArea').textContent,
-       'Aspect ratio: ' + $('sRatio').textContent, 'Viewing distance: ' + $('sView').textContent,
-       'Typical brightness: ' + $('sBright').textContent].join('\n');
-  return {type:flex ? 'Flex' : 'SMD',summary};
-}
-
-const clientEmail = $('clientEmail');
-clientEmail.addEventListener('input', () => {
-  clientEmail.removeAttribute('aria-invalid');
-  $('emailError').hidden = true;
-});
-function quoteEmail() {
-  const value = clientEmail.value.trim();
-  if (clientEmail.validity.valid && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value)) return value;
-  clientEmail.setAttribute('aria-invalid','true');
-  $('emailError').hidden = false;
-  clientEmail.focus({preventScroll:true});
-  clientEmail.scrollIntoView({block:'center'});
-  return '';
-}
-// Only the new WordPress window can request the email, once, for this quote.
-function openLiveQuote(params,email,ref) {
-  const origin = 'https://stateart.pk';
-  params.set('from',location.origin);
-  params.set('emailRef',ref);
-  const url = origin + (calcUrdu?'/urdu/contact/#':'/contact/#') + params;
-  const popup = window.open(url,'_blank');
-  if (!popup) {
-    (window.frameElement ? parent : window).location.assign(url);
-    return;
-  }
-  const stop = () => window.removeEventListener('message',send);
-  function send(event) {
-    if (event.origin !== origin || event.source !== popup ||
-        event.data?.type !== 'sa-quote-ready' || event.data.ref !== ref) return;
-    stop();
-    clearTimeout(timeout);
-    popup.postMessage({type:'sa-quote-email',ref,email},origin);
-  }
-  window.addEventListener('message',send);
-  const timeout = setTimeout(stop,60000);
-}
-window.requestStateartQuote = function() {
-  const brief = currentBrief();
-  if (!brief) return;
-  const email = quoteEmail();
-  if (!email) return;
-  const {type,summary} = brief;
-  // The static Vercel preview has no mail backend. Open the protected WordPress form.
-  if (!useLiveForm && window.frameElement && typeof parent.stateartQuote === 'function') {
-    parent.stateartQuote(type,summary,waRef,email);
-    return;
-  }
-  const params = new URLSearchParams({'calc-quote':type,summary});
-  if (waRef) params.set('wa',waRef);
-  const ref = Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,'0')).join('');
-  if (useLiveForm) return openLiveQuote(params,email,ref);
-  try {
-    sessionStorage.setItem('sa-quote-email',JSON.stringify({ref,email,expires:Date.now()+120000}));
-    params.set('emailRef',ref);
-  } catch {} // If storage is blocked, the required contact field stays editable.
-  const destination = (calcUrdu?'/urdu/contact/#':'/contact/#') + params;
-  (window.frameElement ? parent : window).location.assign(destination);
-};
-$('quote').addEventListener('click',event => {
-  event.preventDefault();
-  window.requestStateartQuote();
-});
-$('whatsapp').addEventListener('click', event => {
-  event.preventDefault();
-  const brief = currentBrief();
-  if (!brief) return;
-  const email = quoteEmail();
-  if (!email) return;
-  const text = brief.summary + '\nClient email: ' + email;
-  window.open('https://wa.me/923117778601?text=' + encodeURIComponent(text),'_blank','noopener,noreferrer');
-});
-$('share').onclick = async () => {
-  const brief = currentBrief();
-  if (!brief) return;
-  const text = brief.summary + '\nStateart Smart Calculator ' + location.origin + '/calculator/?tab=' + tab;
-  if (navigator.share) {
-    try {
-      await navigator.share({title:'Stateart Smart Calculator',text});
-      return;
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-    }
-  }
-  window.open('https://wa.me/?text=' + encodeURIComponent(text),'_blank','noopener');
-};
-
-/* install */
-let dp=null;const ib=$('install');
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const dismissed=()=>+calcStorage.getItem('sa-inst-x')>Date.now();
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!dismissed())ib.classList.add('show')});
-$('instBtn').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;ib.classList.remove('show')}else{ib.classList.remove('show')}};
-$('instX').onclick=()=>{ib.classList.remove('show');calcStorage.setItem('sa-inst-x',Date.now()+7*864e5)};
-if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!dismissed()){ib.classList.add('show');$('instBtn').style.display='none';$('instD').textContent=calcUrdu?'سفاری میں شیئر دبائیں اور ہوم اسکرین پر شامل کریں۔':L==='ur'?'Safari mein Share dabayein, phir "Add to Home Screen".':'In Safari tap Share, then "Add to Home Screen".';$('instD').removeAttribute('data-t')}
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
-})();
-</script>
+<!-- Keep text available to the WordPress page editor and Urdu translator. -->
+<template id="calculator-copy">
+  <a id="calcLocale" href="/urdu/estimator/" lang="ur" dir="rtl">اردو</a>
+  <span data-t="title">Stateart Smart Estimator</span>
+  <span data-t="tag">Choose a service to calculate sizes, quantities or costs.</span>
+  <span data-t="service">Service</span>
+  <span data-t="tFlex">Square feet</span>
+  <span data-t="tSmd">Screen size</span>
+  <span data-t="units">Unit</span>
+  <span data-t="fType">Flex type</span>
+  <span data-t="size">Banner size</span>
+  <span data-t="w">Width</span>
+  <span data-t="h">Height</span>
+  <span data-t="copies">Copies</span>
+  <span data-t="rate">Your rate per sq ft (Rs, optional)</span>
+  <span data-t="p1">Banner 6×3</span>
+  <span data-t="p2">Shop board 10×4</span>
+  <span data-t="p3">Standee 2.5×6</span>
+  <span data-t="p4">Billboard 40×20</span>
+  <span data-t="total">Total area</span>
+  <span data-t="each">sq ft per piece</span>
+  <span data-t="m2">square metres total</span>
+  <span data-t="run">edge for frame (total)</span>
+  <span data-t="cost">print cost estimate</span>
+  <span data-t="fNote">Estimate only. Flex type, finishing, frame and fitting change the price. Stateart confirms the final quote.</span>
+  <span data-t="sModel">Screen model</span>
+  <span data-t="sSize">Screen size</span>
+  <span data-t="pitch">Pixel pitch</span>
+  <span data-t="cab">Cabinet (mm)</span>
+  <span data-t="screens">Screens</span>
+  <span data-t="sRate">Your rate per m² (Rs, optional)</span>
+  <span data-t="q1">Shop front 3×1.5 m</span>
+  <span data-t="q2">Stage 16:9 4×2.25 m</span>
+  <span data-t="q3">Event 6×3.5 m</span>
+  <span data-t="q4">Billboard 9.6×5.76 m</span>
+  <span data-t="dimensions">Enter a positive width and height to see the screen size.</span>
+  <span data-t="build">Nearest build size</span>
+  <span data-t="res">resolution (pixels)</span>
+  <span data-t="area">screen area (total)</span>
+  <span data-t="ratio">aspect ratio</span>
+  <span data-t="view">best viewing distance</span>
+  <span data-t="bright">typical brightness for this model</span>
+  <span data-t="sNote">Screens are built from whole cabinets, so the final size snaps to the nearest cabinet grid. Cabinet sizes vary by brand. Stateart confirms size, brightness and resolution with your quote.</span>
+  <span data-t="email">Client email (required for quotes)</span>
+  <span data-t="emailHint">Your email goes to Stateart when you submit a quote request. The Share button leaves it out.</span>
+  <span data-t="emailError">Enter a valid email address, such as name@company.com.</span>
+  <span data-t="foot">Made by Stateart, Lahore. Printing, signage and advertising since 2006.</span>
+  <span data-t="call">Call</span>
+  <span data-t="share">Share</span>
+  <span data-t="quote">Request order</span>
+</template>
+<div id="calculator-root"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Stateart Smart Estimator</h1></div>
+<noscript>Please enable JavaScript to use the estimator. <a href="/">Back to website</a></noscript>
+<script src="app.js"></script>
 <script>
 if(document.documentElement.classList.contains('embedded') && window.frameElement){
  const fit=()=>{window.frameElement.style.height=Math.ceil(document.body.getBoundingClientRect().height)+'px'};

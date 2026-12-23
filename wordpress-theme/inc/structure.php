@@ -384,15 +384,18 @@ function stateart_menu_attrs( $n ) {
 	return $o;
 }
 
+require_once __DIR__ . '/service-navigation.php';
+
 /** Desktop header links (with a dropdown for items that have children). */
 function stateart_primary_links() {
 	$links = stateart_menu_tree( 'primary' );
-	// The main Services link opens the homepage section; dropdown links keep their service pages.
+	// Keep the directory and its assigned service pages together.
 	$services_urls = array_map( 'untrailingslashit', array( stateart_services_url(), stateart_page_url( 'services', stateart_services_url() ) ) );
 	foreach ( $links as &$link ) {
 		if ( in_array( untrailingslashit( $link['url'] ), $services_urls, true ) ) {
-			$link['url'] = stateart_home() . '#services';
-			$link['current'] = false;
+			$link['url']         = stateart_page_url( 'services', stateart_services_url() );
+			$link['current']     = is_page( 'services' );
+			$link['departments'] = true;
 		}
 	}
 	unset( $link );
@@ -412,9 +415,16 @@ function stateart_nav_desktop() {
 			continue;
 		}
 		$id = 'sub-' . $i;
-		echo '<div class="nav-drop">';
+		echo ! empty( $n['departments'] ) ? '<div class="nav-drop sa-services">' : '<div class="nav-drop">';
 		echo '<a class="u' . ( $n['current'] ? ' is-current' : '' ) . '" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '"><span class="vh">' . esc_html( sprintf( /* translators: %s: menu item */ __( 'Show %s', 'stateart' ), stateart_ui_label( $n['title'] ) ) ) . '</span><span aria-hidden="true">▾</span></button>';
+		if ( ! empty( $n['departments'] ) ) {
+			echo '<div class="nav-sub sa-panel" id="' . esc_attr( $id ) . '">';
+			echo '<a class="sa-all" href="' . esc_url( $n['url'] ) . '">' . esc_html( stateart_ui_label( 'All services' ) ) . '<span aria-hidden="true">→</span></a>';
+			stateart_department_links( $n['children'], 'desktop' );
+			echo '</div></div>';
+			continue;
+		}
 		echo '<ul class="nav-sub' . ( count( $n['children'] ) > 7 ? ' cols' : '' ) . '" id="' . esc_attr( $id ) . '">';
 		foreach ( $n['children'] as $c ) {
 			echo '<li><a href="' . esc_url( $c['url'] ) . '"' . stateart_menu_attrs( $c ) . '>' . esc_html( stateart_ui_label( $c['title'] ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -427,6 +437,10 @@ function stateart_nav_desktop() {
 function stateart_nav_mobile() {
 	foreach ( stateart_primary_links() as $n ) {
 		echo '<a href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '><span>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		if ( ! empty( $n['departments'] ) && $n['children'] ) {
+			stateart_department_links( $n['children'], 'mobile' );
+			continue;
+		}
 		if ( $n['children'] ) {
 			echo '<ul class="menu-sub">';
 			foreach ( $n['children'] as $c ) {
@@ -446,7 +460,20 @@ function stateart_footer_column( $location, $title ) {
 	if ( ! $tree ) {
 		return;
 	}
-	echo '<nav class="foot-col" aria-label="' . esc_attr( $title ) . '"><p class="foot-h">' . esc_html( $title ) . '</p><ul>';
+	echo '<nav class="foot-col" aria-label="' . esc_attr( $title ) . '"><p class="foot-h">' . esc_html( $title ) . '</p>';
+	if ( 'footer_services' === $location ) {
+		$entries = array();
+		foreach ( $tree as $item ) {
+			$entries[] = $item;
+			foreach ( $item['children'] as $child ) {
+				$entries[] = $child;
+			}
+		}
+		stateart_department_links( $entries, 'footer' );
+		echo '</nav>';
+		return;
+	}
+	echo '<ul>';
 	foreach ( $tree as $n ) {
 		echo '<li><a class="u" href="' . esc_url( $n['url'] ) . '"' . stateart_menu_attrs( $n ) . '>' . esc_html( stateart_ui_label( $n['title'] ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		foreach ( $n['children'] as $c ) {
@@ -458,6 +485,9 @@ function stateart_footer_column( $location, $title ) {
 	}
 	if ( 'footer_company' === $location && stateart_blog_url() && ! in_array( stateart_blog_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_blog_url() ) . '">' . esc_html__( 'Blog', 'stateart' ) . '</a></li>';
+	}
+	if ( 'footer_company' === $location && stateart_reviews_ready() && ! in_array( home_url( '/reviews/' ), array_column( $tree, 'url' ), true ) ) {
+		echo '<li><a class="u" href="' . esc_url( home_url( '/reviews/' ) ) . '">' . ( stateart_is_urdu() ? 'اپنی رائے دیں' : 'Leave a review' ) . '</a></li>';
 	}
 	if ( 'footer_company' === $location && stateart_terms_url() && ! in_array( stateart_terms_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">' . esc_html__( 'Terms', 'stateart' ) . '</a></li>';
@@ -498,7 +528,7 @@ function stateart_proof_feature( $i, $items, $img ) {
  if ( 1 === (int) $i ) {
  ?>
  <article class="proof-feature proof-process">
-   <div class="proof-feature-head"><p class="proof-eyebrow">From brief to installation</p><h3><?php echo esc_html( rtrim( stateart_mod( 'proof_1_title' ), ':' ) ); ?><span>.</span></h3><p class="proof-summary">A clear path from your first idea to the final handover.</p></div>
+   <div class="proof-feature-head"><p class="proof-eyebrow"><?php echo esc_html( ( is_front_page() ? 'Campaign planning' : 'Example campaign' ) ); ?></p><h3><?php echo esc_html( rtrim( stateart_mod( 'proof_1_title' ), ':' ) ); ?><span>.</span></h3><p class="proof-summary"><?php echo esc_html( ( is_front_page() ? 'We start with who you want to reach and what you want them to do.' : 'Suppose a retailer wants people nearby to visit a new shop on opening day. Here’s one way to plan it.' ) ); ?></p></div>
    <ol class="proof-steps">
    <?php foreach ( $items as $it ) : ?>
      <li><h4><?php echo esc_html( preg_replace( '/^\d+\s*/', '', $it[0] ) ); ?></h4><p><?php echo esc_html( $it[1] ); ?></p></li>
@@ -512,10 +542,10 @@ function stateart_proof_feature( $i, $items, $img ) {
  ?>
  <article class="proof-feature <?php echo $portfolio ? 'proof-portfolio' : 'proof-values'; ?>">
    <div class="proof-feature-head">
-     <p class="proof-eyebrow"><?php echo $portfolio ? '01 / From design to delivery' : '02 / What we stand for'; ?></p>
+     <p class="proof-eyebrow"><?php echo $portfolio ? ( is_page( 'how-we-work' ) ? 'The media mix' : ( is_page( 'about' ) ? '01 / Our roots' : '01 / From design to delivery' ) ) : ( is_page( 'about' ) ? '02 / Your project' : '02 / What we stand for' ); ?></p>
      <h3><?php echo esc_html( rtrim( stateart_mod( "proof_{$i}_title" ), ':' ) ); ?><span>.</span></h3>
-     <p class="proof-summary"><?php echo $portfolio ? 'Design, print, fabrication and installation with one team.' : 'Good work starts with the way we work together.'; ?></p>
-     <a class="proof-link" href="<?php echo esc_url( $portfolio ? stateart_cases_url() : stateart_page_url( 'contact', '#contact' ) ); ?>"><?php echo $portfolio ? 'See our work' : 'Get a quote'; ?> <span aria-hidden="true">↗</span></a>
+     <p class="proof-summary"><?php echo $portfolio ? ( is_page( 'how-we-work' ) ? 'Each placement gives people the next detail they need to find the shop and decide to visit.' : ( is_page( 'about' ) ? 'Our studio is in Gulberg. We print and build displays at our workshop on McLeod Road.' : 'Design, print, fabrication and installation with one team.' ) ) : ( is_front_page() ? 'You approve the scope, costs and artwork before production starts.' : 'From the first estimate to the final site photos, you know what to review and when.' ); ?></p>
+     <a class="proof-link" href="<?php echo esc_url( $portfolio ? stateart_cases_url() : stateart_page_url( 'contact', '#contact' ) ); ?>"><?php echo $portfolio ? ( is_front_page() ? 'Explore Our Work' : 'See our work' ) : ( is_front_page() ? 'Get an Estimate' : 'Get a quote' ); ?> <span aria-hidden="true">↗</span></a>
    </div>
    <?php if ( $portfolio ) : ?>
    <dl class="proof-metrics">
@@ -565,7 +595,62 @@ add_action(
 	'wp_footer',
 	function () {
 		?>
-<script>(function(){var d=document.querySelectorAll('.nav-drop');if(!d.length)return;function shut(x){x.classList.remove('open');var b=x.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false')}d.forEach(function(x){var b=x.querySelector('.nav-drop-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!x.classList.contains('open');d.forEach(shut);if(o){x.classList.add('open');b.setAttribute('aria-expanded','true')}})});document.addEventListener('click',function(e){d.forEach(function(x){if(!x.contains(e.target))shut(x)})});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.forEach(shut)})})();</script>
+<script>
+(() => {
+  const drop = document.querySelector('.nav-drop.sa-services');
+  if (drop) {
+    const button = drop.querySelector('.nav-drop-btn');
+    const panel = drop.querySelector('.sa-panel');
+    let hoverTimer, pinned = false;
+    function show(open) {
+      clearTimeout(hoverTimer);
+      drop.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      if (!open) { pinned = false; panel.scrollTop = 0; }
+    }
+    show(false);
+    button.addEventListener('click', () => {
+      pinned = !drop.classList.contains('open');
+      show(pinned);
+    });
+    drop.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => show(true), 170);
+    });
+    drop.addEventListener('pointerleave', () => {
+      clearTimeout(hoverTimer);
+      if (!pinned && !panel.contains(document.activeElement)) show(false);
+    });
+    drop.addEventListener('focusout', event => {
+      if (!drop.contains(event.relatedTarget)) show(false);
+    });
+    document.addEventListener('click', event => {
+      if (!drop.contains(event.target) || event.target.closest('a')) show(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && drop.classList.contains('open')) {
+        if (drop.contains(document.activeElement)) button.focus();
+        show(false);
+      }
+    });
+    window.matchMedia('(max-width:900px)').addEventListener('change', () => show(false));
+  }
+  const menu = document.getElementById('menu');
+  if (menu) menu.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !menu.classList.contains('open')) return;
+    const items = Array.from(menu.querySelectorAll('a[href],button:not([disabled]),summary')).filter(el => el.getClientRects().length);
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && event.target === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && event.target === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+})();
+
+(function(){var d=document.querySelectorAll('.nav-drop:not(.sa-services)');if(!d.length)return;function shut(x){x.classList.remove('open');var b=x.querySelector('.nav-drop-btn');if(b)b.setAttribute('aria-expanded','false')}d.forEach(function(x){var b=x.querySelector('.nav-drop-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!x.classList.contains('open');d.forEach(shut);if(o){x.classList.add('open');b.setAttribute('aria-expanded','true')}})});document.addEventListener('click',function(e){d.forEach(function(x){if(!x.contains(e.target))shut(x)})});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.forEach(shut)})})();</script>
 		<?php
 	},
 	50

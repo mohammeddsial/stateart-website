@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 $work = array(
 	array( 'oz-developers', 'oz-developers-4', 'Lahore Sky', 'Lahore Sky truck carrying an illuminated scale model for OZ Developers' ),
-	array( 'oz-developers', 'oz-developers-2', 'Lahore Sky', 'Outdoor campaign panels for OZ Developers', 'A property launch uses the same project name on roadside panels and a mobile model display. The panels lead with the name. The truck shows the building in three dimensions.' ),
+	array( 'oz-developers', 'oz-developers-2', 'Lahore Sky', 'Outdoor campaign panels for OZ Developers', 'For Lahore Sky, the roadside panels put the tower above the project name. The OZ Developers case study shows how we adapted the same design for an exhibition stand and an illuminated model. The vehicle display is a concept.' ),
 	array( 'punjab-government', 'punjab-government-1', 'Gulberg, Lahore', 'Punjab Government anniversary panel above traffic at sunset', 'For the Punjab Government, the anniversary panel sits high above traffic. A bold silhouette lets approaching drivers recognise the subject before they can read the lettering.' ),
 	array( 'forks-n-knives', 'forks-n-knives-1', 'Bahria Town', 'Two illuminated Forks n Knives lunch offer panels on Main Boulevard', 'On Main Boulevard, two roadside lightboxes advertise a lunch deal. The layout gives the price and offer the most space so passing customers can read them at night.' ),
 	array( 'miraas', 'miraas-5', 'Miraas', 'Seafood campaign on a Bahria Town roadside lightbox' ),
@@ -52,26 +52,27 @@ $s['process'] = array(
 $s['faq_title'] = 'Outdoor advertising FAQs';
 $s['guide'] = array(
 	'anchors'          => true,
-	'comparison_title' => 'Which format fits your campaign?',
+	'comparison_title' => 'Choosing an outdoor advertising format in Lahore',
 	'options'          => array(
 		array( 'Billboards and hoardings', 'Choose a large, fixed display for a product launch or a property campaign. For a site on Main Boulevard in Gulberg, check the view from the approaching lane before deciding how large the headline needs to be.' ),
+		array( 'Digital screen airtime', 'Run a timed offer on an existing screen. For example, ask which screens near a restaurant are available during the lunch rush and how often the offer will appear.' ),
 		array( 'Pole signs and streamers', 'Use repeated displays to guide visitors along a route. For an event, put the name on each panel and reserve the direction arrow for the approach to the turn.' ),
 		array( 'Vehicle and fleet branding', 'Choose vehicle graphics when the route matters more than a single location. Send side and rear photos of each vehicle type so we can fit the design around doors and windows.' ),
 		array( 'Retail and event displays', 'For a restaurant offer or a mall activation, use a lightbox or freestanding panel close to the point of sale. Check how the message reads in daylight and after dark.' ),
 	),
 	'price_title'      => 'What does outdoor advertising cost in Lahore?',
 	'price_factors'    => array(
-		'Two billboards of the same size can have different prices. The location and booking period affect the rent. The artwork, materials and site access determine the cost of producing and fitting the display.',
-		'Media space. Compare the exact site, direction of view, lighting and start and end dates. If you have booked the space, send the booking specifications.',
+		'Start with a list of sites. For each one, record the map pin, viewing direction, display size and dates. Compare the booking charge for the full route before adding production costs.',
+		'For example, a seven-day route with six printed pole signs and two screens needs two different estimates. Price the six prints and fittings by size and quantity. Price the two screens by scheduled hours and plays.',
 		'Design and production. List the sizes, quantities, print materials and number of artwork versions. A second layout for a vehicle changes the design work.',
 		'Installation and removal. Include transport, height, access hours and any lifting equipment. Agree on maintenance visits and a removal date before signing off.',
 	),
 	'quote_title'      => 'Get an outdoor advertising quote',
-	'quote_checklist'  => array( 'Send the location or route, dates, size and quantity.' ),
-	'quote_note'       => 'Include a site photo and tell us whether you already have artwork and media space.',
+	'quote_checklist'  => array( 'Send a map pin for each proposed site, or mark the route and the direction of travel.', 'Include the campaign dates, budget and any artwork you already have.' ),
+	'quote_note'       => 'Tell us whether you need a booking or already have a site. For a digital ad, include the clip length and preferred hours.',
 	'office'           => array(
 		'phone'   => '0311 7778601',
-		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
+		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 		'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 	),
 	'projects_title'   => 'Outdoor campaigns in Lahore',

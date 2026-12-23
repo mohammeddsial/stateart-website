@@ -14,6 +14,7 @@ if(form && /(?:\/stateart\/v1\/brief|\/contact-forms\/\d+\/feedback)\/?$/.test(n
  const box=document.createElement('input');
  box.type='checkbox';
  box.name='sa_email_updates';
+ box.defaultChecked=true;
  box.value='yes';
  box.style.cssText='appearance:auto;width:18px;height:18px;flex:none;margin:2px 0;accent-color:#192955';
  updates.append(box,document.documentElement.lang.startsWith('ur')?'مجھے اسٹیٹ آرٹ کی خبریں اور خصوصی پیشکشیں ای میل کریں۔ (اختیاری)':'Email me Stateart news and special offers (optional).');
@@ -54,8 +55,10 @@ const gridCards=$$('.list-work .grid > .card');
 const gridSizes=gridCards.map(card=>['short','tall','wide'].find(size=>card.classList.contains(size)));
 // Show 12 at a time; "Load more" adds the next 12 of the current filter.
 const moreBox=$('.cs-more'),moreBtn=moreBox&&$('.cs-more-btn',moreBox),per=moreBtn?(+moreBtn.dataset.per||12):Infinity;
-let curFilter='all',limit=per;
-const inFilter=card=>curFilter==='all'||(card.dataset.group||'').split(' ').includes(curFilter);
+let curFilter='all',curIndustry='all',limit=per;
+const hasService=(card,key)=>key==='all'||(card.dataset.group||'').split(' ').includes(key);
+const hasIndustry=(card,key)=>key==='all'||(card.dataset.industry||'').split(' ').includes(key);
+const inFilter=card=>hasService(card,curFilter)&&hasIndustry(card,curIndustry);
 const renderGrid=focusFrom=>{
  let slot=0,firstNew=null;
  gridCards.forEach(card=>{
@@ -77,8 +80,20 @@ const renderGrid=focusFrom=>{
  if(firstNew)firstNew.focus({preventScroll:true});
 };
 $$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
- curFilter=b.dataset.filter;limit=per;
- $$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const group=b.closest('.cs-filter');
+ if(group.hasAttribute('data-industry-filter'))curIndustry=b.dataset.filter;
+ else curFilter=b.dataset.filter;
+ limit=per;
+ // Only show choices that have a match in the other dimension.
+ $$('.cs-filter button').forEach(btn=>{
+  const industry=btn.closest('.cs-filter').hasAttribute('data-industry-filter');
+  const key=btn.dataset.filter;
+  const possible=key==='all'||gridCards.some(card=>industry?
+   hasService(card,curFilter)&&hasIndustry(card,key):
+   hasIndustry(card,curIndustry)&&hasService(card,key));
+  btn.hidden=!possible;
+ });
+ $$('button',group).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  renderGrid();
 }));
 if(moreBtn)moreBtn.addEventListener('click',()=>{const from=limit;limit+=per;renderGrid(from)});
@@ -160,7 +175,7 @@ if(form){
   const services=data.getAll('service');data.delete('service');data.set('services',services.join(', ')||'Not specified');
   if(form.action.includes('YOUR_FORM_ID')||!/^https?:/.test(form.action)){const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\nCity: ${data.get('city')}\nServices: ${data.get('services')}\n\n${data.get('message')}`;const a=document.createElement('a');a.href=`mailto:${siteEmail}?subject=${encodeURIComponent('Stateart project brief — '+data.get('name'))}&body=${encodeURIComponent(body)}`;a.click();setStatus(urBrief?`ای میل ایپ میں اپنی درخواست بھیجیں۔ ایپ نہ کھلے تو ${siteEmail} پر رابطہ کریں۔`:`Your email app should open with the brief. If it didn’t, email ${siteEmail}.`);return}
   const btn=$('.submit',form);btn.disabled=true;setStatus(urBrief?'آپ کی درخواست بھیجی جا رہی ہے۔':'Sending your brief…');
-  try{const cf=form.action.match(/contact-forms\/(\d+)\/feedback/);let body=data;if(cf){body=new FormData();[['your-name','name'],['your-email','email'],['your-phone','phone'],['your-city','city'],['your-services','services'],['your-message','message']].forEach(([k,f])=>body.set(k,data.get(f)||''));for(const key of ['sa_wa_ref','sa_wa_phone_ref','sa_email_updates'])if(data.has(key))body.set(key,data.get(key));body.set('_wpcf7',cf[1]);body.set('_wpcf7_unit_tag','wpcf7-f'+cf[1]+'-o1');body.set('_wpcf7_container_post','0');body.set('_wpcf7_locale','en_US');body.set('cf-turnstile-response',data.get('cf-turnstile-response')||'')}const r=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});if(r.status===410&&data.has('sa_wa_phone_ref')){form.dispatchEvent(new Event('wa-expired'));setStatus(urBrief?'واٹس ایپ لنک کی مدت ختم ہو گئی ہے۔ فون نمبر لکھیں یا نیا لنک حاصل کریں۔':'WhatsApp link expired. Enter your phone number or request a new link.','error');return}if(r.status===403)throw 'captcha';if(!r.ok)throw 0;if(cf){const j=await r.json();if(j.status==='spam')throw 'captcha';if(j.status!=='mail_sent')throw 0}briefDone(data.get('name'));form.reset();setStatus('','')}
+  try{const cf=form.action.match(/contact-forms\/(\d+)\/feedback/);let body=data;if(cf){body=new FormData();[['your-name','name'],['your-email','email'],['your-phone','phone'],['your-city','city'],['your-services','services'],['your-message','message']].forEach(([k,f])=>body.set(k,data.get(f)||''));for(const key of ['gift-design','quote-design'])if(data.get(key)?.size)body.set(key,data.get(key));for(const key of ['sa_wa_ref','sa_wa_phone_ref','sa_email_updates'])if(data.has(key))body.set(key,data.get(key));body.set('_wpcf7',cf[1]);body.set('_wpcf7_unit_tag','wpcf7-f'+cf[1]+'-o1');body.set('_wpcf7_container_post','0');body.set('_wpcf7_locale','en_US');body.set('cf-turnstile-response',data.get('cf-turnstile-response')||'')}const r=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});if(r.status===410&&data.has('sa_wa_phone_ref')){form.dispatchEvent(new Event('wa-expired'));setStatus(urBrief?'واٹس ایپ لنک کی مدت ختم ہو گئی ہے۔ فون نمبر لکھیں یا نیا لنک حاصل کریں۔':'WhatsApp link expired. Enter your phone number or request a new link.','error');return}if(r.status===403)throw 'captcha';if(!r.ok)throw 0;if(cf){const j=await r.json();if(j.status==='spam')throw 'captcha';if(j.status!=='mail_sent')throw 0}else if(/\/stateart\/v1\/brief\/?$/.test(new URL(form.action).pathname)){const j=await r.json();if(j.ok!==true)throw 0}document.dispatchEvent(new Event('stateart:brief-sent'));briefDone(data.get('name'));form.reset();setStatus('','')}
   catch(err){if(err==='captcha'){setStatus(urBrief?'براہ کرم تصدیق مکمل کر کے دوبارہ کوشش کریں۔':'Please complete the “I’m human” check and try again.','error');return}setStatus(urBrief?`درخواست نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں یا ${siteEmail} پر ای میل کریں۔`:`Sorry, the brief didn’t send. Please try again, or email ${siteEmail}.`,'error')}
   finally{btn.disabled=false;if(window.turnstile&&window.saTsId!==undefined)try{window.turnstile.reset(window.saTsId)}catch(x){}}
  });

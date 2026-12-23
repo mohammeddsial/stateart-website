@@ -9,22 +9,19 @@
 <footer class="foot" data-nav="dark">
   <div class="brand-bar full" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="foot-top">
-    <div class="foot-addr">
-      <address><?php echo stateart_br( stateart_mod( 'office' ) ); ?></address>
-      <address><?php echo stateart_br( stateart_mod( 'production' ) ); ?></address>
-      <a class="u" href="https://wa.me/923117778601"><?php echo stateart_is_urdu() ? 'واٹس ایپ بزنس' : 'WhatsApp Business'; ?>: <bdi dir="ltr">0311 7778601</bdi></a><br>
-      <a class="u" dir="ltr" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
-    </div>
-    <ul class="foot-units">
-<?php for ( $i = 1; $i <= 3; $i++ ) : $n = stateart_mod( "unit_{$i}_name" ); if ( ! $n ) { continue; } ?>
-      <li><b><i></i><?php echo esc_html( $n ); ?></b><span><?php echo esc_html( stateart_mod( "unit_{$i}_text" ) ); ?></span></li>
-<?php endfor; ?>
-    </ul>
     <div class="foot-cols">
       <?php stateart_footer_column( 'footer_services', __( 'Services', 'stateart' ) ); ?>
       <?php stateart_footer_column( 'footer_company', __( 'Company', 'stateart' ) ); ?>
       <?php stateart_areas_footer(); ?>
     </div>
+  </div>
+  <div class="foot-contact">
+    <address><?php echo stateart_br( stateart_mod( 'office' ) ); ?></address>
+    <div class="foot-addr">
+      <a class="u" href="https://wa.me/923117778601?text=Hi%20%5BSA%3Awebsite%5D"><?php echo stateart_is_urdu() ? 'واٹس ایپ بزنس' : 'WhatsApp Business'; ?>: <bdi dir="ltr">0311 7778601</bdi></a><br>
+      <a class="u" dir="ltr" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
+    </div>
+    <address class="end"><?php echo stateart_br( stateart_mod( 'production' ) ); ?></address>
   </div>
   <div class="foot-bar">
     <a class="u foot-top-link" href="#main"><?php esc_html_e( 'Back to top', 'stateart' ); ?> ↑</a>
@@ -39,7 +36,6 @@
 $stateart_chips = array_column( stateart_services(), 'name' );
 $stateart_brief_service = stateart_current_service();
 $stateart_phone = preg_replace( '/[^\d+]/', '', (string) stateart_mod( 'person_phone' ) );
-$stateart_wa    = preg_replace( '/\D/', '', (string) stateart_mod( 'person_whatsapp' ) );
 $stateart_photo = stateart_mod( 'person_photo' );
 $stateart_pname = stateart_mod( 'person_name' );
 $stateart_init  = strtoupper( implode( '', array_map( function ( $w ) { return function_exists( 'mb_substr' ) ? mb_substr( $w, 0, 1 ) : substr( $w, 0, 1 ); }, array_slice( preg_split( '/\s+/', trim( (string) $stateart_pname ) ), 0, 2 ) ) ) );
@@ -57,7 +53,7 @@ $stateart_init  = strtoupper( implode( '', array_map( function ( $w ) { return f
 <p class="prefer"><?php esc_html_e( 'Prefer email?', 'stateart' ); ?> <a class="u" dir="ltr" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a></p>
 <?php if ( $stateart_pname ) : ?>
 <div class="contact-person"><p class="cp-kicker"><?php esc_html_e( 'Talk to our team:', 'stateart' ); ?></p><div class="cp-card"><span class="cp-photo" aria-hidden="true"><?php if ( $stateart_photo ) : ?><img src="<?php echo esc_url( $stateart_photo ); ?>" alt=""><?php else : ?><svg class="cp-mark" viewBox="272 24 141 141" aria-hidden="true" focusable="false"><path fill="#fff" d="M296.15,148 L305.64,148 L342.5,56.28 L379.36,148 L388.85,148 L347.62,38.95 L337.38,38.95 Z"/></svg><?php endif; ?></span><div><b><?php echo esc_html( $stateart_pname ); ?></b><small><?php echo esc_html( stateart_mod( 'person_role' ) ); ?></small><?php if ( stateart_mod( 'person_line' ) ) : ?><small class="cp-line"><?php echo esc_html( stateart_mod( 'person_line' ) ); ?></small><?php endif; ?></div>
-<div class="cp-btns"><?php stateart_booking_link( 'cp-btn cp-cal', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="vh">' . esc_html( stateart_mod( 'booking_label' ) ) . '</span>' ); ?><?php if ( $stateart_wa ) : ?><a class="cp-btn cp-wa" href="<?php echo esc_url( 'https://wa.me/' . $stateart_wa . '?text=' . rawurlencode( (string) stateart_mod( 'person_whatsapp_text' ) ) ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'WhatsApp %s', 'stateart' ), $stateart_pname ) ); ?>"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a><?php endif; ?><?php if ( $stateart_phone ) : ?><a class="cp-btn" href="tel:<?php echo esc_attr( $stateart_phone ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'Call %s', 'stateart' ), $stateart_pname ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.4a11 11 0 0 0 7.2 7.2l1.4-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg></a><?php endif; ?><a class="cp-btn" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'Email %s', 'stateart' ), $stateart_pname ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a></div></div></div>
+<div class="cp-btns"><?php stateart_booking_link( 'cp-btn cp-cal', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="vh">' . esc_html( stateart_mod( 'booking_label' ) ) . '</span>' ); ?><?php stateart_whatsapp_link( 'cp-btn cp-wa', sprintf( /* translators: %s: person name */ __( 'WhatsApp %s', 'stateart' ), $stateart_pname ) ); ?><?php if ( $stateart_phone ) : ?><a class="cp-btn" href="tel:<?php echo esc_attr( $stateart_phone ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'Call %s', 'stateart' ), $stateart_pname ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.4a11 11 0 0 0 7.2 7.2l1.4-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg></a><?php endif; ?><a class="cp-btn" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'Email %s', 'stateart' ), $stateart_pname ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a></div></div></div>
 <?php endif; ?>
 </dialog>
 

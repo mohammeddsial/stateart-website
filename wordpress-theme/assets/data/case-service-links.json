@@ -110,7 +110,8 @@
     "packaging"
   ],
   "kfc": [
-    "signage"
+    "signage",
+    "project-execution"
   ],
   "kingdom-group": [
     "branding",
@@ -275,5 +276,14 @@
     "printing",
     "packaging",
     "signage"
+  ],
+  "lahore-photo-album": [
+    "albums"
+  ],
+  "commemorative-medallions": [
+    "medals"
+  ],
+  "punjab-government": [
+    "custom-calligraphy"
   ]
 }

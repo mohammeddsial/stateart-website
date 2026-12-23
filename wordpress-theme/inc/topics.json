@@ -1,26 +1,134 @@
 {
+  "media-planning": {
+    "parent": "outdoor-advertising",
+    "title": "Media planning and buying in Lahore",
+    "seo_title": "Media Planning & Buying in Lahore",
+    "seo_description": "Compare Lahore billboard sites, digital screen airtime and newspaper ads. Get a media plan from Stateart with booking dates and separate production costs.",
+    "cover": "oz-developers-2",
+    "heading": "Where will your customers see the offer in time to act?",
+    "lead": "For a shop opening in Lahore, a billboard just before the turn can guide drivers to the door. A nearby screen can show a weekend offer at shopping time. Stateart compares the sites, dates and costs in a written media plan, then books the placements you approve.",
+    "buying": [
+      "Media bookings and campaign production",
+      [
+        [
+          "Billboard booking and digital screen airtime",
+          "We check billboard availability, the side of the road and the rental period. For digital screens, we compare the time slots, clip length and scheduled plays per hour.",
+          "billboard-advertising"
+        ],
+        [
+          "Newspaper and magazine advertising",
+          "We check the publication, city edition, page, size and issue date before booking the space. Our design team prepares the ad to the newspaper or magazine specifications."
+        ],
+        [
+          "Digital ads and social media management",
+          "With our digital partner, we manage social accounts and run paid campaigns on Google, YouTube, Facebook, Instagram, TikTok and LinkedIn.",
+          "digital-marketing"
+        ],
+        [
+          "TV and digital commercial production",
+          "We write, shoot and edit TVCs and digital commercials. We deliver the finished film to you. We do not plan or buy TV or radio advertising.",
+          "tvc-production"
+        ],
+        [
+          "Product videos and reels",
+          "Show how a product works in a short demo. We can edit the footage for vertical social posts and widescreen displays.",
+          "video-production"
+        ],
+        [
+          "PR and influencer campaigns",
+          "We prepare press material, contact relevant publications and brief creators on the product, audience and release date.",
+          "public-relations"
+        ],
+        [
+          "Brand activations and in-store promotions",
+          "For a product trial, we plan sampling, staff activity and retail displays so shoppers can try the product where they buy it.",
+          "brand-activations"
+        ],
+        [
+          "Campaign reporting and analytics",
+          "Compare spend and reach by channel. We report clicks, enquiries and confirmed orders separately when those records are available."
+        ]
+      ]
+    ],
+    "steps_title": "A media plan for a Saturday opening in Gulberg",
+    "steps": [
+      [
+        "Choose the approach road",
+        "In this example, the shop is just off Main Boulevard. Check the view from the direction shoppers travel. If they pass the turn before they can read the board, choose another site."
+      ],
+      [
+        "Compare the full cost",
+        "Ask for the minimum billboard rental period, printing and fitting costs. Compare that total with a Friday and Saturday screen booking, including any edits to the video."
+      ],
+      [
+        "Approve the schedule before booking",
+        "Suppose the screen runs your offer six times an hour from 4 pm to 8 pm on both days. That gives 48 scheduled plays. Confirm the screen location, clip length and file deadline in writing."
+      ],
+      [
+        "Check delivery and customer response",
+        "Compare the screen operator’s playback log with the 48 planned plays. Give the screen offer a code of its own and ask the cashier to count purchases made with that code."
+      ]
+    ],
+    "brief": "Send your campaign goal, audience, preferred areas, dates and budget range. Include any sites already booked and the length of any video you have.",
+    "related": [
+      "branding",
+      "Explore brand identity and design"
+    ],
+    "project": [
+      "oz-developers",
+      "OZ Developers outdoor campaign",
+      "See the Lahore Sky campaign panels Stateart produced for OZ Developers and how the team prepared for each event. The vehicle artwork is a design concept."
+    ],
+    "breadcrumb_label": "Media planning and buying",
+    "share_cover": true,
+    "faq_title": "Media planning and booking questions",
+    "faq": [
+      [
+        "What is the difference between media planning and media buying?",
+        "Planning identifies the audience, compares channels and sets a budget and timetable. Buying is the next step. We check current rates and reserve the approved space or screen time once the owner confirms availability."
+      ],
+      [
+        "What should a media quote include?",
+        "Ask for the exact site or publication, dates, display hours or issue date, and the price of the space. List design, printing, installation and video editing separately so you can compare quotes for the same work."
+      ],
+      [
+        "Can I book a single digital screen in Lahore?",
+        "Yes. Send your preferred road or landmark, dates, time of day and clip length. We check available slots and the file format accepted by the screen operator."
+      ],
+      [
+        "How can I check whether my ad ran?",
+        "Ask for a dated installation photo for a billboard, a copy of the published page for a newspaper ad or a playback log for a screen where available. A playback log counts plays. It cannot tell you how many people watched."
+      ],
+      [
+        "Does TV commercial production include airtime?",
+        "No. Stateart writes, films and edits TV commercials. We do not plan or buy TV or radio airtime. We can book advertising time on outdoor digital screens."
+      ]
+    ]
+  },
   "flex-printing": {
     "parent": "printing",
     "title": "Flex & panaflex printing in Lahore",
+    "seo_title": "Flex Printing in Lahore | Shop & Event Banners",
+    "seo_description": "Order panaflex printing in Lahore for shop signs, lightboxes and event banners. Get a quote for the print, eyelets, delivery and fitting.",
     "cover": "metco-1",
-    "lead": "Plan panaflex printing in Lahore for shop signs, backlit displays and event banners. Calculate square feet and compare print and fitting costs.",
+    "lead": "Stateart prints flex banners and backlit shop signs in Lahore. For a quote, send the finished size, quantity, deadline and a photo of the display site.",
     "heading": "Will the print hang freely or sit inside a lit frame?",
     "steps": [
       [
         "Frontlit or backlit panaflex?",
-        "Choose frontlit flex for a banner viewed in daylight or under lights aimed at the sign. For a lightbox, request backlit material and check a colour proof with the light switched on. Send a photo of the frame so the printer can allow for the edges."
+        "Use frontlit flex for daylight or lamps aimed at the banner. For a lightbox, send the frame size and the visible opening. Check a backlit sample with the light on before approving the colours."
       ],
       [
-        "For a shop opening",
-        "Measure the clear space between the fixing points. Tell us where the ropes will run so the eyelets and folded edges stay clear of your logo."
+        "Where should the eyelets go?",
+        "Mark the fixing points on a photo of the shopfront or event stage. Ask for a proof showing the folded edges and eyelets. Check that the folds and rings clear your logo, phone number and QR code."
       ],
       [
-        "For a backlit frame",
-        "Send both the visible opening and the frame dimensions. Ask to see a lit sample because colours can look different once the light comes through the print."
+        "Flex printing rates per square foot",
+        "A 7.5 × 2.5 ft banner measures 18.75 sq ft. If a printer rounds each side up to a whole foot, the bill covers 8 × 3 ft, or 24 sq ft. Ask which area the rate applies to and compare the same material weight (GSM)."
       ],
       [
-        "For repeat banners",
-        "List each artwork version and quantity. Confirm whether the rate covers trimming, hems, eyelets and packing by delivery address."
+        "One order for several shops",
+        "Five 6 × 3 ft banners need 90 sq ft of print. Multiply 90 by the quoted rate, then add any separate charges for hems, eyelets, delivery and fitting at each address."
       ]
     ],
     "labels": [
@@ -39,22 +147,38 @@
       "metco",
       "Metco print applications",
       "See how the brand carries across printed materials."
-    ]
+    ],
+    "faq_title": "Flex printing and finishing questions",
+    "faq": [
+      [
+        "How is the printing area calculated for several banners?",
+        "Multiply finished width by height in feet, then by the number of identical banners. Five 6 × 3 ft banners need 90 sq ft of print. Calculate each different size separately."
+      ],
+      [
+        "Which flex should I order for a light box?",
+        "Use backlit flex when light shines through the print from behind. For a banner lit from the front, ask for frontlit flex. Send a photo of the frame with its lights on."
+      ],
+      [
+        "What can change the cost after printing?",
+        "Ask whether the rate includes reinforced edges, eyelets or pole pockets. Tell us how the banner will hang and whether you need delivery or fitting at each shop."
+      ]
+    ],
+    "breadcrumb_label": "Flex & panaflex printing"
   },
   "3d-sign-boards": {
     "parent": "signage",
     "title": "3D sign boards in Lahore",
     "cover": "toppy-2",
-    "lead": "Compare an acrylic sign board with raised 3D letters for your Lahore shop. Check LED lighting, fascia size and installation costs before you order.",
+    "lead": "Stateart makes and installs 3D sign boards in Lahore. Send a shopfront photo and your logo to compare acrylic letters, metal finishes and LED lighting.",
     "heading": "Which shop sign board suits your storefront?",
     "steps": [
       [
-        "Check the lettering at street level",
-        "Print one letter at full size and photograph it from the opposite pavement. Include the shop shutter and neighbouring signs in the photo to judge the available space."
+        "Check the sign maker’s drawing at street level",
+        "Ask for a scaled drawing with letter height, depth and fixing points marked. Print one letter at full size and view it from across the street. Check that the shutter clears the bottom of the letters."
       ],
       [
         "Front-lit or halo-lit?",
-        "An acrylic face carries light through the letter. A halo-lit letter throws light onto the wall behind it. Check the halo against the actual wall colour and texture at night."
+        "For front lighting, check a sample acrylic letter at night for bright spots and dark edges. For a halo, test the glow on your own wall so you can see how its colour and texture affect the light."
       ],
       [
         "Ask for a maintenance drawing",
@@ -78,17 +202,18 @@
       "KFC pylon signage",
       "Compare the sign layout and night views in the installation study."
     ],
-    "seo_title": "3D Sign Boards in Lahore | Acrylic & LED Shop Signs",
+    "seo_title": "3D Sign Board Makers in Lahore | Acrylic & LED Signs",
+    "seo_description": "Compare acrylic sign boards in Lahore for your shop. Choose a printed panel or raised LED letters and ask Stateart for a fabrication and installation quote.",
     "buying": [
       "What changes a 3D sign board quote?",
       [
         [
-          "One acrylic sign board",
-          "A printed face can carry a detailed logo and several colours on one panel. Confirm the acrylic thickness, frame and lighting, then ask whether you can replace the face when the artwork changes."
+          "Printed acrylic sign boards",
+          "A single printed panel keeps fine Urdu lettering, dots and small logo details together. Ask for the sheet thickness in millimetres and the cost of replacing just the face if the artwork changes."
         ],
         [
-          "Individual 3D letters",
-          "Two shops can have the same fascia width and very different quotes. A longer name needs more letters to cut, finish, wire and fit. Ask the sign maker to show letter height and return depth on the drawing."
+          "Cut acrylic or built-up letters?",
+          "Cut letters get their depth from the acrylic sheet. A hollow 3D letter has a separate face and sides with room for LEDs. Ask the maker to mark both the face thickness and the side depth on the drawing."
         ],
         [
           "LED lighting and access",
@@ -99,22 +224,40 @@
     "related": [
       "retail-branding",
       "Coordinate the shop sign with window graphics"
-    ]
+    ],
+    "faq_title": "Questions about 3D sign board prices",
+    "faq": [
+      [
+        "Does the square foot rate include raised letters?",
+        "Ask for separate prices for the backing panel and the letters. A 12 × 3 ft panel covers 36 sq ft. The cost of the letters depends on their height, depth, material and lighting."
+      ],
+      [
+        "Can I keep the existing board and replace the letters?",
+        "Send a straight-on photo and a close-up of the fixing points. We need to check the panel, the frame and any old holes before quoting for new letters."
+      ],
+      [
+        "How do front-lit and halo-lit letters look at night?",
+        "Front-lit letters glow through their faces. Halo-lit letters cast light onto the wall behind them. Ask to see a night view against a surface close to your shopfront colour."
+      ]
+    ],
+    "breadcrumb_label": "3D sign boards"
   },
   "billboard-advertising": {
     "parent": "outdoor-advertising",
     "title": "Billboard advertising in Lahore",
-    "cover": "oz-developers-4",
-    "lead": "Compare billboard sites, print sizes and booking terms for a Lahore campaign. Use the face count to budget for both sides of a hoarding.",
-    "heading": "How to compare two locations",
+    "seo_title": "Billboard Advertising in Lahore - Rates & Booking",
+    "seo_description": "Book billboard advertising in Lahore with Stateart. Compare site rent, printing and installation costs or check digital screen airtime for your dates.",
+    "cover": "oz-developers-2",
+    "lead": "Stateart books billboards in Lahore. Tell us where your customers travel, which way they are heading and when the campaign runs. We check available sites and quote rent separately from design, printing and installation.",
+    "heading": "Which billboard faces your customers?",
     "steps": [
       [
         "Check the approach",
         "Request a photograph from the direction your audience travels. Mark any trees, flyovers or other boards between the viewer and the face. Ask for a second photograph at night for a lit site."
       ],
       [
-        "Separate rent from production",
-        "Record the site code, display dates and number of faces. List artwork adaptation, printing, mounting, lighting and removal on separate lines. Confirm availability and permissions before booking."
+        "Compare the full cost for the same dates",
+        "For a 14-day campaign, ask each supplier for the rent for those 14 days, then add design, printing, fitting and removal. If the minimum booking is a month, include the full amount you would pay."
       ],
       [
         "Agree on proof of display",
@@ -136,12 +279,52 @@
     "project": [
       "oz-developers",
       "OZ Developers outdoor campaign",
-      "See how the same campaign identity works on roadside panels and a mobile display."
+      "See how the Lahore Sky design uses the tower outline and a short line of text on roadside panels. The gallery shows mockups based on the campaign artwork."
+    ],
+    "buying": [
+      "Billboard rental or digital screen airtime?",
+      [
+        [
+          "Printed billboard rental",
+          "Reserve one face for the agreed dates. On Main Boulevard in Gulberg, for example, two faces on the same structure can serve opposite directions. Ask for the approach photo for the face in your quote."
+        ],
+        [
+          "Digital billboard airtime",
+          "Compare the clip length, plays per hour and active hours. A 10-second ad played 6 times an hour for 8 hours gives 48 scheduled plays a day. Ask which playback report the screen operator can supply."
+        ]
+      ]
+    ],
+    "related": [
+      "flex-printing",
+      "Compare flex printing and finishing options"
+    ],
+    "brief": "Share your preferred locations, campaign dates and budget. For a digital booking, include the clip length and preferred hours.",
+    "jump_label": "Rates and booking",
+    "steps_title": "How to compare billboard rates in Lahore",
+    "faq_title": "Billboard booking questions",
+    "calculator_title": "Billboard print area estimator",
+    "share_cover": true,
+    "breadcrumb_label": "Billboard advertising",
+    "faq": [
+      [
+        "How much does it cost to rent a billboard in Lahore?",
+        "The rate depends on the exact location, traffic direction, face size, lighting and booking period. Send a map pin or preferred route, dates and budget for a current quote. The estimator measures print area only."
+      ],
+      [
+        "Can you print and fit a billboard I have already booked?",
+        "Yes. Send the frame dimensions, artwork specifications, site photo and installation window. We can quote for printing and fitting without charging for another booking."
+      ],
+      [
+        "How do I check that my ad ran?",
+        "For a printed board, match dated installation photos to the booked face and site. For a digital screen, compare the available playback log with the agreed dates, hours and number of plays. A play count does not measure how many people saw the ad."
+      ]
     ]
   },
   "exhibition-stall-fabrication": {
     "parent": "exhibition-stands",
     "title": "Exhibition stall fabrication in Lahore",
+    "seo_title": "Custom Exhibition Stall Fabrication in Lahore",
+    "seo_description": "Planning an exhibition stall in Lahore? Calculate the floor area, compare a shell scheme with a custom booth and use your venue plan to request a quote.",
     "cover": "gsk-1",
     "lead": "Turn your floor plan into a build list for a trade show. Compare a shell scheme with a custom booth and calculate the floor area.",
     "heading": "Plan the stand before the build",
@@ -175,7 +358,23 @@
       "gsk",
       "GSK exhibition concept",
       "See how visitors can spot two product ranges from the aisle."
-    ]
+    ],
+    "faq_title": "Exhibition stall fabrication questions",
+    "faq": [
+      [
+        "What should I send before requesting a stall design?",
+        "Send the organiser’s floor plan, stall number, open sides, height limit and setup hours. Mark the largest product on the plan so the designer can allow space for visitors to try it."
+      ],
+      [
+        "How much of a 6 × 3 m stall can visitors use?",
+        "The floor covers 18 m². If storage takes 3 m² and a counter takes 2 m², 13 m² remain before allowing for displays, seating and access."
+      ],
+      [
+        "Does stall fabrication include dismantling?",
+        "Check the quote for installation, dismantling and return transport. Confirm the venue access window after the show and list which signs or display units you want to keep."
+      ]
+    ],
+    "breadcrumb_label": "Exhibition stall fabrication"
   },
   "vehicle-branding": {
     "parent": "outdoor-advertising",
@@ -212,7 +411,7 @@
     "project": [
       "oz-developers",
       "OZ Developers mobile display",
-      "Explore the scale model and branding on a campaign vehicle."
+      "See the proposed vehicle design for OZ Developers. The mockup shows how a scale model and graphics could share the space on a campaign vehicle."
     ],
     "seo_title": "Vehicle Branding in Lahore | Car & Fleet Graphics",
     "buying": [
@@ -235,26 +434,43 @@
     "related": [
       "printing",
       "Compare vinyl printing and finishing options"
-    ]
+    ],
+    "faq_title": "Vehicle wrap and fleet branding questions",
+    "faq": [
+      [
+        "What photos do I need for a vehicle branding quote?",
+        "Send photos of both sides and the rear of each vehicle model. Include the model year, vehicle count and whether you want door logos, side panels or a full wrap."
+      ],
+      [
+        "Can one design fit vans of different sizes?",
+        "Keep the same logo and colours, then arrange the design again for each body shape. A side panel sized for a large van will not fit a small one. Tell us how many vehicles you have of each model."
+      ],
+      [
+        "How long will each vehicle be off the road?",
+        "Allow time for cleaning, old vinyl removal, fitting and inspection. Send the depot location and the hours each vehicle is available so we can plan batches around delivery shifts."
+      ]
+    ],
+    "breadcrumb_label": "Vehicle branding",
+    "seo_description": "Get a vehicle branding quote in Lahore for car door logos, van graphics or full wraps. Compare vinyl coverage and plan fitting around your delivery schedule."
   },
   "retail-branding": {
     "parent": "branding",
     "title": "Retail branding in Lahore",
-    "cover": "halka-phulka-1",
-    "lead": "Plan window graphics, shelf strips and counter displays for a retail rollout. Calculate how many printed pieces each shop needs.",
+    "cover": "hush-puppies-1",
+    "lead": "Stateart prints and fits window graphics, shelf strips and point-of-sale displays for shops and retail chains in Lahore.",
     "heading": "Build a kit for each shop format",
     "steps": [
       [
-        "Start with the smallest branch",
-        "Record the available glass, shelf edges and till space. Test the headline at the entrance and the product offer at arm’s length before scaling up."
+        "Window, shelf or counter?",
+        "Announce the sale on the window. Use a shelf strip to mark which pack is on offer and a counter display for small items shoppers can add at checkout."
       ],
       [
-        "Choose the right surface",
-        "Ask for a removable sample on the actual glass for short promotions. Check shelf strips against the holder profile and allow for labels that staff need to replace."
+        "Test one shop first",
+        "Try removable film on the actual glass. Fit a sample strip in the shelf holder and ask staff to change a price label. Check that the strip stays in place."
       ],
       [
-        "Pack by branch",
-        "Give each kit a store code and a packing list. Include a reference photo and ask the installer to send the same view after fitting."
+        "Request a quote by branch",
+        "Send the branch code, window size, shelf count and fitting date for each shop. Ask for printing, packing and installation costs per outlet."
       ]
     ],
     "labels": [
@@ -268,7 +484,30 @@
       12,
       4,
       3
-    ]
+    ],
+    "project": [
+      "hush-puppies",
+      "Hush Puppies storefront and sale screen",
+      "The illuminated name stays above the entrance while the window screen shows changing offers. The mockups use footage from the store."
+    ],
+    "seo_title": "Retail Branding in Lahore | In-Store Displays",
+    "seo_description": "Plan retail branding in Lahore with window graphics, shelf strips and counter displays. Calculate quantities per shop and get a print and fitting quote.",
+    "faq_title": "Retail display and shop branding questions",
+    "faq": [
+      [
+        "How many shelf strips should I order for several shops?",
+        "Group shops with the same shelf layout. For 12 shops with four shelves each and three strips per shelf, order 144 strips before spares. Check the strip length for each layout."
+      ],
+      [
+        "Can the same window graphic fit every branch?",
+        "Measure each glass pane separately. Mark door handles, frames and the areas customers need to see through. Keep the main offer clear of the joints between panes."
+      ],
+      [
+        "What should we check at the first shop before printing for the rest?",
+        "Check the shelf fit, the view from the entrance and whether staff can restock products easily. Use a photo of the approved display to guide the other branches."
+      ]
+    ],
+    "breadcrumb_label": "Retail branding"
   },
   "smd-screens": {
     "parent": "events-stages",
@@ -286,12 +525,16 @@
         "For a permanent screen, share the mounting location, hours of use and the direction of sunlight. Compare brightness under the actual lighting, front or rear access for maintenance, spare modules and warranty coverage."
       ],
       [
-        "Pixel pitch and artwork",
-        "Pixel pitch is the distance between neighbouring pixel centres. A 4 m wide display at 2.5 mm pitch has about 1,600 pixels across. Ask for the final pixel dimensions before exporting slides or video so small text stays legible."
+        "Which pixel pitch suits your audience?",
+        "A 4 m wide screen at 2.5 mm pitch has about 1,600 pixels across. Compare two pitches using your smallest slide text from the nearest seat. Check the back row too, then confirm the final pixel dimensions before export."
       ],
       [
         "Installation and handover",
         "Arrange a site survey with the venue team to check support, access and power. Test the presentation, camera feed and backup input before the audience arrives. For permanent screens, agree who will maintain the controller and modules."
+      ],
+      [
+        "Need airtime on an existing screen?",
+        "Stateart also books digital screen airtime. For an ad slot, send the area, dates, daily hours and clip length. The screen estimator covers equipment only."
       ]
     ],
     "labels": [
@@ -311,7 +554,8 @@
       "Netpac Road Show",
       "See the central screen and stage branding from the audience viewpoint."
     ],
-    "seo_title": "SMD Screen Price in Lahore | Rental & Installation",
+    "seo_title": "SMD Screen Rental & Installation in Lahore",
+    "seo_description": "Get an SMD screen rental or installation quote in Lahore. Compare LED wall size, pixel pitch, rehearsal time, operator fees and mounting costs.",
     "buying": [
       "How to compare SMD screen prices in Pakistan",
       [
@@ -332,6 +576,390 @@
     "related": [
       "exhibition-stall-fabrication",
       "Plan the space for an exhibition screen"
-    ]
+    ],
+    "faq_title": "SMD screen rental and installation questions",
+    "faq": [
+      [
+        "How do I compare two SMD screen rental quotes?",
+        "Check the actual screen dimensions, pixel pitch and rental hours. Ask whether transport, the support structure, setup, an operator and removal are included. Count rehearsal time as well as the event."
+      ],
+      [
+        "What size video file should I send for a stage screen?",
+        "Ask for the final width and height in pixels before exporting the video. A 4 × 2.25 m display has a 16:9 shape, but the number of pixels depends on the panels used."
+      ],
+      [
+        "Can an SMD screen hang, or must it stand on the floor?",
+        "That depends on the weight the venue can support. Send photos of the stage and ceiling, any truss details and the power supply available. We choose the support after checking them."
+      ]
+    ],
+    "breadcrumb_label": "SMD screen rental, sales & installation"
+  },
+  "digital-marketing": {
+    "parent": "media-planning",
+    "title": "Digital marketing in Lahore",
+    "seo_title": "Digital Marketing Agency in Lahore",
+    "seo_description": "Run Google, YouTube and social ads with a Lahore digital marketing agency. Stateart manages content and reports ad spend, enquiries and orders separately.",
+    "cover": "johnny-and-jugnu-1",
+    "heading": "What should happen after someone clicks?",
+    "lead": "Stateart and our digital partner manage paid ads and social media for Lahore businesses. Set a goal for bookings, quote requests or store visits before setting a budget.",
+    "jump_label": "Compare channels",
+    "buying": [
+      "Where should you advertise?",
+      [
+        [
+          "Google Search ads",
+          "For a clinic in Johar Town, a search for an appointment nearby can lead straight to a booking page. Match each ad to the service, location and hours shown on that page."
+        ],
+        [
+          "YouTube, Instagram and TikTok",
+          "Show the product in use. Try one video that opens with a demonstration and another that opens with a price. Keep the audience and offer the same to compare the two versions."
+        ],
+        [
+          "Facebook and LinkedIn campaigns",
+          "For a local event, test a Facebook registration ad. For corporate sales, a LinkedIn campaign can invite buyers in specific roles to request a proposal. Agree on what counts as a suitable enquiry."
+        ],
+        [
+          "Social media management",
+          "Build a posting calendar around launches, offers and recurring customer questions. Define who approves artwork, publishes posts and passes sales questions to your team."
+        ],
+        [
+          "SEO and market research",
+          "Our partner helps with search engine optimisation and market research. Share the questions you want answered, your website and the audience you want to reach."
+        ]
+      ]
+    ],
+    "steps_title": "What a campaign report should tell you",
+    "steps": [
+      [
+        "How much did we spend?",
+        "Ask for platform spend, management fees and content production as separate amounts. Compare the same dates across platforms and check which costs each total includes."
+      ],
+      [
+        "How many people contacted us?",
+        "A WhatsApp button click shows interest. Count a message when it reaches your team. Report completed forms and calls separately and check for duplicate enquiries."
+      ],
+      [
+        "Which enquiries became orders?",
+        "For example, if 40 clicks lead to eight messages and two confirmed orders, report all three figures. Match orders to the campaign only where your sales records support the connection."
+      ]
+    ],
+    "brief": "Send your website or profile links, service area, monthly ad budget and preferred customer action. Tell us how your team records enquiries.",
+    "related": [
+      "video-production",
+      "Plan videos for your ads"
+    ],
+    "project": [
+      "johnny-and-jugnu",
+      "Johnny & Jugnu packaging concept",
+      "Compare the front and side of the bucket in these AI mockups. Which view would make the brand easiest to recognise in a small mobile ad?"
+    ],
+    "faq_title": "Paid advertising and reporting questions",
+    "faq": [
+      [
+        "How much of my budget goes to the ad platforms?",
+        "Ask for separate amounts for ad spend, campaign management and creative work. Stateart and our digital partner can then show which costs change when you extend the campaign."
+      ],
+      [
+        "Should I start with Google Search or social ads?",
+        "Search ads suit a customer already looking for a service, such as a sign maker in Lahore. A short social video can show how a new product works. Compare the cost of a relevant enquiry from each channel."
+      ],
+      [
+        "Does a WhatsApp click count as an enquiry?",
+        "A click can open a chat without sending a message. Count a received message as an enquiry and track quotes and confirmed orders separately."
+      ]
+    ],
+    "breadcrumb_label": "Digital marketing"
+  },
+  "video-production": {
+    "parent": "media-planning",
+    "title": "Video production in Lahore",
+    "seo_title": "Video Production in Lahore for Products and Reels",
+    "seo_description": "Plan a TV commercial, product video or social reel in Lahore. Stateart handles scripts, filming, editing, voice-over and versions for different screens.",
+    "cover": "pepsi-1",
+    "heading": "One shoot, several ways to tell the story",
+    "lead": "Stateart produces TV commercials, product videos and reels in Lahore. Tell us where the film will run so we can plan the shots, sound and framing before the shoot.",
+    "jump_label": "Production options",
+    "buying": [
+      "Which video fits your brief?",
+      [
+        [
+          "TV commercial production",
+          "Start with one message and a running time. A storyboard shows when the product appears, what the voice-over says and how long the final offer stays on screen. Confirm the channel specifications before export."
+        ],
+        [
+          "Product demonstrations",
+          "For a kitchen appliance, show the controls, the action and the finished dish. Close shots can answer a buyer’s question about size or operation better than a list of features."
+        ],
+        [
+          "Reels and short ads",
+          "For a vertical phone screen, frame the action upright and leave room for captions. Film a second opening shot so you can test a different first impression without repeating the whole shoot."
+        ],
+        [
+          "Language and delivery files",
+          "List the Urdu and English voice tracks, subtitles, durations and screen sizes you need. A wide TV edit and a vertical reel may need different graphics and closing frames."
+        ],
+        [
+          "Commercial photography and animation",
+          "Plan still photographs alongside the video shoot. For animation or motion graphics, we agree on the style, duration and file formats with our partner."
+        ]
+      ]
+    ],
+    "steps_title": "What changes a video production quote?",
+    "steps": [
+      [
+        "Script and approvals",
+        "Share the product claims, prices and brand guidelines. Agree on who approves the script and storyboard before arranging locations or booking talent."
+      ],
+      [
+        "Shoot days and locations",
+        "A tabletop shoot in one room needs a different crew and schedule from a film that moves between a factory and a showroom. Include access hours, products, presenters and props in the brief."
+      ],
+      [
+        "Editing and usage",
+        "Agree on review rounds, music, usage period and final files. Ask for a separate price for raw footage, project files or animation with our production partner."
+      ]
+    ],
+    "brief": "Send a reference video, product details, filming location, languages, delivery date and budget. List every version you want to publish.",
+    "related": [
+      "tvc-production",
+      "Get a TV commercial produced"
+    ],
+    "project": [
+      "pepsi",
+      "Pepsi display concept",
+      "These AI mockups compare a tall screen with a wide presentation box. Use them to plan how the logo will fit a vertical reel and a widescreen video."
+    ],
+    "faq_title": "Product video and reel questions",
+    "faq": [
+      [
+        "Can one shoot cover a vertical reel and a widescreen video?",
+        "Yes, if both formats are in the shot list. We check the product, hands and label in each frame and film a separate close-up when cropping would hide a key detail."
+      ],
+      [
+        "What should I prepare for a product demonstration?",
+        "Bring a working sample, its packaging and anything needed to use it. Tell us the first action the customer should take and the result the camera needs to show."
+      ],
+      [
+        "Can I request English and Urdu versions of the same film?",
+        "Yes. Specify whether you need subtitles, a new voice-over or different on-screen text. Approve the product names and the wording of the offer in both languages before editing."
+      ]
+    ],
+    "breadcrumb_label": "Video production"
+  },
+  "public-relations": {
+    "parent": "media-planning",
+    "title": "Public relations in Lahore",
+    "seo_title": "PR Agency in Lahore for Press and Influencer Campaigns",
+    "seo_description": "Work with Stateart in Lahore on press releases, media outreach and influencer campaigns. Plan a launch and track editorial coverage and paid posts separately.",
+    "cover": "changan-the-next-leap-1",
+    "heading": "What makes your announcement newsworthy?",
+    "lead": "Stateart helps Lahore businesses prepare press releases, approach relevant journalists and brief creators. We start with what has changed and why it matters to their audience.",
+    "jump_label": "PR services",
+    "buying": [
+      "How press outreach and paid content differ",
+      [
+        [
+          "Press releases and media kits",
+          "For a new facility, lead with the opening date, location and what visitors can do there. Supply approved facts, a named spokesperson, a short quote and photographs with captions and credits."
+        ],
+        [
+          "Media relations",
+          "We match the story to journalists who cover the subject and offer interview times or supporting material. Each publication decides whether to cover the story, when it runs and how it is edited."
+        ],
+        [
+          "Influencer campaigns",
+          "Review the creator’s audience location, language and previous work. Agree on the format, posting date, paid partnership disclosure and how long your brand can reuse the content."
+        ],
+        [
+          "What affects the fee?",
+          "Separate writing and outreach fees from creator payments, production and paid placements. An interview request and a contracted sponsored video have different costs and approval steps."
+        ]
+      ]
+    ],
+    "steps_title": "A launch plan for a Lahore showroom",
+    "steps": [
+      [
+        "Before the event",
+        "For a showroom opening on MM Alam Road, confirm the public opening hours, press preview time and who can answer product questions. Send one approved fact sheet to every spokesperson."
+      ],
+      [
+        "On launch day",
+        "Arrange interviews and product demonstrations. Keep a record of requests for photos, prices or technical details so the right person can follow up."
+      ],
+      [
+        "After the launch",
+        "Review published links, dates and key messages. List editorial mentions separately from paid creator posts. If a post includes a tracked link, report visits and confirmed enquiries separately."
+      ]
+    ],
+    "brief": "Send your announcement, intended audience, launch date, spokesperson availability and budget. Mention any publications or creators you have in mind.",
+    "related": [
+      "brand-activations",
+      "Plan an in-store brand activation"
+    ],
+    "project": [
+      "changan-the-next-leap",
+      "Changan stage concept",
+      "This AI mockup shows the event title across a stage. Use it to check whether the name would still be visible in a tightly framed press photo."
+    ],
+    "faq_title": "Press coverage and influencer questions",
+    "faq": [
+      [
+        "Does sending a press release guarantee publication?",
+        "No. Each editor decides what to publish. We can prepare a release, approach relevant journalists and record which outlets publish the story. Paid placements need a separate agreement."
+      ],
+      [
+        "What should go in a launch media kit?",
+        "Include the announcement, date, venue, spokesperson and contact details. Supply approved photos with captions and identify the people shown so a reporter can check names and roles."
+      ],
+      [
+        "Can we use an influencer’s post in paid ads?",
+        "Agree on paid use with the creator before the campaign. Specify the platforms, duration, edits and fee in writing. A fee for posting on the creator’s account may cover that post alone."
+      ]
+    ],
+    "breadcrumb_label": "Public relations"
+  },
+  "brand-activations": {
+    "parent": "media-planning",
+    "title": "Brand activations in Lahore",
+    "seo_title": "Brand Activations and BTL Marketing in Lahore",
+    "seo_description": "Plan a brand activation in Lahore with Stateart. Compare sampling, in-store promotions and live demos, from staffing and display production to reporting.",
+    "cover": "toppy-3",
+    "heading": "What will shoppers try, see or take home?",
+    "lead": "Stateart runs brand activations, roadshows and product sampling in Lahore. We coordinate the displays, staff and demonstrations for each venue.",
+    "jump_label": "Activation formats",
+    "buying": [
+      "Choosing a BTL activity for your venue",
+      [
+        [
+          "Product sampling",
+          "For a new drink, place the sampling counter where shoppers can also find a full pack. Agree on sample size, stock per shift, refill times and how staff will record what they hand out."
+        ],
+        [
+          "Live demonstrations",
+          "A product that needs explanation may benefit from a short guided trial. Allow room for a demonstrator, a waiting area and a clear route to the shelf or sales desk."
+        ],
+        [
+          "In-store displays",
+          "For a promotion across several branches, send a photo and floor dimensions for each store. We adapt the counter, shelf graphics and offer signs to the available space and produce them in-house."
+        ],
+        [
+          "Staff and venue costs",
+          "Compare quotes by outlet, day and shift. List promoters, uniforms, transport, display fabrication, setup and removal separately. Confirm venue charges and permission with each location."
+        ]
+      ]
+    ],
+    "steps_title": "A weekend sampling plan for two Lahore stores",
+    "steps": [
+      [
+        "Before opening",
+        "For example, a Gulberg supermarket may allow a freestanding counter while a smaller DHA outlet only has shelf space. Confirm both footprints before printing the artwork."
+      ],
+      [
+        "During each shift",
+        "Give both teams the same product explanation and offer. Log starting stock, samples distributed, damaged packs and remaining stock by location."
+      ],
+      [
+        "At handover",
+        "Compare store photos, shift records and sample counts. If the retailer shares checkout data, show redemptions separately so the team can distinguish trials from purchases."
+      ]
+    ],
+    "brief": "Share the product, outlet list, dates, shift hours, expected samples and budget. Include venue photos and any display restrictions.",
+    "related": [
+      "digital-marketing",
+      "Promote your activation online"
+    ],
+    "project": [
+      "toppy",
+      "Toppy tabletop game concept",
+      "In this AI mockup, a table becomes a game while guests wait. Consider what customers can do in the time they spend at your counter."
+    ],
+    "faq_title": "Sampling and brand activation questions",
+    "faq": [
+      [
+        "How many samples should I send to a store activation?",
+        "Estimate the number of trials per hour and multiply by staffed hours and stores. At 20 trials an hour for four hours in two shops, plan for 160 samples before adding spares."
+      ],
+      [
+        "What should the venue confirm before setup?",
+        "Confirm the permitted space, entry time, power supply and rules for demonstrations or sampling. Mark the queue on the floor plan so it leaves the checkout and aisles clear."
+      ],
+      [
+        "How do we know whether a trial led to a sale?",
+        "Give participants a store-specific offer code and record redemptions at checkout. Report trials, codes used and confirmed purchases separately. Sales without a code need other evidence before you attribute them to the event."
+      ]
+    ],
+    "breadcrumb_label": "Brand activations"
+  },
+  "tvc-production": {
+    "parent": "media-planning",
+    "cover": "hush-puppies-2",
+    "project": [
+      "hush-puppies",
+      "Hush Puppies screen concept",
+      "These AI mockups show a fixed headline while the shoes change. Try the same test on your TV spot. Can viewers still read the offer when the product changes?"
+    ],
+    "title": "TVC production in Lahore",
+    "seo_title": "TVC Production in Lahore for TV and Digital Commercials",
+    "seo_description": "Get a TV commercial produced in Lahore. Stateart develops the script and storyboard, films your product and delivers finished TVC and digital edits.",
+    "heading": "What should viewers remember after the last frame?",
+    "lead": "Stateart produces TV commercials (TVCs) and digital video commercials (DVCs) in Lahore. We deliver the finished film. We do not book TV or radio airtime.",
+    "jump_label": "Production stages",
+    "buying": [
+      "From the first script to the final cut",
+      [
+        [
+          "Creative brief and script",
+          "Tell us who the commercial is for, the one thing they should remember and what they should do next. We turn the approved message into a timed script."
+        ],
+        [
+          "Storyboard and shot list",
+          "For a food launch, the opening shot might show the finished dish. The next shows the pack and the last gives the offer. We map those frames before the shoot."
+        ],
+        [
+          "Filming and sound",
+          "We plan locations, presenters, product shots and voice-over. Confirm the Urdu and English pronunciations of the brand name before recording."
+        ],
+        [
+          "Editing and delivery",
+          "Review the edit, graphics, sound and closing frame. We export the approved TV master to the specifications you supply and prepare shorter versions for digital use."
+        ]
+      ]
+    ],
+    "steps_title": "What affects the cost of TVC production?",
+    "steps": [
+      [
+        "Shoot requirements",
+        "A studio product shot and a location shoot with actors require different crews, equipment and time. List the locations, products and people that must appear."
+      ],
+      [
+        "Lengths and versions",
+        "A 30-second film and a 10-second edit can share footage. Plan extra vertical shots at the start if you also need reels or digital screen ads."
+      ],
+      [
+        "Usage and approvals",
+        "Agree on music, talent usage, languages, revisions and final files before filming. Your production quote covers making the commercial. Arrange broadcast placement separately."
+      ]
+    ],
+    "brief": "Send a product description, reference film, target duration, languages, production budget and delivery date. Include any required file specifications.",
+    "related": [
+      "video-production",
+      "Explore product videos and reels"
+    ],
+    "faq_title": "TV commercial production questions",
+    "faq": [
+      [
+        "Does Stateart book TV or radio advertising with a TVC?",
+        "No. Stateart produces the commercial, from script and filming to editing and final delivery. We do not plan or buy TV or radio airtime. Outdoor digital screen airtime is available separately."
+      ],
+      [
+        "Can a 30-second commercial also work as a 10-second ad?",
+        "Yes. Plan the shorter script before filming. Choose one product benefit, a clear product shot and a final offer that viewers have time to read. Include both edits in the quote."
+      ],
+      [
+        "What affects the cost of producing a TV commercial?",
+        "The main costs depend on shoot days, locations, cast, sets, editing and music. Specify where and for how long the film will run so talent and music usage can be quoted accurately."
+      ]
+    ],
+    "breadcrumb_label": "TVC production"
   }
 }

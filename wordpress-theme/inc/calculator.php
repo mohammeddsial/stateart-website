@@ -1,8 +1,11 @@
 <?php
-/** Serve the standalone calculator with its own offline scope, without permalink changes. */
+/** Serve the standalone estimator with its own offline scope, without permalink changes. */
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/whatsapp.php';
 require_once __DIR__ . '/quotation-rates.php';
+require_once __DIR__ . '/print-pricing.php';
+require_once __DIR__ . '/gift-design.php';
+require_once __DIR__ . '/estimator-services.php';
 add_action(
 	'parse_request',
 	static function ( $wp ) {
@@ -10,8 +13,19 @@ add_action(
 			return;
 		}
 		$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
-		$urdu_root = 0 === strpos( (string) $path, '/urdu/calculator' );
-		$base = $urdu_root ? '/urdu/calculator/' : '/calculator/';
+		if ( preg_match( '~^/(urdu/)?calculator(?:/index\.html|/)?$~D', (string) $path, $old ) ) {
+			$target = home_url( empty( $old[1] ) ? '/estimator/' : '/urdu/estimator/' );
+			wp_safe_redirect( add_query_arg( wp_unslash( $_GET ), $target ), 301 );
+			exit;
+		}
+		if ( in_array( $path, array( '/calculator/sw.js', '/urdu/calculator/sw.js' ), true ) ) {
+			header( 'Content-Type: application/javascript' );
+			header( 'Cache-Control: no-store' );
+			echo "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.registration.unregister()));";
+			exit;
+		}
+		$urdu_root = 0 === strpos( (string) $path, '/urdu/estimator' );
+		$base = $urdu_root ? '/urdu/estimator/' : '/estimator/';
 		$root = wp_parse_url( home_url( $base ), PHP_URL_PATH );
 		if ( $path === rtrim( $root, '/' ) ) {
 			wp_safe_redirect( add_query_arg( wp_unslash( $_GET ), home_url( $base ) ), 301 );
@@ -26,6 +40,13 @@ add_action(
 			'manifest.webmanifest'       => 'application/manifest+json',
 			'sw.js'                      => 'application/javascript',
 			'services.js'                => 'application/javascript',
+			'app.js'                     => 'application/javascript',
+			'app.css'                    => 'text/css; charset=UTF-8',
+			'wordmark.svg'               => 'image/svg+xml',
+			'print-catalog.js'           => 'application/javascript',
+			'print-products.js'          => 'application/javascript',
+			'print-products.css'         => 'text/css; charset=UTF-8',
+			'tracking.js'                => 'application/javascript',
 			'stateart-wordmark-white.svg' => 'image/svg+xml',
 			'icons/favicon.svg'          => 'image/svg+xml',
 			'icons/apple-touch-icon.png' => 'image/png',
@@ -36,7 +57,9 @@ add_action(
 		if ( ! isset( $types[ $name ] ) ) {
 			return;
 		}
-		$file = get_template_directory() . '/assets/calculator/' . $name;
+		$file = 'tracking.js' === $name
+			? get_template_directory() . '/assets/js/lead-tracking.js'
+			: get_template_directory() . '/assets/calculator/' . $name;
 		if ( ! is_readable( $file ) ) {
 			return;
 		}
@@ -44,9 +67,14 @@ add_action(
 		header( 'Content-Type: ' . $types[ $name ] );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Cache-Control: no-cache' );
-		if ( $urdu_root && 'index.html' === $name ) {
+		if ( 'index.html' !== $name ) {
+			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) readfile( $file );
+			exit;
+		}
+		$html = stateart_estimator_html( stateart_editor_calculator_html( file_get_contents( $file ) ) );
+		if ( $urdu_root ) {
 			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
-				echo stateart_render_urdu( file_get_contents( $file ), $base, home_url(), get_template_directory_uri() . '/assets' );
+				echo stateart_render_urdu( $html, $base, home_url(), get_template_directory_uri() . '/assets' );
 			}
 			exit;
 		}
@@ -55,12 +83,12 @@ add_action(
 			header( 'X-Robots-Tag: noindex' );
 			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
 				$demo = wp_json_encode( stateart_rate_data( true ), JSON_HEX_TAG | JSON_HEX_AMP );
-				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', file_get_contents( $file ) );
+				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', stateart_estimator_html( stateart_editor_calculator_html( file_get_contents( $file ) ) ) );
 			}
 			exit;
 		}
 		if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
-			readfile( $file );
+			echo $html;
 		}
 		exit;
 	},
@@ -69,20 +97,21 @@ add_action(
 
 
 /** A service-specific shortcut in the hero tag list. */
-function stateart_calculator_link( $tab = '' ) {
-    $url = home_url( '/calculator/' );
+function stateart_estimator_link( $tab = '' ) {
+    $url = home_url( '/estimator/' );
     if ( $tab ) {
         $url = add_query_arg( 'tab', $tab, $url );
     }
     ?>
-    <li style="padding:0;background:#ffe600;color:#101d43"><a style="display:block;padding:12px 18px;font-weight:600" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Smart calculator', 'stateart' ); ?> <span aria-hidden="true">↗</span></a></li>
+    <li style="padding:0;background:var(--yellow,#ffe600);color:var(--navy,#451638)"><a style="display:block;padding:12px 18px;font-weight:600" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Smart Estimator', 'stateart' ); ?> <span aria-hidden="true">↗</span></a></li>
     <?php
 }
 
 /** Use the existing brief form, including its validation, CAPTCHA and CF7 Mail (2). */
 add_action( 'wp_footer', static function () {
  if ( is_page( array( 'contact', 'flex-printing', 'smd-screens' ) ) ) {
-  $path = '/assets/js/calculator-quote.js';
+  if ( is_page( 'contact' ) ) echo stateart_estimator_data();
+  $path = '/assets/js/estimator-quote.js';
   printf( '<script data-no-defer="1" data-no-optimize="1" src="%s"></script>', esc_url( get_template_directory_uri() . $path . '?v=' . filemtime( get_template_directory() . $path ) ) );
  }
 }, 99 );

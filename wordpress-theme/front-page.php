@@ -51,17 +51,26 @@ get_header();
 </div></div>
 
 <!-- 4. Introduction / About us -->
+<div class="reveal-wrap">
 <section class="intro pad" id="intro">
   <span id="about" class="anchor" aria-hidden="true"></span><?php if ( stateart_mod( 'intro_kicker' ) ) : ?><p class="intro-kicker"><?php echo esc_html( stateart_mod( 'intro_kicker' ) ); ?></p><?php endif; ?>
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'intro_title' ) ); ?></h2>
   <div class="intro-foot">
     <p class="lines"><?php echo stateart_br( stateart_mod( 'intro_text' ) ); ?></p>
+    <?php $campaign_page = stateart_page( 'services/media-planning' ); ?>
+    <?php if ( $campaign_page && ! $campaign_page->post_password ) : ?>
+    <a class="u" href="<?php echo esc_url( get_permalink( $campaign_page ) ); ?>">Plan a campaign ↗</a>
+    <?php endif; ?>
   </div>
   <img class="intro-storefront" width="1280" height="853" src="<?php echo esc_url( get_template_directory_uri() . '/assets/css/stateart-storefront.jpeg' ); ?>" alt="Stateart shopfront with colourful window graphics and a pavement sign">
 </section>
 
 <!-- 5. Services with hover image stacks -->
-<section class="services pad" id="services" aria-label="<?php esc_attr_e( 'Services', 'stateart' ); ?>">
+<section class="services stage pad" id="services" data-nav="dark" aria-label="<?php esc_attr_e( 'Services', 'stateart' ); ?>">
+  <img class="svc-back" src="<?php echo esc_url( stateart_mod( 'svc_1_img_1' ) ); ?>" alt="" loading="lazy">
+  <p class="svc-side"><?php esc_html_e( 'Everything your brand needs', 'stateart' ); ?></p>
+  <div class="svc-cloud">
+  <span class="svc-bracket open" aria-hidden="true">(</span>
   <ul class="svc">
 <?php for ( $i = 1; $i <= 6; $i++ ) : $t = stateart_mod( "svc_{$i}_title" ); if ( ! $t ) { continue; }
 	$imgs = array();
@@ -92,8 +101,66 @@ get_header();
     <li><a href="<?php echo esc_url( $service['url'] ); ?>" data-cursor="<?php esc_attr_e( 'View', 'stateart' ); ?>" data-imgs="<?php echo esc_attr( implode( ',', $images ) ); ?>"><?php echo esc_html( $service['name'] ); ?></a></li>
 <?php endforeach; ?>
   </ul>
+  <span class="svc-bracket close" aria-hidden="true">)</span>
+  </div>
+  <p class="svc-side end"><?php esc_html_e( 'from one team in Lahore', 'stateart' ); ?></p>
   <div class="svc-stack" aria-hidden="true"></div>
   <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_services_url() ); ?>">View all services <span aria-hidden="true">→</span></a></div>
+</section>
+
+</div>
+
+<!-- One full screen for each main service, then the case studies. -->
+<section class="svc-full" data-nav="dark" aria-label="<?php esc_attr_e( 'Our main services', 'stateart' ); ?>">
+<?php
+$short = array(
+	'signage'              => 'Shop signboards, 3D letters, LED signs and wayfinding, made and installed.',
+	'outdoor-advertising'  => 'Billboards, streamers and mall branding, planned, printed and put up.',
+	'events-stages'        => 'Stages, backdrops, screens and lighting for launches and ceremonies.',
+	'architectural-models' => 'Scale models for housing schemes, towers, malls and sales offices.',
+	'festive-decor'        => 'Seasonal decor for malls, hotels and housing societies.',
+	'project-execution'    => 'Site survey, design, production and installation with one team.',
+);
+/* our own project footage and photos; "tall" marks upright video */
+$media  = array(
+	'signage'              => array( 'video/services/signage.mp4', true ),
+	'outdoor-advertising'  => array( 'img/services/outdoor.webp', false ),
+	'events-stages'        => array( 'video/services/events.mp4', false ),
+	'architectural-models' => array( 'video/services/models.mp4', false ),
+	'festive-decor'        => array( 'img/services/festive.webp', false ),
+	'project-execution'    => array( 'video/services/execution.mp4', true ),
+);
+$slides = array();
+for ( $i = 1; $i <= 6; $i++ ) {
+	$title = trim( (string) stateart_mod( "svc_{$i}_title" ) );
+	$photo = stateart_mod( "svc_{$i}_img_1" );
+	if ( ! $title || ! $photo ) {
+		continue;
+	}
+	foreach ( stateart_services() as $sv ) {
+		if ( 0 === strcasecmp( trim( $sv['name'] ), $title ) ) {
+			$slides[] = array( $title, $photo, $sv['url'], isset( $short[ $sv['slug'] ] ) ? $short[ $sv['slug'] ] : $sv['desc'], isset( $media[ $sv['slug'] ] ) ? $media[ $sv['slug'] ] : null );
+			break;
+		}
+	}
+}
+foreach ( $slides as $n => $slide ) :
+	$src   = $slide[4] ? stateart_asset( $slide[4][0] ) : $slide[1];
+	$video = '.mp4' === substr( $src, -4 ); ?>
+  <article class="svc-slide<?php echo $slide[4] && $slide[4][1] ? ' tall' : ''; ?>">
+<?php if ( $video ) : ?>
+    <video src="<?php echo esc_url( $src ); ?>#t=0.1" muted loop playsinline preload="none" aria-hidden="true"></video>
+<?php else : ?>
+    <img src="<?php echo esc_url( $src ); ?>" alt="" loading="lazy">
+<?php endif; ?>
+    <div class="svc-slide-copy pad">
+      <p class="svc-slide-count"><?php echo esc_html( sprintf( '%02d / %02d', $n + 1, count( $slides ) ) ); ?></p>
+      <h2><?php echo esc_html( $slide[0] ); ?></h2>
+      <p class="svc-slide-text"><?php echo esc_html( $slide[3] ); ?></p>
+      <a href="<?php echo esc_url( $slide[2] ); ?>"><?php esc_html_e( 'View service', 'stateart' ); ?> <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+<?php endforeach; ?>
 </section>
 
 <!-- 6–7. Portfolio cards -->
@@ -101,7 +168,7 @@ get_header();
   <div class="grid">
 <?php foreach ( stateart_case_grid( true ) as $c ) { stateart_case_card( $c ); } ?>
   </div>
-  <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">View all case studies <span aria-hidden="true">→</span></a></div>
+  <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">Explore Our Work <span aria-hidden="true">→</span></a></div>
 </section>
 
 <!-- 8. Client index -->
@@ -112,6 +179,39 @@ get_header();
 </section>
 
 <!-- 9. How we work (dark) -->
+<!-- Estimator with a guided tour -->
+<section class="flow pad" aria-labelledby="flow-title">
+  <div class="flow-head">
+    <p><?php esc_html_e( 'Stateart Smart Estimator', 'stateart' ); ?></p>
+    <h2 id="flow-title"><?php esc_html_e( 'Price it in a few steps.', 'stateart' ); ?></h2>
+  </div>
+  <div class="tour">
+    <div class="tour-bar">
+      <h3><?php esc_html_e( 'Take a quick tour', 'stateart' ); ?></h3>
+      <a href="<?php echo esc_url( home_url( '/estimator/' ) ); ?>"><?php esc_html_e( 'Open the estimator', 'stateart' ); ?></a>
+    </div>
+    <div class="tour-stage">
+      <div class="tour-pan"><img src="<?php echo esc_url( stateart_asset( 'img/home/estimator.webp' ) ); ?>" alt="<?php esc_attr_e( 'Stateart Smart Estimator service picker', 'stateart' ); ?>" width="1280" height="1420" loading="lazy"><i class="tour-spot" aria-hidden="true"></i></div>
+      <div class="tour-tip" aria-live="polite">
+        <b></b>
+        <p></p>
+      <div class="tour-nav">
+        <span class="tour-count" dir="ltr"></span>
+        <button type="button" class="tour-back"><?php esc_html_e( 'Back', 'stateart' ); ?></button>
+        <button type="button" class="tour-next" data-again="<?php esc_attr_e( 'Start again', 'stateart' ); ?>"><?php esc_html_e( 'Next', 'stateart' ); ?></button>
+      </div>
+      </div>
+    </div>
+    <ol class="tour-steps">
+      <li data-rect="30,10,1220,230"><button type="button"><b><?php esc_html_e( 'Choose a service', 'stateart' ); ?></b><span><?php esc_html_e( 'Pick from 38 services. The form changes to match your choice.', 'stateart' ); ?></span></button></li>
+      <li data-rect="30,330,780,510"><button type="button"><b><?php esc_html_e( 'Set the details', 'stateart' ); ?></b><span><?php esc_html_e( 'Choose the product, size, paper, colours and finishing for your job.', 'stateart' ); ?></span></button></li>
+      <li data-rect="30,845,780,190"><button type="button"><b><?php esc_html_e( 'Enter the quantity', 'stateart' ); ?></b><span><?php esc_html_e( 'Add how many designs and copies you need, and any extras such as design service.', 'stateart' ); ?></span></button></li>
+      <li data-rect="830,280,420,555"><button type="button"><b><?php esc_html_e( 'See a sample estimate', 'stateart' ); ?></b><span><?php esc_html_e( 'Compare prices for different quantities. These use example rates and Stateart confirms the final price.', 'stateart' ); ?></span></button></li>
+      <li data-rect="30,1235,690,140"><button type="button"><b><?php esc_html_e( 'Send your request', 'stateart' ); ?></b><span><?php esc_html_e( 'Add your email and send it. We review your specifications and reply with a quotation.', 'stateart' ); ?></span></button></li>
+    </ol>
+  </div>
+</section>
+
 <section class="dark pad" id="proof" data-nav="dark">
   <h2 class="fill on-dark"><?php echo stateart_br( stateart_mod( 'proof_title' ) ); ?></h2>
   <div class="proof-rows">
@@ -176,7 +276,8 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
 <!-- 13. Contact call to action -->
 <section class="cta pad" id="contact">
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); ?></h2>
-  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( stateart_mod( 'cta_button' ) ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button>
+  <?php $home_cta = stateart_mod( 'cta_button' ); if ( 'Get a quote' === $home_cta ) { $home_cta = 'Start a Campaign'; } ?>
+  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( $home_cta ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( $home_cta ); ?></button>
   <?php if ( stateart_booking_url() ) : ?><p class="cta-call"><?php esc_html_e( 'Prefer to talk first?', 'stateart' ); ?> <?php stateart_booking_link( 'u' ); ?> ↓</p><?php endif; ?>
 </section>
 
@@ -199,7 +300,7 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
 (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});
 Cal("inline",{elementOrSelector:"#book-cal",calLink:el.getAttribute('data-cal'),layout:"month_view"});
-Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#00aeef"}},hideEventTypeDetails:false,layout:"month_view"});
+Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#FFE600"}},hideEventTypeDetails:false,layout:"month_view"});
 };
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'600px'});io.observe(el)}else go();})();
 </script>

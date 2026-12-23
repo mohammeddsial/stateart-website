@@ -12,7 +12,7 @@ get_header();
 <main id="main">
 <section class="cs-hero svc-hero pad">
   <h1 class="cs-title"><span class="k">State Art</span> Printing Press</h1>
-  <ul class="cs-tags" aria-label="Press location and contact"><?php stateart_calculator_link( 'printing' ); ?>
+  <ul class="cs-tags" aria-label="Press location and contact"><?php stateart_estimator_link( 'printing' ); ?>
     <li>Royal Park, Lahore</li><li>City Tower · F14</li><li>Open 24/7</li>
     <li><a href="tel:<?php echo esc_attr( $press['phone'] ); ?>">Call <?php echo esc_html( $press['display'] ); ?> ↗</a></li>
   </ul>
@@ -24,7 +24,7 @@ get_header();
 <section class="cs-row pad" id="contact-press">
   <h2 class="rv">Contact the press</h2>
   <div class="cs-body"><ul class="sv-list rv">
-    <li><a class="u" href="tel:<?php echo esc_attr( $press['phone'] ); ?>">Call <?php echo esc_html( $press['display'] ); ?> ↗</a><br>Office F14, 1st Floor, City Tower<br>Royal Park, Lahore, Pakistan</li>
+    <li><a class="u" href="tel:<?php echo esc_attr( $press['phone'] ); ?>">Call <?php echo esc_html( $press['display'] ); ?> ↗</a><br><a class="u" href="<?php echo esc_url( $press['map'] ); ?>">Office F14, 1st Floor, City Tower<br>Royal Park, Lahore 54000, Pakistan</a></li>
     <li>For a price, tell us what you are printing, the size after trimming, the number of copies and when you need them. A folded leaflet needs both its flat and folded dimensions.</li>
     <li><a class="u" href="<?php echo esc_url( home_url( '/services/printing/' ) ); ?>">Compare digital, offset and large-format printing ↗</a></li>
   </ul></div>

@@ -1,6 +1,6 @@
 {
  "hero": {
-  "title": "Print, signage & installation.\nFrom concept to concrete.",
+  "title": "Advertising & media agency\nwith in-house production.",
   "link": "See what we do",
   "images": [
    "img/work/signage/31.webp",
@@ -19,8 +19,8 @@
  ],
  "intro": {
   "kicker": "About us",
-  "title": "We bring brands to life in print, signage and spaces.",
-  "text": "Since 2006, Stateart has been a branding, production and installation company in Lahore, serving projects across Pakistan.\nFrom design and printing to fabrication and installation, one team takes your project from brief to handover.\nWe have served 3,000+ clients, including KFC, Pepsi, Coca-Cola, Honda, Haier, GSK, Dior, FWO and the Government of Punjab."
+  "title": "One campaign, from TV screens to shopfronts.",
+  "text": "Stateart is an advertising and media agency in Lahore. Since 2006, we’ve helped brands reach customers across Pakistan.\nWe book billboards and digital screen airtime, produce TV and digital commercials, and make signs and displays in-house. Our digital partner helps us run paid ads and manage social media.\nWe have served 3,000+ clients, including KFC, Pepsi, Coca-Cola, Honda, Haier, GSK, Dior, FWO and the Government of Punjab."
  },
  "services": [
   {
@@ -295,20 +295,20 @@
    }
   },
   {
-   "headline": "Billboards, events and scale models for OZ Developers.",
+   "headline": "Lahore Sky outdoor campaign for OZ Developers",
    "size": "short",
    "image": "img/work/architectural-models/02.webp",
    "label": "Outdoor, events & models",
    "name": "OZ Developers (Lahore Sky)",
    "kind": "Real estate",
    "popup_title": "OZ Developers (Lahore Sky)",
-   "description": "OZ Developers builds Lahore Sky. We produced its outdoor campaign, its event setups and its architectural models.",
+   "description": "For OZ Developers, the challenge was to make Lahore Sky easy to recognise from the road and easy to explain at an exhibition. We used the stepped outline of the towers to connect the two settings. The eight images below are AI mockups based on our project material. They illustrate the design choices, including a proposed vehicle display.",
    "slug": "oz-developers",
    "group": "events",
    "case": {
     "short": "OZ Developers",
-    "title_k": "OZ Developers,",
-    "title": "billboards, events and scale models.",
+    "title_k": "Lahore Sky",
+    "title": "outdoor campaign for OZ Developers",
     "tags": [
      "Architectural models",
      "Outdoor advertising",
@@ -316,9 +316,9 @@
      "Exhibition stands"
     ],
     "cover": "img/work/architectural-models/02.webp",
-    "statement": "One developer, many touchpoints: outdoor ads, lit signs, ceremonies and a scale model of the Lahore Sky project.",
-    "lead": "OZ Developers builds Lahore Sky. We produced its outdoor campaign, its event setups and its architectural models.",
-    "intro": "These are photos from our OZ Developers work: roadside standees and illuminated campaign signs, ambassador panels, media walls, an MOU signing ceremony and a ground-breaking ceremony, an exhibition stand, and lit scale models of the development.",
+    "statement": "From a roadside sign to an illuminated model of Lahore Sky",
+    "lead": "We made roadside signs, event backdrops and a scale model for Lahore Sky.",
+    "intro": "For OZ Developers, the challenge was to make Lahore Sky easy to recognise from the road and easy to explain at an exhibition. We used the stepped outline of the towers to connect the two settings. The eight images below are AI mockups based on our project material. They illustrate the design choices, including a proposed vehicle display.",
     "facts": [
      [
       "Client",
@@ -335,20 +335,20 @@
     ],
     "sections": [
      {
-      "h": "Outdoor presence",
-      "p": "The work includes roadside standees, illuminated campaign signs and ambassador panels for OZ Developers."
+      "h": "Roadside advertising",
+      "p": "On a roadside panel, the building had to catch the eye before the smaller lettering. We gave the tower most of the space and kept the Lahore Sky and OZ Developers names together along the lower edge. The three-panel mockup shows how the view changes from the illuminated corner to the front of the building."
      },
      {
-      "h": "Event environments",
-      "p": "MOU signing and ground-breaking ceremonies brought together stages, backdrops and media walls. An exhibition stand added another setting for the development."
+      "h": "Shahid Afridi signing",
+      "p": "On 10 May 2024, OZ Developers announced Shahid Afridi as its brand ambassador. The signing took place at the Bahria Orchard office in Lahore. We used two portraits for the welcome display, one in a blazer and one in a cricket jersey. Each poster carried the announcement so it could stand alone or form a pair."
      },
      {
-      "h": "Architectural presentation",
-      "p": "Illuminated scale models present the Lahore Sky development in a physical format alongside the outdoor and event work."
+      "h": "Lahore Sky at the exhibition",
+      "p": "At the exhibition stand, the project name sat high enough to read from the aisle. We placed the illuminated scale model where the two display walls met. From there, a visitor could follow the roads between the blocks and see how the towers stepped back from the front elevation."
      },
      {
-      "h": "",
-      "p": ""
+      "h": "Huashu Chinatown",
+      "p": "On 4 June 2026, OZ Developers and Huashu International Trading signed an agreement to bring China Town Pakistan to Bahria Sky in Lahore. For this separate OZ project, the event graphics had to work in two languages. We placed the partner logos above the Chinese and English titles and aligned the signing table with the centre of the backdrop."
      }
     ],
     "wide1": "",
@@ -357,7 +357,7 @@
      ""
     ],
     "wide2": "",
-    "outcome": "",
+    "outcome": "Our crew worked throughout the three days leading up to each event, preparing the stage, backdrop and photo wall. At the signing table, the title was visible above the seated guests. For group portraits, the logos at the edges of the wall stayed in the frame.",
     "stats": [],
     "credits": [],
     "gallery": [
@@ -1434,7 +1434,7 @@
  },
  "contact": {
   "email": "info@stateart.pk",
-  "office": "Plot No. 90, Suite B-7, 1st Floor\nMain Kanal Road, Gulberg-II, Lahore",
+  "office": "Plot No. 90, Suite B-7, 1st Floor\nMain Canal Road, Gulberg-II, Lahore",
   "production": "Production: Royal Park, near Jin Plaza\nLakshami Chowk, McLeod Road, Lahore",
   "form_id": "",
   "person_name": "Stateart Client Servicing",

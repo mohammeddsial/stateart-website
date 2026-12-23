@@ -12,8 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'STATEART_VERSION', '1.25.7' );
 
 require get_template_directory() . '/inc/calculator.php';
+require_once get_template_directory() . '/inc/client-reviews.php';
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/style-controls.php';
 require get_template_directory() . '/inc/post-types.php';
 require get_template_directory() . '/inc/import.php';
 require get_template_directory() . '/inc/cases.php';
@@ -29,6 +31,10 @@ require get_template_directory() . '/inc/journal.php';
 require get_template_directory() . '/inc/terms.php';
 require get_template_directory() . '/inc/mcp.php';
 require get_template_directory() . '/inc/markdown.php';
+require get_template_directory() . '/inc/page-editor.php';
+require get_template_directory() . '/inc/editor-sync.php';
+require get_template_directory() . '/inc/printing-pilot/pilot.php';
+require get_template_directory() . '/inc/visual-editor/editor.php';
 
 // Install once. Respect existing pages and subsequent editorial changes.
 add_action( 'init', function () {
@@ -67,11 +73,18 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$uri = get_template_directory_uri() . '/assets';
+		wp_enqueue_script( 'stateart-tracking', $uri . '/js/lead-tracking.js', array(), filemtime( get_template_directory() . '/assets/js/lead-tracking.js' ), true );
 		wp_enqueue_script( 'stateart-glass', $uri . '/js/sa-glass.js', array(), filemtime( get_template_directory() . '/assets/js/sa-glass.js' ), true );
 		wp_enqueue_style( 'stateart-fonts', 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Jost:wght@300;400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'stateart', $uri . '/css/site.css', array( 'stateart-fonts' ), filemtime( get_template_directory() . '/assets/css/site.css' ) );
 		if ( is_front_page() || is_page( 'about' ) || is_page_template( 'page-about.php' ) ) {
-			wp_enqueue_script( 'stateart-logos', $uri . '/js/logos.js', array(), filemtime( get_template_directory() . '/assets/js/logos.js' ), true );
+			$deps = array();
+			if ( is_front_page() ) {
+				wp_enqueue_style( 'stateart-motion', $uri . '/css/home-motion.css', array( 'stateart' ), filemtime( get_template_directory() . '/assets/css/home-motion.css' ) );
+				wp_enqueue_script( 'stateart-motion', $uri . '/js/home-motion.js', array(), filemtime( get_template_directory() . '/assets/js/home-motion.js' ), true );
+				$deps[] = 'stateart-motion';
+			}
+			wp_enqueue_script( 'stateart-logos', $uri . '/js/logos.js', $deps, filemtime( get_template_directory() . '/assets/js/logos.js' ), true );
 		}
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'stateart', $uri . '/js/site.js', array( 'stateart-glass' ), filemtime( get_template_directory() . '/assets/js/site.js' ), true );
@@ -80,6 +93,24 @@ add_action(
 			wp_enqueue_script( 'stateart-inner', $uri . '/js/case.js', array( 'stateart-glass' ), filemtime( get_template_directory() . '/assets/js/case.js' ), true );
 		}
 	}
+);
+
+// Bind contact listeners before LiteSpeed replays delayed scripts after the first tap.
+add_filter(
+	'script_loader_tag',
+	static function ( $tag, $handle ) {
+		if ( 'stateart-tracking' !== $handle ) {
+			return $tag;
+		}
+		foreach ( array( 'data-no-optimize', 'data-no-defer' ) as $attribute ) {
+			if ( false === strpos( $tag, $attribute . '=' ) ) {
+				$tag = str_replace( '<script ', '<script ' . $attribute . '="1" ', $tag );
+			}
+		}
+		return $tag;
+	},
+	30,
+	2
 );
 
 add_action(

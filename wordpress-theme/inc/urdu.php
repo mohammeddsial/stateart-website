@@ -6,7 +6,17 @@ defined( 'ABSPATH' ) || exit;
 
 function stateart_urdu_label( $text ) {
 	static $labels = array(
-		"Plot No. 90, Suite B-7, 1st Floor\nMain Kanal Road, Gulberg-II, Lahore" => "پلاٹ نمبر ۹۰، سویٹ بی ۷، پہلی منزل\nمین کینال روڈ، گلبرگ ۲، لاہور",
+		'All services' => 'تمام خدمات',
+		'Creative & Branding' => 'تخلیقی ڈیزائن اور برانڈنگ',
+		'Outdoor & Signage' => 'بیرونی اشتہارات اور سائن بورڈ',
+		'Events & Activations' => 'تقریبات اور برانڈ سرگرمیاں',
+		'Printing & Fabrication' => 'پرنٹنگ اور فیبریکیشن',
+		'Advertising & Strategy' => 'اشتہارات اور حکمت عملی',
+		'Media Planning & Buying' => 'میڈیا پلاننگ اور خریداری',
+		'Digital Marketing' => 'ڈیجیٹل مارکیٹنگ',
+		'Production & Films' => 'پروڈکشن اور فلمیں',
+		'Other services' => 'دیگر خدمات',
+		"Plot No. 90, Suite B-7, 1st Floor\nMain Canal Road, Gulberg-II, Lahore" => "پلاٹ نمبر ۹۰، سویٹ بی ۷، پہلی منزل\nمین کینال روڈ، گلبرگ ۲، لاہور",
 		"Production: Royal Park, near Jin Plaza\nLakshami Chowk, McLeod Road, Lahore" => "ورکشاپ، رائل پارک، نزد جن پلازہ\nلکشمی چوک، میکلوڈ روڈ، لاہور",
 		'Skip to content' => 'اصل مواد پر جائیں',
 		'Stateart home' => 'اسٹیٹ آرٹ کا مرکزی صفحہ',
@@ -83,6 +93,7 @@ function stateart_urdu_label( $text ) {
 		'Talk to our team:' => 'ہماری ٹیم سے بات کریں',
 		'Call %s' => '%s کو فون کریں',
 		'Email %s' => '%s کو ای میل کریں',
+		'WhatsApp Stateart' => 'اسٹیٹ آرٹ سے واٹس ایپ پر بات کریں',
 		'WhatsApp %s' => '%s سے واٹس ایپ پر بات کریں',
 		'Stateart Client Servicing' => 'اسٹیٹ آرٹ کی رابطہ ٹیم',
 		'Project desk, Gulberg Lahore' => 'پروجیکٹ ڈیسک، گلبرگ لاہور',

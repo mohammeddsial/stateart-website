@@ -23,7 +23,7 @@ add_filter( 'request', static function ( $vars ) {
 	$slug = $matches[1] ?? '';
 	if ( '' === $slug ) {
 		$query = array( 'page_id' => (int) get_option( 'page_on_front' ) );
-	} elseif ( 'calculator' === $slug ) {
+	} elseif ( 'estimator' === $slug ) {
 		$query = array();
 	} elseif ( 'case-studies' === $slug ) {
 		$query = array( 'sa_cases' => '1' );

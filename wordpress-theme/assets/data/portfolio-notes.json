@@ -1,0 +1,227 @@
+{
+  "industries": {
+    "food": [
+      "Food & hospitality",
+      "خوراک اور مہمان نوازی",
+      "toppy miraas kfc rumi-sultan golden-kebab hari-bhavanam johnny-and-jugnu krusteez marcu-bakery munchie-chicken park-and-drink pearl-continental savour-foods victorias-coffee forks-n-knives halka-phulka khans-shack"
+    ],
+    "property": [
+      "Property & construction",
+      "جائیداد اور تعمیرات",
+      "oz-developers shah-noor-developers bahria-town islamabad-golf-city amanah-noor-residence al-asal-developers cbd-punjab fwo cdb-properties lahore-sialkot-motorway muhafiz-city ninety-flags noor-garden sparco-tower the-pearl-mall zn-tower-1 commercial-boulevard-model blue-lit-display-model"
+    ],
+    "retail": [
+      "Fashion & retail",
+      "فیشن اور ریٹیل",
+      "string-knots rounding-star dior genseb ceylon-city-mart gold-arena-jewellers hush-puppies lujo-home make-up-shake-up made-com wise-market furniture-showroom-display blissy-pillowcase-packaging my-home-store-boxes silver-fox-logo"
+    ],
+    "electronics": [
+      "Electronics & appliances",
+      "الیکٹرانکس اور گھریلو آلات",
+      "hydro-water gree haier metco wise-market netpac"
+    ],
+    "education": [
+      "Education",
+      "تعلیم",
+      "forman-christian-college ucp uet-lahore kips-school"
+    ],
+    "health": [
+      "Healthcare & pharma",
+      "صحت اور ادویات",
+      "gsk"
+    ],
+    "automotive": [
+      "Automotive",
+      "گاڑیاں",
+      "honda horwin evee changan-the-next-leap racing-logo continental-parts-logo"
+    ],
+    "fmcg": [
+      "Consumer goods",
+      "روزمرہ کی مصنوعات",
+      "coca-cola h2o-water lakedo pepsi refresh-logo"
+    ],
+    "public": [
+      "Government & corporate",
+      "سرکاری اور کارپوریٹ",
+      "punjab-government alfa-oz-sports cresco descon getgroup fwo cbd-punjab lahore-sialkot-motorway oneair onic reidius-technologies socioon starline indus-logistics turkiye-republic-day bop-family-gala 9d-technologies himalaya-national-park netpac basf wagah-border bala-hisar-fort-model pakistan-china-gateway green-lahore-initiative kartarpur-welcome-balloon route-logo mr-consultants"
+    ],
+    "other": [
+      "Other projects",
+      "دیگر منصوبے",
+      ""
+    ]
+  },
+  "services": {
+    "retail": [
+      "Retail displays",
+      "ریٹیل ڈسپلے",
+      "hush-puppies hydro-water gsk make-up-shake-up furniture-showroom-display rogers metco ceylon-city-mart"
+    ],
+    "signage": [
+      "",
+      "",
+      "golden-kebab pepsi gree"
+    ],
+    "packaging": [
+      "",
+      "",
+      "cresco"
+    ],
+    "events": [
+      "",
+      "",
+      "coca-cola"
+    ],
+    "branding": [
+      "",
+      "",
+      "oneair metco"
+    ]
+  },
+  "stories": {
+    "hush-puppies": [
+      [
+        "One window, two jobs",
+        "ایک شوکیس، دو کام"
+      ],
+      [
+        "From the mall corridor, a shopper needs to recognise the shop and spot the sale before reaching the door.",
+        "مال کی راہداری سے آنے والے خریدار کو دروازے تک پہنچنے سے پہلے دکان کا نام اور سیل دونوں نظر آنا ضروری تھے۔"
+      ],
+      [
+        "Stateart made the illuminated sign above the entrance and the digital screen behind the glass. The sale headline stays in place as different shoes slide across the screen.",
+        "اسٹیٹ آرٹ نے دروازے کے اوپر روشن بورڈ اور شیشے کے پیچھے ڈیجیٹل اسکرین تیار کی۔ جوتوں کی تصاویر بدلتی ہیں مگر سیل کی سرخی اپنی جگہ رہتی ہے۔"
+      ],
+      [
+        "The project video ends on a red sandal. The last mockup explores placing the same style below the screen so passers-by can compare the picture with the shoe.",
+        "ویڈیو کے آخر میں سرخ سینڈل نظر آتی ہے۔ آخری خاکے میں اسی طرز کی سینڈل اسکرین کے نیچے رکھ کر دکھائی گئی ہے تاکہ خریدار تصویر اور جوتے کا موازنہ کر سکیں۔"
+      ]
+    ],
+    "oz-developers": [
+      [
+        "A launch across several formats",
+        "ایک مہم، مختلف انداز"
+      ],
+      [
+        "The Lahore Sky announcement had to connect Shahid Afridi, the ambassador, with the development itself.",
+        "لاہور اسکائی کے اعلان میں منصوبے اور اس کے سفیر شاہد آفریدی کو ایک ساتھ نمایاں کرنا تھا۔"
+      ],
+      [
+        "The two posters bring the portraits towards their shared edge. On the wider welcome banner, the portrait and the tower have room to appear side by side.",
+        "دونوں پوسٹروں میں تصاویر کو درمیانی کنارے کے قریب رکھا گیا۔ چوڑے استقبالی بینر پر تصویر اور ٹاور ساتھ ساتھ دکھائی دیتے ہیں۔"
+      ],
+      [
+        "Compare the event graphics with the model, roadside panels and proposed vehicle display. The stepped outline identifies the building even when the format changes.",
+        "تقریب کے ڈیزائن کا موازنہ ماڈل، سڑک کنارے بورڈز اور گاڑی کے مجوزہ ڈسپلے سے کریں۔ مختلف انداز میں بھی عمارت کی سیڑھی نما شکل اس کی پہچان بن جاتی ہے۔"
+      ]
+    ],
+    "kfc": [
+      [
+        "Finding the drive-through",
+        "ڈرائیو تھرو کا راستہ"
+      ],
+      [
+        "Drivers approaching at night need to recognise the restaurant first and then find the drive-through.",
+        "رات کے وقت آنے والے ڈرائیور کو پہلے ریسٹورنٹ پہچاننا اور پھر ڈرائیو تھرو کا راستہ تلاش کرنا ہوتا ہے۔"
+      ],
+      [
+        "The square portrait cabinet sits above a separate red direction panel on one pole. The installation photograph shows the lift basket level with the lower panel.",
+        "ایک ہی کھمبے پر اوپر مربع تصویری بورڈ اور نیچے راستہ بتانے والا سرخ پینل ہے۔ تنصیب کی تصویر میں لفٹ کا پلیٹ فارم نچلے پینل کے برابر نظر آتا ہے۔"
+      ],
+      [
+        "The daylight view shows the depth of the cabinet. The night view places the pole in relation to the restaurant entrance.",
+        "دن کے منظر میں بورڈ کی گہرائی نظر آتی ہے اور رات کے منظر میں کھمبے کا مقام ریسٹورنٹ کے داخلی راستے کے حوالے سے واضح ہوتا ہے۔"
+      ]
+    ],
+    "pepsi": [
+      [
+        "From screen to presentation box",
+        "اسکرین سے تحفے کے ڈبے تک"
+      ],
+      [
+        "A tall digital display and a wide box lid give the same identity two very different spaces.",
+        "عمودی ڈیجیٹل اسکرین اور چوڑے ڈھکن پر ایک ہی برانڈ کے لیے دو مختلف جگہیں دستیاب تھیں۔"
+      ],
+      [
+        "For the screen study, the globe sits above the name. On the printed lid they sit side by side, leaving a blue border around the artwork.",
+        "اسکرین کے خاکے میں گول نشان نام کے اوپر ہے۔ چھپے ہوئے ڈھکن پر دونوں ساتھ ساتھ ہیں اور چاروں طرف نیلا حاشیہ ہے۔"
+      ],
+      [
+        "The mockups use the display video and a box photograph. The close view of the lid shows the thin white ring that separates the globe from the blue surface.",
+        "خاکوں کی بنیاد اسکرین کی ویڈیو اور ڈبے کی تصویر ہے۔ ڈھکن کے قریب سے لیے گئے منظر میں باریک سفید دائرہ گول نشان کو نیلی سطح سے الگ کرتا ہے۔"
+      ]
+    ],
+    "toppy": [
+      [
+        "From the roadside to the table",
+        "سڑک کنارے سے میز تک"
+      ],
+      [
+        "The restaurant needed to be recognisable from the street, with a clear pickup point inside.",
+        "ریسٹورنٹ سڑک سے پہچانا جائے اور اندر آرڈر لینے کی جگہ واضح ہو۔"
+      ],
+      [
+        "The sign follows the shape of an arrow. Inside, a lit outline frames the pickup counter. The tabletop concept borrows the orange wall pattern and leaves room for a game.",
+        "بیرونی بورڈ تیر کی شکل کا ہے۔ اندر آرڈر کاؤنٹر کے گرد روشن پٹی ہے۔ میز کے خاکے میں دیوار کا نارنجی نقش دہرایا گیا اور درمیان میں کھیل کی جگہ رکھی گئی۔"
+      ],
+      [
+        "The installation clips show the roadside sign going up. The dining mockup explores how guests could play noughts and crosses while they wait.",
+        "تنصیب کی ویڈیو میں سڑک کنارے بورڈ لگتا دکھائی دیتا ہے۔ میز کے خاکے میں انتظار کے دوران کاٹا زیرو کھیلنے کا تصور دکھایا گیا ہے۔"
+      ]
+    ],
+    "haier": [
+      [
+        "Reading the stage from the back row",
+        "آخری قطار سے اسٹیج کا منظر"
+      ],
+      [
+        "Guests at the 2025 Haier Brand Seminar needed to read “Leading Together” from across the ballroom.",
+        "ہائیر برانڈ سیمینار ۲۰۲۵ میں ہال کے دوسرے سرے سے بھی مرکزی پیغام پڑھنا ضروری تھا۔"
+      ],
+      [
+        "Stateart set up the stage and worked on the LCD screens. Two lines of white lettering stand against the blue screen, with a landscape to one side.",
+        "اسٹیٹ آرٹ نے اسٹیج تیار کیا اور ایل سی ڈی اسکرینوں پر کام کیا۔ نیلے پس منظر پر سفید تحریر دو سطروں میں ہے اور ایک جانب قدرتی منظر ہے۔"
+      ],
+      [
+        "The event photographs and video informed the views below. Compare how the illuminated stair edges and the screen read from the front and from behind the tables.",
+        "نیچے کے مناظر تقریب کی تصاویر اور ویڈیو کی بنیاد پر بنائے گئے۔ سامنے سے اور میزوں کے پیچھے سے روشن سیڑھیوں اور اسکرین کا منظر دیکھیں۔"
+      ]
+    ],
+    "oneair": [
+      [
+        "A working desk set",
+        "روزمرہ استعمال کا ڈیسک سیٹ"
+      ],
+      [
+        "The calendar had to show where industrial air equipment is used in leather and footwear production while keeping the dates easy to read.",
+        "کیلنڈر پر چمڑے اور جوتوں کی تیاری میں صنعتی آلات کا استعمال دکھانا تھا اور تاریخیں بھی واضح رکھنی تھیں۔"
+      ],
+      [
+        "Workshop images follow a curve beside the calendar grid. The memo pad keeps its mark near the lower edge, leaving the centre clear for notes.",
+        "ورکشاپ کی تصاویر تاریخوں کے ساتھ خم دار ترتیب میں ہیں۔ نوٹ پیڈ پر نشان نیچے ہے تاکہ درمیان میں لکھنے کی جگہ رہے۔"
+      ],
+      [
+        "The full set places the calendar behind the organiser. The month, notes and coloured page markers remain visible together.",
+        "مکمل سیٹ میں کیلنڈر آرگنائزر کے پیچھے رکھا گیا ہے۔ مہینہ، نوٹ اور رنگین نشانیاں ایک ساتھ نظر آتے ہیں۔"
+      ]
+    ],
+    "gree": [
+      [
+        "Lighting the welcome route",
+        "استقبالی راستے کی روشنی"
+      ],
+      [
+        "Guests entering GREE Partner Prestige 2025 passed through a dark corridor before reaching the product gallery.",
+        "گری پارٹنر پرسٹیج ۲۰۲۵ میں مہمان مصنوعات کی گیلری تک پہنچنے سے پہلے ایک تاریک راہداری سے گزرتے تھے۔"
+      ],
+      [
+        "Stateart supplied the welcome screen, built the lighting panel and installed the LED lights. The illuminated doorways frame the event name as guests approach.",
+        "اسٹیٹ آرٹ نے استقبالی اسکرین مہیا کی، لائٹنگ پینل بنایا اور ایل ای ڈی لائٹس نصب کیں۔ روشن دروازوں کے درمیان تقریب کا نام دکھائی دیتا ہے۔"
+      ],
+      [
+        "The event footage provided the sequence for these mockups. The same gold outline appears at the entrance and around the photo backdrop.",
+        "تقریب کی ویڈیو سے ان خاکوں کی ترتیب طے ہوئی۔ داخلے اور تصویری پس منظر پر ایک ہی طرح کی سنہری پٹی دکھائی دیتی ہے۔"
+      ]
+    ]
+  }
+}

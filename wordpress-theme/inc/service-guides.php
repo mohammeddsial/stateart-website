@@ -2,6 +2,8 @@
 /** Buyer guidance shared by the service page and its FAQ structured data. */
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/topics.php';
+require_once __DIR__ . '/service-types.php';
+require_once __DIR__ . '/agency-guides.php';
 
 function stateart_service_enrich( $service ) {
 	if ( 'trophies' === $service['slug'] ) {
@@ -31,7 +33,7 @@ function stateart_service_enrich( $service ) {
 	$service['phone'] = '+923117778601';
 	$guide['office']  = array(
 		'phone'   => '0311 7778601',
-		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Kanal Road, Gulberg-II, Lahore',
+		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 		'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 	);
 	$service['guide'] = $guide;
@@ -55,6 +57,8 @@ function stateart_service_guide_html( $service ) {
   <h2 id="service-options-title"><?php echo esc_html( $guide['comparison_title'] ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['options'] as $option ) : ?><li><strong><?php echo esc_html( $option[0] ); ?></strong><br><?php echo esc_html( $option[1] ); ?></li><?php endforeach; ?></ul></div>
 </section>
+<?php stateart_agency_guides( $service['slug'] ); ?>
+<?php stateart_service_type_sections( $service['slug'] ); ?>
 <section class="cs-row pad service-guide" aria-labelledby="service-cost-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="pricing"<?php endif; ?>>
   <h2 id="service-cost-title"><?php echo esc_html( $guide['price_title'] ?? __( 'What affects the price?', 'stateart' ) ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['price_factors'] as $factor ) : ?><li><?php echo esc_html( $factor ); ?></li><?php endforeach; ?></ul></div>
@@ -73,10 +77,18 @@ function stateart_service_guide_html( $service ) {
 </section>
 <section class="cs-row pad service-guide" aria-labelledby="service-projects-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="projects"<?php endif; ?>>
   <h2 id="service-projects-title"><?php echo esc_html( $guide['projects_title'] ?? __( 'Related case studies', 'stateart' ) ); ?></h2>
-  <div class="cs-body"><ul class="sv-list"><?php if ( ! empty( $guide['example'] ) ) : ?>
-    <li><?php echo esc_html( $guide['example'] ); ?></li>
-    <?php else : ?>
-    <?php foreach ( $guide['projects'] as $project ) : ?><?php if ( ! stateart_case( $project[0] ) ) { continue; } ?><li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li><?php endforeach; ?><li><?php esc_html_e( 'Pictures marked AI mockup are visualisations made from our project photos.', 'stateart' ); ?></li><?php endif; ?></ul></div>
+  <div class="cs-body"><ul class="sv-list">
+    <?php if ( ! empty( $guide['example'] ) ) : ?>
+      <li><?php echo esc_html( $guide['example'] ); ?></li>
+    <?php endif; ?>
+    <?php foreach ( $guide['projects'] as $project ) : ?>
+      <?php if ( ! stateart_case( $project[0] ) ) { continue; } ?>
+      <li><a class="u" href="<?php echo esc_url( stateart_case_url( $project[0] ) ); ?>"><?php echo esc_html( $project[1] ); ?> ↗</a><br><?php echo esc_html( $project[2] ); ?></li>
+    <?php endforeach; ?>
+    <?php if ( empty( $guide['example'] ) ) : ?>
+      <li><?php esc_html_e( 'Pictures marked AI mockup are visualisations made from our project photos.', 'stateart' ); ?></li>
+    <?php endif; ?>
+  </ul></div>
 </section>
 	<?php
 	return ob_get_clean();

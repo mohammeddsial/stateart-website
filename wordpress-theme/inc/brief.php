@@ -88,6 +88,10 @@ function stateart_brief_submit( $req ) {
 	}
 	set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
 
+	$design = stateart_gift_attachment( $req->get_file_params(), $services );
+	if ( is_wp_error( $design ) ) {
+		return $design;
+	}
 	$services = $services ? $services : 'Not specified';
 	$body     = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nProject city: {$city}\nServices: {$services}\n\n{$message}";
 	$id       = wp_insert_post(
@@ -126,7 +130,10 @@ function stateart_brief_submit( $req ) {
 	if ( is_email( $from ) && false !== strpos( $from, '@' . $host ) ) {
 		$headers[] = 'From: Stateart website <' . $from . '>';
 	}
-	$sent = wp_mail( $to, 'New project brief — ' . ( $name ? $name : $email ), $html, $headers );
+	$sent = wp_mail( $to, 'New project brief — ' . ( $name ? $name : $email ), $html, $headers, $design );
+	if ( $design && ! $sent ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'Design file was not sent.' ), 500 );
+	}
 	// Confirmation for the client.
 	$client_headers = array( 'Content-Type: text/html; charset=UTF-8' );
 	if ( is_email( $from ) ) {

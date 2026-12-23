@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "stateart/visual-section",
+  "title": "Stateart section",
+  "description": "Edit content in the existing page layout.",
+  "category": "theme",
+  "icon": "layout",
+  "textdomain": "stateart",
+  "attributes": {
+    "part": {
+      "type": "integer"
+    }
+  },
+  "supports": {
+    "html": false,
+    "inserter": false,
+    "customClassName": false,
+    "className": false,
+    "reusable": false,
+    "lock": false,
+    "renaming": false,
+    "multiple": true
+  }
+}

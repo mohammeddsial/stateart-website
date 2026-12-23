@@ -507,7 +507,7 @@ add_filter(
 	'pre_get_document_title',
 	function ( $title ) {
 		if ( stateart_is_services_list() ) {
-			return __( 'Services: Printing, Signage & Advertising in Lahore', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
+			return __( 'Advertising, Media & Production Services in Lahore', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
 		}
 		$s = stateart_current_service();
 		return $s ? $s['seo_title'] : $title;
@@ -566,7 +566,7 @@ function stateart_faq_groups() {
 			array( 'What is the difference between an LED sign board and an acrylic sign board?', 'Acrylic is a material and LED is a light source. A shop sign can use both. Acrylic letters can be unlit, lit through the face or backlit to create a halo on the wall.' ),
 		),
 		'outdoor-advertising' => array(
-			array( 'What determines billboard advertising rates in Lahore?', 'The location, board size and booking dates affect the cost. Tell us which areas you want to reach and how long the campaign will run. Ask for media rental, printing and installation as separate items so you can compare sites.' ),
+			array( 'What determines billboard advertising rates in Lahore?', 'Stateart can book the billboard for you. The location, viewing direction, lighting and dates affect the rent. We quote for the space separately from design, printing and installation.' ),
 		),
 		'exhibition-stands' => array(
 			array( 'What do you need for exhibition stall design and fabrication in Lahore?', 'Send the venue, event dates, floor plan, stall dimensions and the number of open sides. Include the products you want to display, any storage or screen requirements and the time available for setup.' ),
@@ -739,7 +739,7 @@ function stateart_service_gallery( $s ) {
 			array( '09', 'Wise Wheels', 73, 27 ),
 		);
 		$o .= '<h3 id="brand-logos" style="margin:3rem 0 1.5rem">' . esc_html__( 'Logos', 'stateart' ) . '</h3>';
-		$o .= '<ul aria-labelledby="brand-logos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:#eee;padding:0;list-style:none">';
+		$o .= '<ul aria-labelledby="brand-logos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:var(--line,#DFCDC9);padding:0;list-style:none">';
 		foreach ( $logos as list( $id, $name, $width, $height ) ) {
 			$file = '/uploads/2026/12/stateart-img-logos-' . $id . '.webp';
 			$url  = file_exists( WP_CONTENT_DIR . $file ) ? content_url( $file ) : get_template_directory_uri() . '/assets/img/logos/' . $id . '.webp';
