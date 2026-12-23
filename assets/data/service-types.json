@@ -1,6 +1,6 @@
 {
   "printing": {
-    "meta": "Get a printing quote in Lahore for wedding invitations, restaurant menus, office stamps, booklets and stationery. Share your size, quantity and artwork.",
+    "meta": "Get a Lahore printing quote for school prospectuses, notebooks, postcards, menus and wedding cards. Compare digital, offset and screen printing for your design.",
     "items": {
       "booklet-printing": {
         "name": "Booklet and bound book printing",
@@ -39,11 +39,47 @@
         "name": "Wedding cards and invitations",
         "description": "A single invitation may cover the whole wedding, or you can add separate inserts for the mehndi, nikah and walima. Count the households invited to each occasion before choosing an envelope.",
         "brief": "Send the wording in Urdu, English or both, the number of cards and inserts, and your preferred paper. Check the names, dates and venue map on the proof before printing."
+      },
+      "screen-printing": {
+        "name": "Screen printing on branded items",
+        "description": "A logo that reads well on a flat card can wrap out of view on a bottle. Mark the front of the item and measure the space where the whole logo should remain visible.",
+        "brief": "Send a photo, the surface material, print dimensions, number of ink colours and quantity. Ask to check alignment and ink adhesion on a sample before approving the run.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "thank-you-cards": {
+        "name": "Thank-you cards and postcards",
+        "description": "For an order insert, choose a card that lies flat inside the box. If you plan to write a personal note, leave part of the back uncoated and try your pen on the proof.",
+        "brief": "Share the finished size, artwork for both sides and the number of cards per design. Tell us whether each copy carries the same message or a different name.",
+        "related": [
+          "packaging",
+          "corrugated-boxes"
+        ]
+      },
+      "school-notebooks": {
+        "name": "Student notebooks and school registers",
+        "description": "A maths notebook needs a consistent grid. An attendance register needs room for names and a full month of entries. A blank sample page helps us set the ruling and binding margin.",
+        "brief": "Specify the size, number of sheets per book, printing on one or both sides, cover design and quantity by class. Mark any pages that must face each other when the book opens.",
+        "related": [
+          "printing",
+          "school-prospectus"
+        ]
+      },
+      "school-prospectus": {
+        "name": "School and college prospectus printing",
+        "description": "If fees change each term, a separate fee sheet lets you keep the same prospectus for the year. Check the admissions dates and programme names on a folded proof.",
+        "brief": "Send the inside page count, cover specification, number of copies for each campus and admissions deadline. Indicate where a form or fee sheet needs to sit.",
+        "related": [
+          "printing",
+          "booklet-printing"
+        ]
       }
     }
   },
   "packaging": {
-    "meta": "Request custom packaging in Lahore for perfume bottles, cosmetics, corrugated mailers and garment tags. Compare box sizes, inserts and print finishes.",
+    "meta": "Request custom packaging in Lahore for tuck-end cartons, jewellery boxes, perfume bottles and corrugated mailers. Check product fit and printed samples.",
     "items": {
       "corrugated-boxes": {
         "name": "Corrugated boxes and mailers",
@@ -71,11 +107,29 @@
           "packaging",
           "corrugated-boxes"
         ]
+      },
+      "tuck-end-cartons": {
+        "name": "Tuck-end cartons",
+        "description": "On a tuck-end carton, the lid closes with a flap that slides inside the box. Mark which panel faces the shopper and whether the top and bottom flaps should tuck towards the same side.",
+        "brief": "Share the packed dimensions, product weight, quantity and print artwork. Check a folded sample with the product inside so the flap closes without catching on the contents.",
+        "related": [
+          "packaging",
+          "cosmetics-packaging"
+        ]
+      },
+      "jewellery-boxes": {
+        "name": "Jewellery and presentation boxes",
+        "description": "An earring insert needs two correctly spaced holes. A necklace needs slots for the chain and space beneath the insert for the clasp. Check the lid clearance with the piece in place.",
+        "brief": "Share a photo beside a ruler, the largest item size and quantity per style. Specify the lining, lid style and logo position, including any mark inside the lid.",
+        "related": [
+          "printing",
+          "thank-you-cards"
+        ]
       }
     }
   },
   "corporate-gifts": {
-    "meta": "Plan corporate gifts in Lahore for staff and conferences. Get a quote for delegate kits, printed apparel, lanyards, lapel pins and award shields.",
+    "meta": "Get a corporate gift quote in Lahore for employee welcome kits, branded charging accessories, conference packs, printed apparel and award shields.",
     "items": {
       "printed-apparel": {
         "name": "Printed T-shirts and hoodies",
@@ -111,6 +165,24 @@
         "related": [
           "corporate-gifts",
           "lanyards"
+        ]
+      },
+      "employee-welcome-kits": {
+        "name": "Employee onboarding kits",
+        "description": "For a first-day welcome kit, start with a notebook, pen and bottle. A separate name card lets you personalise each box while keeping the same printed packaging for later hires.",
+        "brief": "List the items, kits per office, joining dates and spare boxes. Tell us which pieces carry a name and whether the kits need separate packing by department.",
+        "related": [
+          "corporate-gifts",
+          "conference-kits"
+        ]
+      },
+      "charging-accessories": {
+        "name": "Branded charging accessories and USB gift sets",
+        "description": "For a travel kit, match the charging cable to the devices your team uses. If the box also needs a USB drive, list its storage capacity separately from the power bank capacity.",
+        "brief": "Share connector types, quantity and logo size. Ask for the available model, branding area, sample and warranty terms before approving a box insert cut to fit the device.",
+        "related": [
+          "corporate-gifts",
+          "employee-welcome-kits"
         ]
       }
     }
@@ -176,9 +248,27 @@
           "outdoor-advertising",
           "digital-pole-streamers"
         ]
+      },
+      "digital-menu-boards": {
+        "name": "Digital menu boards for restaurants",
+        "description": "Check a sample menu from the back of the ordering queue. Keep each price beside its dish and leave room for longer Urdu names. For several screens, show where each menu category starts.",
+        "brief": "Send a counter photo, wall dimensions, viewing distance and menu file. Tell us how often prices change and who will supply the media player and update the menu.",
+        "related": [
+          "printing",
+          "restaurant-menus"
+        ]
+      },
+      "conference-displays": {
+        "name": "Conference and auditorium displays",
+        "description": "A speaker at the lectern can block the lower part of a slide. Use a photo from a side seat and another from the back row to plan the screen height and position.",
+        "brief": "Share the seating plan, stage width, presentation format and camera inputs. Include the rehearsal time so the team can test the smallest slide text and the switch between speakers.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ]
       }
     },
-    "meta": "Compare SMD screen rental and installation in Lahore. Get a video wall quote with display size, pixel pitch, controller inputs and on-site support."
+    "meta": "Plan SMD screen rental or installation in Lahore for conferences, auditoriums, digital menu boards and video walls. Compare screen size and playback options."
   },
   "project-execution": {
     "items": {
