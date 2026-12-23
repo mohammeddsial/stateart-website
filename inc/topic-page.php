@@ -113,6 +113,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <?php if ( ! empty( $topic['related'] ) ) : ?>
 <li><a class="u" href="<?php echo esc_url( home_url( '/services/' . $topic['related'][0] . '/' ) ); ?>"><?php echo esc_html( $topic['related'][1] ); ?> ↗</a></li>
 <?php endif; ?>
+<?php stateart_campaign_links( get_queried_object()->post_name ); ?>
 <?php if ( 'signage' === $parent ) : ?>
 <li><a class="u" href="<?php echo esc_url( home_url( '/3d-sign-board-price-lahore/' ) ); ?>">3D sign board pricing guide ↗</a></li>
 <?php endif; ?>

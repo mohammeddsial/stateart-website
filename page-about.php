@@ -33,6 +33,7 @@ $stateart_logos = stateart_clients()['logos'];
 ) as $stateart_team ) : ?>
     <li><strong><?php echo esc_html( $stateart_team[0] ); ?></strong><br><?php echo esc_html( $stateart_team[1] ); ?></li>
 <?php endforeach; ?>
+    <?php stateart_campaign_links( 'about' ); ?>
   </ul></div>
 </section>
 <?php stateart_proof_section( array( 2, 3 ) ); ?>

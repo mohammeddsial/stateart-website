@@ -32,6 +32,62 @@ function stateart_topic_links( $parent ) {
             echo '<li><a class="u" href="' . esc_url( home_url( '/services/' . $slug . '/' ) ) . '">' . esc_html( $item['title'] ) . ' ↗</a></li>';
         }
     }
+    stateart_campaign_links( $parent );
+}
+
+/** Related campaign tasks in the existing service and team lists. */
+function stateart_campaign_links( $source ) {
+    $links = array(
+        'about' => array(
+            'media-planning' => 'Plan a media campaign',
+            'digital-marketing' => 'Explore digital marketing services',
+        ),
+        'branding' => array(
+            'tvc-production' => 'Produce a TV commercial for your brand',
+            'digital-marketing' => 'Promote your brand online',
+        ),
+        'events-stages' => array(
+            'brand-activations' => 'Plan a live brand activation',
+            'public-relations' => 'Arrange press coverage for a launch',
+        ),
+        'exhibition-stands' => array(
+            'video-production' => 'Create a product video for your stand',
+            'brand-activations' => 'Plan a product demonstration',
+        ),
+        'billboard-advertising' => array(
+            'media-planning' => 'Plan billboard and screen bookings',
+        ),
+        'smd-screens' => array(
+            'video-production' => 'Produce a video for your screen',
+            'media-planning' => 'Book digital screen airtime',
+        ),
+        'retail-branding' => array(
+            'brand-activations' => 'Plan an in-store product trial',
+            'public-relations' => 'Plan PR for a store opening',
+        ),
+        'tvc-production' => array(
+            'digital-marketing' => 'Run your commercial online',
+        ),
+        'video-production' => array(
+            'digital-marketing' => 'Promote your videos with paid ads',
+        ),
+        'digital-marketing' => array(
+            'tvc-production' => 'Produce a digital commercial',
+        ),
+        'brand-activations' => array(
+            'public-relations' => 'Brief influencers for your launch',
+        ),
+        'public-relations' => array(
+            'video-production' => 'Film a product launch',
+        ),
+    );
+    foreach ( $links[ $source ] ?? array() as $slug => $label ) {
+        $page = stateart_page( 'services/' . $slug );
+        if ( ! $page || $page->post_password ) {
+            continue;
+        }
+        echo '<li><a class="u" href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( $label ) . ' ↗</a></li>';
+    }
 }
 add_filter( 'template_include', function ( $file ) {
     return stateart_topic() ? __DIR__ . '/topic-page.php' : $file;
