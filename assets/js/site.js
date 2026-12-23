@@ -22,13 +22,21 @@ $('#names').innerHTML=index.map(x=>{const inner=`<span class="t">${esc(x.sector)
 /* preload client hover images only on hover devices, once the list is close to view (not on every page load) */
 {const pre=()=>index.forEach(x=>{if(x.image){const i=new Image();i.decoding='async';i.src=x.image}});const ul=$('#names');if(ul&&matchMedia('(hover:hover) and (pointer:fine)').matches){if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();pre()}},{rootMargin:'900px'});o.observe(ul)}else pre()}}
 $('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
+/* the markup of one group of campaign cards; lead opens its first card */
+function packCards(key,lead){
+ return (packs[key]||[]).map((p,k)=>{const first=k===0&&lead;return `<article class="pack${first?' open':''}" data-group="${esc(key)}"><button class="pack-head" aria-expanded="${first}"><div class="pack-ico">${ico[p.i]||ico.a}</div><h3>${esc(p.label||p.t)}: <span>${esc(p.s)}</span></h3><p>${esc(p.d)}</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>${urBrief?'ہم کیا کرتے ہیں':'WHAT WE DO'}</h4><ul>${p.box.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>${urBrief?'طریقۂ کار':'HOW IT WORKS'}</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pack-ready"><b>${urBrief?'کام کے مطابق قیمت':'Price: on quote'}</b><p>${urBrief?'اپنے کام کی تفصیلات بھیجیں تاکہ ہم آپ کو اس کے مطابق قیمت بتا سکیں۔':'Every job is sized to your brief. Tell us what you need and we reply with a quote.'}</p><div class="btns"><button class="btn" data-brief data-service="${esc(p.t)}">${urBrief?'قیمت معلوم کریں':'Get a quote'}</button>${p.u?`<a class="u" href="${esc(p.u)}">${urBrief?esc(p.label||p.t)+' کی تفصیل':'See '+esc(p.t)}</a>`:''}${fallback?`<a class="u" href="mailto:${esc(fallback)}">${urBrief?'ای میل کریں':'Email us'}</a>`:''}</div></div></div></div></article>`}).join('');
+}
 function renderPacks(key,animate){
  const box=$('#packs');
- box.innerHTML=(packs[key]||[]).map((p,k)=>`<article class="pack${k===0?' open':''}"><button class="pack-head" aria-expanded="${k===0}"><div class="pack-ico">${ico[p.i]||ico.a}</div><h3>${esc(p.label||p.t)}: <span>${esc(p.s)}</span></h3><p>${esc(p.d)}</p></button><div class="pack-body"><div class="pack-inner"><div class="pack-cols"><div><h4>${urBrief?'ہم کیا کرتے ہیں':'WHAT WE DO'}</h4><ul>${p.box.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>${urBrief?'طریقۂ کار':'HOW IT WORKS'}</h4><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pack-ready"><b>${urBrief?'کام کے مطابق قیمت':'Price: on quote'}</b><p>${urBrief?'اپنے کام کی تفصیلات بھیجیں تاکہ ہم آپ کو اس کے مطابق قیمت بتا سکیں۔':'Every job is sized to your brief. Tell us what you need and we reply with a quote.'}</p><div class="btns"><button class="btn" data-brief data-service="${esc(p.t)}">${urBrief?'قیمت معلوم کریں':'Get a quote'}</button>${p.u?`<a class="u" href="${esc(p.u)}">${urBrief?esc(p.label||p.t)+' کی تفصیل':'See '+esc(p.t)}</a>`:''}${fallback?`<a class="u" href="mailto:${esc(fallback)}">${urBrief?'ای میل کریں':'Email us'}</a>`:''}</div></div></div></div></article>`).join('');
+ box.innerHTML=packCards(key,true);
  if(animate){box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap')}
 }
-{const first=$('[role=tab][aria-selected=true]')||$('[role=tab]');if(first)renderPacks(first.dataset.tab)}
-$$('[role=tab]').forEach(t=>t.addEventListener('click',()=>{$$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));renderPacks(t.dataset.tab,true)}));
+/* when the cards slide sideways (home-motion.js adds .rail) every group sits in one row */
+const inRail=()=>!!$('#packs')?.closest('.rail');
+const renderRail=()=>{$('#packs').innerHTML=$$('[role=tab]').map((t,i)=>packCards(t.dataset.tab,!i)).join('')};
+{const first=$('[role=tab][aria-selected=true]')||$('[role=tab]');if(inRail())renderRail();else if(first)renderPacks(first.dataset.tab)}
+document.addEventListener('stateart:rail',renderRail);
+$$('[role=tab]').forEach(t=>t.addEventListener('click',()=>{if(inRail())return;$$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));renderPacks(t.dataset.tab,true)}));
 $('#packs').addEventListener('click',e=>{const h=e.target.closest('.pack-head');if(!h)return;const p=h.parentElement,open=!p.classList.contains('open');$$('.pack',$('#packs')).forEach(x=>{x.classList.remove('open');$('.pack-head',x).setAttribute('aria-expanded','false')});if(open){p.classList.add('open');h.setAttribute('aria-expanded','true')}});
 
 /* ---------- dialogs and form ---------- */

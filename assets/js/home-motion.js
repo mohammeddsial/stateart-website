@@ -132,7 +132,10 @@
   steps.forEach((li,i)=>li.firstElementChild.addEventListener('click',()=>go(i)));
   const show=()=>{
    const [x,y,w,h]=steps[at].dataset.rect.split(',').map(Number);
-   const sw=stage.clientWidth,sh=sw<700?PHONE_VIEW:stage.clientHeight;
+   /* a pinned phone tour sizes the screenshot so it and the tooltip fit the screen together */
+   const view=tour.closest('.tour-hold')?Math.max(190,Math.min(PHONE_VIEW,innerHeight-470)):PHONE_VIEW;
+   stage.style.setProperty('--view',view+'px');
+   const sw=stage.clientWidth,sh=sw<700?view:stage.clientHeight;
    const k=sw<700?Math.min(sw/(w+EDGE*2),sh/(h+EDGE*2)):sw/WIDTH;
    const clamp=(v,min)=>Math.max(min,Math.min(0,v));
    const tx=clamp(sw/2-(x+w/2)*k,sw-WIDTH*k),ty=clamp(sh/2-(y+h/2)*k,sh-HEIGHT*k);
@@ -149,7 +152,8 @@
   next.addEventListener('click',()=>go((at+1)%steps.length));
   back.addEventListener('click',()=>go(Math.max(0,at-1)));
   /* about one mouse wheel notch per step, so the section holds for four notches */
-  const NOTCH=110;
+  /* a finger swipe travels further than a wheel notch */
+  const NOTCH=matchMedia('(pointer:coarse)').matches?220:110;
   tour.scrollWithPage=(section,hold)=>{
    hold.style.setProperty('--hold-end',steps.length*NOTCH+'px');
    const start=()=>hold.getBoundingClientRect().top+scrollY-parseFloat(section.style.top||0);
@@ -199,10 +203,23 @@
   plans.classList.add('rail');
   const track=plans.querySelector('#packs'),view=track.parentElement,REST=110,SPEED=1.7;
   let travel=0,queued=false;
-  const slideCards=()=>{queued=false;track.style.translate=-Math.max(0,Math.min(travel,(-plans.getBoundingClientRect().top-REST)*SPEED))+'px'};
+  const tabs=[...plans.querySelectorAll('[role=tab]')];
+  const offset=card=>card.offsetLeft-track.children[0].offsetLeft;
+  const firstOf=group=>[...track.children].find(card=>card.dataset.group===group);
+  /* light the tab of the card now at the left edge */
+  const mark=moved=>{
+   const lead=[...track.children].filter(card=>offset(card)<=moved+card.offsetWidth/2).pop();
+   if(lead)tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.tab===lead.dataset.group)));
+  };
+  const slideCards=()=>{queued=false;const moved=Math.max(0,Math.min(travel,(-plans.getBoundingClientRect().top-REST)*SPEED));track.style.translate=-moved+'px';mark(moved)};
+  const show=card=>{if(card)scrollTo({top:plans.getBoundingClientRect().top+scrollY+REST+Math.min(travel,offset(card))/SPEED+1,behavior:'smooth'})};
+  tabs.forEach(tab=>tab.addEventListener('click',()=>show(firstOf(tab.dataset.tab))));
+  track.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(e.target.closest('.pack'))});
   const queueCards=()=>{if(!queued){queued=true;requestAnimationFrame(slideCards)}};
   const measure=()=>{
-   travel=Math.max(0,track.scrollWidth-view.clientWidth);
+   /* far enough for the last group to reach the left edge too */
+   const last=tabs.length&&track.children.length?firstOf(tabs[tabs.length-1].dataset.tab):null;
+   travel=Math.max(0,track.scrollWidth-view.clientWidth,last?offset(last):0);
    plans.style.height=pane.offsetHeight+travel/SPEED+REST*2+'px';
    slideCards();
   };
@@ -210,7 +227,21 @@
   addEventListener('resize',measure);
   const sizes=new ResizeObserver(measure);
   sizes.observe(track);sizes.observe(view);
+  document.dispatchEvent(new Event('stateart:rail'));
   measure();
+ }
+
+ /* Phones and tablets: only the estimator pins, so its tour can follow the scroll there too. */
+ const flow=document.querySelector('.home .flow'),guide=flow&&flow.querySelector('.tour');
+ if(!roomy.matches&&guide&&guide.scrollWithPage&&matchMedia('(min-height:560px) and (prefers-reduced-motion: no-preference)').matches){
+  const hold=document.createElement('div');
+  hold.className='hold tour-hold';
+  flow.before(hold);hold.append(flow);
+  flow.classList.add('screen');
+  const pinFlow=()=>{flow.style.top=Math.min(0,innerHeight-flow.offsetHeight)+'px'};
+  new ResizeObserver(pinFlow).observe(flow);
+  pinFlow();
+  guide.scrollWithPage(flow,hold);
  }
 
  /* Home sections other than the projects fill the screen and hold for about two wheel scrolls. */

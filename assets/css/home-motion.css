@@ -234,6 +234,22 @@
 [dir=rtl] .rail .pack{direction:rtl}
 @media (max-width:700px){.rail .pack{width:82vw;max-height:50svh}}
 
+/* ---------- phones and tablets: the estimator tour pins and follows the scroll (.tour-hold) ---------- */
+.tour-hold::after{content:"";display:block;height:var(--hold-end,220px)}
+.tour-hold>.screen{position:sticky;top:0;box-sizing:border-box;min-height:100vh;min-height:100svh;padding-top:84px;padding-bottom:12px}
+.tour-hold .flow-head{margin-bottom:26px}
+.tour-hold .flow-head p{display:none}
+.tour-hold .flow-head h2{font-size:clamp(24px,6vw,40px)}
+.tour-hold .tour-bar{padding-block:8px}
+.tour-hold .tour-steps{display:none}
+.tour-hold .tour-stage{height:clamp(300px,calc(100vh - 290px),600px)}
+@media (max-width:700px){
+ .tour-hold .tour-stage{height:auto}
+ .tour-hold .tour-stage::before{height:var(--view,340px)}
+ .tour-hold .tour-tip{padding:14px 16px}
+ .tour-hold .tour-tip>p{margin-bottom:10px;font-size:14px}
+}
+
 /* ---------- wide screens: tour steps beside the screen, so the whole tour fits ---------- */
 @media (min-width:1200px){
  .tour{display:grid;grid-template-columns:minmax(0,1fr) 340px;max-width:1440px}
