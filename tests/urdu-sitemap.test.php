@@ -17,6 +17,16 @@ function wp_get_sitemap_providers() { return $GLOBALS['providers']; }
 function wp_register_sitemap_provider( $name, $provider ) { $GLOBALS['providers'][ $name ] = $provider; }
 require dirname( __DIR__ ) . '/inc/localize.php';
 require dirname( __DIR__ ) . '/inc/seo.php';
+$entry = array( 'loc' => home_url( '/services/digital-marketing/' ) );
+foreach ( array( '-0001-11-30T00:00:00+00:00', '0000-00-00', '' ) as $date ) {
+	if ( $entry !== stateart_sitemap_valid_date( $entry + array( 'lastmod' => $date ) ) ) {
+		throw new RuntimeException( 'Invalid modification date in sitemap.' );
+	}
+}
+$dated = $entry + array( 'lastmod' => '2026-12-23T02:07:30+00:00' );
+if ( $dated !== stateart_sitemap_valid_date( $dated ) || $entry !== stateart_sitemap_valid_date( $entry ) ) {
+	throw new RuntimeException( 'Valid sitemap entry changed.' );
+}
 foreach ( $sitemap_init as $callback ) {
 	$callback();
 	if ( isset( $providers['urdu'] ) ) {

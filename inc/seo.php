@@ -520,6 +520,16 @@ function stateart_cases_latest() {
 	return $dates ? max( $dates ) : STATEART_CASES_SINCE;
 }
 
+// A missing WordPress GMT timestamp can render as -0001-11-30. Leave the
+// optional date out when there is no reliable modification time.
+function stateart_sitemap_valid_date( $entry ) {
+	if ( isset( $entry['lastmod'] ) && ! preg_match( '/^[1-9][0-9]{3}-/', $entry['lastmod'] ) ) {
+		unset( $entry['lastmod'] );
+	}
+	return $entry;
+}
+add_filter( 'wp_sitemaps_posts_entry', 'stateart_sitemap_valid_date' );
+
 /* The sitemap index also says when each part last changed. */
 add_filter(
 	'wp_sitemaps_index_entry',
@@ -528,7 +538,7 @@ add_filter(
 			return $entry + array( 'lastmod' => stateart_cases_latest() );
 		}
 		$latest = 'post' === $type ? get_posts( array( 'post_type' => $subtype, 'numberposts' => 1, 'orderby' => 'modified', 'order' => 'DESC' ) ) : array();
-		return $latest ? $entry + array( 'lastmod' => get_post_modified_time( 'c', true, $latest[0] ) ) : $entry;
+		return $latest ? stateart_sitemap_valid_date( $entry + array( 'lastmod' => get_post_modified_time( 'c', true, $latest[0] ) ) ) : $entry;
 	},
 	10,
 	3
