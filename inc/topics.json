@@ -188,19 +188,19 @@
   "billboard-advertising": {
     "parent": "outdoor-advertising",
     "title": "Billboard advertising in Lahore",
-    "seo_title": "Billboard Booking and Rates in Lahore",
-    "seo_description": "Book a billboard in Lahore through Stateart. Check available sites and dates, compare rental rates and get separate prices for printing and installation.",
-    "cover": "oz-developers-4",
-    "lead": "Stateart books billboards in Lahore. Share your preferred route, dates and budget. We check site availability and quote separately for rent, design, printing and fitting.",
-    "heading": "How to compare two locations",
+    "seo_title": "Billboard Advertising in Lahore - Rates & Booking",
+    "seo_description": "Book billboard advertising in Lahore with Stateart. Compare site rent, printing and installation costs or check digital screen airtime for your dates.",
+    "cover": "oz-developers-2",
+    "lead": "Stateart books billboards in Lahore. Tell us where your customers travel, which way they are heading and when the campaign runs. We check available sites and quote rent separately from design, printing and installation.",
+    "heading": "Which billboard faces your customers?",
     "steps": [
       [
         "Check the approach",
         "Request a photograph from the direction your audience travels. Mark any trees, flyovers or other boards between the viewer and the face. Ask for a second photograph at night for a lit site."
       ],
       [
-        "Separate rent from production",
-        "Choose the site and dates with Stateart. Confirm the face size, rent and permission arrangements before booking. The calculator above measures printed artwork only."
+        "Compare the full cost for the same dates",
+        "For a 14-day campaign, ask each supplier for the rent for those 14 days, then add design, printing, fitting and removal. If the minimum booking is a month, include the full amount you would pay."
       ],
       [
         "Agree on proof of display",
@@ -222,27 +222,46 @@
     "project": [
       "oz-developers",
       "OZ Developers outdoor campaign",
-      "See how the same campaign identity works on roadside panels and a mobile display."
+      "See how the Lahore Sky design uses the tower outline and a short line of text on roadside panels. The gallery shows mockups based on the campaign artwork."
     ],
     "buying": [
-      "Billboard space or digital screen airtime?",
+      "Billboard rental or digital screen airtime?",
       [
         [
-          "Printed billboard",
-          "Book a fixed face for the agreed dates. Check the direction of traffic and night lighting. If you already have a site, send the dimensions for a production and installation quote."
+          "Printed billboard rental",
+          "Reserve one face for the agreed dates. On Main Boulevard in Gulberg, for example, two faces on the same structure can serve opposite directions. Ask for the approach photo for the face in your quote."
         ],
         [
-          "Digital billboard or SMD screen",
-          "Stateart can book airtime on existing screens. Tell us your preferred location, dates, hours and clip length. Compare the number of plays per hour and the playback report available at each site."
+          "Digital billboard airtime",
+          "Compare the clip length, plays per hour and active hours. A 10-second ad played 6 times an hour for 8 hours gives 48 scheduled plays a day. Ask which playback report the screen operator can supply."
         ]
       ]
     ],
     "related": [
-      "outdoor-advertising",
-      "Explore digital screens and outdoor advertising"
+      "flex-printing",
+      "Compare flex printing and finishing options"
     ],
     "brief": "Share your preferred locations, campaign dates and budget. For a digital booking, include the clip length and preferred hours.",
-    "jump_label": "Booking options"
+    "jump_label": "Rates and booking",
+    "steps_title": "How to compare billboard rates in Lahore",
+    "faq_title": "Billboard booking questions",
+    "calculator_title": "Billboard print area calculator",
+    "share_cover": true,
+    "breadcrumb_label": "Billboard advertising",
+    "faq": [
+      [
+        "How much does it cost to rent a billboard in Lahore?",
+        "The rate depends on the exact location, traffic direction, face size, lighting and booking period. Send a map pin or preferred route, dates and budget for a current quote. The calculator measures print area only."
+      ],
+      [
+        "Can you print and fit a billboard I have already booked?",
+        "Yes. Send the frame dimensions, artwork specifications, site photo and installation window. We can quote for printing and fitting without charging for another booking."
+      ],
+      [
+        "How do I check that my ad ran?",
+        "For a printed board, match dated installation photos to the booked face and site. For a digital screen, compare the available playback log with the agreed dates, hours and number of plays. A play count does not measure how many people saw the ad."
+      ]
+    ]
   },
   "exhibition-stall-fabrication": {
     "parent": "exhibition-stands",

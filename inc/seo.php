@@ -131,6 +131,9 @@ function stateart_seo_page() {
 	if ( is_singular() ) {
 		$p = get_queried_object();
 		$topic = ! $p->post_password ? stateart_topic() : null;
+		if ( ! empty( $topic['share_cover'] ) && ! empty( $topic['cover'] ) ) {
+			$img = stateart_asset( 'img/studies/' . $topic['cover'] . '.webp' );
+		}
 		// Service templates can supply all page copy without a saved WordPress excerpt.
 		$summary = $topic['seo_description'] ?? stateart_page_summary( $p->post_name );
 		return array(
@@ -333,7 +336,10 @@ function stateart_schema( $p ) {
 		if ( $topic || in_array( $p['type'], array( 'service', 'area' ), true ) ) {
 			$page['mainEntity'] = array( '@id' => $p['url'] . '#service' );
 		}
-		if ( 'area' === $p['type'] && ! empty( $p['area']['faq'] ) ) {
+		if ( ! empty( $topic['breadcrumb_label'] ) ) {
+			$page['breadcrumb'] = array( '@id' => $p['url'] . '#breadcrumb' );
+		}
+		if ( ! empty( $topic['faq'] ) || ( 'area' === $p['type'] && ! empty( $p['area']['faq'] ) ) ) {
 			$page['hasPart'] = array( '@id' => $p['url'] . '#faq' );
 		}
 		if ( 'faq' === $p['type'] ) {
@@ -368,13 +374,15 @@ function stateart_schema( $p ) {
 		$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $items );
 	}
 
-	if ( in_array( $p['type'], array( 'services', 'service' ), true ) ) {
+	if ( ! empty( $topic['breadcrumb_label'] ) || in_array( $p['type'], array( 'services', 'service' ), true ) ) {
 		$items = array(
 			array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $home ),
 			array( '@type' => 'ListItem', 'position' => 2, 'name' => __( 'Services', 'stateart' ), 'item' => stateart_services_url() ),
 		);
 		if ( 'service' === $p['type'] ) {
 			$items[] = array( '@type' => 'ListItem', 'position' => 3, 'name' => $p['service']['name'], 'item' => $p['url'] );
+		} elseif ( ! empty( $topic['breadcrumb_label'] ) ) {
+			$items[] = array( '@type' => 'ListItem', 'position' => 3, 'name' => $topic['breadcrumb_label'], 'item' => $p['url'] );
 		}
 		$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $items );
 	}
@@ -418,7 +426,7 @@ function stateart_schema( $p ) {
 		);
 	}
 
-	$faq = array();
+	$faq = $topic['faq'] ?? array();
 	if ( 'service' === $p['type'] ) {
 		$faq = $p['service']['faq'];
 	} elseif ( 'area' === $p['type'] ) {

@@ -18,6 +18,9 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <li><a href="#pricing"><?php echo esc_html( $topic['jump_label'] ?? 'Media services' ); ?> ↓</a></li>
 <?php else : ?>
 <?php stateart_calculator_link( $calc_tab ?: get_queried_object()->post_name ); ?><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?>
+<?php if ( ! empty( $topic['buying'] ) && ! empty( $topic['jump_label'] ) ) : ?>
+<li><a href="#pricing"><?php echo esc_html( $topic['jump_label'] ); ?> ↓</a></li>
+<?php endif; ?>
 <?php endif; ?>
 <li><a href="#contact">Get a quote ↓</a></li></ul>
 </section>
@@ -64,23 +67,24 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 </section>
 <?php endif; ?>
 <?php if ( ! $calc_tab && ! empty( $topic['labels'] ) ) : ?>
-<section class="cs-row pad service-guide" id="estimate"><h2>Quantity calculator</h2>
+<section class="cs-row pad service-guide" id="estimate"><h2><?php echo esc_html( $topic['calculator_title'] ?? 'Quantity calculator' ); ?></h2>
 <div class="cs-body">
 <form id="quantity" style="display:grid;gap:1rem;margin-bottom:2rem">
 <?php foreach ( $topic['labels'] as $i => $label ) : ?>
 <label style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem"><?php echo esc_html( $label ); ?>
 <input type="number" required min="<?php echo 2 === $i || 'branding' === $parent ? '1' : '0.01'; ?>" step="<?php echo 2 === $i || 'branding' === $parent ? '1' : '0.01'; ?>" value="<?php echo esc_attr( $topic['values'][$i] ); ?>" style="border:1px solid currentColor;background:transparent;color:inherit;font:inherit;padding:.5rem;width:7em;border-radius:.4rem"></label>
 <?php endforeach; ?>
-<output aria-live="polite" style="font-size:1.4em;font-weight:600"></output>
+<output aria-live="polite" data-unit="<?php echo esc_attr( $topic['units'] ); ?>" data-error="Enter a valid positive quantity in each field." style="font-size:1.4em;font-weight:600"></output>
 </form>
 <p><?php echo esc_html( $topic['example'] ); ?></p>
 </div></section>
 <script>
 (function(){
  const form=document.getElementById('quantity'), inputs=Array.from(form.querySelectorAll('input'));
+ const output=form.querySelector('output');
  function update(){
    const total=inputs.reduce((n,x)=>n*x.valueAsNumber,1);
-   form.querySelector('output').textContent=inputs.every(x=>x.validity.valid)&&Number.isFinite(total)?total.toLocaleString('en-PK',{maximumFractionDigits:4})+' '+<?php echo wp_json_encode( $topic['units'] ); ?>:'Enter a valid positive quantity in each field.';
+   output.textContent=inputs.every(x=>x.validity.valid)&&Number.isFinite(total)?total.toLocaleString('en-PK',{maximumFractionDigits:4})+' '+output.dataset.unit:output.dataset.error;
  }
  form.addEventListener('input',update);
  form.addEventListener('submit',function(e){e.preventDefault();update()});
@@ -120,6 +124,12 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <?php endif; ?>
 </ul></div></section>
 <?php if ( $calc_tab ) : ?></div></div><?php endif; ?>
+<?php if ( ! empty( $topic['faq'] ) ) : ?>
+<section class="cs-row pad faq" id="faq">
+<h2 class="faq-h rv"><?php echo esc_html( $topic['faq_title'] ); ?></h2>
+<div class="cs-body"><?php echo stateart_faq_html( $topic['faq'] ); ?></div>
+</section>
+<?php endif; ?>
 <section class="cta pad" id="contact"><h2 class="fill">Request a quote</h2>
 <p><?php echo esc_html( $topic['brief'] ?? 'Share your measurements, quantity, location and deadline.' ); ?></p>
 <a class="cta-btn" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Stateart ↗</a>

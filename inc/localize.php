@@ -58,7 +58,7 @@ function stateart_ur_data( $data, $origin ) {
 				}
 			} elseif ( 'inLanguage' === $k ) {
 				$data[ $k ] = 'ur-PK';
-			} elseif ( is_int( $k ) || in_array( $k, array( 'sector','location','s','d','title','desc','text','description','headline','name','serviceType' ), true ) ) {
+			} elseif ( is_int( $k ) || in_array( $k, array( 'sector','location','s','d','title','desc','text','description','headline','name','alternateName','serviceType' ), true ) ) {
 				$data[ $k ] = stateart_ur_text( $v );
 			}
 		}
@@ -109,7 +109,7 @@ function stateart_ur_markup( $token, $origin ) {
 	}
 	$nav = preg_match( '~^<(?:a|iframe)\b~i', $token ) || preg_match( '~^<link\b[^>]*rel=["\']canonical~i', $token );
 	$meta = preg_match( '~^<meta\b[^>]*(?:name|property)=["\'](?:description|og:(?:locale|title|description|url)|twitter:(?:title|description))["\']~i', $token );
-	return preg_replace_callback( '~(\s)(href|src|aria-label|placeholder|title|alt|data-cursor|content|data-thanks)=(["\'])(.*?)\3~is', static function ( $m ) use ( $origin, $nav, $meta, $token ) {
+	return preg_replace_callback( '~(\s)(href|src|aria-label|placeholder|title|alt|data-cursor|content|data-thanks|data-unit|data-error)=(["\'])(.*?)\3~is', static function ( $m ) use ( $origin, $nav, $meta, $token ) {
 		$key = $m[2];
 		$old = html_entity_decode( $m[4], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		if ( 'href' === $key || 'src' === $key ) {
@@ -156,8 +156,9 @@ function stateart_ur_head( $html, $path ) {
 	// On the home and About pages the first paragraph is a short section label.
 	$agency_page = in_array( $path, array( '/', '/about/' ), true );
 	// Campaign services have dedicated Urdu search copy in addition to the visible lead.
-	$campaign = function_exists( 'stateart_topics' ) && 0 === strpos( $path, '/services/' )
-		&& 'media-planning' === ( stateart_topics()[ basename( $path ) ]['parent'] ?? '' );
+	$campaign = in_array( $path, array( '/services/billboard-advertising/', '/services/outdoor-advertising/' ), true )
+		|| ( function_exists( 'stateart_topics' ) && 0 === strpos( $path, '/services/' )
+			&& 'media-planning' === ( stateart_topics()[ basename( $path ) ]['parent'] ?? '' ) );
 	if ( ( $agency_page || $campaign ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
 		$title = $plain( $translated[1] );
 	}
