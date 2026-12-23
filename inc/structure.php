@@ -459,6 +459,9 @@ function stateart_footer_column( $location, $title ) {
 	if ( 'footer_company' === $location && stateart_blog_url() && ! in_array( stateart_blog_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_blog_url() ) . '">' . esc_html__( 'Blog', 'stateart' ) . '</a></li>';
 	}
+	if ( 'footer_company' === $location && stateart_reviews_ready() && ! in_array( home_url( '/reviews/' ), array_column( $tree, 'url' ), true ) ) {
+		echo '<li><a class="u" href="' . esc_url( home_url( '/reviews/' ) ) . '">' . ( stateart_is_urdu() ? 'اپنی رائے دیں' : 'Leave a review' ) . '</a></li>';
+	}
 	if ( 'footer_company' === $location && stateart_terms_url() && ! in_array( stateart_terms_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">' . esc_html__( 'Terms', 'stateart' ) . '</a></li>';
 	}

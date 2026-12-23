@@ -304,6 +304,11 @@ function stateart_wa_handle_message( $message ) {
 	// An atomic claim prevents duplicate responses on concurrent webhook retries.
 	$claim = 'sa_wa_event_' . hash( 'sha256', $message['id'] );
 	if ( ! add_option( $claim, 1, '', false ) ) return true;
+	// A verified opt-out should not open a sales enquiry or trigger the greeting.
+	if ( function_exists( 'apply_filters' ) && apply_filters( 'stateart_review_opt_out', false, $message ) ) {
+		wp_schedule_single_event( time() + 2 * HOUR_IN_SECONDS, 'stateart_wa_cleanup', array( $claim ) );
+		return true;
+	}
 	// Only verified inbound events reach the private desk. Never pass credentials or media URLs.
 	if ( function_exists( 'apply_filters' ) && ! apply_filters( 'stateart_desk_receive_wa', true, $message ) ) {
 		delete_option( $claim );
