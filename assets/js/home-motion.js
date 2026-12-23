@@ -23,11 +23,13 @@
   });
   rows.replaceChildren(...items);
   /* on a desktop screen the cells shrink so logos, score and slider share one screen */
-  const cell=roomy.matches?Math.max(84,Math.min(150,Math.floor((innerHeight-BELOW_LOGOS)/ROWS))):matchMedia('(max-width:700px)').matches?104:150;
+  /* phones and tablets show whole columns, so no logo is cut at the edge */
+  const wide=rows.parentElement.clientWidth||innerWidth,per=wide<=900?(wide<600?3:5):0;
+  const cell=per?Math.floor((wide-(per-1)*GAP)/per):roomy.matches?Math.max(84,Math.min(150,Math.floor((innerHeight-BELOW_LOGOS)/ROWS))):150;
   rows.style.setProperty('--cell',cell+'px');
   const pitch=cell+GAP;
-  const full=Math.max(3,Math.ceil((rows.parentElement.clientWidth||innerWidth)/pitch));
-  const narrow=Math.max(3,Math.min(full,Math.floor(NARROW/pitch)));
+  const full=per||Math.max(3,Math.ceil(wide/pitch));
+  const narrow=per||Math.max(3,Math.min(full,Math.floor(NARROW/pitch)));
   const still=reduced.matches;
   let cols=full,lines=still?Math.ceil(items.length/full):ROWS;
   const at=new Map(),queue=[...items];
@@ -187,9 +189,33 @@
   pin();
  }
 
+ /* "What does your campaign need?": the cards slide sideways while the section stays put. */
+ const plans=document.querySelector('.home #solutions');
+ if(plans&&matchMedia('(min-height:560px) and (prefers-reduced-motion: no-preference)').matches){
+  const pane=document.createElement('div');
+  pane.className='plans-pane';
+  pane.append(...plans.children);
+  plans.append(pane);
+  plans.classList.add('rail');
+  const track=plans.querySelector('#packs'),view=track.parentElement,REST=110,SPEED=1.7;
+  let travel=0,queued=false;
+  const slideCards=()=>{queued=false;track.style.translate=-Math.max(0,Math.min(travel,(-plans.getBoundingClientRect().top-REST)*SPEED))+'px'};
+  const queueCards=()=>{if(!queued){queued=true;requestAnimationFrame(slideCards)}};
+  const measure=()=>{
+   travel=Math.max(0,track.scrollWidth-view.clientWidth);
+   plans.style.height=pane.offsetHeight+travel/SPEED+REST*2+'px';
+   slideCards();
+  };
+  addEventListener('scroll',queueCards,{passive:true});
+  addEventListener('resize',measure);
+  const sizes=new ResizeObserver(measure);
+  sizes.observe(track);sizes.observe(view);
+  measure();
+ }
+
  /* Home sections other than the projects fill the screen and hold for about two wheel scrolls. */
  if(roomy.matches){
-  const screens=document.querySelectorAll('.home main :is(.index,.flow,#proof,.clients,#solutions,#faq,#contact)');
+  const screens=document.querySelectorAll('.home main :is(.index,.flow,#proof,.clients,#solutions:not(.rail),#faq,#contact)');
   const pinAll=new ResizeObserver(()=>screens.forEach(box=>{box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px'}));
   screens.forEach(box=>{
    const hold=document.createElement('div');

@@ -20,7 +20,7 @@
 /* ---------- services: black stage, brackets open, pills fly in ---------- */
 .reveal-wrap .intro{position:sticky;z-index:0}
 /* the panel holds for about three wheel notches (--hold) before the page moves on */
-.reveal-wrap{--hold:360px}
+.reveal-wrap{--hold:580px}
 .reveal-wrap::after{content:"";display:block;height:var(--hold)}
 .services.stage{position:sticky;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px 24px;min-height:100vh;padding-top:100px;padding-bottom:48px;overflow:hidden;isolation:isolate;background:#141416;color:#fff}
 .svc-back{position:absolute;inset:-60px;z-index:-1;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(34px) grayscale(1) brightness(.3)}
@@ -214,6 +214,25 @@
  .screen .tour-steps span{display:none}
  .screen .tour-stage{height:clamp(300px,calc(100vh - 430px),520px)}
 }
+
+/* each service holds for two wheel scrolls before the next one covers it */
+.svc-slide{margin-bottom:220px}
+.svc-slide:last-child{margin-bottom:0}
+.svc-full::after{content:"";display:block;height:220px}
+@media (prefers-reduced-motion:reduce){.svc-slide{margin-bottom:0}.svc-full::after{display:none}}
+
+/* ---------- campaign cards slide sideways while the section is pinned (home-motion.js adds .rail) ---------- */
+.plans.rail{padding-top:0;padding-bottom:0}
+.rail .plans-pane{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:84px var(--pad) 24px;margin-inline:calc(-1 * var(--pad))}
+.rail h2.fill{font-size:clamp(34px,5vw,76px)}
+.rail .plans-body{display:block;margin-top:clamp(20px,4vh,48px);direction:ltr}
+.rail .tabs{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 28px;margin-bottom:22px}
+.rail .tabs button{font-size:clamp(19px,2vw,32px)}
+.rail .packs{display:flex;align-items:stretch;gap:20px;width:max-content}
+.rail .pack-cols{grid-template-columns:1fr}
+.rail .pack{box-sizing:border-box;width:min(460px,60vw);max-height:52vh;overflow-y:auto;background:var(--paper);border-radius:18px}
+[dir=rtl] .rail .pack{direction:rtl}
+@media (max-width:700px){.rail .pack{width:82vw;max-height:50svh}}
 
 /* ---------- wide screens: tour steps beside the screen, so the whole tour fits ---------- */
 @media (min-width:1200px){
