@@ -506,6 +506,15 @@
           "retail-branding",
           "one-way-vision"
         ]
+      },
+      "planogram-implementation": {
+        "name": "Planogram implementation",
+        "description": "A planogram shows where each product belongs and how many facings it gets. Set up one shelf first and adjust the plan if a pack does not fit.",
+        "brief": "Send the plan, store list, shelf measurements and visiting hours. Agree who moves the stock and ask for before and after photos from each store.",
+        "related": [
+          "retail-branding",
+          "floor-graphics"
+        ]
       }
     }
   },
@@ -518,6 +527,33 @@
         "related": [
           "smd-screens",
           "video-walls"
+        ]
+      },
+      "airport-advertising": {
+        "name": "Airport advertising",
+        "description": "Travellers wait at check-in and baggage belts, so an airport panel can carry more detail than a roadside board. Choose arrivals or departures according to who you want to reach.",
+        "brief": "Send the airport, terminal area, dates and budget. Allow time for the operator to confirm the space and approve the artwork.",
+        "related": [
+          "outdoor-advertising",
+          "street-furniture-advertising"
+        ]
+      },
+      "street-furniture-advertising": {
+        "name": "Bus shelter and street furniture advertising",
+        "description": "A shelter panel sits at eye level beside people who are waiting. Use it for directions to a nearby shop or an offer that needs a few lines to explain.",
+        "brief": "List the streets or stops, number of panels and campaign dates. Ask for a photo of each site and confirmation of who controls the space.",
+        "related": [
+          "outdoor-advertising",
+          "bridge-advertising"
+        ]
+      },
+      "bridge-advertising": {
+        "name": "Bridge and overpass advertising",
+        "description": "Drivers approach a bridge panel head-on but pass under it quickly. Keep to a logo, a few words and one clear direction.",
+        "brief": "Share the road, travel direction and dates. Check the permit, safe fixing method and removal date before printing.",
+        "related": [
+          "outdoor-advertising",
+          "street-furniture-advertising"
         ]
       }
     },
@@ -551,6 +587,69 @@
           "smd-screens",
           "video-walls"
         ]
+      },
+      "transparent-led-screens": {
+        "name": "Transparent LED screens",
+        "description": "A transparent screen lets shoppers see through the window between the lights. Bright shapes on a black background work best, because black areas stay clear.",
+        "brief": "Send the glass width and height, a daytime photo and the viewing distance. Mark the power point and any door that must open.",
+        "related": [
+          "smd-screens",
+          "flexible-led-screens"
+        ]
+      },
+      "flexible-led-screens": {
+        "name": "Flexible and curved SMD screens",
+        "description": "Flexible modules can follow a column or a curved stage wall. Test the video on the curve, since a face or straight line can look bent from the side.",
+        "brief": "Share the column diameter or curve radius, screen height and nearest viewing distance. State whether it is for rental or permanent installation.",
+        "related": [
+          "smd-screens",
+          "transparent-led-screens"
+        ]
+      },
+      "cob-gob-displays": {
+        "name": "COB and GOB LED displays",
+        "description": "Both types protect the LEDs better than a standard module. COB mounts the chips directly on the board, while GOB adds a clear layer over a finished module.",
+        "brief": "Tell us how close people will stand and whether they may touch the screen. Compare the pixel pitch, repair method and spare module cost in each quote.",
+        "related": [
+          "smd-screens",
+          "video-walls"
+        ]
+      },
+      "digital-standees": {
+        "name": "Digital standees",
+        "description": "A digital standee is a tall screen on its own base for a lobby, showroom or event entrance. One screen can rotate several offers without a reprint.",
+        "brief": "Send the number of units, screen size, location and dates. State whether you want to rent or buy and how the content will be updated.",
+        "related": [
+          "smd-screens",
+          "interactive-kiosks"
+        ]
+      },
+      "interactive-kiosks": {
+        "name": "Touchscreens and interactive kiosks",
+        "description": "A kiosk can hold a product catalogue, visitor form or building map. Put the first choice on the opening screen so people know where to touch.",
+        "brief": "List each step the user should complete, the languages and any printer or card reader needed. Include the internet connection and who will maintain it.",
+        "related": [
+          "smd-screens",
+          "digital-standees"
+        ]
+      },
+      "hotel-tv-systems": {
+        "name": "Hotel television systems",
+        "description": "A central system can show the hotel name, services and channel list on each room television. Set up one sample room before installing the rest.",
+        "brief": "Share the room count, TV models, cabling and languages. Tell us which channels you are licensed to show and who will update the information.",
+        "related": [
+          "smd-screens",
+          "digital-standees"
+        ]
+      },
+      "projector-tv-rental": {
+        "name": "Projector and TV rental",
+        "description": "A projector gives a large picture in a dim room. In daylight or a small meeting room, a television is usually easier to read.",
+        "brief": "Send the venue, dates, room size, audience and laptop connection. Ask for delivery, setup, an operator and collection as separate costs.",
+        "related": [
+          "smd-screens",
+          "conference-displays"
+        ]
       }
     },
     "meta": "Plan SMD screen rental or installation in Lahore for conferences, auditoriums, digital menu boards and video walls. Compare screen size and playback options."
@@ -564,6 +663,15 @@
         "related": [
           "signage",
           "nameplates"
+        ]
+      },
+      "printer-sales-repairs": {
+        "name": "Printer sales, spare parts and repairs",
+        "description": "Before replacing a printer, compare the repair cost with its age and the price of parts. A test print and error code help identify the fault.",
+        "brief": "Send the brand, model, a photo of the label and a short video of the fault. For a new machine, share the material, print width and monthly volume.",
+        "related": [
+          "project-execution",
+          "laser-cutting"
         ]
       }
     },
@@ -593,6 +701,33 @@
           "corporate-gifts",
           "conference-kits"
         ]
+      },
+      "teardrop-blade-flags": {
+        "name": "Teardrop, blade and L-shaped flags",
+        "description": "A teardrop flag stays taut in light wind, while a blade flag gives more height for a vertical name. An L-shaped pole keeps a rectangular design open.",
+        "brief": "Send the flag height, shape, quantity and artwork for one or both sides. Tell us whether it will stand on grass, sand or a hard floor.",
+        "related": [
+          "flags",
+          "flag-bases"
+        ]
+      },
+      "car-dashboard-flags": {
+        "name": "Car and dashboard flags",
+        "description": "A window flag is seen by other drivers, so print a simple mark on both sides. A dashboard flag needs a small base that does not block the view.",
+        "brief": "Share the flag size, quantity and mounting type. Remove window flags before motorway driving.",
+        "related": [
+          "flags",
+          "table-flags"
+        ]
+      },
+      "flag-bases": {
+        "name": "Flag bases and weights",
+        "description": "Use a ground spike on grass and a cross base with a water bag on hard floors. A taller flag needs a heavier base.",
+        "brief": "Measure the inside of the pole or send a photo beside a ruler. List the flag heights, ground type and number of bases.",
+        "related": [
+          "flags",
+          "teardrop-blade-flags"
+        ]
       }
     },
     "meta": "Get a quote for custom flag printing in Lahore. Compare handheld, outdoor and conference table flags by size, fabric, pole fittings and quantity."
@@ -603,6 +738,51 @@
         "name": "Campus and office activations",
         "description": "A campus sampling counter may be busiest between classes. For an office demonstration, agree on a time with the host team and check how many people can try the product at once.",
         "brief": "Confirm permission with each venue. Share the available space, dates, hours, staffing needs and sample quantities. Record the number of samples handed out at each location separately."
+      },
+      "brand-ambassadors": {
+        "name": "Brand ambassador recruitment and training",
+        "description": "Our activation partner can recruit and brief promoters for your campaign. Run a short practice where each person explains the product and answers a difficult question.",
+        "brief": "Share the cities, shifts, languages, uniform and number of people. Agree who supervises each site and how absences are covered.",
+        "related": [
+          "brand-activations",
+          "event-lead-capture"
+        ]
+      },
+      "event-lead-capture": {
+        "name": "On-site lead capture",
+        "description": "Our activation partner can collect enquiries at a stall or event using a short form. Ask only for the details your sales team will use, with clear consent to be contacted.",
+        "brief": "Send the questions, languages and event dates. Decide who receives the list, how it is transferred and when the partner deletes its copy.",
+        "related": [
+          "brand-activations",
+          "brand-ambassadors"
+        ]
+      },
+      "door-to-door-promotions": {
+        "name": "Door-to-door and community promotions",
+        "description": "Our partner's field teams can hand out samples or leaflets by street. Try one block first to see how many homes a team reaches in a shift.",
+        "brief": "Mark the streets on a map and share the dates, hours and items. Get permission from the housing society and provide staff with visible identification.",
+        "related": [
+          "brand-activations",
+          "cluster-marketing"
+        ]
+      },
+      "consumer-testing": {
+        "name": "Consumer product testing",
+        "description": "Our partner can invite suitable users to try a product and record their answers. Keep the brand name hidden if you want an opinion on taste or feel alone.",
+        "brief": "Describe the audience, number of participants and decision you need to make. List ingredients, allergies and safety information before anyone tries a sample.",
+        "related": [
+          "brand-activations",
+          "door-to-door-promotions"
+        ]
+      },
+      "cluster-marketing": {
+        "name": "Cluster marketing by neighbourhood",
+        "description": "With our activation partner, one offer can run across a few nearby shops instead of the whole city. Compare those shops with similar ones that did not run it.",
+        "brief": "Send the store list by area, recent sales and stock levels. Choose the dates and the result you will compare before the campaign starts.",
+        "related": [
+          "brand-activations",
+          "door-to-door-promotions"
+        ]
       }
     },
     "meta": "Plan brand activations in Lahore for shops, campuses and offices. Compare product sampling and live demos by venue, staffing, display size and shift hours."
@@ -613,6 +793,51 @@
         "name": "Business websites and campaign landing pages",
         "description": "Stateart builds business websites and landing pages. A clinic website can cover several services, while an ad for one branch can lead to its hours, location and appointment form.",
         "brief": "Send the page list, languages, available content and form fields. Agree on who will host the site, receive enquiries and update the pages after handover."
+      },
+      "content-writing": {
+        "name": "Blog and article writing",
+        "description": "Our digital partner writes blogs and longer articles in English and Urdu. Start with a question customers ask often and answer it with details from your own work.",
+        "brief": "Send the topics, audience, word count and any facts that need approval. Name the person who will check technical details before publication.",
+        "related": [
+          "digital-marketing",
+          "business-websites"
+        ]
+      },
+      "ecommerce-stores": {
+        "name": "E-commerce store development",
+        "description": "Our digital partner builds online stores with product pages, cart and checkout. Test a cash on delivery order and a return before launch.",
+        "brief": "Share the number of products, sizes or colours, payment methods and courier. State whether stock must match your shop system.",
+        "related": [
+          "digital-marketing",
+          "domains-hosting"
+        ]
+      },
+      "web-mobile-apps": {
+        "name": "Web apps, mobile apps and games",
+        "description": "Our digital partner develops browser apps, Android and iOS apps, and games. If customers will use it only occasionally, a web app saves them an install.",
+        "brief": "List the users, main tasks and systems it must connect to. Agree the first version, test phones and support after launch.",
+        "related": [
+          "digital-marketing",
+          "ui-ux-design"
+        ]
+      },
+      "ui-ux-design": {
+        "name": "UI and UX design",
+        "description": "Our digital partner prepares screens and clickable prototypes before coding starts. Watch a customer try the prototype without help and note where they stop.",
+        "brief": "Send the current site or app, the task people struggle with and your brand files. Specify the screens and editable files you need at handover.",
+        "related": [
+          "digital-marketing",
+          "web-mobile-apps"
+        ]
+      },
+      "domains-hosting": {
+        "name": "Domain registration and web hosting",
+        "description": "Our digital partner can register a domain, set up hosting or move an existing site. Keep the domain in your business name so you control renewals.",
+        "brief": "Share the preferred names, current provider and number of email accounts. Ask for the renewal price, backup schedule and support hours in writing.",
+        "related": [
+          "digital-marketing",
+          "business-websites"
+        ]
       }
     },
     "meta": "Plan digital marketing in Lahore with Stateart and our digital partner. Match Google and social ads to business websites and campaign landing pages."
@@ -623,6 +848,51 @@
         "name": "Event photography and video coverage",
         "description": "For a product launch, mark the exact time of the reveal on the programme. List the photographs you need for the press and the moments you want in the highlights video.",
         "brief": "Share the venue, crew access times, coverage hours and filming permissions. Specify the length of the edit and whether you need a vertical reel, a wide video or both."
+      },
+      "documentaries-brand-films": {
+        "name": "Documentaries and brand films",
+        "description": "Our production partner can film the people and places behind your business. Record the interviews first, then plan the other shots around what was said.",
+        "brief": "Share the story, people to interview, locations and film length. List old photographs or footage you own and any place that needs permission.",
+        "related": [
+          "video-production",
+          "music-videos-short-films"
+        ]
+      },
+      "live-streaming": {
+        "name": "Multi-camera live streaming",
+        "description": "Our production partner can switch between the speaker, slides and audience during a live event. Run a private test stream from the venue at the same time of day.",
+        "brief": "Send the venue, schedule, platform and number of cameras. Confirm the upload speed, backup connection, music rights and who controls the channel.",
+        "related": [
+          "video-production",
+          "event-photo-video"
+        ]
+      },
+      "recording-studio": {
+        "name": "Audio recording studio booking",
+        "description": "We can book studio time through our production partner for a voice-over, podcast or jingle. Read the script aloud with a timer before the session.",
+        "brief": "Share the date, hours, number of voices and languages. State whether you need an engineer, editing or a voice artist and which file format to deliver.",
+        "related": [
+          "video-production",
+          "live-streaming"
+        ]
+      },
+      "ai-video-ads": {
+        "name": "AI video advertisements",
+        "description": "Our production partner can use AI for imagined scenes or quick versions of an idea. Film the real product when customers need to judge its colour, size or texture.",
+        "brief": "Send the message, video length and approved product images. Agree on usage rights, AI labels and written permission before using a real person's face or voice.",
+        "related": [
+          "video-production",
+          "documentaries-brand-films"
+        ]
+      },
+      "music-videos-short-films": {
+        "name": "Music videos, short films and film facilities",
+        "description": "Our production partner can supply crew and equipment for a music video, short film or feature shoot. Group scenes by location so the crew does not return to the same place twice.",
+        "brief": "Share the script or song, shoot days, locations and cast size. Mark what you already have and what you need, including lights, sound, permits and editing.",
+        "related": [
+          "video-production",
+          "documentaries-brand-films"
+        ]
       }
     },
     "meta": "Plan video production in Lahore for TV commercials, product demos, social reels and brand events. Request a quote for filming, photography and editing."
@@ -676,6 +946,191 @@
         "related": [
           "signage",
           "carved-wooden-signs"
+        ]
+      }
+    }
+  },
+  "billboard-advertising": {
+    "items": {
+      "rotating-billboards": {
+        "name": "Rotating and tri-vision billboards",
+        "description": "A tri-vision board turns to show three designs in sequence, so your advert is visible for only part of each cycle. Give each face one message that makes sense on its own.",
+        "brief": "Share the preferred roads, dates and number of faces you want. Ask for the seconds per face, who shares the board and what happens if the mechanism stops.",
+        "related": [
+          "billboard-advertising",
+          "interactive-billboards"
+        ]
+      },
+      "interactive-billboards": {
+        "name": "Interactive billboards",
+        "description": "An interactive billboard needs people close enough to use it. A mall entrance or pedestrian street suits a QR game or motion sensor better than a fast road.",
+        "brief": "Describe the action you want people to take, the location and campaign dates. If the display collects names or phone numbers, agree how consent and storage will work.",
+        "related": [
+          "billboard-advertising",
+          "rotating-billboards"
+        ]
+      }
+    }
+  },
+  "transit-advertising": {
+    "items": {
+      "bus-train-station-advertising": {
+        "name": "Bus, train and station advertising",
+        "description": "The outside of a bus is seen briefly by traffic, while a panel inside stays in view for the whole trip. A station poster reaches people before they board.",
+        "brief": "Send the routes or stations, dates and preferred position. We check the available space with the operator and quote the media charge separately from printing and fitting.",
+        "related": [
+          "outdoor-advertising",
+          "street-furniture-advertising"
+        ]
+      }
+    }
+  },
+  "vehicle-branding": {
+    "items": {
+      "boat-yacht-graphics": {
+        "name": "Boat and yacht graphics",
+        "description": "Boat graphics face water, sun and cleaning, so the film and edge finish matter more than on a van. Place the name high enough to stay clear of the waterline.",
+        "brief": "Share side photos, the hull length and material, and where the boat can be kept dry for fitting. Tell us whether old lettering must be removed."
+      }
+    }
+  },
+  "branding": {
+    "items": {
+      "infographics-presentations": {
+        "name": "Infographics and presentation templates",
+        "description": "An infographic should answer one question at a glance. A presentation template needs editable text, charts and image spaces so your team can reuse it.",
+        "brief": "Send the checked figures, brand files and software you use. List the slide types you need, such as cover, chart, team and contact."
+      }
+    }
+  },
+  "events-stages": {
+    "items": {
+      "event-hosts-emcees": {
+        "name": "Event hosts and emcees",
+        "description": "A bilingual host can move between Urdu and English without repeating every line. Ask for a recording from a similar event before you decide.",
+        "brief": "Share the event type, languages, running order and dress code. Mark difficult names with their pronunciation and include the rehearsal time.",
+        "related": [
+          "events-stages",
+          "speaker-sponsor-management"
+        ]
+      },
+      "wedding-party-coordination": {
+        "name": "Wedding and private party coordination",
+        "description": "Put every supplier on one timeline, from lighting access to the end of service. One coordinator can then see when a late delivery affects the next team.",
+        "brief": "Send the date, venue, guest count and budget. List the suppliers you have booked and the parts you want us to arrange.",
+        "related": [
+          "events-stages",
+          "event-furniture-rental"
+        ]
+      },
+      "event-furniture-rental": {
+        "name": "Event furniture rental",
+        "description": "Draw the aisles and serving area before counting chairs. A round table takes more floor space than its diameter once guests pull their seats back.",
+        "brief": "List the chairs, tables and sofas needed, with the venue access time and floor level. Ask how damage, late collection and spare chairs are charged.",
+        "related": [
+          "events-stages",
+          "branded-tents"
+        ]
+      },
+      "event-generator-rental": {
+        "name": "Backup generator rental for events",
+        "description": "Add up the load of screens, sound, lights and cooling before choosing a generator. Place it away from guests because of noise and exhaust.",
+        "brief": "Send the equipment list with power ratings, event hours and cable distance. Confirm the operator, fuel, earthing and changeover plan in the quote.",
+        "related": [
+          "smd-screens",
+          "projector-tv-rental"
+        ]
+      },
+      "speaker-sponsor-management": {
+        "name": "Speaker and sponsor management",
+        "description": "Keep each speaker's slides, travel and stage time in one list. For sponsors, record every promised logo, booth and mention so nothing is missed on the day.",
+        "brief": "Share the agenda, speaker contacts and sponsorship packages. Set a deadline for logos and slides and name the person who approves changes.",
+        "related": [
+          "events-stages",
+          "event-hosts-emcees"
+        ]
+      },
+      "branded-tents": {
+        "name": "Branded tents, gazebos and canopies",
+        "description": "Print the logo on the valance as well as the roof, because people nearby see the lower edge first. Side walls add shade but catch more wind.",
+        "brief": "Send the tent size, artwork, ground type and dates. State whether you want to rent or buy, and agree the weights or anchors for the site.",
+        "related": [
+          "events-stages",
+          "event-furniture-rental"
+        ]
+      }
+    }
+  },
+  "exhibition-stands": {
+    "items": {
+      "catalogue-stands": {
+        "name": "Portable catalogue and brochure stands",
+        "description": "A folding rack keeps brochures off the counter and packs into a case. Face the covers outward so visitors can choose without asking.",
+        "brief": "Share the brochure size, number of pockets and quantity of stands. Tell us whether staff will carry it by car or air.",
+        "related": [
+          "exhibition-stall-fabrication",
+          "double-decker-stands"
+        ]
+      }
+    }
+  },
+  "exhibition-stall-fabrication": {
+    "items": {
+      "double-decker-stands": {
+        "name": "Double-decker exhibition stands",
+        "description": "An upper floor can hold meetings while products stay at ground level. Stairs and columns use space below, so mark them before placing displays.",
+        "brief": "Send the plot size, hall height limit, organiser's rules and expected upstairs capacity. Structural drawings and venue approval must be complete before the build.",
+        "related": [
+          "exhibition-stands",
+          "catalogue-stands"
+        ]
+      }
+    }
+  },
+  "trade-marketing": {
+    "items": {
+      "distributor-franchise-setup": {
+        "name": "Distributor network and franchise setup",
+        "description": "Our partner can help you find and brief distributors or prepare a franchise launch. Define the territory, stock commitment and support before approaching anyone.",
+        "brief": "Share the target cities, product range, margins and investment expected. Have your lawyer review the distributor or franchise agreement.",
+        "related": [
+          "retail-branding",
+          "planogram-implementation"
+        ]
+      }
+    }
+  },
+  "media-planning": {
+    "items": {
+      "sports-music-partnerships": {
+        "name": "Sports and music partnerships",
+        "description": "A team or concert sponsorship should give people a reason to notice the brand beyond a logo. A kit stall or backstage video can support the main sponsorship.",
+        "brief": "Share the audience, season, cities and budget. Confirm logo positions, content rights, ticket allocation and exclusivity in the written agreement.",
+        "related": [
+          "public-relations",
+          "celebrity-endorsements"
+        ]
+      }
+    }
+  },
+  "public-relations": {
+    "items": {
+      "celebrity-endorsements": {
+        "name": "Celebrity endorsements",
+        "description": "Choose someone your customers already trust on the subject. A chef may suit a kitchen brand better than a more famous actor.",
+        "brief": "Share the budget, dates, appearances and posts you need. The contract should cover usage period, territories, competing brands and paid partnership labels.",
+        "related": [
+          "media-planning",
+          "sports-music-partnerships"
+        ]
+      },
+      "reputation-management": {
+        "name": "Reputation management",
+        "description": "Reply to a complaint with the facts and the next step, then move private details off the public page. Look for repeated complaints that point to one cause.",
+        "brief": "Send your business profiles, recent coverage and the person who approves replies. We do not buy reviews or promise to remove genuine ones.",
+        "related": [
+          "public-relations",
+          "celebrity-endorsements"
         ]
       }
     }
