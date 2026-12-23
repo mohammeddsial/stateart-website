@@ -158,6 +158,7 @@ function calcF(){
  $('fCost').textContent=price?.display || '—';
  $('fTypeName').textContent=calcLabel(FT_TYPES[fType].n);
  const p=$('fPrev'),sc=Math.min(240/(w||1),130/(h||1));p.style.width=Math.max(14,w*sc)+'px';p.style.height=Math.max(14,h*sc)+'px';
+ p.parentElement.style.setProperty('--art-ratio',w>0&&h>0?String(w/h):'1');
  p.textContent=calcNumber(fmt(w,1)+' × '+fmt(h,1))+' '+calcLabel('ft');
  fText=`${FT_TYPES[fType].n}: ${fmt(w)} × ${fmt(h)} ft × ${q} = ${fmt(tot)} sq ft`+(price?'\n'+price.summary:'');
  if(calcUrdu)fText=calcLabel(FT_TYPES[fType].n)+' · '+$('fSub').textContent+' = '+fmt(tot)+' مربع فٹ'+(price?'\n'+price.summary:'');
@@ -201,6 +202,7 @@ function calcS(){
  $('sRatio').textContent=ratio(aw,ah);
  $('sView').textContent=calcNumber(fmt(p,1)+' – '+fmt(p*3,0))+' '+calcLabel('m');
  const s=$('sPrev'),mw=240,mh=130,sc=Math.min(mw/aw,mh/ah);s.style.width=aw*sc+'px';s.style.height=ah*sc+'px';
+ s.parentElement.style.setProperty('--art-ratio',String(aw/ah));
  s.style.gridTemplateColumns=`repeat(${cols},1fr)`;s.style.gridTemplateRows=`repeat(${rows},1fr)`;
  const n=Math.min(cols*rows,600);s.innerHTML='<i></i>'.repeat(n);
  $('sModelName').textContent=calcLabel(SM_MODELS[sModel].n);const brightness=SM_MODELS[sModel].br;

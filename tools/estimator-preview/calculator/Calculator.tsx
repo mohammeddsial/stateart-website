@@ -48,7 +48,67 @@ function ProjectCalculator({children,urdu}:PaneProps){
   );
 }
 
-function FlexCalculator({children,urdu}:PaneProps){
+// Artwork is local to this pane. Never include it in a brief, share URL or stored draft.
+function ArtworkPreview({screen=false,locale}:{screen?:boolean;locale:Locale}){
+  const t=labels(locale);
+  const id=screen?'sArtwork':'fArtwork';
+  const button=useRef<HTMLButtonElement>(null);
+  const picker=useRef<HTMLInputElement>(null);
+  const [file,setFile]=useState<File|null>(null);
+  const [src,setSrc]=useState('');
+  const [error,setError]=useState<'format'|'size'|null>(null);
+  useLayoutEffect(()=>{
+    setSrc('');
+    if(!file)return;
+    const url=URL.createObjectURL(file);
+    const image=new Image();
+    image.onload=()=>setSrc(url);
+    image.onerror=()=>{setError('format');setFile(null)};
+    image.src=url;
+    return ()=>{
+      image.onload=image.onerror=null;
+      URL.revokeObjectURL(url);
+    };
+  },[file]);
+  const add=t('Preview your design','Apna design dekhein','اپنا ڈیزائن دیکھیں');
+  const replace=t('Change design','Design badlein','ڈیزائن بدلیں');
+  return <div className="artwork">
+    <div className={'preview'+(src?' has-art':'')}>
+      <div className={screen?'screen':'panel'} id={screen?'sPrev':'fPrev'} aria-hidden={src?true:undefined}/>
+      {src && <img className={screen?'art-screen':'art-flex'} src={src}
+        alt={t('Your design at the selected proportions','Chunay huay size mein aap ka design','منتخب سائز کے مطابق آپ کا ڈیزائن')}/>}
+    </div>
+    <div className="art-controls">
+      <input hidden type="file" id={id} ref={picker} accept="image/jpeg,image/png,image/webp"
+        aria-label={add} onChange={e=>{
+          const chosen=e.currentTarget.files?.[0];
+          e.currentTarget.value='';
+          if(!chosen)return;
+          if(!['image/jpeg','image/png','image/webp'].includes(chosen.type))return setError('format');
+          if(chosen.size>10*1024*1024)return setError('size');
+          setError(null);
+          setFile(chosen);
+        }}/>
+      <button type="button" ref={button} className="art-choose" aria-describedby={id+'Hint'} onClick={()=>picker.current?.click()}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/>
+        </svg>{file?replace:add}
+      </button>
+      {file && <button type="button" className="art-remove" onClick={()=>{
+        setFile(null);setError(null);button.current?.focus({preventScroll:true});
+      }}>{t('Remove','Hataein','ہٹائیں')}</button>}
+    </div>
+    <p className="note" id={id+'Hint'}>
+      {!file && <><bdi dir="ltr">JPG, PNG, WebP · 10 MB</bdi><br/></>}
+      {t('Preview only. Your image stays on this device.','Sirf preview ke liye. Tasveer yahin rahegi.','صرف پیش منظر کے لیے۔ تصویر اسی ڈیوائس پر رہے گی۔')}
+    </p>
+    {error && <p role="alert">{error==='size'
+      ?t('Choose an image up to 10 MB.','10 MB tak ki tasveer chunein.','۱۰ ایم بی تک کی تصویر منتخب کریں۔')
+      :t('Choose a valid JPG, PNG or WebP image.','JPG, PNG ya WebP tasveer chunein.','درست JPG، PNG یا WebP تصویر منتخب کریں۔')}</p>}
+  </div>;
+}
+
+function FlexCalculator({children,urdu,locale}:PaneProps & {locale:Locale}){
   return (
   <section className="pane" id="flex" role="tabpanel" aria-label={urdu?'فلیکس پرنٹنگ':'Flex printing'}>
     <div className="card">
@@ -79,7 +139,7 @@ function FlexCalculator({children,urdu}:PaneProps){
       <h2><span data-t="total">{copy.total}</span> · <span id="fTypeName"></span></h2>
       <div className="big" id="fTot">90<small>sq ft</small></div>
       <div className="sub" id="fSub">5 × 18 sq ft</div>
-      <div className="preview"><div className="panel" id="fPrev"></div></div>
+      <ArtworkPreview locale={locale}/>
       <div className="grid">
         <div className="stat"><b id="fEach">18</b><span data-t="each">{copy.each}</span></div>
         <div className="stat"><b id="fM2">8.36</b><span data-t="m2">{copy.m2}</span></div>
@@ -92,7 +152,7 @@ function FlexCalculator({children,urdu}:PaneProps){
   );
 }
 
-function ScreenCalculator({children,urdu}:PaneProps){
+function ScreenCalculator({children,urdu,locale}:PaneProps & {locale:Locale}){
   return (
   <section className="pane" id="smd" role="tabpanel" aria-label={urdu?'ایس ایم ڈی اسکرینیں':'SMD screens'}>
     <div className="card">
@@ -133,7 +193,7 @@ function ScreenCalculator({children,urdu}:PaneProps){
       <h2><span data-t="build">{copy.build}</span> · <span id="sModelName"></span></h2>
       <div className="big" id="sSz">3.84 × 2.4<small>m</small></div>
       <div className="sub" id="sSub">6 × 5 cabinets</div>
-      <div className="preview"><div className="screen" id="sPrev"></div></div>
+      <ArtworkPreview screen locale={locale}/>
       <div className="grid">
         <div className="stat hl"><b id="sRes">960 × 600</b><span data-t="res">{copy.res}</span></div>
         <div className="stat"><b id="sArea">9.2 m²</b><span><span id="sAreaFt"></span><span data-t="area">{copy.area}</span></span></div>
@@ -225,8 +285,8 @@ function Calculator(){
     <button type="button" id="clearSpec">Remove reference</button>
   </details>
       <ProjectCalculator urdu={urdu}>{pane==='project' && optionsPanel}</ProjectCalculator>
-      <FlexCalculator urdu={urdu}>{pane==='flex' && optionsPanel}</FlexCalculator>
-      <ScreenCalculator urdu={urdu}>{pane==='smd' && optionsPanel}</ScreenCalculator>
+      <FlexCalculator urdu={urdu} locale={locale}>{pane==='flex' && optionsPanel}</FlexCalculator>
+      <ScreenCalculator urdu={urdu} locale={locale}>{pane==='smd' && optionsPanel}</ScreenCalculator>
       <button type="button" className="spec-print" onClick={()=>{if(controller.current?.valid()){prepareSpecs(id,locale,options(id));window.print()}}}>
         {t('Print specifications / Save PDF','Tafseel print karein / PDF','تفصیلات پرنٹ کریں یا پی ڈی ایف محفوظ کریں')}
       </button>
