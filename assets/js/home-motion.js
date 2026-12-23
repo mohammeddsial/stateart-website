@@ -2,11 +2,12 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const SHAPES=['sq','circle','leaf','arch','tri','quarter','diamond','bite'];
- const TONES=4,STEP_MS=1100,GAP=2,ROWS=3,NARROW=800,FILLED=.76,MOVES=5,SWAPS=3,RESIZE_EVERY=7;
+ const TONES=4,STEP_MS=1100,GAP=2,ROWS=3,NARROW=800,FILLED=.76,MOVES=5,SWAPS=3,RESIZE_EVERY=7,BELOW_LOGOS=480;
  const pick=n=>Math.floor(Math.random()*n);
  const el=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;if(tag!=='a')e.setAttribute('aria-hidden','true');return e};
  const dress=cell=>{cell.dataset.shape=SHAPES[pick(SHAPES.length)];cell.dataset.tone=pick(TONES)};
  let timer=null,watcher=null;
+ const roomy=matchMedia('(min-width:901px) and (min-height:600px) and (prefers-reduced-motion: no-preference)');
  const stop=()=>{clearInterval(timer);if(watcher)watcher.disconnect()};
 
  /* Logo puzzle: three lines with gaps. Tiles slide up, down, left or right into a gap,
@@ -21,7 +22,10 @@
    if(i%2){const shape=el('span','logo-tile shape');dress(shape);items.push(shape)}
   });
   rows.replaceChildren(...items);
-  const pitch=(matchMedia('(max-width:700px)').matches?104:150)+GAP;
+  /* on a desktop screen the cells shrink so logos, score and slider share one screen */
+  const cell=roomy.matches?Math.max(84,Math.min(150,Math.floor((innerHeight-BELOW_LOGOS)/ROWS))):matchMedia('(max-width:700px)').matches?104:150;
+  rows.style.setProperty('--cell',cell+'px');
+  const pitch=cell+GAP;
   const full=Math.max(3,Math.ceil((rows.parentElement.clientWidth||innerWidth)/pitch));
   const narrow=Math.max(3,Math.min(full,Math.floor(NARROW/pitch)));
   const still=reduced.matches;
@@ -166,6 +170,19 @@
   const sizes=new ResizeObserver(pin);
   sizes.observe(about);sizes.observe(stageBox);
   pin();
+ }
+
+ /* Home sections other than the projects fill the screen and hold for about two wheel scrolls. */
+ if(roomy.matches){
+  const screens=document.querySelectorAll('.home main :is(.index,.flow,#proof,.clients,#solutions,#faq,#contact)');
+  const pinAll=new ResizeObserver(()=>screens.forEach(box=>{box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px'}));
+  screens.forEach(box=>{
+   const hold=document.createElement('div');
+   hold.className='hold';
+   box.before(hold);hold.append(box);
+   box.classList.add('screen');
+   pinAll.observe(box);
+  });
  }
 
  /* Services: "( )" opens and the service pills fly in one by one. */
