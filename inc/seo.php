@@ -50,6 +50,7 @@ function stateart_page_summary( $page ) {
 		'how-we-work' => 'Tell us who you want to reach and when. We plan the media, develop the ads and check each placement against the plan you approve.',
 		'services' => 'Explore Stateart services in Lahore. Book billboard space and digital screen airtime, produce a TV commercial or plan a brand activation.',
 		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
+		'reviews' => 'Worked with Stateart in Lahore? Tell us what went well and what we could improve in a public review on Clutch or Trustpilot.',
 		'terms' => 'Terms for using the Stateart website: quotes and prices, project images, copyright, the details you send us and how to contact our Lahore office.',
 	);
 	return $summaries[ $page ] ?? '';
@@ -57,6 +58,7 @@ function stateart_page_summary( $page ) {
 
 /** Title, description, address and image of the page on this request. */
 require_once __DIR__ . '/printing-press.php';
+require_once __DIR__ . '/snippets.php';
 
 function stateart_seo_page() {
 	if ( is_page( 'printing-press' ) ) {
@@ -105,7 +107,7 @@ function stateart_seo_page() {
 			'type'  => 'case',
 			'case'  => $c,
 			'title' => wp_get_document_title(),
-			'desc'  => stateart_seo_cut( $c['name'] . ': ' . lcfirst( (string) ( $c['label'] ? $c['label'] : $c['headline'] ) ) . ' by Stateart, Lahore. ' . $text ),
+			'desc'  => stateart_snippet_cut( wp_strip_all_tags( $c['name'] . ': ' . lcfirst( (string) ( $c['label'] ? $c['label'] : $c['headline'] ) ) . ' by Stateart, Lahore. ' . $text ) ),
 			'url'   => $c['url'],
 			'image' => $c['cover'] ? $c['cover'] : ( $c['image'] ? $c['image'] : $img ),
 		);

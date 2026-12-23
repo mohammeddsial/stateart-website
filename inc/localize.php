@@ -3,6 +3,8 @@
  * The theme and preview exporter share these pure functions. Only public labels
  * are translated. Never change form values, keys, script code or visitor data.
  */
+require_once __DIR__ . '/snippets.php';
+
 function stateart_ur_key( $text ) {
 	return strtr( trim( preg_replace( '/\s+/u', ' ', $text ) ), array(
 		'’' => "'", '‘' => "'", '“' => '"', '”' => '"', '–' => '-', '—' => '-', '…' => '...',
@@ -159,29 +161,38 @@ function stateart_ur_head( $html, $path ) {
 	$title = '/' === $path ? 'لاہور میں ایڈورٹائزنگ اور میڈیا ایجنسی' : $plain( $heading[1] );
 	// On the home and About pages the first paragraph is a short section label.
 	$agency_page = in_array( $path, array( '/', '/about/' ), true );
-	// Every service has dedicated Urdu search copy. Pages without a translation fall back to the heading and lead.
-	$service = (bool) preg_match( '~^/services/[^/]+/$~', $path );
-	if ( ( $agency_page || $service ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
-		$title = $plain( $translated[1] );
+	// Translated search copy comes first. Other pages fall back to the heading and lead.
+	$case = (bool) preg_match( '~^/case-studies/[^/]+/$~', $path );
+	$original = array(
+		preg_match( '~<title>([^<]*)</title>~i', $html, $found ) ? $plain( $found[1] ) : '',
+		preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*)"~i', $html, $found ) ? $plain( $found[1] ) : '',
+	);
+	$has_title = stateart_mostly_urdu( $original[0] );
+	$has_desc  = stateart_mostly_urdu( $original[1] );
+	if ( $has_title ) {
+		$title = $original[0];
 	}
 	if ( '/how-we-work/' === $path ) {
 		$title = 'اسٹیٹ آرٹ اشتہاری مہم کیسے چلاتا ہے؟';
 	}
-	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
-		$title .= ' | اسٹیٹ آرٹ';
-	}
 	$desc = $title;
-	if ( ( $agency_page || $service ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
-		$desc = $plain( $lead[1] );
+	if ( $has_desc ) {
+		$desc = $original[1];
 	} elseif ( $agency_page ) {
 		$desc = 'اسٹیٹ آرٹ لاہور کی ایڈورٹائزنگ اور میڈیا ایجنسی ہے۔ ہماری ٹیم اشتہاری مہم کی منصوبہ بندی، ڈیزائن، پرنٹنگ اور تنصیب کا کام خود کرتی ہے۔';
 	} elseif ( preg_match( '~<p\b[^>]*(?:class="[^"]*(?:cs-lead|jr-lead|page-lead)|data-t="intro)[^>]*>(.*?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
-	} elseif ( false !== strpos( $html, 'class="jr-body pad"' ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
-		// Use the translated post excerpt instead of the back link above the headline.
-		$desc = $plain( $lead[1] ) ?: $title;
 	} elseif ( preg_match( '~<main\b.*?<p\b[^>]*>(.{18,900}?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
+	}
+	$case_name = '';
+	if ( $case ) {
+		list( $case_name, $case_desc ) = stateart_ur_case_snippet( $html, $desc );
+		$title = $has_title ? $title : $case_name;
+		$desc  = $has_desc ? $desc : $case_desc;
+	}
+	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
+		$title .= ' | اسٹیٹ آرٹ';
 	}
 	// Keep the translated service description in search and social previews.
 	if ( function_exists( 'stateart_service_types' ) && 0 === strpos( $path, '/services/' ) ) {
@@ -190,6 +201,7 @@ function stateart_ur_head( $html, $path ) {
 			$desc = stateart_ur_text( $group['meta'] );
 		}
 	}
+	$html = stateart_ur_schema( $html, array_filter( array( $original[0] => $title, $original[1] => $desc ) ), $case_name );
 	$html = preg_replace_callback( '~<title>[^<]*</title>~i', static function () use ( $title ) {
 		return '<title>' . stateart_ur_escape( $title ) . '</title>';
 	}, $html, 1 );

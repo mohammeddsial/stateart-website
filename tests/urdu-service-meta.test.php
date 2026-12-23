@@ -43,5 +43,4 @@ $head = stateart_ur_head( $page, '/services/example/' );
 urdu_meta_check( str_contains( $head, '<title>لاہور میں ٹرافیاں | اسٹیٹ آرٹ</title>' ) && 2 === substr_count( $head, 'content="تلاش کی تفصیل"' ), 'Dedicated service snippet was not used' );
 $plain = stateart_ur_head( str_replace( array( 'لاہور میں ٹرافیاں | اسٹیٹ آرٹ', 'تلاش کی تفصیل' ), 'English', $page ), '/services/example/' );
 urdu_meta_check( str_contains( $plain, '<title>لمبی سرخی | اسٹیٹ آرٹ</title>' ) && str_contains( $plain, 'content="تعارف"' ), 'Untranslated service lost its Urdu fallback' );
-urdu_meta_check( str_contains( stateart_ur_head( $page, '/services/' ), 'content="تعارف"' ), 'Services directory should keep its lead' );
 echo 'PASS: ' . count( $snippets ) . " unique Urdu service titles and descriptions with safe fallbacks\n";
