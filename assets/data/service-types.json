@@ -217,9 +217,9 @@
           "calendars-planners"
         ],
         "photo": {
-          "file": "service-types/notepads-memo-pads",
-          "width": 1280,
-          "height": 843,
+          "file": "service-types/notepads-memo-pads-studio",
+          "width": 1152,
+          "height": 864,
           "small": 640,
           "alt": "OneAir memo box with printed note sheets and page markers"
         }
@@ -423,9 +423,9 @@
           "lanyards"
         ],
         "photo": {
-          "file": "service-types/conference-kits",
-          "width": 1280,
-          "height": 1233,
+          "file": "service-types/conference-kits-studio",
+          "width": 1152,
+          "height": 864,
           "small": 640,
           "alt": "Starline box with a branded notebook, pen and key ring"
         }
@@ -439,9 +439,9 @@
           "conference-kits"
         ],
         "photo": {
-          "file": "service-types/employee-welcome-kits",
-          "width": 960,
-          "height": 738,
+          "file": "service-types/employee-welcome-kits-studio",
+          "width": 1152,
+          "height": 864,
           "small": 640,
           "alt": "Indus Logistics staff box with a named bottle, notebook and pen"
         }
@@ -455,9 +455,9 @@
           "employee-welcome-kits"
         ],
         "photo": {
-          "file": "service-types/charging-accessories",
-          "width": 1280,
-          "height": 1274,
+          "file": "service-types/charging-accessories-studio",
+          "width": 1152,
+          "height": 864,
           "small": 640,
           "alt": "GM gift set with a charging cable, diary, pen and key ring"
         }
@@ -693,9 +693,9 @@
           "digital-pole-streamers"
         ],
         "photo": {
-          "file": "service-types/video-walls",
-          "width": 1280,
-          "height": 960,
+          "file": "service-types/video-walls-studio",
+          "width": 1152,
+          "height": 864,
           "small": 640,
           "alt": "Wide video wall behind the Haier seminar stage"
         }
