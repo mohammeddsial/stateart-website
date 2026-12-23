@@ -15,6 +15,7 @@ require get_template_directory() . '/inc/calculator.php';
 require_once get_template_directory() . '/inc/client-reviews.php';
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/style-controls.php';
 require get_template_directory() . '/inc/post-types.php';
 require get_template_directory() . '/inc/import.php';
 require get_template_directory() . '/inc/cases.php';

@@ -41,7 +41,8 @@ function stateart_estimator_data() {
 
 function stateart_estimator_html( $html ) {
 	$charset = '<meta charset="utf-8">';
-	return str_replace( $charset, $charset . stateart_estimator_data(), $html );
+	$html = str_replace( $charset, $charset . stateart_estimator_data(), $html );
+	return function_exists( 'stateart_style_current' ) ? stateart_style_inject( $html, stateart_style_current() ) : $html;
 }
 
 // Refresh both ends of the quotation flow on publication, edits, moves and removal.
