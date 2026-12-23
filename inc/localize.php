@@ -159,11 +159,9 @@ function stateart_ur_head( $html, $path ) {
 	$title = '/' === $path ? 'لاہور میں ایڈورٹائزنگ اور میڈیا ایجنسی' : $plain( $heading[1] );
 	// On the home and About pages the first paragraph is a short section label.
 	$agency_page = in_array( $path, array( '/', '/about/' ), true );
-	// Use the topic's dedicated Urdu snippet when a translation is available.
-	$campaign = '/services/outdoor-advertising/' === $path
-		|| ( function_exists( 'stateart_topics' ) && 0 === strpos( $path, '/services/' )
-			&& isset( stateart_topics()[ basename( $path ) ]['seo_title'] ) );
-	if ( ( $agency_page || $campaign ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
+	// Every service has dedicated Urdu search copy. Pages without a translation fall back to the heading and lead.
+	$service = (bool) preg_match( '~^/services/[^/]+/$~', $path );
+	if ( ( $agency_page || $service ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
 		$title = $plain( $translated[1] );
 	}
 	if ( '/how-we-work/' === $path ) {
@@ -173,7 +171,7 @@ function stateart_ur_head( $html, $path ) {
 		$title .= ' | اسٹیٹ آرٹ';
 	}
 	$desc = $title;
-	if ( ( $agency_page || $campaign ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
+	if ( ( $agency_page || $service ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
 		$desc = $plain( $lead[1] );
 	} elseif ( $agency_page ) {
 		$desc = 'اسٹیٹ آرٹ لاہور کی ایڈورٹائزنگ اور میڈیا ایجنسی ہے۔ ہماری ٹیم اشتہاری مہم کی منصوبہ بندی، ڈیزائن، پرنٹنگ اور تنصیب کا کام خود کرتی ہے۔';
