@@ -139,6 +139,56 @@
         "name": "Printed vouchers, coupons and event tickets",
         "description": "Put the offer and expiry date together on a coupon. On an event ticket, give the date, entrance and seating area room to stand out.",
         "brief": "Share the size and quantity per design. If you need serial numbers, list the range for each ticket or voucher type."
+      },
+      "sublimation-printing": {
+        "name": "Sublimation printing on fabric and mugs",
+        "description": "Sublimation dyes the surface of light polyester and specially coated items, so a full-colour design has no raised edge. It is not suitable for dark fabric or plain cotton.",
+        "brief": "Send the artwork, item type, base colour and quantity. If you are supplying the fabric or mugs, share one piece for a test print.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "dtf-printing": {
+        "name": "DTF printing for garments",
+        "description": "A DTF transfer carries a white layer under the colours, so a bright logo can sit on a dark cotton shirt. Large solid areas feel heavier than small logos.",
+        "brief": "Share a transparent logo file, print width, fabric and garment colour. Specify whether you need loose transfers or finished garments, with quantities per size.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "soft-touch-lamination": {
+        "name": "Soft-touch lamination",
+        "description": "Soft-touch film gives a card, folder or book cover a velvety matte feel. Hold a sample beside ordinary matte lamination, because colours can look slightly muted.",
+        "brief": "Send the finished size, paper weight, sides to laminate and quantity. Mark any folds and any area that needs spot UV.",
+        "related": [
+          "printing",
+          "premium-business-cards"
+        ]
+      },
+      "premium-business-cards": {
+        "name": "Acrylic and triple-layer business cards",
+        "description": "An acrylic card is rigid and can leave clear areas around the design. A triple-layer card bonds three sheets, so a coloured centre can show along the edge.",
+        "brief": "Share the card size, names, quantity per person and preferred material. For a layered card, choose the centre colour before approving the sample.",
+        "related": [
+          "printing",
+          "soft-touch-lamination"
+        ]
+      },
+      "pvc-id-cards": {
+        "name": "Employee and student PVC ID cards",
+        "description": "Keep the photograph, name and department readable at arm's length. Place the punch slot where it will not cut through the logo.",
+        "brief": "Send the layout first, then a spreadsheet with matching photo file names through an agreed private channel. State the card count and whether you need lanyards or holders.",
+        "related": [
+          "corporate-gifts",
+          "lanyards"
+        ]
+      },
+      "map-and-plan-printing": {
+        "name": "Map, architectural and engineering plan printing",
+        "description": "Print from a PDF at the drawing's stated scale. Measure one known dimension on the first sheet before running the full set.",
+        "brief": "Specify the sheet size, scale, black-and-white or colour output and copies per drawing. Tell us whether the sets should be folded or rolled."
       }
     }
   },
@@ -194,6 +244,60 @@
         "name": "Die-cut window cartons",
         "description": "A window can show the shade of a product while the carton carries the brand name. Check the opening with the product in place to see whether it shifts out of view.",
         "brief": "Send the packed dimensions, quantity and a photo with the opening marked. If you need a clear cover, ask about material options before approving the cut.",
+        "related": [
+          "packaging",
+          "tuck-end-cartons"
+        ]
+      },
+      "courier-flyer-bags": {
+        "name": "Printed courier flyer bags",
+        "description": "Flyer bags suit clothing and other soft items that do not need a rigid box. Leave a clear panel for the courier label so it does not cover your logo.",
+        "brief": "Pack your largest order and measure it flat. Send the bag size, print colours, quantity and whether you need a second adhesive strip for returns.",
+        "related": [
+          "packaging",
+          "corrugated-boxes"
+        ]
+      },
+      "wrapping-paper-ribbons": {
+        "name": "Custom wrapping paper and ribbons",
+        "description": "Wrap your most common box in plain paper first to find the sheet size and logo spacing. A narrow ribbon needs a short name or a simple mark.",
+        "brief": "Specify sheets or rolls, paper size, ribbon width and total length. Share the box dimensions and the number of gifts to wrap.",
+        "related": [
+          "packaging",
+          "jewellery-boxes"
+        ]
+      },
+      "die-cut-roll-labels": {
+        "name": "Die-cut and roll labels",
+        "description": "Choose separate die-cut labels for short runs applied by hand. Rolls are easier to dispense, but a labelling machine needs the correct core and winding direction.",
+        "brief": "Send the label shape, size, quantity per design and surface material. For machine use, include the core diameter, maximum roll diameter and winding diagram.",
+        "related": [
+          "packaging",
+          "tube-labels"
+        ]
+      },
+      "holographic-epoxy-stickers": {
+        "name": "Holographic and epoxy dome stickers",
+        "description": "Holographic film changes colour as the light moves. An epoxy sticker has a clear raised dome that suits a small logo on a flat product.",
+        "brief": "Share the finished size, shape, quantity and a photo of the surface. State whether the sticker will face sun, water or frequent handling so a sample can be tested.",
+        "related": [
+          "packaging",
+          "die-cut-roll-labels"
+        ]
+      },
+      "tube-labels": {
+        "name": "Tube labels and application",
+        "description": "A tube flexes when squeezed, so test the label on a filled one. Check that the edges stay down and the design lines up with the cap.",
+        "brief": "Send sample tubes, the diameter, printable height and total quantity. Tell us whether you need printed labels only or want us to apply them.",
+        "related": [
+          "packaging",
+          "cosmetics-packaging"
+        ]
+      },
+      "pharmaceutical-packaging": {
+        "name": "Pharmaceutical cartons and leaflets",
+        "description": "Medicine cartons carry a batch number, expiry date and small-print directions. Check every line on a printed proof and match the folded leaflet to the carton.",
+        "brief": "Supply final artwork approved by your regulatory team, with a version number. Include the carton size, board, leaflet folds, quantity and any documents your quality team requires.",
         "related": [
           "packaging",
           "tuck-end-cartons"
@@ -266,6 +370,60 @@
           "printing",
           "thank-you-cards"
         ]
+      },
+      "food-fruit-baskets": {
+        "name": "Food and seasonal fruit gift baskets",
+        "description": "Fresh fruit should be packed close to the delivery time. For offices in several cities, dry fruit or sealed sweets travel more easily.",
+        "brief": "Send the delivery dates, addresses, number of baskets and budget for each. List any dietary limits and allergies, and check expiry dates before dispatch.",
+        "related": [
+          "corporate-gifts",
+          "ramadan-eid-hampers"
+        ]
+      },
+      "wellness-travel-kits": {
+        "name": "Wellness and travel gift kits",
+        "description": "A travel kit might hold a pouch, bottle and luggage tag. For a wellness kit, choose everyday items such as a towel, tea and notebook.",
+        "brief": "Share the item list, logo, number of kits and budget per person. Mark which items can be replaced if stock changes and which must stay the same.",
+        "related": [
+          "corporate-gifts",
+          "conference-kits"
+        ]
+      },
+      "printed-scarves": {
+        "name": "Printed scarves and bandanas",
+        "description": "Fold the scarf the way people will wear it and see which part of the design stays visible. Repeat a small logo near the corners if the centre will be hidden.",
+        "brief": "Send the finished size, fabric preference, edge finish and quantity. Check the colours and feel on a printed sample before approving the full order.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      },
+      "printed-cushions": {
+        "name": "Printed cushions and covers",
+        "description": "A removable cover with a zip is easier to wash and change for a new season. Keep small text away from the edges, where the filled cushion curves.",
+        "brief": "Specify the cushion size, one or two printed sides, fabric and quantity. Tell us whether you need covers only or filled cushions.",
+        "related": [
+          "corporate-gifts",
+          "printed-scarves"
+        ]
+      },
+      "desk-mats-mouse-pads": {
+        "name": "Branded desk mats and mouse pads",
+        "description": "A desk mat has room for a calendar or shortcut list beside the keyboard. On a mouse pad, place the logo near an edge so the hand does not cover it.",
+        "brief": "Send the size, artwork, thickness and quantity. Try a sample with your team's mouse and check that the backing grips the desk.",
+        "related": [
+          "corporate-gifts",
+          "employee-welcome-kits"
+        ]
+      },
+      "challenge-coins-cufflinks": {
+        "name": "Custom challenge coins and cufflinks",
+        "description": "A coin has two sides for a crest, date or motto. Cufflinks are much smaller, so use a simple emblem instead of the full company name.",
+        "brief": "Share the diameter, thickness, metal colour, artwork for each side and quantity. Ask for the mould cost separately and choose a pouch or presentation box.",
+        "related": [
+          "corporate-gifts",
+          "lapel-pins"
+        ]
       }
     }
   },
@@ -279,6 +437,51 @@
         "related": [
           "retail-branding",
           "one-way-vision"
+        ]
+      },
+      "fabric-light-boxes": {
+        "name": "Fabric light boxes",
+        "description": "A printed fabric face stretches into the frame and can be changed for the next campaign. View a lit sample from the side to check for dark patches.",
+        "brief": "Send the width, height, available depth and power point location. State whether the box is single or double sided and how often the print will change.",
+        "related": [
+          "signage",
+          "hanging-a-frame-signs"
+        ]
+      },
+      "carved-wooden-signs": {
+        "name": "Carved wooden signs",
+        "description": "Carved lettering suits a cafe, farmhouse or home entrance. Thin strokes can chip, so choose a simple typeface and enough depth to cast a shadow.",
+        "brief": "Share the wording, size, a wall photo and preferred wood tone. Tell us whether the sign will face rain or direct sun so the finish can be selected.",
+        "related": [
+          "signage",
+          "nameplates"
+        ]
+      },
+      "hanging-a-frame-signs": {
+        "name": "Hanging bracket and A-frame signs",
+        "description": "A hanging sign faces people walking along the street. An A-frame can carry a daily offer, but leave a clear path around it and bring it inside after hours.",
+        "brief": "Send a shopfront photo, sign size and wording for each side. For a bracket, include the wall material, mounting height and the landlord's projection limit.",
+        "related": [
+          "signage",
+          "fabric-light-boxes"
+        ]
+      },
+      "rooftop-signs": {
+        "name": "Rooftop signs",
+        "description": "A rooftop sign must be designed around the building's strength and wind exposure. Agree the structure, access route and written permissions before fabrication starts.",
+        "brief": "Share the building height, roof photos, sign size and the direction it should face. Include structural drawings if available and the owner's contact for a site visit.",
+        "related": [
+          "signage",
+          "acp-cladding"
+        ]
+      },
+      "acp-cladding": {
+        "name": "ACP facade cladding",
+        "description": "ACP panels can cover an uneven shopfront and give the sign a flat background. Plan the joints around doors and windows so narrow strips do not end up at eye level.",
+        "brief": "Send a straight photo with the height and width, panel colour and number of openings. Ask for the panel core and fire rating in writing before you approve the quote.",
+        "related": [
+          "signage",
+          "rooftop-signs"
         ]
       }
     }
@@ -423,5 +626,58 @@
       }
     },
     "meta": "Plan video production in Lahore for TV commercials, product demos, social reels and brand events. Request a quote for filming, photography and editing."
+  },
+  "flex-printing": {
+    "items": {
+      "mesh-banners": {
+        "name": "Mesh banner printing",
+        "description": "Small holes let some wind pass through a mesh banner, which helps on fences and scaffolding. Fine text loses detail across the holes, so use large lettering.",
+        "brief": "Send the width, height, a photo of the support and the fixing height. Include eyelet spacing if known and state whether you need installation.",
+        "related": [
+          "flex-printing",
+          "fabric-banners"
+        ]
+      },
+      "fabric-banners": {
+        "name": "Fabric banners and backdrops",
+        "description": "Fabric reflects less camera flash than glossy flex, which suits a stage or photo wall. On a wide backdrop, keep faces and logos away from the seams.",
+        "brief": "Share the finished size, event date and frame details. Choose pole pockets, eyelets or a stretched edge, and tell us whether you will reuse it.",
+        "related": [
+          "flex-printing",
+          "mesh-banners"
+        ]
+      }
+    }
+  },
+  "3d-sign-boards": {
+    "items": {
+      "perforated-led-letters": {
+        "name": "Perforated LED letters",
+        "description": "Light passes through small holes in the metal face, so the letter reads as solid by day and as a pattern of dots at night. Narrow strokes may leave too little room for the holes.",
+        "brief": "Send the logo as a vector file with the letter height and viewing distance. Ask to see one letter lit and unlit, and agree how the LEDs will be reached for repairs.",
+        "related": [
+          "3d-sign-boards",
+          "marquee-bulb-letters"
+        ]
+      },
+      "marquee-bulb-letters": {
+        "name": "Marquee letters with bulbs",
+        "description": "Large letters with visible bulbs suit a stage, wedding or shop window. Warm bulbs look softer in photographs than bright white ones.",
+        "brief": "Share the word, letter height, indoor or outdoor location and power supply. For an event, include the setup time and doorway width.",
+        "related": [
+          "3d-sign-boards",
+          "perforated-led-letters"
+        ]
+      },
+      "foam-wooden-letters": {
+        "name": "Foam and wooden 3D letters",
+        "description": "Foam letters are light and work well for indoor walls and short events. Wood is heavier and suits a reception or cafe where the grain can show.",
+        "brief": "Specify the letter height, thickness, colour and wall surface. Tell us whether the letters must come off without marking the wall.",
+        "related": [
+          "signage",
+          "carved-wooden-signs"
+        ]
+      }
+    }
   }
 }
