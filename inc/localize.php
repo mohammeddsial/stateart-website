@@ -58,7 +58,7 @@ function stateart_ur_data( $data, $origin ) {
 				}
 			} elseif ( 'inLanguage' === $k ) {
 				$data[ $k ] = 'ur-PK';
-			} elseif ( is_int( $k ) || in_array( $k, array( 'sector','location','s','d','title','desc','text','description','headline','name' ), true ) ) {
+			} elseif ( is_int( $k ) || in_array( $k, array( 'sector','location','s','d','title','desc','text','description','headline','name','serviceType' ), true ) ) {
 				$data[ $k ] = stateart_ur_text( $v );
 			}
 		}
@@ -155,14 +155,17 @@ function stateart_ur_head( $html, $path ) {
 	$title = '/' === $path ? 'لاہور میں ایڈورٹائزنگ اور میڈیا ایجنسی' : $plain( $heading[1] );
 	// On the home and About pages the first paragraph is a short section label.
 	$agency_page = in_array( $path, array( '/', '/about/' ), true );
-	if ( $agency_page && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
+	// Campaign services have dedicated Urdu search copy in addition to the visible lead.
+	$campaign = function_exists( 'stateart_topics' ) && 0 === strpos( $path, '/services/' )
+		&& 'media-planning' === ( stateart_topics()[ basename( $path ) ]['parent'] ?? '' );
+	if ( ( $agency_page || $campaign ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
 		$title = $plain( $translated[1] );
 	}
 	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
 		$title .= ' | اسٹیٹ آرٹ';
 	}
 	$desc = $title;
-	if ( $agency_page && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
+	if ( ( $agency_page || $campaign ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
 		$desc = $plain( $lead[1] );
 	} elseif ( $agency_page ) {
 		$desc = 'اسٹیٹ آرٹ لاہور کی ایڈورٹائزنگ اور میڈیا ایجنسی ہے۔ ہماری ٹیم اشتہاری مہم کی منصوبہ بندی، ڈیزائن، پرنٹنگ اور تنصیب کا کام خود کرتی ہے۔';

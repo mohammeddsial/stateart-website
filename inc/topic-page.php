@@ -14,7 +14,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
 <ul class="cs-tags">
 <?php if ( ! empty( $topic['brief'] ) ) : ?>
-<li><a href="#pricing">Media services ↓</a></li>
+<li><a href="#pricing"><?php echo esc_html( $topic['jump_label'] ?? 'Media services' ); ?> ↓</a></li>
 <?php else : ?>
 <?php stateart_calculator_link( $calc_tab ?: get_queried_object()->post_name ); ?><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?>
 <?php endif; ?>
@@ -92,7 +92,14 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <h2><?php echo esc_html( $topic['buying'][0] ); ?></h2>
 <div class="cs-body"><ul class="sv-list">
 <?php foreach ( $topic['buying'][1] as $detail ) : ?>
-<li><strong><?php echo esc_html( $detail[0] ); ?></strong><br><?php echo esc_html( $detail[1] ); ?></li>
+<li><strong><?php echo esc_html( $detail[0] ); ?></strong><br><?php echo esc_html( $detail[1] ); ?>
+<?php if ( ! empty( $detail[2] ) ) : ?>
+    <?php $service_page = stateart_page( 'services/' . $detail[2] ); ?>
+    <?php if ( $service_page && ! $service_page->post_password ) : ?>
+    <br><a class="u" href="<?php echo esc_url( get_permalink( $service_page ) ); ?>"><?php echo esc_html( stateart_topics()[ $detail[2] ]['title'] ); ?> ↗</a>
+    <?php endif; ?>
+<?php endif; ?>
+</li>
 <?php endforeach; ?>
 </ul></div>
 </section>

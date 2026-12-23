@@ -12,23 +12,28 @@
       [
         [
           "TV, radio and print advertising",
-          "Choose programmes and airtime for TV and radio, or editions and ad sizes for newspapers and magazines. We plan placements around the dates your offer runs."
+          "Choose programmes and airtime for TV and radio, or editions and ad sizes for newspapers and magazines. We plan placements around the dates your offer runs.",
+          "tv-advertising"
         ],
         [
           "Digital ads and social media management",
-          "We run Google and YouTube ads, manage social accounts and plan paid campaigns on Facebook, Instagram, TikTok and LinkedIn."
+          "We run Google and YouTube ads, manage social accounts and plan paid campaigns on Facebook, Instagram, TikTok and LinkedIn.",
+          "digital-marketing"
         ],
         [
           "TV commercials, video and reels",
-          "A TV commercial has time to tell a story. For a short vertical reel, we bring the product and offer into the opening shot."
+          "A TV commercial has time to tell a story. For a short vertical reel, we bring the product and offer into the opening shot.",
+          "video-production"
         ],
         [
           "PR and influencer campaigns",
-          "We prepare press material, contact relevant publications and brief creators on the product, audience and release date."
+          "We prepare press material, contact relevant publications and brief creators on the product, audience and release date.",
+          "public-relations"
         ],
         [
           "Brand activations and in-store promotions",
-          "For a product trial, we plan sampling, staff activity and retail displays so shoppers can try the product where they buy it."
+          "For a product trial, we plan sampling, staff activity and retail displays so shoppers can try the product where they buy it.",
+          "brand-activations"
         ],
         [
           "Campaign reporting and analytics",
@@ -414,6 +419,286 @@
     "related": [
       "exhibition-stall-fabrication",
       "Plan the space for an exhibition screen"
+    ]
+  },
+  "tv-advertising": {
+    "parent": "media-planning",
+    "title": "TV advertising in Lahore",
+    "seo_title": "TV Advertising in Lahore and Airtime Planning",
+    "seo_description": "Plan a TV advertising campaign in Lahore with Stateart. Compare channels, programme slots and spot lengths, then check when your commercial aired.",
+    "cover": "hush-puppies-2",
+    "heading": "When should your TV commercial run?",
+    "lead": "Stateart plans TV advertising in Lahore around the programmes your customers watch. We help you choose channels, schedule airtime and check the broadcast record.",
+    "jump_label": "Airtime options",
+    "buying": [
+      "How to compare TV advertising rates",
+      [
+        [
+          "Audience and coverage",
+          "Tell us where people can buy your product. If a promotion is limited to Lahore stores, ask which viewers a proposed channel reaches outside your sales area and how that affects the budget."
+        ],
+        [
+          "Programme and time band",
+          "A spot during a named programme and a spot anywhere in an evening time band give you different control over timing. Check which one the quotation specifies."
+        ],
+        [
+          "Spot length and frequency",
+          "Compare schedules using the same commercial length. Six 10-second spots and two 30-second spots both use a minute of airtime. The shorter version repeats an offer, while the longer one can show how a product works."
+        ],
+        [
+          "Production and airtime costs",
+          "If you already have a commercial, send the final file and running time. We check the channel requirements and list any editing, voice-over or new production separately from airtime."
+        ]
+      ]
+    ],
+    "steps_title": "From schedule to broadcast report",
+    "steps": [
+      [
+        "Before booking",
+        "Review the proposed channels, dates, programmes, number of spots and cost. Agree on what happens if a programme moves or a spot is missed."
+      ],
+      [
+        "Before the first airing",
+        "Check the Urdu or English voice-over, offer expiry date and phone number on the final version. Match each file to the correct dates in the schedule."
+      ],
+      [
+        "After broadcast",
+        "Compare the channel log with the approved schedule by date, time and duration. Record any replacement spots separately. To measure response, use an offer code that appears only on TV."
+      ]
+    ],
+    "brief": "Share your product, target audience, sales areas, campaign dates and airtime budget. Tell us if you have a finished TV commercial.",
+    "related": [
+      "video-production",
+      "Get a TV commercial produced"
+    ],
+    "project": [
+      "hush-puppies",
+      "Hush Puppies screen concept",
+      "These AI mockups show a fixed headline while the shoes change. Try the same test on your TV spot. Can viewers still read the offer when the product changes?"
+    ]
+  },
+  "digital-marketing": {
+    "parent": "media-planning",
+    "title": "Digital marketing in Lahore",
+    "seo_title": "Digital Marketing Agency in Lahore",
+    "seo_description": "Run Google, YouTube and social ads with a Lahore digital marketing agency. Stateart manages content and reports ad spend, enquiries and orders separately.",
+    "cover": "johnny-and-jugnu-1",
+    "heading": "What should happen after someone clicks?",
+    "lead": "Stateart manages digital advertising and social media for Lahore businesses. Set a goal for bookings, quote requests or store visits before you set a budget.",
+    "jump_label": "Compare channels",
+    "buying": [
+      "Where should you advertise?",
+      [
+        [
+          "Google Search ads",
+          "For a clinic in Johar Town, a search for an appointment nearby can lead straight to a booking page. Match each ad to the service, location and hours shown on that page."
+        ],
+        [
+          "YouTube, Instagram and TikTok",
+          "Show the product in use. Try one video that opens with a demonstration and another that opens with a price. Keep the audience and offer the same to compare the two versions."
+        ],
+        [
+          "Facebook and LinkedIn campaigns",
+          "For a local event, test a Facebook registration ad. For corporate sales, a LinkedIn campaign can invite buyers in specific roles to request a proposal. Agree on what counts as a suitable enquiry."
+        ],
+        [
+          "Social media management",
+          "Build a posting calendar around launches, offers and recurring customer questions. Define who approves artwork, publishes posts and passes sales questions to your team."
+        ]
+      ]
+    ],
+    "steps_title": "What a campaign report should tell you",
+    "steps": [
+      [
+        "How much did we spend?",
+        "Ask for platform spend, management fees and content production as separate amounts. Compare the same dates across platforms and check which costs each total includes."
+      ],
+      [
+        "How many people contacted us?",
+        "A WhatsApp button click shows interest. Count a message when it reaches your team. Report completed forms and calls separately and check for duplicate enquiries."
+      ],
+      [
+        "Which enquiries became orders?",
+        "For example, if 40 clicks lead to eight messages and two confirmed orders, report all three figures. Match orders to the campaign only where your sales records support the connection."
+      ]
+    ],
+    "brief": "Send your website or profile links, service area, monthly ad budget and preferred customer action. Tell us how your team records enquiries.",
+    "related": [
+      "video-production",
+      "Plan videos for your ads"
+    ],
+    "project": [
+      "johnny-and-jugnu",
+      "Johnny & Jugnu packaging concept",
+      "Compare the front and side of the bucket in these AI mockups. Which view would make the brand easiest to recognise in a small mobile ad?"
+    ]
+  },
+  "video-production": {
+    "parent": "media-planning",
+    "title": "Video production in Lahore",
+    "seo_title": "Video Production in Lahore for TV Ads and Reels",
+    "seo_description": "Plan a TV commercial, product video or social reel in Lahore. Stateart handles scripts, filming, editing, voice-over and versions for different screens.",
+    "cover": "pepsi-1",
+    "heading": "One shoot, several ways to tell the story",
+    "lead": "Stateart produces TV commercials, product videos and reels in Lahore. Tell us where the film will run so we can plan the shots, sound and framing before the shoot.",
+    "jump_label": "Production options",
+    "buying": [
+      "Which video fits your brief?",
+      [
+        [
+          "TV commercial production",
+          "Start with one message and a running time. A storyboard shows when the product appears, what the voice-over says and how long the final offer stays on screen. Confirm the channel specifications before export."
+        ],
+        [
+          "Product demonstrations",
+          "For a kitchen appliance, show the controls, the action and the finished dish. Close shots can answer a buyer’s question about size or operation better than a list of features."
+        ],
+        [
+          "Reels and short ads",
+          "For a vertical phone screen, frame the action upright and leave room for captions. Film a second opening shot so you can test a different first impression without repeating the whole shoot."
+        ],
+        [
+          "Language and delivery files",
+          "List the Urdu and English voice tracks, subtitles, durations and screen sizes you need. A wide TV edit and a vertical reel may need different graphics and closing frames."
+        ]
+      ]
+    ],
+    "steps_title": "What changes a video production quote?",
+    "steps": [
+      [
+        "Script and approvals",
+        "Share the product claims, prices and brand guidelines. Agree on who approves the script and storyboard before arranging locations or booking talent."
+      ],
+      [
+        "Shoot days and locations",
+        "A tabletop shoot in one room needs a different crew and schedule from a film that moves between a factory and a showroom. Include access hours, products, presenters and props in the brief."
+      ],
+      [
+        "Editing and usage",
+        "Agree on review rounds, music, usage period and final files. Ask for a separate price if you also need raw footage, project files or TV airtime."
+      ]
+    ],
+    "brief": "Send a reference video, product details, filming location, languages, delivery date and budget. List every version you want to publish.",
+    "related": [
+      "tv-advertising",
+      "Plan TV airtime for your commercial"
+    ],
+    "project": [
+      "pepsi",
+      "Pepsi display concept",
+      "These AI mockups compare a tall screen with a wide presentation box. Use them to plan how the logo will fit a vertical reel and a widescreen video."
+    ]
+  },
+  "public-relations": {
+    "parent": "media-planning",
+    "title": "Public relations in Lahore",
+    "seo_title": "PR Agency in Lahore for Press and Influencer Campaigns",
+    "seo_description": "Work with Stateart in Lahore on press releases, media outreach and influencer campaigns. Plan a launch and track editorial coverage and paid posts separately.",
+    "cover": "changan-the-next-leap-1",
+    "heading": "What makes your announcement newsworthy?",
+    "lead": "Stateart helps Lahore businesses prepare press releases, approach relevant journalists and brief creators. We start with what has changed and why it matters to their audience.",
+    "jump_label": "PR services",
+    "buying": [
+      "How press outreach and paid content differ",
+      [
+        [
+          "Press releases and media kits",
+          "For a new facility, lead with the opening date, location and what visitors can do there. Supply approved facts, a named spokesperson, a short quote and photographs with captions and credits."
+        ],
+        [
+          "Media relations",
+          "We match the story to journalists who cover the subject and offer interview times or supporting material. Each publication decides whether to cover the story, when it runs and how it is edited."
+        ],
+        [
+          "Influencer campaigns",
+          "Review the creator’s audience location, language and previous work. Agree on the format, posting date, paid partnership disclosure and how long your brand can reuse the content."
+        ],
+        [
+          "What affects the fee?",
+          "Separate writing and outreach fees from creator payments, production and paid placements. An interview request and a contracted sponsored video have different costs and approval steps."
+        ]
+      ]
+    ],
+    "steps_title": "A launch plan for a Lahore showroom",
+    "steps": [
+      [
+        "Before the event",
+        "For a showroom opening on MM Alam Road, confirm the public opening hours, press preview time and who can answer product questions. Send one approved fact sheet to every spokesperson."
+      ],
+      [
+        "On launch day",
+        "Arrange interviews and product demonstrations. Keep a record of requests for photos, prices or technical details so the right person can follow up."
+      ],
+      [
+        "After the launch",
+        "Review published links, dates and key messages. List editorial mentions separately from paid creator posts. If a post includes a tracked link, report visits and confirmed enquiries separately."
+      ]
+    ],
+    "brief": "Send your announcement, intended audience, launch date, spokesperson availability and budget. Mention any publications or creators you have in mind.",
+    "related": [
+      "brand-activations",
+      "Plan an in-store brand activation"
+    ],
+    "project": [
+      "changan-the-next-leap",
+      "Changan stage concept",
+      "This AI mockup shows the event title across a stage. Use it to check whether the name would still be visible in a tightly framed press photo."
+    ]
+  },
+  "brand-activations": {
+    "parent": "media-planning",
+    "title": "Brand activations in Lahore",
+    "seo_title": "Brand Activations and BTL Marketing in Lahore",
+    "seo_description": "Plan a brand activation in Lahore with Stateart. Compare sampling, in-store promotions and live demos, from staffing and display production to reporting.",
+    "cover": "toppy-3",
+    "heading": "What will shoppers try, see or take home?",
+    "lead": "Stateart plans and runs brand activations in Lahore. We bring the display, staff and product together for sampling, demonstrations and in-store promotions.",
+    "jump_label": "Activation formats",
+    "buying": [
+      "Choosing a BTL activity for your venue",
+      [
+        [
+          "Product sampling",
+          "For a new drink, place the sampling counter where shoppers can also find a full pack. Agree on sample size, stock per shift, refill times and how staff will record what they hand out."
+        ],
+        [
+          "Live demonstrations",
+          "A product that needs explanation may benefit from a short guided trial. Allow room for a demonstrator, a waiting area and a clear route to the shelf or sales desk."
+        ],
+        [
+          "In-store displays",
+          "For a promotion across several branches, send a photo and floor dimensions for each store. We adapt the counter, shelf graphics and offer signs to the available space and produce them in-house."
+        ],
+        [
+          "Staff and venue costs",
+          "Compare quotes by outlet, day and shift. List promoters, uniforms, transport, display fabrication, setup and removal separately. Confirm venue charges and permission with each location."
+        ]
+      ]
+    ],
+    "steps_title": "A weekend sampling plan for two Lahore stores",
+    "steps": [
+      [
+        "Before opening",
+        "For example, a Gulberg supermarket may allow a freestanding counter while a smaller DHA outlet only has shelf space. Confirm both footprints before printing the artwork."
+      ],
+      [
+        "During each shift",
+        "Give both teams the same product explanation and offer. Log starting stock, samples distributed, damaged packs and remaining stock by location."
+      ],
+      [
+        "At handover",
+        "Compare store photos, shift records and sample counts. If the retailer shares checkout data, show redemptions separately so the team can distinguish trials from purchases."
+      ]
+    ],
+    "brief": "Share the product, outlet list, dates, shift hours, expected samples and budget. Include venue photos and any display restrictions.",
+    "related": [
+      "digital-marketing",
+      "Promote your activation online"
+    ],
+    "project": [
+      "toppy",
+      "Toppy tabletop game concept",
+      "In this AI mockup, a table becomes a game while guests wait. Consider what customers can do in the time they spend at your counter."
     ]
   }
 }

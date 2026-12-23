@@ -130,10 +130,12 @@ function stateart_seo_page() {
 	}
 	if ( is_singular() ) {
 		$p = get_queried_object();
-		$summary = stateart_page_summary( $p->post_name );
+		$topic = ! $p->post_password ? stateart_topic() : null;
+		// Service templates can supply all page copy without a saved WordPress excerpt.
+		$summary = $topic['seo_description'] ?? stateart_page_summary( $p->post_name );
 		return array(
 			'type'  => 'page',
-			'topic' => ! $p->post_password ? stateart_topic() : null,
+			'topic' => $topic,
 			'title' => wp_get_document_title(),
 			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : ( $summary ? $summary : ( trim( wp_strip_all_tags( $p->post_content ) ) ? $p->post_content : $desc ) ) ),
 			'url'   => get_permalink( $p ),

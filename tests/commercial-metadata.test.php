@@ -28,6 +28,7 @@ $pages = array(
 	'printing', 'signage', 'packaging', 'outdoor-advertising', 'exhibition-stands',
 	'sculptures-monuments', 'medals', 'trophies', 'flags', 'flex-printing',
 	'3d-sign-boards', 'billboard-advertising', 'exhibition-stall-fabrication', 'smd-screens',
+	'media-planning', 'tv-advertising', 'digital-marketing', 'video-production', 'brand-activations', 'public-relations',
 );
 $titles = $descriptions = array();
 foreach ( $pages as $slug ) {
@@ -62,4 +63,4 @@ $commercial_page->post_name = 'vehicle-branding';
 commercial_check( $excerpt( 'Fallback', $commercial_page ) === $topics['vehicle-branding']['lead'], 'Legacy topic lead' );
 $commercial_page->post_name = 'contact';
 commercial_check( $excerpt( 'Contact', $commercial_page ) === 'Contact', 'Ordinary excerpt' );
-echo "PASS: 14 unique local service snippets, Urdu metadata and scoped topic fallbacks\n";
+echo 'PASS: ' . count( $pages ) . " unique local service snippets, Urdu metadata and scoped topic fallbacks\n";
