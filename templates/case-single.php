@@ -81,23 +81,52 @@ $img = $c['images'];
 <section class="cs-statement pad"><?php if ( $c['statement'] ) : ?><h2 class="fill"><?php echo esc_html( $c['statement'] ); ?></h2><?php endif; ?><?php if ( $c['lead'] ) : ?><p class="cs-lead rv"><?php echo esc_html( $c['lead'] ); ?></p><?php endif; ?></section>
 <?php endif; ?>
 <?php
-$row( __( 'Introduction', 'stateart' ), $p( $c['intro'] ) . $dl( 'cs-facts', $c['facts'] ) );
+$intro = $p( $c['intro'] ) . $dl( 'cs-facts', $c['facts'] );
+$sources = array();
+if ( 'oz-developers' === $c['slug'] ) {
+	$sources = array(
+		1 => array( 'https://ozdevelopers.com/shahid-afridi-as-ambassador-oz-developers', 'OZ Developers on the Shahid Afridi signing' ),
+		3 => array( 'https://www.linkedin.com/posts/oz-developers-pvt-ltd_ozdevelopers-tradeopportunities-chinatownpakistan-activity-7469010215506468864-VAFi', 'OZ Developers on the Huashu agreement' ),
+	);
+	if ( ! stateart_is_urdu() ) {
+		$translation = '';
+		foreach ( array_merge( array( array( '', $c['intro'] ) ), $s, array( array( 'Outcome', $c['outcome'] ) ) ) as $part ) {
+			$copy = stateart_ur_text( $part[1] );
+			if ( $copy !== $part[1] ) {
+				$heading = $part[0] ? '<strong>' . esc_html( stateart_ur_text( $part[0] ) ) . '</strong><br>' : '';
+				$translation .= '<p>' . $heading . esc_html( $copy ) . '</p>';
+			}
+		}
+		if ( $translation ) {
+			$intro .= '<details lang="ur" dir="rtl"><summary>مہم کی تفصیل اردو میں پڑھیں</summary>' . $translation . '</details>';
+		}
+	}
+}
+$section_body = static function ( $index ) use ( $p, $s, $sources ) {
+	$html = $p( $s[ $index ][1] );
+	if ( $html && isset( $sources[ $index ] ) ) {
+		list( $url, $label ) = $sources[ $index ];
+		$html .= '<p><a class="u" href="' . esc_url( $url ) . '">' . esc_html( $label ) . ' ↗</a></p>';
+	}
+	return $html;
+};
+$row( __( 'Introduction', 'stateart' ), $intro );
 if (isset($c['study'])) {
     require __DIR__.'/study-gallery.php';
 } elseif ( ! empty( $c['gallery'] ) ) {
 	echo stateart_service_gallery( array( 'name' => $c['name'], 'gallery' => $c['gallery'] ) ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }
-$row( $s[0][0], $p( $s[0][1] ) );
+$row( $s[0][0], $section_body( 0 ) );
 if ( $img[0] ) {
 	echo '<div class="pad">' . $fig( $img[0] ) . '</div>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }
-$row( $s[1][0], $p( $s[1][1] ) );
+$row( $s[1][0], $section_body( 1 ) );
 if ( $img[1] || $img[2] ) {
 	echo '<div class="cs-pair pad">' . $fig( $img[1] ) . $fig( $img[2] ) . '</div>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }
-$row( $s[2][0], $p( $s[2][1] ) );
+$row( $s[2][0], $section_body( 2 ) );
 echo $fig( $img[3], ' full' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
-$row( $s[3][0], $p( $s[3][1] ) );
+$row( $s[3][0], $section_body( 3 ) );
 $stats = '';
 if ( $c['stats'] ) {
 	$stats = '<ul class="cs-stats rv">';
