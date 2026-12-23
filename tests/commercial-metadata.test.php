@@ -29,7 +29,7 @@ $pages = array(
 	'printing', 'signage', 'packaging', 'outdoor-advertising', 'exhibition-stands',
 	'sculptures-monuments', 'medals', 'trophies', 'flags', 'flex-printing',
 	'3d-sign-boards', 'billboard-advertising', 'exhibition-stall-fabrication', 'smd-screens',
-	'media-planning', 'tvc-production', 'digital-marketing', 'video-production', 'brand-activations', 'public-relations',
+	'vehicle-branding', 'media-planning', 'tvc-production', 'digital-marketing', 'video-production', 'brand-activations', 'public-relations',
 );
 commercial_check( ! isset( $topics['tv-advertising'] ), 'Retired TV buying service' );
 commercial_check( in_array( 'tvc-production', array_column( $topics['media-planning']['buying'][1], 2 ), true ), 'Missing TVC production link' );
@@ -65,7 +65,7 @@ $other = clone $commercial_page;
 $other->ID = 8;
 commercial_check( $excerpt( 'Different page', $other ) === 'Different page', 'Unrelated page excerpt' );
 $commercial_page->post_name = 'vehicle-branding';
-commercial_check( $excerpt( 'Fallback', $commercial_page ) === $topics['vehicle-branding']['lead'], 'Legacy topic lead' );
+commercial_check( $excerpt( 'Fallback', $commercial_page ) === $topics['vehicle-branding']['seo_description'], 'Vehicle branding excerpt' );
 $commercial_page->post_name = 'contact';
 commercial_check( $excerpt( 'Contact', $commercial_page ) === 'Contact', 'Ordinary excerpt' );
 echo 'PASS: ' . count( $pages ) . " unique local service snippets, Urdu metadata and scoped topic fallbacks\n";

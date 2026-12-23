@@ -159,10 +159,10 @@ function stateart_ur_head( $html, $path ) {
 	$title = '/' === $path ? 'لاہور میں ایڈورٹائزنگ اور میڈیا ایجنسی' : $plain( $heading[1] );
 	// On the home and About pages the first paragraph is a short section label.
 	$agency_page = in_array( $path, array( '/', '/about/' ), true );
-	// Campaign services have dedicated Urdu search copy in addition to the visible lead.
-	$campaign = in_array( $path, array( '/services/billboard-advertising/', '/services/outdoor-advertising/', '/services/media-planning/' ), true )
+	// Use the topic's dedicated Urdu snippet when a translation is available.
+	$campaign = '/services/outdoor-advertising/' === $path
 		|| ( function_exists( 'stateart_topics' ) && 0 === strpos( $path, '/services/' )
-			&& 'media-planning' === ( stateart_topics()[ basename( $path ) ]['parent'] ?? '' ) );
+			&& isset( stateart_topics()[ basename( $path ) ]['seo_title'] ) );
 	if ( ( $agency_page || $campaign ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
 		$title = $plain( $translated[1] );
 	}

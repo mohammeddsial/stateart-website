@@ -147,7 +147,23 @@
       "metco",
       "Metco print applications",
       "See how the brand carries across printed materials."
-    ]
+    ],
+    "faq_title": "Flex printing and finishing questions",
+    "faq": [
+      [
+        "How is the printing area calculated for several banners?",
+        "Multiply finished width by height in feet, then by the number of identical banners. Five 6 × 3 ft banners need 90 sq ft of print. Calculate each different size separately."
+      ],
+      [
+        "Which flex should I order for a light box?",
+        "Use backlit flex when light shines through the print from behind. For a banner lit from the front, ask for frontlit flex. Send a photo of the frame with its lights on."
+      ],
+      [
+        "What can change the cost after printing?",
+        "Ask whether the rate includes reinforced edges, eyelets or pole pockets. Tell us how the banner will hang and whether you need delivery or fitting at each shop."
+      ]
+    ],
+    "breadcrumb_label": "Flex & panaflex printing"
   },
   "3d-sign-boards": {
     "parent": "signage",
@@ -208,7 +224,23 @@
     "related": [
       "retail-branding",
       "Coordinate the shop sign with window graphics"
-    ]
+    ],
+    "faq_title": "Questions about 3D sign board prices",
+    "faq": [
+      [
+        "Does the square foot rate include raised letters?",
+        "Ask for separate prices for the backing panel and the letters. A 12 × 3 ft panel covers 36 sq ft. The cost of the letters depends on their height, depth, material and lighting."
+      ],
+      [
+        "Can I keep the existing board and replace the letters?",
+        "Send a straight-on photo and a close-up of the fixing points. We need to check the panel, the frame and any old holes before quoting for new letters."
+      ],
+      [
+        "How do front-lit and halo-lit letters look at night?",
+        "Front-lit letters glow through their faces. Halo-lit letters cast light onto the wall behind them. Ask to see a night view against a surface close to your shopfront colour."
+      ]
+    ],
+    "breadcrumb_label": "3D sign boards"
   },
   "billboard-advertising": {
     "parent": "outdoor-advertising",
@@ -326,7 +358,23 @@
       "gsk",
       "GSK exhibition concept",
       "See how visitors can spot two product ranges from the aisle."
-    ]
+    ],
+    "faq_title": "Exhibition stall fabrication questions",
+    "faq": [
+      [
+        "What should I send before requesting a stall design?",
+        "Send the organiser’s floor plan, stall number, open sides, height limit and setup hours. Mark the largest product on the plan so the designer can allow space for visitors to try it."
+      ],
+      [
+        "How much of a 6 × 3 m stall can visitors use?",
+        "The floor covers 18 m². If storage takes 3 m² and a counter takes 2 m², 13 m² remain before allowing for displays, seating and access."
+      ],
+      [
+        "Does stall fabrication include dismantling?",
+        "Check the quote for installation, dismantling and return transport. Confirm the venue access window after the show and list which signs or display units you want to keep."
+      ]
+    ],
+    "breadcrumb_label": "Exhibition stall fabrication"
   },
   "vehicle-branding": {
     "parent": "outdoor-advertising",
@@ -363,7 +411,7 @@
     "project": [
       "oz-developers",
       "OZ Developers mobile display",
-      "Explore the scale model and branding on a campaign vehicle."
+      "See the proposed vehicle design for OZ Developers. The mockup shows how a scale model and graphics could share the space on a campaign vehicle."
     ],
     "seo_title": "Vehicle Branding in Lahore | Car & Fleet Graphics",
     "buying": [
@@ -386,7 +434,24 @@
     "related": [
       "printing",
       "Compare vinyl printing and finishing options"
-    ]
+    ],
+    "faq_title": "Vehicle wrap and fleet branding questions",
+    "faq": [
+      [
+        "What photos do I need for a vehicle branding quote?",
+        "Send photos of both sides and the rear of each vehicle model. Include the model year, vehicle count and whether you want door logos, side panels or a full wrap."
+      ],
+      [
+        "Can one design fit vans of different sizes?",
+        "Keep the same logo and colours, then arrange the design again for each body shape. A side panel sized for a large van will not fit a small one. Tell us how many vehicles you have of each model."
+      ],
+      [
+        "How long will each vehicle be off the road?",
+        "Allow time for cleaning, old vinyl removal, fitting and inspection. Send the depot location and the hours each vehicle is available so we can plan batches around delivery shifts."
+      ]
+    ],
+    "breadcrumb_label": "Vehicle branding",
+    "seo_description": "Get a vehicle branding quote in Lahore for car door logos, van graphics or full wraps. Compare vinyl coverage and plan fitting around your delivery schedule."
   },
   "retail-branding": {
     "parent": "branding",
@@ -426,7 +491,23 @@
       "The illuminated name stays above the entrance while the window screen shows changing offers. The mockups use footage from the store."
     ],
     "seo_title": "Retail Branding in Lahore | In-Store Displays",
-    "seo_description": "Plan retail branding in Lahore with window graphics, shelf strips and counter displays. Calculate quantities per shop and get a print and fitting quote."
+    "seo_description": "Plan retail branding in Lahore with window graphics, shelf strips and counter displays. Calculate quantities per shop and get a print and fitting quote.",
+    "faq_title": "Retail display and shop branding questions",
+    "faq": [
+      [
+        "How many shelf strips should I order for several shops?",
+        "Group shops with the same shelf layout. For 12 shops with four shelves each and three strips per shelf, order 144 strips before spares. Check the strip length for each layout."
+      ],
+      [
+        "Can the same window graphic fit every branch?",
+        "Measure each glass pane separately. Mark door handles, frames and the areas customers need to see through. Keep the main offer clear of the joints between panes."
+      ],
+      [
+        "What should we check at the first shop before printing for the rest?",
+        "Check the shelf fit, the view from the entrance and whether staff can restock products easily. Use a photo of the approved display to guide the other branches."
+      ]
+    ],
+    "breadcrumb_label": "Retail branding"
   },
   "smd-screens": {
     "parent": "events-stages",
@@ -495,7 +576,23 @@
     "related": [
       "exhibition-stall-fabrication",
       "Plan the space for an exhibition screen"
-    ]
+    ],
+    "faq_title": "SMD screen rental and installation questions",
+    "faq": [
+      [
+        "How do I compare two SMD screen rental quotes?",
+        "Check the actual screen dimensions, pixel pitch and rental hours. Ask whether transport, the support structure, setup, an operator and removal are included. Count rehearsal time as well as the event."
+      ],
+      [
+        "What size video file should I send for a stage screen?",
+        "Ask for the final width and height in pixels before exporting the video. A 4 × 2.25 m display has a 16:9 shape, but the number of pixels depends on the panels used."
+      ],
+      [
+        "Can an SMD screen hang, or must it stand on the floor?",
+        "That depends on the weight the venue can support. Send photos of the stage and ceiling, any truss details and the power supply available. We choose the support after checking them."
+      ]
+    ],
+    "breadcrumb_label": "SMD screen rental, sales & installation"
   },
   "digital-marketing": {
     "parent": "media-planning",
@@ -555,7 +652,23 @@
       "johnny-and-jugnu",
       "Johnny & Jugnu packaging concept",
       "Compare the front and side of the bucket in these AI mockups. Which view would make the brand easiest to recognise in a small mobile ad?"
-    ]
+    ],
+    "faq_title": "Paid advertising and reporting questions",
+    "faq": [
+      [
+        "How much of my budget goes to the ad platforms?",
+        "Ask for separate amounts for ad spend, campaign management and creative work. Stateart and our digital partner can then show which costs change when you extend the campaign."
+      ],
+      [
+        "Should I start with Google Search or social ads?",
+        "Search ads suit a customer already looking for a service, such as a sign maker in Lahore. A short social video can show how a new product works. Compare the cost of a relevant enquiry from each channel."
+      ],
+      [
+        "Does a WhatsApp click count as an enquiry?",
+        "A click can open a chat without sending a message. Count a received message as an enquiry and track quotes and confirmed orders separately."
+      ]
+    ],
+    "breadcrumb_label": "Digital marketing"
   },
   "video-production": {
     "parent": "media-planning",
@@ -615,7 +728,23 @@
       "pepsi",
       "Pepsi display concept",
       "These AI mockups compare a tall screen with a wide presentation box. Use them to plan how the logo will fit a vertical reel and a widescreen video."
-    ]
+    ],
+    "faq_title": "Product video and reel questions",
+    "faq": [
+      [
+        "Can one shoot cover a vertical reel and a widescreen video?",
+        "Yes, if both formats are in the shot list. We check the product, hands and label in each frame and film a separate close-up when cropping would hide a key detail."
+      ],
+      [
+        "What should I prepare for a product demonstration?",
+        "Bring a working sample, its packaging and anything needed to use it. Tell us the first action the customer should take and the result the camera needs to show."
+      ],
+      [
+        "Can I request English and Urdu versions of the same film?",
+        "Yes. Specify whether you need subtitles, a new voice-over or different on-screen text. Approve the product names and the wording of the offer in both languages before editing."
+      ]
+    ],
+    "breadcrumb_label": "Video production"
   },
   "public-relations": {
     "parent": "media-planning",
@@ -671,7 +800,23 @@
       "changan-the-next-leap",
       "Changan stage concept",
       "This AI mockup shows the event title across a stage. Use it to check whether the name would still be visible in a tightly framed press photo."
-    ]
+    ],
+    "faq_title": "Press coverage and influencer questions",
+    "faq": [
+      [
+        "Does sending a press release guarantee publication?",
+        "No. Each editor decides what to publish. We can prepare a release, approach relevant journalists and record which outlets publish the story. Paid placements need a separate agreement."
+      ],
+      [
+        "What should go in a launch media kit?",
+        "Include the announcement, date, venue, spokesperson and contact details. Supply approved photos with captions and identify the people shown so a reporter can check names and roles."
+      ],
+      [
+        "Can we use an influencer’s post in paid ads?",
+        "Agree on paid use with the creator before the campaign. Specify the platforms, duration, edits and fee in writing. A fee for posting on the creator’s account may cover that post alone."
+      ]
+    ],
+    "breadcrumb_label": "Public relations"
   },
   "brand-activations": {
     "parent": "media-planning",
@@ -727,7 +872,23 @@
       "toppy",
       "Toppy tabletop game concept",
       "In this AI mockup, a table becomes a game while guests wait. Consider what customers can do in the time they spend at your counter."
-    ]
+    ],
+    "faq_title": "Sampling and brand activation questions",
+    "faq": [
+      [
+        "How many samples should I send to a store activation?",
+        "Estimate the number of trials per hour and multiply by staffed hours and stores. At 20 trials an hour for four hours in two shops, plan for 160 samples before adding spares."
+      ],
+      [
+        "What should the venue confirm before setup?",
+        "Confirm the permitted space, entry time, power supply and rules for demonstrations or sampling. Mark the queue on the floor plan so it leaves the checkout and aisles clear."
+      ],
+      [
+        "How do we know whether a trial led to a sale?",
+        "Give participants a store-specific offer code and record redemptions at checkout. Report trials, codes used and confirmed purchases separately. Sales without a code need other evidence before you attribute them to the event."
+      ]
+    ],
+    "breadcrumb_label": "Brand activations"
   },
   "tvc-production": {
     "parent": "media-planning",
@@ -783,6 +944,22 @@
     "related": [
       "video-production",
       "Explore product videos and reels"
-    ]
+    ],
+    "faq_title": "TV commercial production questions",
+    "faq": [
+      [
+        "Does Stateart book TV or radio advertising with a TVC?",
+        "No. Stateart produces the commercial, from script and filming to editing and final delivery. We do not plan or buy TV or radio airtime. Outdoor digital screen airtime is available separately."
+      ],
+      [
+        "Can a 30-second commercial also work as a 10-second ad?",
+        "Yes. Plan the shorter script before filming. Choose one product benefit, a clear product shot and a final offer that viewers have time to read. Include both edits in the quote."
+      ],
+      [
+        "What affects the cost of producing a TV commercial?",
+        "The main costs depend on shoot days, locations, cast, sets, editing and music. Specify where and for how long the film will run so talent and music usage can be quoted accurately."
+      ]
+    ],
+    "breadcrumb_label": "TVC production"
   }
 }
