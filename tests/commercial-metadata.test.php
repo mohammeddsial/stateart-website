@@ -1,6 +1,7 @@
 <?php
 /** Run with php tests/commercial-metadata.test.php. No database or network required. */
 define( 'ABSPATH', __DIR__ );
+function add_action( ...$args ) {}
 function add_filter( $name, $callback, ...$args ) { $GLOBALS['commercial_filters'][ $name ] = $callback; }
 function stateart_asset( $path ) { return 'https://example.test/' . $path; }
 function get_queried_object() { return $GLOBALS['commercial_page']; }
@@ -28,8 +29,12 @@ $pages = array(
 	'printing', 'signage', 'packaging', 'outdoor-advertising', 'exhibition-stands',
 	'sculptures-monuments', 'medals', 'trophies', 'flags', 'flex-printing',
 	'3d-sign-boards', 'billboard-advertising', 'exhibition-stall-fabrication', 'smd-screens',
-	'media-planning', 'tv-advertising', 'digital-marketing', 'video-production', 'brand-activations', 'public-relations',
+	'media-planning', 'tvc-production', 'digital-marketing', 'video-production', 'brand-activations', 'public-relations',
 );
+commercial_check( ! isset( $topics['tv-advertising'] ), 'Retired TV buying service' );
+commercial_check( in_array( 'tvc-production', array_column( $topics['media-planning']['buying'][1], 2 ), true ), 'Missing TVC production link' );
+commercial_check( str_contains( $topics['billboard-advertising']['lead'], 'books billboards' ), 'Billboard booking missing' );
+commercial_check( str_contains( $topics['media-planning']['seo_description'], 'digital screen airtime' ), 'Screen airtime missing' );
 $titles = $descriptions = array();
 foreach ( $pages as $slug ) {
 	if ( isset( $topics[ $slug ] ) ) {

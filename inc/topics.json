@@ -3,27 +3,31 @@
     "parent": "outdoor-advertising",
     "title": "Media planning in Lahore",
     "seo_title": "Media Planning for Lahore Campaigns",
-    "seo_description": "Plan TV, radio, press and digital advertising in Lahore. Stateart helps you choose channels, produce ads and measure campaign results.",
+    "seo_description": "Plan a Lahore campaign with Stateart. Book billboards, digital screen airtime and newspaper ads, or brief us on TV commercial production.",
     "cover": "oz-developers-4",
-    "heading": "Where will your customers see or hear your ad?",
-    "lead": "Start with your audience, budget and launch date. Stateart builds a media plan for Lahore campaigns with a channel mix, schedule, production list and a way to measure results.",
+    "heading": "Where will your customers see your campaign?",
+    "lead": "Stateart plans campaigns in Lahore across billboards, digital screens, print and online media. We help you choose locations, dates and formats within your budget.",
     "buying": [
       "Media and creative services",
       [
         [
-          "TV, radio and print advertising",
-          "Choose programmes and airtime for TV and radio, or editions and ad sizes for newspapers and magazines. We plan placements around the dates your offer runs.",
-          "tv-advertising"
+          "Billboard booking and digital screen airtime",
+          "We check availability and book outdoor space. Compare a fixed billboard for the full campaign with a digital slot that repeats at selected hours.",
+          "billboard-advertising"
         ],
         [
           "Digital ads and social media management",
-          "We run Google and YouTube ads, manage social accounts and plan paid campaigns on Facebook, Instagram, TikTok and LinkedIn.",
+          "With our digital partner, we manage social accounts and run paid campaigns on Google, YouTube, Facebook, Instagram, TikTok and LinkedIn.",
           "digital-marketing"
         ],
         [
-          "TV commercials, video and reels",
-          "A TV commercial has time to tell a story. For a short vertical reel, we bring the product and offer into the opening shot.",
-          "video-production"
+          "TV and digital commercial production",
+          "We write, shoot and edit TVCs and digital commercials. We deliver the finished film to you. We do not plan or buy TV or radio advertising.",
+          "tvc-production"
+        ],
+        [
+          "Newspaper and magazine advertising",
+          "Choose the publication, edition, ad size and issue date. We check the artwork deadline and prepare files for the agreed space."
         ],
         [
           "PR and influencer campaigns",
@@ -49,15 +53,15 @@
       ],
       [
         "Compare two placements",
-        "A radio spot can repeat the address during the drive home. An Instagram reel can show the entrance and link to directions. Compare airtime, ad spend and editing costs before splitting the budget."
+        "A billboard on the approach to the shop can show the turn. A nearby digital screen can display the opening offer during shopping hours. Compare site rent, airtime and production costs."
       ],
       [
         "Check what happened",
         "Use a different offer code on each channel. Ask the shop team to record redemptions at checkout and compare them with the campaign spend."
       ],
       [
-        "Outdoor production",
-        "Clients arrange billboard, roadside and transit bookings with the media owner. We produce and install graphics for booked sites. Digital billboard and SMD airtime are outside our service."
+        "Confirm your booking",
+        "Review the site reference, dates and costs before we book. For a digital screen, check the clip duration and number of plays in the schedule."
       ]
     ],
     "brief": "Send your objective, audience, locations, dates and budget range. Include any artwork or media space you already have.",
@@ -179,10 +183,10 @@
   "billboard-advertising": {
     "parent": "outdoor-advertising",
     "title": "Billboard advertising in Lahore",
-    "seo_title": "Billboard Advertising Costs in Lahore",
-    "seo_description": "Compare billboard rental and printing costs in Lahore. Calculate the area of each face and check mounting, lighting and removal before booking.",
+    "seo_title": "Billboard Booking and Rates in Lahore",
+    "seo_description": "Book a billboard in Lahore through Stateart. Check available sites and dates, compare rental rates and get separate prices for printing and installation.",
     "cover": "oz-developers-4",
-    "lead": "Book the billboard directly with the site owner. Stateart designs, prints and installs the artwork. Calculate the print area for one or both sides below.",
+    "lead": "Stateart books billboards in Lahore. Share your preferred route, dates and budget. We check site availability and quote separately for rent, design, printing and fitting.",
     "heading": "How to compare two locations",
     "steps": [
       [
@@ -191,7 +195,7 @@
       ],
       [
         "Separate rent from production",
-        "Confirm rent, permits and display dates with the site owner. Ask Stateart to price artwork, printing, mounting and removal separately."
+        "Choose the site and dates with Stateart. Confirm the face size, rent and permission arrangements before booking. The calculator above measures printed artwork only."
       ],
       [
         "Agree on proof of display",
@@ -214,7 +218,26 @@
       "oz-developers",
       "OZ Developers outdoor campaign",
       "See how the same campaign identity works on roadside panels and a mobile display."
-    ]
+    ],
+    "buying": [
+      "Billboard space or digital screen airtime?",
+      [
+        [
+          "Printed billboard",
+          "Book a fixed face for the agreed dates. Check the direction of traffic and night lighting. If you already have a site, send the dimensions for a production and installation quote."
+        ],
+        [
+          "Digital billboard or SMD screen",
+          "Stateart can book airtime on existing screens. Tell us your preferred location, dates, hours and clip length. Compare the number of plays per hour and the playback report available at each site."
+        ]
+      ]
+    ],
+    "related": [
+      "outdoor-advertising",
+      "Explore digital screens and outdoor advertising"
+    ],
+    "brief": "Share your preferred locations, campaign dates and budget. For a digital booking, include the clip length and preferred hours.",
+    "jump_label": "Booking options"
   },
   "exhibition-stall-fabrication": {
     "parent": "exhibition-stands",
@@ -378,6 +401,10 @@
       [
         "Installation and handover",
         "Arrange a site survey with the venue team to check support, access and power. Test the presentation, camera feed and backup input before the audience arrives. For permanent screens, agree who will maintain the controller and modules."
+      ],
+      [
+        "Need airtime on an existing screen?",
+        "Stateart also books digital screen airtime. For an ad slot, send the area, dates, daily hours and clip length. The screen calculator covers equipment only."
       ]
     ],
     "labels": [
@@ -421,62 +448,6 @@
       "Plan the space for an exhibition screen"
     ]
   },
-  "tv-advertising": {
-    "parent": "media-planning",
-    "title": "TV advertising in Lahore",
-    "seo_title": "TV Advertising in Lahore and Airtime Planning",
-    "seo_description": "Plan a TV advertising campaign in Lahore with Stateart. Compare channels, programme slots and spot lengths, then check when your commercial aired.",
-    "cover": "hush-puppies-2",
-    "heading": "When should your TV commercial run?",
-    "lead": "Stateart plans TV advertising in Lahore around the programmes your customers watch. We help you choose channels, schedule airtime and check the broadcast record.",
-    "jump_label": "Airtime options",
-    "buying": [
-      "How to compare TV advertising rates",
-      [
-        [
-          "Audience and coverage",
-          "Tell us where people can buy your product. If a promotion is limited to Lahore stores, ask which viewers a proposed channel reaches outside your sales area and how that affects the budget."
-        ],
-        [
-          "Programme and time band",
-          "A spot during a named programme and a spot anywhere in an evening time band give you different control over timing. Check which one the quotation specifies."
-        ],
-        [
-          "Spot length and frequency",
-          "Compare schedules using the same commercial length. Six 10-second spots and two 30-second spots both use a minute of airtime. The shorter version repeats an offer, while the longer one can show how a product works."
-        ],
-        [
-          "Production and airtime costs",
-          "If you already have a commercial, send the final file and running time. We check the channel requirements and list any editing, voice-over or new production separately from airtime."
-        ]
-      ]
-    ],
-    "steps_title": "From schedule to broadcast report",
-    "steps": [
-      [
-        "Before booking",
-        "Review the proposed channels, dates, programmes, number of spots and cost. Agree on what happens if a programme moves or a spot is missed."
-      ],
-      [
-        "Before the first airing",
-        "Check the Urdu or English voice-over, offer expiry date and phone number on the final version. Match each file to the correct dates in the schedule."
-      ],
-      [
-        "After broadcast",
-        "Compare the channel log with the approved schedule by date, time and duration. Record any replacement spots separately. To measure response, use an offer code that appears only on TV."
-      ]
-    ],
-    "brief": "Share your product, target audience, sales areas, campaign dates and airtime budget. Tell us if you have a finished TV commercial.",
-    "related": [
-      "video-production",
-      "Get a TV commercial produced"
-    ],
-    "project": [
-      "hush-puppies",
-      "Hush Puppies screen concept",
-      "These AI mockups show a fixed headline while the shoes change. Try the same test on your TV spot. Can viewers still read the offer when the product changes?"
-    ]
-  },
   "digital-marketing": {
     "parent": "media-planning",
     "title": "Digital marketing in Lahore",
@@ -484,7 +455,7 @@
     "seo_description": "Run Google, YouTube and social ads with a Lahore digital marketing agency. Stateart manages content and reports ad spend, enquiries and orders separately.",
     "cover": "johnny-and-jugnu-1",
     "heading": "What should happen after someone clicks?",
-    "lead": "Stateart manages digital advertising and social media for Lahore businesses. Set a goal for bookings, quote requests or store visits before you set a budget.",
+    "lead": "Stateart and our digital partner manage paid ads and social media for Lahore businesses. Set a goal for bookings, quote requests or store visits before setting a budget.",
     "jump_label": "Compare channels",
     "buying": [
       "Where should you advertise?",
@@ -504,6 +475,10 @@
         [
           "Social media management",
           "Build a posting calendar around launches, offers and recurring customer questions. Define who approves artwork, publishes posts and passes sales questions to your team."
+        ],
+        [
+          "SEO and market research",
+          "Our partner helps with search engine optimisation and market research. Share the questions you want answered, your website and the audience you want to reach."
         ]
       ]
     ],
@@ -536,7 +511,7 @@
   "video-production": {
     "parent": "media-planning",
     "title": "Video production in Lahore",
-    "seo_title": "Video Production in Lahore for TV Ads and Reels",
+    "seo_title": "Video Production in Lahore for Products and Reels",
     "seo_description": "Plan a TV commercial, product video or social reel in Lahore. Stateart handles scripts, filming, editing, voice-over and versions for different screens.",
     "cover": "pepsi-1",
     "heading": "One shoot, several ways to tell the story",
@@ -560,6 +535,10 @@
         [
           "Language and delivery files",
           "List the Urdu and English voice tracks, subtitles, durations and screen sizes you need. A wide TV edit and a vertical reel may need different graphics and closing frames."
+        ],
+        [
+          "Commercial photography and animation",
+          "Plan still photographs alongside the video shoot. For animation or motion graphics, we agree on the style, duration and file formats with our partner."
         ]
       ]
     ],
@@ -575,13 +554,13 @@
       ],
       [
         "Editing and usage",
-        "Agree on review rounds, music, usage period and final files. Ask for a separate price if you also need raw footage, project files or TV airtime."
+        "Agree on review rounds, music, usage period and final files. Ask for a separate price for raw footage, project files or animation with our production partner."
       ]
     ],
     "brief": "Send a reference video, product details, filming location, languages, delivery date and budget. List every version you want to publish.",
     "related": [
-      "tv-advertising",
-      "Plan TV airtime for your commercial"
+      "tvc-production",
+      "Get a TV commercial produced"
     ],
     "project": [
       "pepsi",
@@ -652,7 +631,7 @@
     "seo_description": "Plan a brand activation in Lahore with Stateart. Compare sampling, in-store promotions and live demos, from staffing and display production to reporting.",
     "cover": "toppy-3",
     "heading": "What will shoppers try, see or take home?",
-    "lead": "Stateart plans and runs brand activations in Lahore. We bring the display, staff and product together for sampling, demonstrations and in-store promotions.",
+    "lead": "Stateart runs brand activations, roadshows and product sampling in Lahore. We coordinate the displays, staff and demonstrations for each venue.",
     "jump_label": "Activation formats",
     "buying": [
       "Choosing a BTL activity for your venue",
@@ -699,6 +678,62 @@
       "toppy",
       "Toppy tabletop game concept",
       "In this AI mockup, a table becomes a game while guests wait. Consider what customers can do in the time they spend at your counter."
+    ]
+  },
+  "tvc-production": {
+    "parent": "media-planning",
+    "cover": "hush-puppies-2",
+    "project": [
+      "hush-puppies",
+      "Hush Puppies screen concept",
+      "These AI mockups show a fixed headline while the shoes change. Try the same test on your TV spot. Can viewers still read the offer when the product changes?"
+    ],
+    "title": "TVC production in Lahore",
+    "seo_title": "TVC Production in Lahore for TV and Digital Commercials",
+    "seo_description": "Get a TV commercial produced in Lahore. Stateart develops the script and storyboard, films your product and delivers finished TVC and digital edits.",
+    "heading": "What should viewers remember after the last frame?",
+    "lead": "Stateart produces TV commercials (TVCs) and digital video commercials (DVCs) in Lahore. We deliver the finished film. We do not book TV or radio airtime.",
+    "jump_label": "Production stages",
+    "buying": [
+      "From the first script to the final cut",
+      [
+        [
+          "Creative brief and script",
+          "Tell us who the commercial is for, the one thing they should remember and what they should do next. We turn the approved message into a timed script."
+        ],
+        [
+          "Storyboard and shot list",
+          "For a food launch, the opening shot might show the finished dish. The next shows the pack and the last gives the offer. We map those frames before the shoot."
+        ],
+        [
+          "Filming and sound",
+          "We plan locations, presenters, product shots and voice-over. Confirm the Urdu and English pronunciations of the brand name before recording."
+        ],
+        [
+          "Editing and delivery",
+          "Review the edit, graphics, sound and closing frame. We export the approved TV master to the specifications you supply and prepare shorter versions for digital use."
+        ]
+      ]
+    ],
+    "steps_title": "What affects the cost of TVC production?",
+    "steps": [
+      [
+        "Shoot requirements",
+        "A studio product shot and a location shoot with actors require different crews, equipment and time. List the locations, products and people that must appear."
+      ],
+      [
+        "Lengths and versions",
+        "A 30-second film and a 10-second edit can share footage. Plan extra vertical shots at the start if you also need reels or digital screen ads."
+      ],
+      [
+        "Usage and approvals",
+        "Agree on music, talent usage, languages, revisions and final files before filming. Your production quote covers making the commercial. Arrange broadcast placement separately."
+      ]
+    ],
+    "brief": "Send a product description, reference film, target duration, languages, production budget and delivery date. Include any required file specifications.",
+    "related": [
+      "video-production",
+      "Explore product videos and reels"
     ]
   }
 }

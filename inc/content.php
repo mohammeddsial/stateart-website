@@ -228,7 +228,7 @@ function stateart_fields() {
 
 
 	$f['seo_title']       = array( 'seo', __( 'Home page title in Google (about 60 letters)', 'stateart' ), 'text', 'Advertising & Media Agency in Lahore | Stateart' );
-	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is an advertising and media agency in Lahore. We plan TV, radio, print and digital campaigns, produce videos and make signs and displays in-house.' );
+	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is an advertising and media agency in Lahore. Book billboards and digital screen airtime or get a TV commercial, signage or printing quote.' );
 	$f['seo_image']       = array( 'seo', __( 'Share image for WhatsApp, Facebook, LinkedIn (1200 x 630)', 'stateart' ), 'image', stateart_asset( 'img/social-preview.png' ) );
 	$f['seo_city']        = array( 'seo', __( 'City', 'stateart' ), 'text', 'Lahore' );
 	$f['seo_phone']       = array( 'seo', __( 'Business phone with country code, e.g. +92 42 1234567 (shown on the Contact page and to Google and AI)', 'stateart' ), 'text', '+92 311 7778601' );
@@ -236,9 +236,9 @@ function stateart_fields() {
 	$f['seo_founded']     = array( 'seo', __( 'Year founded, e.g. 2009', 'stateart' ), 'text', '2006' );
 	$f['seo_alt_name']    = array( 'seo', __( 'Other name people search for, e.g. Stateart Pakistan', 'stateart' ), 'text', 'Stateart Pakistan' );
 	$f['seo_social']      = array( 'seo', __( 'Profile links, one per line (Facebook, X, LinkedIn, YouTube, Instagram, TikTok, Pinterest, Google Business Profile). Shown as icons in the footer and on the Contact page', 'stateart' ), 'textarea', "https://www.facebook.com/stateartpk/\nhttps://x.com/stateartpk\nhttps://www.linkedin.com/company/145615256/\nhttps://www.youtube.com/@stateartpk\nhttps://www.instagram.com/stateartpk/\nhttps://www.tiktok.com/@stateartpk\nhttps://www.pinterest.com/stateartpakistan/" );
-	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Advertising\nMedia planning\nTV and radio advertising\nNewspaper and magazine advertising\nDigital marketing\nSocial media management\nVideo production\nBrand activations\nPR and influencer campaigns\nCampaign reporting\nPrinting\nSignage\nBranding\nProject execution\nOutdoor advertising" );
+	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Advertising\nMedia planning\nBillboard booking\nDigital screen airtime\nTVC and DVC production\nNewspaper and magazine advertising\nDigital marketing\nSocial media management\nVideo production\nBrand activations\nPR and influencer campaigns\nCampaign reporting\nPrinting\nSignage\nBranding\nProject execution\nOutdoor advertising" );
 	$f['faq']             = array( 'seo', __( 'Home page FAQ: one per line, Question | Answer (shown on the page and to Google and AI)', 'stateart' ), 'textarea', implode( "\n", array(
-		'What does Stateart do? | Stateart is an advertising and media agency in Lahore with in-house production. We plan campaigns, produce commercials, run digital ads and manage brand activations. We also print and install signs and retail displays.',
+		'What does Stateart do? | Stateart books billboards and digital screen airtime, produces TV and digital commercials, and runs brand activations. Our Lahore team also prints and installs signs and retail displays.',
 		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',

@@ -566,7 +566,7 @@ function stateart_faq_groups() {
 			array( 'What is the difference between an LED sign board and an acrylic sign board?', 'Acrylic is a material and LED is a light source. A shop sign can use both. Acrylic letters can be unlit, lit through the face or backlit to create a halo on the wall.' ),
 		),
 		'outdoor-advertising' => array(
-			array( 'What determines billboard advertising rates in Lahore?', 'Ask the site owner for rent and available dates. Stateart quotes for design, printing and installation once you share the board size, site photo and access details.' ),
+			array( 'What determines billboard advertising rates in Lahore?', 'Stateart can book the billboard for you. The location, viewing direction, lighting and dates affect the rent. We quote for the space separately from design, printing and installation.' ),
 		),
 		'exhibition-stands' => array(
 			array( 'What do you need for exhibition stall design and fabrication in Lahore?', 'Send the venue, event dates, floor plan, stall dimensions and the number of open sides. Include the products you want to display, any storage or screen requirements and the time available for setup.' ),

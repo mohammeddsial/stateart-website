@@ -55,6 +55,7 @@ $s['guide'] = array(
 	'comparison_title' => 'Which format fits your campaign?',
 	'options'          => array(
 		array( 'Billboards and hoardings', 'Choose a large, fixed display for a product launch or a property campaign. For a site on Main Boulevard in Gulberg, check the view from the approaching lane before deciding how large the headline needs to be.' ),
+		array( 'Digital screen airtime', 'Run a timed offer on an existing screen. For example, ask which screens near a restaurant are available during the lunch rush and how often the offer will appear.' ),
 		array( 'Pole signs and streamers', 'Use repeated displays to guide visitors along a route. For an event, put the name on each panel and reserve the direction arrow for the approach to the turn.' ),
 		array( 'Vehicle and fleet branding', 'Choose vehicle graphics when the route matters more than a single location. Send side and rear photos of each vehicle type so we can fit the design around doors and windows.' ),
 		array( 'Retail and event displays', 'For a restaurant offer or a mall activation, use a lightbox or freestanding panel close to the point of sale. Check how the message reads in daylight and after dark.' ),
@@ -62,13 +63,13 @@ $s['guide'] = array(
 	'price_title'      => 'What does outdoor advertising cost in Lahore?',
 	'price_factors'    => array(
 		'Two billboards of the same size can have different prices. The location and booking period affect the rent. The artwork, materials and site access determine the cost of producing and fitting the display.',
-		'Arrange billboard, roadside and transit space with the media owner. Stateart handles artwork, printing and installation. We do not sell digital billboard or SMD screen airtime.',
+		'Book billboard space or digital screen airtime through Stateart. For a screen, compare clip length, plays per hour, daily hours and dates. Ask what playback records are available for each site.',
 		'Design and production. List the sizes, quantities, print materials and number of artwork versions. A second layout for a vehicle changes the design work.',
 		'Installation and removal. Include transport, height, access hours and any lifting equipment. Agree on maintenance visits and a removal date before signing off.',
 	),
 	'quote_title'      => 'Get an outdoor advertising quote',
 	'quote_checklist'  => array( 'Send the location or route, dates, size and quantity.' ),
-	'quote_note'       => 'Include a photo of the site and the artwork specifications from the media owner.',
+	'quote_note'       => 'Tell us whether you need a booking or already have a site. For a digital ad, include the clip length and preferred hours.',
 	'office'           => array(
 		'phone'   => '0311 7778601',
 		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',

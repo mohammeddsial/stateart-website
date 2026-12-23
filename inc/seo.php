@@ -48,7 +48,7 @@ function stateart_page_summary( $page ) {
 		'about' => 'Meet the team at Stateart, a Lahore advertising and media agency. See how our designers, printers and installers turn campaign plans into finished work.',
 		'contact' => 'Contact Stateart in Lahore for printing, signage and advertising. Share your project size, quantity, location and deadline to request a quote.',
 		'how-we-work' => 'See how Stateart takes your project from brief and site survey through design, approval, production and installation in Lahore.',
-		'services' => 'Plan a campaign in Lahore with Stateart. Explore media planning, TV and radio ads, digital marketing, brand activations, printing and signage.',
+		'services' => 'Explore Stateart services in Lahore. Book billboard space and digital screen airtime, produce a TV commercial or plan a brand activation.',
 		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
 		'terms' => 'Terms for using the Stateart website: quotes and prices, project images, copyright, the details you send us and how to contact our Lahore office.',
 	);

@@ -1,6 +1,21 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+// Preserve existing English and Urdu links to the former airtime page.
+add_action( 'template_redirect', static function () {
+    if ( ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+        return;
+    }
+    $path = untrailingslashit( stateart_public_path() );
+    if ( ! in_array( $path, array( '/services/tv-advertising', '/urdu/services/tv-advertising' ), true ) ) {
+        return;
+    }
+    $target = home_url( str_replace( '/tv-advertising', '/tvc-production/', $path ) );
+    $query = wp_unslash( $_SERVER['QUERY_STRING'] ?? '' );
+    wp_safe_redirect( $target . ( '' !== $query ? '?' . $query : '' ), 301 );
+    exit;
+}, 1 );
+
 function stateart_topics() {
     static $topics;
     if ( ! isset( $topics ) ) {
