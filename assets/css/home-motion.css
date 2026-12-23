@@ -116,6 +116,8 @@
  .hold::after{content:"";display:block;height:220px}
  .hold>.screen{position:sticky;top:0;box-sizing:border-box;min-height:100vh;align-content:safe center;padding-top:96px;padding-bottom:40px}
  .reveal-wrap .intro{min-height:100vh;align-content:safe center}
+ /* about two wheel notches on the agency section before the services panel starts to rise */
+ .reveal-wrap .stage{margin-top:220px}
  .screen .index-rule{margin-bottom:48px}
  .screen .dark-kicker{margin:48px 0 24px}
  .screen .plans-body{margin-top:48px}
