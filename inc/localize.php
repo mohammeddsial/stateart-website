@@ -156,7 +156,7 @@ function stateart_ur_head( $html, $path ) {
 	// On the home and About pages the first paragraph is a short section label.
 	$agency_page = in_array( $path, array( '/', '/about/' ), true );
 	// Campaign services have dedicated Urdu search copy in addition to the visible lead.
-	$campaign = in_array( $path, array( '/services/billboard-advertising/', '/services/outdoor-advertising/' ), true )
+	$campaign = in_array( $path, array( '/services/billboard-advertising/', '/services/outdoor-advertising/', '/services/media-planning/' ), true )
 		|| ( function_exists( 'stateart_topics' ) && 0 === strpos( $path, '/services/' )
 			&& 'media-planning' === ( stateart_topics()[ basename( $path ) ]['parent'] ?? '' ) );
 	if ( ( $agency_page || $campaign ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {

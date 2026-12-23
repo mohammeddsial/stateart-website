@@ -1,19 +1,23 @@
 {
   "media-planning": {
     "parent": "outdoor-advertising",
-    "title": "Media planning in Lahore",
-    "seo_title": "Media Planning for Lahore Campaigns",
-    "seo_description": "Plan a Lahore campaign with Stateart. Book billboards, digital screen airtime and newspaper ads, or brief us on TV commercial production.",
-    "cover": "oz-developers-4",
-    "heading": "Where will your customers see your campaign?",
-    "lead": "Stateart plans campaigns in Lahore across billboards, digital screens, print and online media. We help you choose locations, dates and formats within your budget.",
+    "title": "Media planning and buying in Lahore",
+    "seo_title": "Media Planning & Buying in Lahore",
+    "seo_description": "Compare Lahore billboard sites, digital screen airtime and newspaper ads. Get a media plan from Stateart with booking dates and separate production costs.",
+    "cover": "oz-developers-2",
+    "heading": "Where will your customers see the offer in time to act?",
+    "lead": "For a shop opening in Lahore, a billboard just before the turn can guide drivers to the door. A nearby screen can show a weekend offer at shopping time. Stateart compares the sites, dates and costs in a written media plan, then books the placements you approve.",
     "buying": [
-      "Media and creative services",
+      "Media bookings and campaign production",
       [
         [
           "Billboard booking and digital screen airtime",
-          "We check availability and book outdoor space. Compare a fixed billboard for the full campaign with a digital slot that repeats at selected hours.",
+          "We check billboard availability, the side of the road and the rental period. For digital screens, we compare the time slots, clip length and scheduled plays per hour.",
           "billboard-advertising"
+        ],
+        [
+          "Newspaper and magazine advertising",
+          "We check the publication, city edition, page, size and issue date before booking the space. Our design team prepares the ad to the newspaper or magazine specifications."
         ],
         [
           "Digital ads and social media management",
@@ -31,10 +35,6 @@
           "video-production"
         ],
         [
-          "Newspaper and magazine advertising",
-          "Choose the publication, edition, ad size and issue date. We check the artwork deadline and prepare files for the agreed space."
-        ],
-        [
           "PR and influencer campaigns",
           "We prepare press material, contact relevant publications and brief creators on the product, audience and release date.",
           "public-relations"
@@ -50,26 +50,26 @@
         ]
       ]
     ],
-    "steps_title": "Sample brief for a Lahore store opening",
+    "steps_title": "A media plan for a Saturday opening in Gulberg",
     "steps": [
       [
-        "Set the objective",
-        "Example brief. Bring families near Gulberg to a new shop on opening weekend. The shop has a display window and a product video. What can we run within the launch budget?"
+        "Choose the approach road",
+        "In this example, the shop is just off Main Boulevard. Check the view from the direction shoppers travel. If they pass the turn before they can read the board, choose another site."
       ],
       [
-        "Compare two placements",
-        "A billboard on the approach to the shop can show the turn. A nearby digital screen can display the opening offer during shopping hours. Compare site rent, airtime and production costs."
+        "Compare the full cost",
+        "Ask for the minimum billboard rental period, printing and fitting costs. Compare that total with a Friday and Saturday screen booking, including any edits to the video."
       ],
       [
-        "Check what happened",
-        "Use a different offer code on each channel. Ask the shop team to record redemptions at checkout and compare them with the campaign spend."
+        "Approve the schedule before booking",
+        "Suppose the screen runs your offer six times an hour from 4 pm to 8 pm on both days. That gives 48 scheduled plays. Confirm the screen location, clip length and file deadline in writing."
       ],
       [
-        "Confirm your booking",
-        "Review the site reference, dates and costs before we book. For a digital screen, check the clip duration and number of plays in the schedule."
+        "Check delivery and customer response",
+        "Compare the screen operator’s playback log with the 48 planned plays. Give the screen offer a code of its own and ask the cashier to count purchases made with that code."
       ]
     ],
-    "brief": "Send your objective, audience, locations, dates and budget range. Include any artwork or media space you already have.",
+    "brief": "Send your campaign goal, audience, preferred areas, dates and budget range. Include any sites already booked and the length of any video you have.",
     "related": [
       "branding",
       "Explore brand identity and design"
@@ -77,7 +77,32 @@
     "project": [
       "oz-developers",
       "OZ Developers outdoor campaign",
-      "See how one design changes between a roadside panel and a moving vehicle. This example shows the artwork and production."
+      "See the Lahore Sky campaign panels Stateart produced for OZ Developers and how the team prepared for each event. The vehicle artwork is a design concept."
+    ],
+    "breadcrumb_label": "Media planning and buying",
+    "share_cover": true,
+    "faq_title": "Media planning and booking questions",
+    "faq": [
+      [
+        "What is the difference between media planning and media buying?",
+        "Planning identifies the audience, compares channels and sets a budget and timetable. Buying is the next step. We check current rates and reserve the approved space or screen time once the owner confirms availability."
+      ],
+      [
+        "What should a media quote include?",
+        "Ask for the exact site or publication, dates, display hours or issue date, and the price of the space. List design, printing, installation and video editing separately so you can compare quotes for the same work."
+      ],
+      [
+        "Can I book a single digital screen in Lahore?",
+        "Yes. Send your preferred road or landmark, dates, time of day and clip length. We check available slots and the file format accepted by the screen operator."
+      ],
+      [
+        "How can I check whether my ad ran?",
+        "Ask for a dated installation photo for a billboard, a copy of the published page for a newspaper ad or a playback log for a screen where available. A playback log counts plays. It cannot tell you how many people watched."
+      ],
+      [
+        "Does TV commercial production include airtime?",
+        "No. Stateart writes, films and edits TV commercials. We do not plan or buy TV or radio airtime. We can book advertising time on outdoor digital screens."
+      ]
     ]
   },
   "flex-printing": {
