@@ -139,19 +139,23 @@ get_header();
     </div>
     <div class="tour-stage">
       <div class="tour-pan"><img src="<?php echo esc_url( stateart_asset( 'img/home/estimator.webp' ) ); ?>" alt="<?php esc_attr_e( 'Stateart Smart Estimator service picker', 'stateart' ); ?>" width="1280" height="1420" loading="lazy"><i class="tour-spot" aria-hidden="true"></i></div>
+      <div class="tour-tip" aria-live="polite">
+        <b></b>
+        <p></p>
+      <div class="tour-nav">
+        <span class="tour-count" dir="ltr"></span>
+        <button type="button" class="tour-back"><?php esc_html_e( 'Back', 'stateart' ); ?></button>
+        <button type="button" class="tour-next" data-again="<?php esc_attr_e( 'Start again', 'stateart' ); ?>"><?php esc_html_e( 'Next', 'stateart' ); ?></button>
+      </div>
+      </div>
     </div>
-    <ol class="tour-steps" aria-live="polite">
-      <li data-rect="30,10,1220,230"><b><?php esc_html_e( 'Choose a service', 'stateart' ); ?></b><span><?php esc_html_e( 'Pick what you need. There are 38 services to browse.', 'stateart' ); ?></span></li>
-      <li data-rect="30,330,780,510"><b><?php esc_html_e( 'Set the details', 'stateart' ); ?></b><span><?php esc_html_e( 'Select the size, paper, colours and finishing.', 'stateart' ); ?></span></li>
-      <li data-rect="30,845,780,190"><b><?php esc_html_e( 'Enter the quantity', 'stateart' ); ?></b><span><?php esc_html_e( 'Add the number of designs and copies.', 'stateart' ); ?></span></li>
-      <li data-rect="830,280,420,555"><b><?php esc_html_e( 'See a sample estimate', 'stateart' ); ?></b><span><?php esc_html_e( 'Compare quantities. Stateart confirms the final price.', 'stateart' ); ?></span></li>
-      <li data-rect="30,1235,690,140"><b><?php esc_html_e( 'Send your request', 'stateart' ); ?></b><span><?php esc_html_e( 'Add your email to ask us for a quotation.', 'stateart' ); ?></span></li>
+    <ol class="tour-steps">
+      <li data-rect="30,10,1220,230"><button type="button"><b><?php esc_html_e( 'Choose a service', 'stateart' ); ?></b><span><?php esc_html_e( 'Pick from 38 services. The form changes to match your choice.', 'stateart' ); ?></span></button></li>
+      <li data-rect="30,330,780,510"><button type="button"><b><?php esc_html_e( 'Set the details', 'stateart' ); ?></b><span><?php esc_html_e( 'Choose the product, size, paper, colours and finishing for your job.', 'stateart' ); ?></span></button></li>
+      <li data-rect="30,845,780,190"><button type="button"><b><?php esc_html_e( 'Enter the quantity', 'stateart' ); ?></b><span><?php esc_html_e( 'Add how many designs and copies you need, and any extras such as design service.', 'stateart' ); ?></span></button></li>
+      <li data-rect="830,280,420,555"><button type="button"><b><?php esc_html_e( 'See a sample estimate', 'stateart' ); ?></b><span><?php esc_html_e( 'Compare prices for different quantities. These use example rates and Stateart confirms the final price.', 'stateart' ); ?></span></button></li>
+      <li data-rect="30,1235,690,140"><button type="button"><b><?php esc_html_e( 'Send your request', 'stateart' ); ?></b><span><?php esc_html_e( 'Add your email and send it. We review your specifications and reply with a quotation.', 'stateart' ); ?></span></button></li>
     </ol>
-    <div class="tour-nav">
-      <span class="tour-count" dir="ltr"></span>
-      <button type="button" class="tour-back"><?php esc_html_e( 'Back', 'stateart' ); ?></button>
-      <button type="button" class="tour-next" data-again="<?php esc_attr_e( 'Start again', 'stateart' ); ?>"><?php esc_html_e( 'Next', 'stateart' ); ?></button>
-    </div>
   </div>
 </section>
 

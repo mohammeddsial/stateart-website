@@ -96,21 +96,47 @@
  if(tour){
   const stage=tour.querySelector('.tour-stage'),pan=tour.querySelector('.tour-pan'),spot=tour.querySelector('.tour-spot');
   const steps=[...tour.querySelectorAll('.tour-steps li')],count=tour.querySelector('.tour-count');
+  const tip=tour.querySelector('.tour-tip'),tipTitle=tip.querySelector(':scope>b'),tipText=tip.querySelector('p');
   const back=tour.querySelector('.tour-back'),next=tour.querySelector('.tour-next'),label=next.textContent;
-  const WIDTH=1280,HEIGHT=1420,EDGE=20;
+  const WIDTH=1280,HEIGHT=1420,EDGE=20,PHONE_VIEW=340;
   let at=0;
+  /* put the tooltip beside the highlighted area, wherever there is room, with its arrow on it */
+  const GAP_TIP=16,PAD=12;
+  const point=(box,sw,sh)=>{
+   tip.style.left=tip.style.top='';
+   if(sw<700){delete tip.dataset.side;return}
+   const tw=tip.offsetWidth,th=tip.offsetHeight;
+   const within=(v,size,max)=>Math.max(PAD,Math.min(max-size-PAD,v));
+   const cx=box.left+box.width/2,cy=box.top+box.height/2;
+   const spots=[
+    ['below',sh-box.top-box.height>=th+GAP_TIP,cx-tw/2,box.top+box.height+GAP_TIP],
+    ['above',box.top>=th+GAP_TIP,cx-tw/2,box.top-th-GAP_TIP],
+    ['right',sw-box.left-box.width>=tw+GAP_TIP+PAD,box.left+box.width+GAP_TIP,cy-th/2],
+    ['left',box.left>=tw+GAP_TIP+PAD,box.left-tw-GAP_TIP,cy-th/2]
+   ];
+   const [side,,left,top]=spots.find(spot=>spot[1])||['inside',true,sw-tw,sh-th];
+   const l=within(left,tw,sw),t=within(top,th,sh);
+   Object.assign(tip.style,{left:l+'px',top:t+'px'});
+   tip.dataset.side=side;
+   tip.style.setProperty('--ax',within(cx-l,0,tw)+'px');
+   tip.style.setProperty('--ay',within(cy-t,0,th)+'px');
+  };
+  steps.forEach((li,i)=>li.firstElementChild.addEventListener('click',()=>{at=i;show()}));
   const show=()=>{
    const [x,y,w,h]=steps[at].dataset.rect.split(',').map(Number);
-   const sw=stage.clientWidth,sh=stage.clientHeight;
+   const sw=stage.clientWidth,sh=sw<700?PHONE_VIEW:stage.clientHeight;
    const k=sw<700?Math.min(sw/(w+EDGE*2),sh/(h+EDGE*2)):sw/WIDTH;
    const clamp=(v,min)=>Math.max(min,Math.min(0,v));
    const tx=clamp(sw/2-(x+w/2)*k,sw-WIDTH*k),ty=clamp(sh/2-(y+h/2)*k,sh-HEIGHT*k);
    pan.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
    Object.assign(spot.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
-   steps.forEach((li,i)=>li.classList.toggle('on',i===at));
+   steps.forEach((li,i)=>{li.classList.toggle('on',i===at);li.firstElementChild.setAttribute('aria-current',i===at?'step':'false')});
+   tipTitle.textContent=steps[at].querySelector('b').textContent;
+   tipText.textContent=steps[at].querySelector('span').textContent;
    count.textContent=(at+1)+' / '+steps.length;
    back.disabled=!at;
    next.textContent=at===steps.length-1?next.dataset.again:label;
+   point({left:tx+x*k,top:ty+y*k,width:w*k,height:h*k},sw,sh);
   };
   next.addEventListener('click',()=>{at=(at+1)%steps.length;show()});
   back.addEventListener('click',()=>{at=Math.max(0,at-1);show()});
