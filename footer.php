@@ -15,11 +15,6 @@
       <a class="u" href="https://wa.me/923117778601?text=Hi%20%5BSA%3Awebsite%5D"><?php echo stateart_is_urdu() ? 'واٹس ایپ بزنس' : 'WhatsApp Business'; ?>: <bdi dir="ltr">0311 7778601</bdi></a><br>
       <a class="u" dir="ltr" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
     </div>
-    <ul class="foot-units">
-<?php for ( $i = 1; $i <= 3; $i++ ) : $n = stateart_mod( "unit_{$i}_name" ); if ( ! $n ) { continue; } ?>
-      <li><b><i></i><?php echo esc_html( $n ); ?></b><span><?php echo esc_html( stateart_mod( "unit_{$i}_text" ) ); ?></span></li>
-<?php endfor; ?>
-    </ul>
     <div class="foot-cols">
       <?php stateart_footer_column( 'footer_services', __( 'Services', 'stateart' ) ); ?>
       <?php stateart_footer_column( 'footer_company', __( 'Company', 'stateart' ) ); ?>
