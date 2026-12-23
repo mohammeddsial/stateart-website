@@ -233,6 +233,17 @@
 .rail .pack{box-sizing:border-box;width:min(460px,60vw);max-height:52vh;overflow-y:auto;background:var(--paper);border-radius:18px}
 [dir=rtl] .rail .pack{direction:rtl}
 @media (max-width:700px){.rail .pack{width:82vw;max-height:50svh}}
+.rail .pack{overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.rail .pack:hover{transform:translateY(-6px);box-shadow:0 18px 36px -24px rgba(30,0,30,.45)}
+/* the card brought to the front */
+dialog.lift{box-sizing:border-box;padding:0;width:min(760px,calc(100% - 24px));max-width:none;max-height:min(86vh,720px);max-height:min(86svh,720px);border-radius:18px;background:var(--paper);overflow:hidden}
+dialog.lift[open]{display:flex;flex-direction:column;animation:none}
+.lift-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
+.lift .pack{border:0;border-radius:0}
+.lift .pack-head{cursor:default}
+.lift-close{position:absolute;z-index:1;right:14px;top:14px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-size:22px;line-height:1}
+[dir=rtl] .lift-close{right:auto;left:14px}
+@media (max-width:700px){.lift .pack{padding:22px}.lift .pack-cols{grid-template-columns:1fr}}
 
 /* ---------- phones and tablets: the estimator tour pins and follows the scroll (.tour-hold) ---------- */
 .tour-hold::after{content:"";display:block;height:var(--hold-end,220px)}

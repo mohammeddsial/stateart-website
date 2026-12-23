@@ -33,11 +33,11 @@ function renderPacks(key,animate){
 }
 /* when the cards slide sideways (home-motion.js adds .rail) every group sits in one row */
 const inRail=()=>!!$('#packs')?.closest('.rail');
-const renderRail=()=>{$('#packs').innerHTML=$$('[role=tab]').map((t,i)=>packCards(t.dataset.tab,!i)).join('')};
+const renderRail=()=>{$('#packs').innerHTML=$$('[role=tab]').map((t,i)=>packCards(t.dataset.tab,false)).join('')};
 {const first=$('[role=tab][aria-selected=true]')||$('[role=tab]');if(inRail())renderRail();else if(first)renderPacks(first.dataset.tab)}
 document.addEventListener('stateart:rail',renderRail);
 $$('[role=tab]').forEach(t=>t.addEventListener('click',()=>{if(inRail())return;$$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));renderPacks(t.dataset.tab,true)}));
-$('#packs').addEventListener('click',e=>{const h=e.target.closest('.pack-head');if(!h)return;const p=h.parentElement,open=!p.classList.contains('open');$$('.pack',$('#packs')).forEach(x=>{x.classList.remove('open');$('.pack-head',x).setAttribute('aria-expanded','false')});if(open){p.classList.add('open');h.setAttribute('aria-expanded','true')}});
+$('#packs').addEventListener('click',e=>{const h=e.target.closest('.pack-head');if(!h||inRail())return;const p=h.parentElement,open=!p.classList.contains('open');$$('.pack',$('#packs')).forEach(x=>{x.classList.remove('open');$('.pack-head',x).setAttribute('aria-expanded','false')});if(open){p.classList.add('open');h.setAttribute('aria-expanded','true')}});
 
 /* ---------- dialogs and form ---------- */
 const brief=$('#brief-dialog'),proj=$('#project-dialog');

@@ -229,6 +229,64 @@
   sizes.observe(track);sizes.observe(view);
   document.dispatchEvent(new Event('stateart:rail'));
   measure();
+  track.addEventListener('click',e=>{const card=e.target.closest('.pack');if(card)lift(card)});
+ }
+
+ /* A clicked card comes to the front and the page waits. Scrolling past the end
+    of the card's own content sends it back to its place in the row. */
+ function lift(card){
+  const PUSH_WHEEL=120,PUSH_TOUCH=60,TIME=420,EASE='cubic-bezier(.16,1,.3,1)';
+  const dialog=document.createElement('dialog'),scroller=document.createElement('div'),shut=document.createElement('button');
+  dialog.className='lift';
+  dialog.setAttribute('aria-label',card.querySelector('h3').textContent);
+  scroller.className='lift-scroll';
+  shut.type='button';shut.className='lift-close';shut.textContent='×';
+  shut.setAttribute('aria-label',document.documentElement.lang.startsWith('ur')?'بند کریں':'Close');
+  const copy=card.cloneNode(true);
+  copy.classList.add('open');
+  copy.querySelector('.pack-head').setAttribute('aria-expanded','true');
+  scroller.append(copy);
+  dialog.append(shut,scroller);
+  document.body.append(dialog);
+  dialog.showModal();
+  scroller.tabIndex=0;scroller.focus({preventScroll:true});
+  /* from where the card sits in the row to the middle of the screen */
+  const flight=()=>{
+   const from=card.getBoundingClientRect(),to=dialog.getBoundingClientRect();
+   const x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2;
+   return {transform:`translate(${x}px,${y}px) scale(${from.width/to.width},${from.height/to.height})`,opacity:.4};
+  };
+  dialog.animate([flight(),{transform:'none',opacity:1}],{duration:TIME,easing:EASE});
+  card.style.visibility='hidden';
+  let leaving=false,pushed=0,touchY=null,atEndOnTouch=false;
+  const finish=()=>{if(!dialog.isConnected)return;dialog.close();dialog.remove();card.style.visibility=''};
+  const back=()=>{
+   if(leaving)return;
+   leaving=true;
+   dialog.animate([{transform:'none',opacity:1},flight()],{duration:TIME,easing:EASE,fill:'forwards'}).finished.then(finish,finish);
+  };
+  const atEnd=()=>scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-2;
+  shut.addEventListener('click',back);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();back()});
+  dialog.addEventListener('click',e=>{
+   if(e.target===dialog)back();
+   /* the quote form opens in place of the card */
+   else if(e.target.closest('[data-brief],a[href]'))finish();
+  });
+  dialog.addEventListener('wheel',e=>{
+   const inside=scroller.contains(e.target);
+   if(inside&&((e.deltaY>0&&!atEnd())||(e.deltaY<0&&scroller.scrollTop>0))){pushed=0;return}
+   e.preventDefault();
+   pushed=e.deltaY>0?pushed+e.deltaY:0;
+   if(pushed>PUSH_WHEEL)back();
+  },{passive:false});
+  dialog.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;atEndOnTouch=atEnd()},{passive:true});
+  dialog.addEventListener('touchmove',e=>{
+   if(touchY===null)return;
+   const up=touchY-e.touches[0].clientY,inside=scroller.contains(e.target);
+   if(!inside||(up>0&&atEnd())||(up<0&&scroller.scrollTop<=0))e.preventDefault();
+   if(atEndOnTouch&&up>PUSH_TOUCH){touchY=null;back()}
+  },{passive:false});
  }
 
  /* Phones and tablets: only the estimator pins, so its tour can follow the scroll there too. */
