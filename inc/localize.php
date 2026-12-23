@@ -177,6 +177,13 @@ function stateart_ur_head( $html, $path ) {
 	} elseif ( preg_match( '~<main\b.*?<p\b[^>]*>(.{18,900}?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
 	}
+	// Keep the translated service description in search and social previews.
+	if ( function_exists( 'stateart_service_types' ) && 0 === strpos( $path, '/services/' ) ) {
+		$group = stateart_service_types( basename( $path ) );
+		if ( ! empty( $group['meta'] ) && false !== strpos( $html, stateart_ur_escape( stateart_ur_text( $group['meta'] ) ) ) ) {
+			$desc = stateart_ur_text( $group['meta'] );
+		}
+	}
 	$html = preg_replace_callback( '~<title>[^<]*</title>~i', static function () use ( $title ) {
 		return '<title>' . stateart_ur_escape( $title ) . '</title>';
 	}, $html, 1 );

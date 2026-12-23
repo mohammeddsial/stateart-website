@@ -188,6 +188,10 @@ add_action(
 			return;
 		}
 		$p = stateart_seo_page();
+		$p['service_types'] = stateart_page_types( $p );
+		if ( ! empty( $p['service_types']['meta'] ) ) {
+			$p['desc'] = $p['service_types']['meta'];
+		}
 		if ( $p['desc'] ) {
 			echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">' . "\n";
 		}
@@ -476,6 +480,7 @@ function stateart_schema( $p ) {
 	if ( 'press' === $p['type'] ) {
 		$graph = stateart_press_graph( $graph, $p );
 	}
+	$graph = stateart_service_type_graph( $graph, $p );
 	return array( '@context' => 'https://schema.org', '@graph' => $graph );
 }
 

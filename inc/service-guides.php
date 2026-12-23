@@ -2,6 +2,7 @@
 /** Buyer guidance shared by the service page and its FAQ structured data. */
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/topics.php';
+require_once __DIR__ . '/service-types.php';
 
 function stateart_service_enrich( $service ) {
 	if ( 'trophies' === $service['slug'] ) {
@@ -55,6 +56,7 @@ function stateart_service_guide_html( $service ) {
   <h2 id="service-options-title"><?php echo esc_html( $guide['comparison_title'] ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['options'] as $option ) : ?><li><strong><?php echo esc_html( $option[0] ); ?></strong><br><?php echo esc_html( $option[1] ); ?></li><?php endforeach; ?></ul></div>
 </section>
+<?php stateart_service_type_sections( $service['slug'] ); ?>
 <section class="cs-row pad service-guide" aria-labelledby="service-cost-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="pricing"<?php endif; ?>>
   <h2 id="service-cost-title"><?php echo esc_html( $guide['price_title'] ?? __( 'What affects the price?', 'stateart' ) ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['price_factors'] as $factor ) : ?><li><?php echo esc_html( $factor ); ?></li><?php endforeach; ?></ul></div>

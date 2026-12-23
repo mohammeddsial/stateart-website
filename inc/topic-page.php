@@ -88,6 +88,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 })();
 </script>
 <?php endif; ?>
+<?php stateart_service_type_sections( get_queried_object()->post_name ); ?>
 <?php if ( ! empty( $topic['buying'] ) ) : ?>
 <section class="cs-row pad service-guide" id="pricing">
 <h2><?php echo esc_html( $topic['buying'][0] ); ?></h2>

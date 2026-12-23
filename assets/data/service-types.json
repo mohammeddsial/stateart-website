@@ -1,0 +1,109 @@
+{
+  "printing": {
+    "meta": "Get a printing quote in Lahore for booklets, bound books, certificates and invoice pads. Compare digital and offset printing for your size and quantity.",
+    "items": {
+      "booklet-printing": {
+        "name": "Booklet and bound book printing",
+        "description": "For a short product booklet, ask about staples through the fold. For a thicker manual, compare a glued spine with wire binding if the pages need to lie flat.",
+        "brief": "Send the finished size, number of copies and inside page count. For example, specify 24 inside pages plus a four-page cover so both quotes include the same paper."
+      },
+      "certificate-printing": {
+        "name": "Certificate printing",
+        "description": "For a convocation or training course, send the certificate size, the number of recipients and the space needed for signatures and seals. We can quote for a single design with a different name on each copy.",
+        "brief": "Check the longest name in the proof. If you plan to frame the certificates, measure the visible opening so the frame leaves the border clear.",
+        "related": [
+          "corporate-gifts",
+          "lapel-pins"
+        ]
+      },
+      "invoice-books": {
+        "name": "Invoice books and bill pads",
+        "description": "Tell us how many invoices you issue in a month and who keeps each copy. A book with 50 numbered sets and two sheets per set contains 100 sheets but covers 50 transactions.",
+        "brief": "Send a blank layout, the starting number and the number of books. Mark which sheet tears out and which stays bound for your records."
+      }
+    }
+  },
+  "packaging": {
+    "meta": "Request custom packaging in Lahore for corrugated boxes, mailers, hang tags and garment labels. Compare sizes, materials and print finishes for your order.",
+    "items": {
+      "corrugated-boxes": {
+        "name": "Corrugated boxes and mailers",
+        "description": "A folding mailer can hold a single clothing order. For several retail packs travelling together, ask for a shipping carton and specify how the cartons will stack.",
+        "brief": "For a quote, send the inside length, width and height, packed weight and quantity. Test the closure with the product and padding in place before approving the board grade and print.",
+        "related": [
+          "packaging",
+          "hang-tags"
+        ]
+      },
+      "hang-tags": {
+        "name": "Hang tags and garment labels",
+        "description": "Use a swing tag for the price and barcode. For a size or care label that stays on the garment, tell us where it will be attached and how much space the seam takes up.",
+        "brief": "Send quantities for each size, the finished dimensions and artwork for both sides. Mark the punch hole on a paper tag and scan a printed barcode at actual size.",
+        "related": [
+          "corporate-gifts",
+          "printed-apparel"
+        ]
+      }
+    }
+  },
+  "corporate-gifts": {
+    "meta": "Order corporate gifts in Lahore, from branded T-shirts and hoodies to lanyards, badge reels, lapel pins and award shields. Request a quote for your team.",
+    "items": {
+      "printed-apparel": {
+        "name": "Printed T-shirts and hoodies",
+        "description": "For event staff, a small chest logo identifies the team at the counter. A larger back print helps visitors spot staff across a busy exhibition hall.",
+        "brief": "Share a size breakdown, garment colour and print dimensions for each position. Check the logo on the actual fabric and review a washed sample before ordering the full run.",
+        "related": [
+          "packaging",
+          "hang-tags"
+        ]
+      },
+      "lanyards": {
+        "name": "Lanyards and badge reels",
+        "description": "Choose a printed lanyard for a conference pass that needs to stay visible. A retractable badge reel lets staff bring a card to a reader without removing the clip.",
+        "brief": "Send the card size and orientation, strap width, logo repeat and quantity. Specify whether the quote should include clips, reels and card holders.",
+        "related": [
+          "corporate-gifts",
+          "lapel-pins"
+        ]
+      },
+      "lapel-pins": {
+        "name": "Lapel pins and badges",
+        "description": "A lapel pin works well for a small crest on a blazer. For a volunteer badge that people need to read from a few steps away, allow more room for the role or name.",
+        "brief": "Send the logo, width, finish and preferred fastening. Ask for the setup cost separately so you can compare the first batch with a repeat order.",
+        "related": [
+          "printing",
+          "certificate-printing"
+        ]
+      }
+    }
+  },
+  "signage": {
+    "meta": "Get a Lahore signage quote for shop signs, LED letters, office door signs and desk nameplates. Share dimensions, wording and mounting details with Stateart.",
+    "items": {
+      "nameplates": {
+        "name": "Door and desk nameplates",
+        "description": "For a clinic door, check that visitors can read the room number from the corridor. On a desk, test the name and designation from the chair opposite.",
+        "brief": "Send one line per person or room, the plate size and a photo of the mounting surface. If staff move between rooms, ask about a holder with a replaceable name strip.",
+        "related": [
+          "retail-branding",
+          "one-way-vision"
+        ]
+      }
+    }
+  },
+  "retail-branding": {
+    "meta": "Plan retail branding in Lahore with one-way vision window graphics, shelf strips and counter displays. Request a printing and fitting quote for each shop.",
+    "items": {
+      "one-way-vision": {
+        "name": "One-way vision window graphics",
+        "description": "Perforated vinyl carries your shop graphic on the outside while the small holes let people inside see out. The effect depends on the light on each side. Check a sample after dark with the shop lights on.",
+        "brief": "Send the width and height of each pane and a straight-on photo. Mark handles, frames and any clear areas so we can quote for printing, fitting and removal of old film separately.",
+        "related": [
+          "signage",
+          "nameplates"
+        ]
+      }
+    }
+  }
+}
