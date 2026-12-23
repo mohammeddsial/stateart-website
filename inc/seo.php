@@ -572,6 +572,66 @@ add_action(
 			}
 		}
 		wp_register_sitemap_provider( 'stateart', new Stateart_Sitemap_Cases() );
+
+		// Urdu routes share WordPress records with English pages. Mirror only the
+		// public sitemap entries, including the theme's virtual case studies.
+		if ( ! class_exists( 'Stateart_Sitemap_Urdu' ) ) {
+			class Stateart_Sitemap_Urdu extends WP_Sitemaps_Provider {
+				private $entries;
+
+				public function __construct() {
+					$this->name        = 'urdu';
+					$this->object_type = 'urdu';
+				}
+
+				private function append_translations( &$urls, $source, $type ) {
+					$origin = home_url();
+					$pages = $source->get_max_num_pages( $type );
+					for ( $page = 1; $page <= $pages; $page++ ) {
+						foreach ( $source->get_url_list( $page, $type ) as $row ) {
+							$loc = $row['loc'];
+							if ( 0 !== strpos( $loc, $origin . '/' ) || strpbrk( $loc, '?#' ) ) {
+								continue;
+							}
+							$ur = stateart_ur_url( $loc, $origin );
+							// WordPress already lists the standalone /urdu/ homepage.
+							if ( $ur !== $loc && $ur !== home_url( '/urdu/' ) ) {
+								$urls[ $ur ] = array( 'loc' => $ur );
+							}
+						}
+					}
+				}
+
+				private function entries() {
+					if ( null !== $this->entries ) {
+						return $this->entries;
+					}
+					$providers = wp_get_sitemap_providers();
+					$urls      = array();
+					foreach ( array( 'posts' => array( 'page', 'post' ), 'stateart' => array( '' ) ) as $name => $types ) {
+						if ( ! isset( $providers[ $name ] ) ) {
+							continue;
+						}
+						$source = $providers[ $name ];
+						foreach ( $types as $type ) {
+							$this->append_translations( $urls, $source, $type );
+						}
+					}
+					$this->entries = array_values( $urls );
+					return $this->entries;
+				}
+
+				public function get_url_list( $page_num, $object_subtype = '' ) {
+					$size = wp_sitemaps_get_max_urls( $this->object_type );
+					return $page_num > 0 ? array_slice( $this->entries(), ( $page_num - 1 ) * $size, $size ) : array();
+				}
+
+				public function get_max_num_pages( $object_subtype = '' ) {
+					return (int) ceil( count( $this->entries() ) / wp_sitemaps_get_max_urls( $this->object_type ) );
+				}
+			}
+		}
+		wp_register_sitemap_provider( 'urdu', new Stateart_Sitemap_Urdu() );
 	}
 );
 
