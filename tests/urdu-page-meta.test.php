@@ -40,6 +40,13 @@ $html = page_meta_sample( 'Acme | Stateart', 'Custom text.', 'ایکمی کا ب
 list( $title, $desc ) = page_meta_read( stateart_ur_head( $html, '/case-studies/acme/' ) );
 page_meta_check( 'ایکمی کا بورڈ | اسٹیٹ آرٹ' === $title && 'اردو تعارف۔' === $desc, 'Case fallback' );
 
+// Article titles use a dash that WordPress writes as an HTML code.
+$plain = stateart_plain_title( 'Shop &amp; Sign Guide &#8211; Stateart' );
+page_meta_check( 'Shop & Sign Guide – Stateart' === $plain, 'HTML code in page name' );
+$html = str_replace( '<title>' . $plain, '<title>Shop &amp; Sign Guide &#8211; Stateart', page_meta_sample( $plain, 'اردو تفصیل۔', 'دکان کے بورڈ کی رہنمائی', 'تعارف' ) );
+list( $title, , $graph ) = page_meta_read( stateart_ur_head( $html, '/shop-guide/' ) );
+page_meta_check( 'دکان کے بورڈ کی رہنمائی | اسٹیٹ آرٹ' === $title && $title === $graph[0]['name'], 'Urdu article page name' );
+
 page_meta_check( 'One short line.' === stateart_snippet_cut( 'One short line.' ), 'Short text changed' );
 $words = stateart_snippet_cut( str_repeat( 'word ', 60 ) );
 page_meta_check( str_ends_with( $words, 'word…' ) && mb_strlen( $words ) <= 158, 'Word boundary' );

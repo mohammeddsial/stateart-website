@@ -74,7 +74,7 @@ function stateart_seo_page() {
 	if ( get_query_var( 'sa_cases' ) ) {
 		return array(
 			'type'  => 'cases',
-			'title' => __( 'Case studies', 'stateart' ) . ' | ' . get_bloginfo( 'name' ),
+			'title' => wp_get_document_title(),
 			'desc'  => stateart_page_summary( 'case-studies' ),
 			'url'   => stateart_cases_url(),
 			'image' => $img,
@@ -199,6 +199,7 @@ add_action(
 			return;
 		}
 		$p = stateart_seo_page();
+		$p['title'] = stateart_plain_title( $p['title'] );
 		$p['service_types'] = stateart_page_types( $p );
 		if ( ! empty( $p['service_types']['meta'] ) ) {
 			$p['desc'] = $p['service_types']['meta'];

@@ -16,6 +16,11 @@ function stateart_snippet_cut( $text, $len = 158, $min = 90 ) {
 	return preg_replace( '/[\s,;:\-،]+$/u', '', $cut ) . '…';
 }
 
+/** WordPress titles contain HTML codes such as &#8211;. Structured data needs the plain characters. */
+function stateart_plain_title( $title ) {
+	return html_entity_decode( (string) $title, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
 /** True when most letters are Urdu. An English sentence may quote an Urdu word. */
 function stateart_mostly_urdu( $text ) {
 	return preg_match_all( '/\p{Arabic}/u', $text ) > preg_match_all( '/[a-z]/i', $text );
