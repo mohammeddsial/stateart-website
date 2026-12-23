@@ -66,10 +66,11 @@
  const phone=matchMedia('(max-width:560px)');
  let lastLayout='';
  function render(){
-  const pitch=phone.matches?142:192;
+  const mosaic=!grid&&window.stateartMosaic;
+  const pitch=mosaic?(phone.matches?106:152):(phone.matches?142:192);
   const groups=[0,1,2].map(r=>items.slice(r*per,(r+1)*per)).filter(group=>group.length);
-  const copies=groups.map(group=>motion.matches?1:1+Math.ceil(innerWidth/(pitch*group.length)));
-  const layout=[pitch,...copies].join(',');
+  const copies=groups.map(group=>motion.matches||mosaic?1:1+Math.ceil(innerWidth/(pitch*group.length)));
+  const layout=[pitch,mosaic?Math.ceil(innerWidth/pitch):0,...copies].join(',');
   if(layout===lastLayout)return;
   lastLayout=layout;
   rows.replaceChildren();
@@ -83,6 +84,7 @@
    for(let n=0;n<copies[r];n++)group.forEach(item=>row.append(tile(item,n>0)));
    rows.append(row);
   });
+  if(mosaic)window.stateartMosaic(rows);
  }
  render();
  if(grid)grid.replaceWith(rows);

@@ -1174,3 +1174,15 @@ html:not([dir=rtl]) .sa-panel .sa-dept-title{font-size:13px;letter-spacing:.075e
 /* Footer links: underline only on hover and keyboard focus. */
 .foot a.u,.foot a .u{background-size:0 1px;background-position:0 100%}
 .foot a.u:hover,.foot a.u:focus-visible,.foot a:hover .u,.foot a:focus-visible .u{background-size:100% 1px}
+
+/* footer: services, company and areas on top; office, contact and production along the bottom */
+.foot .foot-top{display:block}
+.foot .foot-cols{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;margin-top:0}
+.foot .foot-cols>:first-child,.foot .foot-areas{grid-row:auto;grid-column:auto}
+.foot-contact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px var(--pad);align-items:start;margin-top:72px;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--paper) 22%,transparent)}
+.foot-contact address{margin:0}
+.foot-contact .foot-addr{text-align:center}
+.foot-contact address.end{text-align:end}
+.foot-contact+.foot-bar{margin-top:56px}
+@media (max-width:1100px){.foot .foot-cols{grid-template-columns:1fr 1fr}.foot .foot-cols>:first-child{grid-column:1/-1}}
+@media (max-width:700px){.foot-contact{grid-template-columns:1fr}.foot-contact .foot-addr,.foot-contact address.end{text-align:start}}

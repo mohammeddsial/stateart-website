@@ -1,0 +1,146 @@
+/* Home page motion: logo mosaic, service pills fly-in. */
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const SHAPES=['sq','circle','leaf','arch','tri','quarter','diamond','bite'];
+ const TONES=4,STEP_MS=1100,GAP=2,ROWS=3,NARROW=800,FILLED=.76,MOVES=5,SWAPS=3,RESIZE_EVERY=7;
+ const pick=n=>Math.floor(Math.random()*n);
+ const el=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;if(tag!=='a')e.setAttribute('aria-hidden','true');return e};
+ const dress=cell=>{cell.dataset.shape=SHAPES[pick(SHAPES.length)];cell.dataset.tone=pick(TONES)};
+ let timer=null,watcher=null;
+ const stop=()=>{clearInterval(timer);if(watcher)watcher.disconnect()};
+
+ /* Logo puzzle: three lines with gaps. Tiles slide up, down, left or right into a gap,
+    new ones drop from above, and the block narrows to NARROW px and widens again. */
+ window.stateartMosaic=rows=>{
+  stop();
+  rows.classList.add('mosaic');
+  const logos=[...rows.querySelectorAll('.logo-tile:not([aria-hidden])')];
+  const items=[];
+  logos.forEach((logo,i)=>{
+   items.push(logo);
+   if(i%2){const shape=el('span','logo-tile shape');dress(shape);items.push(shape)}
+  });
+  rows.replaceChildren(...items);
+  const pitch=(matchMedia('(max-width:700px)').matches?104:150)+GAP;
+  const full=Math.max(3,Math.ceil((rows.parentElement.clientWidth||innerWidth)/pitch));
+  const narrow=Math.max(3,Math.min(full,Math.floor(NARROW/pitch)));
+  const still=reduced.matches;
+  let cols=full,lines=still?Math.ceil(items.length/full):ROWS;
+  const at=new Map(),queue=[...items];
+  const key=(x,y)=>x+','+y;
+  const taken=()=>new Set([...at.values()].map(p=>key(p.x,p.y)));
+  const gaps=()=>{const t=taken(),out=[];for(let y=0;y<lines;y++)for(let x=0;x<cols;x++)if(!t.has(key(x,y)))out.push({x,y});return out};
+  const place=(item,x,y)=>{item.style.transform=`translate(${x*pitch}px,${y*pitch}px)`};
+  const move=(item,x,y)=>{at.set(item,{x,y});place(item,x,y)};
+  const hide=item=>{item.classList.add('away');at.delete(item);queue.push(item)};
+  const drop=(cell,delay=0)=>{
+   const item=queue.shift();
+   if(!item)return;
+   item.style.transition='none';place(item,cell.x,-1);
+   void item.offsetWidth;
+   item.style.transition='';item.style.transitionDelay=delay+'ms';
+   item.classList.remove('away');move(item,cell.x,cell.y);
+  };
+  const size=()=>{rows.style.width=cols*pitch-GAP+'px';rows.style.height=lines*pitch-GAP+'px'};
+  items.forEach(item=>item.classList.add('away'));
+  size();
+  const share=()=>still?1:FILLED;
+  const fill=stagger=>{
+   const open=gaps().sort(()=>Math.random()-.5);
+   const need=Math.round(cols*lines*share())-at.size;
+   open.slice(0,Math.max(0,need)).forEach((cell,i)=>drop(cell,stagger?i*45:0));
+  };
+  if(still){fill(false);return}
+  let visible=false,held=false,started=false,tick=0;
+  watcher=new IntersectionObserver(es=>{
+   visible=es[0].isIntersecting;
+   if(visible&&!started){started=true;fill(true)}
+  },{threshold:.2});
+  watcher.observe(rows);
+  rows.onpointerenter=rows.onfocusin=()=>{held=true};
+  rows.onpointerleave=rows.onfocusout=()=>{held=false};
+  const slide=()=>{
+   const busy=new Set();
+   gaps().sort(()=>Math.random()-.5).slice(0,MOVES).forEach(gap=>{
+    const near=[...at].filter(([item,p])=>!busy.has(item)&&Math.abs(p.x-gap.x)+Math.abs(p.y-gap.y)===1);
+    if(!near.length||taken().has(key(gap.x,gap.y)))return;
+    const [item]=near[pick(near.length)];
+    busy.add(item);item.style.transitionDelay='0ms';move(item,gap.x,gap.y);
+   });
+  };
+  const swap=()=>{
+   const out=[...at.keys()];
+   for(let n=0;n<SWAPS&&out.length;n++)hide(out.splice(pick(out.length),1)[0]);
+   fill(true);
+  };
+  const resize=()=>{
+   cols=cols===full?narrow:full;
+   size();
+   [...at].forEach(([item,p])=>{if(p.x>=cols)hide(item)});
+   if(at.size>Math.round(cols*lines*FILLED)){const all=[...at.keys()];while(at.size>Math.round(cols*lines*FILLED))hide(all.splice(pick(all.length),1)[0])}
+   fill(true);
+  };
+  timer=setInterval(()=>{
+   if(!started||!visible||held||document.hidden)return;
+   tick++;
+   if(full>narrow&&tick%RESIZE_EVERY===0)resize();
+   else if(tick%3===0)swap();
+   else slide();
+   const shapes=[...at.keys()].filter(i=>i.classList.contains('shape'));
+   for(let n=0;n<2&&shapes.length;n++)dress(shapes[pick(shapes.length)]);
+  },STEP_MS);
+ };
+
+ /* Estimator tour: Next moves a spotlight over the real estimator screen. */
+ const tour=document.querySelector('.tour');
+ if(tour){
+  const stage=tour.querySelector('.tour-stage'),pan=tour.querySelector('.tour-pan'),spot=tour.querySelector('.tour-spot');
+  const steps=[...tour.querySelectorAll('.tour-steps li')],count=tour.querySelector('.tour-count');
+  const back=tour.querySelector('.tour-back'),next=tour.querySelector('.tour-next'),label=next.textContent;
+  const WIDTH=1280,HEIGHT=1420,EDGE=20;
+  let at=0;
+  const show=()=>{
+   const [x,y,w,h]=steps[at].dataset.rect.split(',').map(Number);
+   const sw=stage.clientWidth,sh=stage.clientHeight;
+   const k=sw<700?Math.min(sw/(w+EDGE*2),sh/(h+EDGE*2)):sw/WIDTH;
+   const clamp=(v,min)=>Math.max(min,Math.min(0,v));
+   const tx=clamp(sw/2-(x+w/2)*k,sw-WIDTH*k),ty=clamp(sh/2-(y+h/2)*k,sh-HEIGHT*k);
+   pan.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+   Object.assign(spot.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+   steps.forEach((li,i)=>li.classList.toggle('on',i===at));
+   count.textContent=(at+1)+' / '+steps.length;
+   back.disabled=!at;
+   next.textContent=at===steps.length-1?next.dataset.again:label;
+  };
+  next.addEventListener('click',()=>{at=(at+1)%steps.length;show()});
+  back.addEventListener('click',()=>{at=Math.max(0,at-1);show()});
+  new ResizeObserver(show).observe(stage);
+  tour.classList.add('ready');
+ }
+
+ /* The "Our agency" section stays put and blurs while the black services panel rises over it. */
+ const about=document.querySelector('.reveal-wrap .intro'),stageBox=document.querySelector('.reveal-wrap .stage');
+ if(about&&stageBox){
+  const still=reduced.matches;
+  let queued=false;
+  const paint=()=>{
+   queued=false;
+   const p=Math.max(0,Math.min(1,1-stageBox.getBoundingClientRect().top/innerHeight));
+   if(p>.7)stageBox.classList.add('open');
+   if(still)return;
+   about.style.filter=p>0&&p<1?`blur(${(p*16).toFixed(1)}px)`:'';
+   about.style.opacity=1-p*.6;
+   stageBox.style.clipPath=p<1?`inset(0 ${((1-p)*28).toFixed(1)}px round ${((1-p)*24).toFixed(1)}px)`:'';
+  };
+  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
+  /* a section taller than the screen pins only once its end is in view */
+  const pin=()=>{about.style.top=Math.min(0,innerHeight-about.offsetHeight)+'px';queue()};
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',pin);
+  new ResizeObserver(pin).observe(about);
+  pin();
+ }
+
+ /* Services: "( )" opens and the service pills fly in one by one. */
+ document.querySelectorAll('.home .services .svc li').forEach((li,i)=>li.style.setProperty('--i',i));
+})();

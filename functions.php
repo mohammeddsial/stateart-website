@@ -78,7 +78,13 @@ add_action(
 		wp_enqueue_style( 'stateart-fonts', 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Jost:wght@300;400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'stateart', $uri . '/css/site.css', array( 'stateart-fonts' ), filemtime( get_template_directory() . '/assets/css/site.css' ) );
 		if ( is_front_page() || is_page( 'about' ) || is_page_template( 'page-about.php' ) ) {
-			wp_enqueue_script( 'stateart-logos', $uri . '/js/logos.js', array(), filemtime( get_template_directory() . '/assets/js/logos.js' ), true );
+			$deps = array();
+			if ( is_front_page() ) {
+				wp_enqueue_style( 'stateart-motion', $uri . '/css/home-motion.css', array( 'stateart' ), filemtime( get_template_directory() . '/assets/css/home-motion.css' ) );
+				wp_enqueue_script( 'stateart-motion', $uri . '/js/home-motion.js', array(), filemtime( get_template_directory() . '/assets/js/home-motion.js' ), true );
+				$deps[] = 'stateart-motion';
+			}
+			wp_enqueue_script( 'stateart-logos', $uri . '/js/logos.js', $deps, filemtime( get_template_directory() . '/assets/js/logos.js' ), true );
 		}
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'stateart', $uri . '/js/site.js', array( 'stateart-glass' ), filemtime( get_template_directory() . '/assets/js/site.js' ), true );

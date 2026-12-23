@@ -51,6 +51,7 @@ get_header();
 </div></div>
 
 <!-- 4. Introduction / About us -->
+<div class="reveal-wrap">
 <section class="intro pad" id="intro">
   <span id="about" class="anchor" aria-hidden="true"></span><?php if ( stateart_mod( 'intro_kicker' ) ) : ?><p class="intro-kicker"><?php echo esc_html( stateart_mod( 'intro_kicker' ) ); ?></p><?php endif; ?>
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'intro_title' ) ); ?></h2>
@@ -65,7 +66,11 @@ get_header();
 </section>
 
 <!-- 5. Services with hover image stacks -->
-<section class="services pad" id="services" aria-label="<?php esc_attr_e( 'Services', 'stateart' ); ?>">
+<section class="services stage pad" id="services" data-nav="dark" aria-label="<?php esc_attr_e( 'Services', 'stateart' ); ?>">
+  <img class="svc-back" src="<?php echo esc_url( stateart_mod( 'svc_1_img_1' ) ); ?>" alt="" loading="lazy">
+  <p class="svc-side"><?php esc_html_e( 'Everything your brand needs', 'stateart' ); ?></p>
+  <div class="svc-cloud">
+  <span class="svc-bracket open" aria-hidden="true">(</span>
   <ul class="svc">
 <?php for ( $i = 1; $i <= 6; $i++ ) : $t = stateart_mod( "svc_{$i}_title" ); if ( ! $t ) { continue; }
 	$imgs = array();
@@ -96,9 +101,14 @@ get_header();
     <li><a href="<?php echo esc_url( $service['url'] ); ?>" data-cursor="<?php esc_attr_e( 'View', 'stateart' ); ?>" data-imgs="<?php echo esc_attr( implode( ',', $images ) ); ?>"><?php echo esc_html( $service['name'] ); ?></a></li>
 <?php endforeach; ?>
   </ul>
+  <span class="svc-bracket close" aria-hidden="true">)</span>
+  </div>
+  <p class="svc-side end"><?php esc_html_e( 'from one team in Lahore', 'stateart' ); ?></p>
   <div class="svc-stack" aria-hidden="true"></div>
   <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_services_url() ); ?>">View all services <span aria-hidden="true">→</span></a></div>
 </section>
+
+</div>
 
 <!-- 6–7. Portfolio cards -->
 <section class="work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
@@ -116,6 +126,35 @@ get_header();
 </section>
 
 <!-- 9. How we work (dark) -->
+<!-- Estimator with a guided tour -->
+<section class="flow pad" aria-labelledby="flow-title">
+  <div class="flow-head">
+    <p><?php esc_html_e( 'Stateart Smart Estimator', 'stateart' ); ?></p>
+    <h2 id="flow-title"><?php esc_html_e( 'Price it in a few steps.', 'stateart' ); ?></h2>
+  </div>
+  <div class="tour">
+    <div class="tour-bar">
+      <h3><?php esc_html_e( 'Take a quick tour', 'stateart' ); ?></h3>
+      <a href="<?php echo esc_url( home_url( '/estimator/' ) ); ?>"><?php esc_html_e( 'Open the estimator', 'stateart' ); ?></a>
+    </div>
+    <div class="tour-stage">
+      <div class="tour-pan"><img src="<?php echo esc_url( stateart_asset( 'img/home/estimator.webp' ) ); ?>" alt="<?php esc_attr_e( 'Stateart Smart Estimator service picker', 'stateart' ); ?>" width="1280" height="1420" loading="lazy"><i class="tour-spot" aria-hidden="true"></i></div>
+    </div>
+    <ol class="tour-steps" aria-live="polite">
+      <li data-rect="30,10,1220,230"><b><?php esc_html_e( 'Choose a service', 'stateart' ); ?></b><span><?php esc_html_e( 'Pick what you need. There are 38 services to browse.', 'stateart' ); ?></span></li>
+      <li data-rect="30,330,780,510"><b><?php esc_html_e( 'Set the details', 'stateart' ); ?></b><span><?php esc_html_e( 'Select the size, paper, colours and finishing.', 'stateart' ); ?></span></li>
+      <li data-rect="30,845,780,190"><b><?php esc_html_e( 'Enter the quantity', 'stateart' ); ?></b><span><?php esc_html_e( 'Add the number of designs and copies.', 'stateart' ); ?></span></li>
+      <li data-rect="830,280,420,555"><b><?php esc_html_e( 'See a sample estimate', 'stateart' ); ?></b><span><?php esc_html_e( 'Compare quantities. Stateart confirms the final price.', 'stateart' ); ?></span></li>
+      <li data-rect="30,1235,690,140"><b><?php esc_html_e( 'Send your request', 'stateart' ); ?></b><span><?php esc_html_e( 'Add your email to ask us for a quotation.', 'stateart' ); ?></span></li>
+    </ol>
+    <div class="tour-nav">
+      <span class="tour-count" dir="ltr"></span>
+      <button type="button" class="tour-back"><?php esc_html_e( 'Back', 'stateart' ); ?></button>
+      <button type="button" class="tour-next" data-again="<?php esc_attr_e( 'Start again', 'stateart' ); ?>"><?php esc_html_e( 'Next', 'stateart' ); ?></button>
+    </div>
+  </div>
+</section>
+
 <section class="dark pad" id="proof" data-nav="dark">
   <h2 class="fill on-dark"><?php echo stateart_br( stateart_mod( 'proof_title' ) ); ?></h2>
   <div class="proof-rows">
