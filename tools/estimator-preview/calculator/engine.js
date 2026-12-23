@@ -1,5 +1,5 @@
 import {createPricing} from './productionRates';
-export function connectCalculator(onService,options,describeOptions) {
+export function connectCalculator(onService,options,describeOptions,extraServices) {
 const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:d});
 const M2FT=10.7639, FT=0.3048, IN=0.0254;
@@ -108,7 +108,7 @@ function fillPitch(keep){const m=SM_MODELS[sModel],cur=parseFloat($('sP').value)
 const pricing=createPricing(options,()=>calcUrdu?'ur-PK':L);
 const useLiveForm = location.hostname === 'stateart-website.vercel.app' ||
   /^stateart-website-[a-z0-9-]+-zahidshersial\.vercel\.app$/.test(location.hostname);
-const planner = createServicePlanner(pricing);
+const planner = createServicePlanner(pricing,extraServices);
 const embedded = document.documentElement.classList.contains('embedded');
 const dedicated = id => id === 'flex' || id === 'smd';
 let tab = calcStorage.getItem('sa-tab') || (embedded?'flex':'printing');

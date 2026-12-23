@@ -5,6 +5,14 @@ function calcNumber(value) {
   return document.documentElement.lang === 'ur' ? '\u2066'+value+'\u2069' : value;
 }
 const calcLabels = {
+  "Campaign goal":"مہم کا مقصد","Target audience":"ہدف کے صارفین","Target cities":"مطلوبہ شہر",
+  "Preferred channel":"ترجیحی ذریعہ","Outdoor advertising and digital screens":"بل بورڈز اور ڈیجیٹل اسکرینیں",
+  "Digital media":"ڈیجیٹل میڈیا","Radio":"ریڈیو","Print media":"پرنٹ میڈیا","Multiple channels":"متعدد ذرائع",
+  "Launch date":"مہم شروع کرنے کی تاریخ","Budget in PKR":"بجٹ روپے میں",
+  "Project details":"منصوبے کی تفصیلات","Required by":"تکمیل کی تاریخ",
+  "Pricing":"قیمت","On request":"درخواست پر",
+  "Send your requirements for a custom quotation.":"قیمت معلوم کرنے کے لیے اپنی ضروریات بھیجیں۔",
+  "Enter a budget greater than zero or leave it blank.":"صفر سے زیادہ بجٹ درج کریں یا خانہ خالی چھوڑ دیں۔",
   "ft":"فٹ", "in":"انچ", "m":"میٹر", "cm":"سینٹی میٹر", "mm":"ملی میٹر",
   "sq ft":"مربع فٹ", "m²":"مربع میٹر", "screens":"اسکرینیں", "nits":"نٹس",
   "Products per set":"ہر سیٹ کی اشیا","Original specification":"اصل تفصیل","Requested":"مطلوبہ سائز","Screens":"اسکرینوں کی تعداد",
@@ -160,7 +168,7 @@ function calcLabel(value) {
   return document.documentElement.lang === 'ur' && Object.hasOwn(calcLabels, value) ? calcLabels[value] : value;
 }
 // Each calculator describes the measurements needed for one quote.
-function createServicePlanner(pricing) {
+function createServicePlanner(pricing, extraServices = []) {
   const byId = id => document.getElementById(id);
   const form = byId('projectFields');
   const printProducts = window.stateartPrintCatalog && window.createPrintProducts?.({form, onRefresh:update, pricing});
@@ -258,6 +266,21 @@ function createServicePlanner(pricing) {
     flags:area('Flags|Jhande','Fabric area|Kapray ka raqba',[width,height,qty,
       option('pole','Pole|Danda',['Flag only|Sirf jhanda','Include pole|Danday ke saath']),material])
   };
+  for (const page of extraServices) {
+    if (Object.hasOwn(catalog,page.id)) continue;
+    const fields = page.media ? [
+      text('goal','Campaign goal|Muhim ka maqsad'),
+      ...(page.id === 'media-planning' ? [option('channel','Preferred channel|Pasandeeda zariya',[
+        'Decide later|Baad mein','Outdoor advertising and digital screens|Billboards aur digital screens',
+        'Digital media|Digital media','Radio|Radio','Print media|Print media','Multiple channels|Mukhtalif zaraye'
+      ])] : []),
+      text('audience','Target audience|Kin logon tak pohanchna hai'),
+      text('city','Target cities|Matlooba shehar'),
+      {...date,label:'Launch date|Muhim shuru karne ki tareekh'},
+      {name:'budget',label:'Budget in PKR|Budget rupay mein',type:'rate',optional:true}
+    ] : [text('details','Project details|Kaam ki tafseel'),city,{...date,label:'Required by|Kab tak chahiye'}];
+    catalog[page.id] = {name:page.name,page,fields};
+  }
   const parent = {
     '3d-sign-boards':'signage', 'exhibition-stall-fabrication':'exhibition-stands',
     'billboard-advertising':'outdoor-advertising', 'vehicle-branding':'outdoor-advertising',
@@ -273,6 +296,7 @@ function createServicePlanner(pricing) {
   const drafts = new Map();
   let selected, unit, language, summary;
   const label = text => languages(text, language);
+  const titleFor = spec => spec.page ? (language === 'ur-PK' ? spec.page.ur : spec.name) : label(spec.name);
   const giftProducts = [
     'Mug|Mug', 'Temperature display water bottle|Temperature dikhane wali pani ki bottle',
     'Diary|Diary', 'Pen|Pen', 'Keychain|Keychain', 'Cardholder|Cardholder', 'Rigid box|Rigid box'
@@ -355,16 +379,16 @@ function createServicePlanner(pricing) {
     const spec = catalog[slug];
     picker.replaceChildren();
     for (const [key, item] of Object.entries(catalog)) {
-      picker.add(new Option(label(item.name), key));
+      picker.add(new Option(titleFor(item), key));
     }
     picker.value = slug;
     if (slug !== 'printing') printProducts?.leave();
-    if (!spec.calculate) return;
+    if (!spec.calculate && !spec.page) return;
     selected = slug;
     const saved = drafts.get(slug) || {};
     unit = saved.unit || spec.unit;
     form.replaceChildren();
-    byId('projectTitle').textContent = label(spec.name);
+    byId('projectTitle').textContent = titleFor(spec);
     byId('measure').hidden = !spec.unit;
     if (spec.unit) byId('unit').value = unit;
     const fields = spec.fields.filter(field=>field.name!=='material');
@@ -419,12 +443,12 @@ function createServicePlanner(pricing) {
     prompt.hidden = valid;
     byId('share').disabled = !valid;
     if (!valid) {
-      prompt.textContent = label('Fill in the required measurements or quantities to see your result. Use whole numbers for counts.|Nateeja dekhne ke liye size ya tadaad likhein. Tadaad poore adad mein likhein.');
+      prompt.textContent = spec.page ? label('Enter a budget greater than zero or leave it blank.|Budget zero se zyada likhein ya khaali chhorein.') : label('Fill in the required measurements or quantities to see your result. Use whole numbers for counts.|Nateeja dekhne ke liye size ya tadaad likhein. Tadaad poore adad mein likhein.');
       return;
     }
     const numbers = {};
     const summaryLabel = text => languages(text,language==='ur-PK'?'ur-PK':'en');
-    const lines = [summaryLabel(spec.name)];
+    const lines = [spec.page ? titleFor(spec) : summaryLabel(spec.name)];
     if (selected === 'corporate-gifts' && gifts.size) {
       lines.push(calcLabel('Products per set')+': ' + giftProducts.filter(p=>gifts.has(p)).map(p=>summaryLabel(p)).join(', '));
     }
@@ -434,6 +458,17 @@ function createServicePlanner(pricing) {
       if (field.choices) value = summaryLabel(field.choices[value]);
       if (field.type === 'size' || field.type === 'count') numbers[field.name] = Number(value);
       lines.push(summaryLabel(field.label) + ': ' + value + (field.type === 'size' ? ' ' + calcLabel(unit) : ''));
+    }
+    if (spec.page) {
+      byId('resultLabel').textContent = label('Pricing|Qeemat');
+      byId('totalValue').textContent = label('On request|Darkhwast par');
+      details.textContent = values.city || '';
+      cost.hidden = true;
+      cost.textContent = '';
+      byId('projectRateHint').hidden = true;
+      byId('resultNote').textContent = label('Send your requirements for a custom quotation.|Quote ke liye apni zarooriyat bhejein.');
+      summary = lines.join('\n');
+      return;
     }
     const total = spec.calculate(numbers);
     const areaM = spec.unit ? total * metres[unit] ** 2 : null;
@@ -494,6 +529,7 @@ function createServicePlanner(pricing) {
     brief() {
       if (printProducts?.active()) return printProducts.brief();
       if (!form.reportValidity() || !summary) return null;
+      if (catalog[selected].page) return {type:'service:'+selected,summary};
       const design = selected === 'corporate-gifts' ? artwork.files[0] : undefined;
       return {type:languages(catalog[parent[selected] || selected].name,'en'),summary,design};
     }

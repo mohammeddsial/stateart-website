@@ -5,6 +5,7 @@ require_once __DIR__ . '/whatsapp.php';
 require_once __DIR__ . '/quotation-rates.php';
 require_once __DIR__ . '/print-pricing.php';
 require_once __DIR__ . '/gift-design.php';
+require_once __DIR__ . '/estimator-services.php';
 add_action(
 	'parse_request',
 	static function ( $wp ) {
@@ -57,7 +58,7 @@ add_action(
 		header( 'Cache-Control: no-cache' );
 		if ( $urdu_root && 'index.html' === $name ) {
 			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
-				echo stateart_render_urdu( stateart_editor_calculator_html( file_get_contents( $file ) ), $base, home_url(), get_template_directory_uri() . '/assets' );
+				echo stateart_render_urdu( stateart_estimator_html( stateart_editor_calculator_html( file_get_contents( $file ) ) ), $base, home_url(), get_template_directory_uri() . '/assets' );
 			}
 			exit;
 		}
@@ -66,12 +67,12 @@ add_action(
 			header( 'X-Robots-Tag: noindex' );
 			if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
 				$demo = wp_json_encode( stateart_rate_data( true ), JSON_HEX_TAG | JSON_HEX_AMP );
-				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', stateart_editor_calculator_html( file_get_contents( $file ) ) );
+				echo str_replace( '<head>', '<head><script>window.stateartSampleRates=' . $demo . ';</script>', stateart_estimator_html( stateart_editor_calculator_html( file_get_contents( $file ) ) ) );
 			}
 			exit;
 		}
 		if ( 'HEAD' !== $_SERVER['REQUEST_METHOD'] ) {
-			echo stateart_editor_calculator_html( file_get_contents( $file ) );
+			echo stateart_estimator_html( stateart_editor_calculator_html( file_get_contents( $file ) ) );
 		}
 		exit;
 	},
@@ -93,6 +94,7 @@ function stateart_calculator_link( $tab = '' ) {
 /** Use the existing brief form, including its validation, CAPTCHA and CF7 Mail (2). */
 add_action( 'wp_footer', static function () {
  if ( is_page( array( 'contact', 'flex-printing', 'smd-screens' ) ) ) {
+  if ( is_page( 'contact' ) ) echo stateart_estimator_data();
   $path = '/assets/js/calculator-quote.js';
   printf( '<script data-no-defer="1" data-no-optimize="1" src="%s"></script>', esc_url( get_template_directory_uri() . $path . '?v=' . filemtime( get_template_directory() . $path ) ) );
  }

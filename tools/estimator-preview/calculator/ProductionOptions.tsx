@@ -26,6 +26,7 @@ const stockPicker=(id:string)=>!['flex','smd','printing'].includes(id);
 const catalog=(id:string)=>card.services.find(s=>s.id===id)!;
 export function describe(id:string,choice:Choices,lang:Locale){
   const s=catalog(id);
+  if(!s)return '';
   const stock=stockPicker(id) && (s.materials.find(m=>m.id===choice.material)??s.materials[0]);
   return [stock&&local(stock.name,lang),...s.addons.filter(a=>choice.addons.includes(a.id))
     .map(a=>local(a.name,lang))].filter(Boolean).join(' · ');

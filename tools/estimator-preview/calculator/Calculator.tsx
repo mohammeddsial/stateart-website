@@ -7,7 +7,11 @@ import {connectCalculator} from './engine';
 import {emptyChoices,labels,type Choices,type Locale} from './sample';
 import {ProductionOptions,describe,prepareSpecs} from './ProductionOptions';
 import catalogue from '../lib/mock-card.json';
-const services=catalogue.services.filter(s=>s.id!=='cards').map(({id,name,group})=>({id,name,group}));
+type SiteService={id:string;name:string;ur:string;media:boolean};
+const pages:SiteService[]=JSON.parse(document.getElementById('sa-service-pages')?.textContent||'[]');
+const extraServices=pages.filter(page=>!catalogue.services.some(s=>s.id===page.id));
+const builtins=catalogue.services.filter(s=>s.id!=='cards').map(({id,name,group})=>({id,name,group}));
+const services=[...builtins,...extraServices.map(({id,name,media})=>({id,name,group:media?'Media & campaigns':'Other services'}))];
 import '../components/tools.css';
 import './calculator.css';
 import '../../../assets/css/stateart-apps.css';
@@ -238,7 +242,7 @@ function Calculator(){
       const picker=document.querySelector<HTMLSelectElement>('#service')!;
       select({id,language,title,names:Object.fromEntries(Array.from(picker.options,o=>[o.value,o.text]))});
     },options,
-      (id:string)=>describe(id,options(id),document.documentElement.lang==='ur'?'ur-PK':'en'));
+      (id:string)=>describe(id,options(id),document.documentElement.lang==='ur'?'ur-PK':'en'),extraServices);
   },[]);
   const {id,language}=selection;
   const urdu=language==='ur-PK';
@@ -251,7 +255,8 @@ function Calculator(){
     window.addEventListener('beforeprint',prepare);
     return ()=>window.removeEventListener('beforeprint',prepare);
   },[id,locale]);
-  const optionsPanel=<ProductionOptions key={id} id={id} lang={locale} choices={options(id)}
+  const byQuote=extraServices.some(s=>s.id===id);
+  const optionsPanel=!byQuote && <ProductionOptions key={id} id={id} lang={locale} choices={options(id)}
     onChange={value=>{drafts.current.set(id,value);controller.current?.refresh()}}/>;
   const pickerServices=locale==='en'?services:services.map(s=>({...s,name:selection.names[s.id]||s.name}));
   const pane=id==='flex'||id==='smd'?id:'project';
@@ -266,7 +271,7 @@ function Calculator(){
         <h1>{urdu?selection.title:<>Stateart Smart <span>Estimator</span></>}</h1>
         <p data-t="tag">{copy.tag}</p>
       </ToolIntro>}
-      <p className="sample-disclosure">{t('Sample estimates use example rates. Stateart confirms the final price after reviewing your specifications.',
+      <p hidden={byQuote} className="sample-disclosure">{t('Sample estimates use example rates. Stateart confirms the final price after reviewing your specifications.',
         'Misali andazay mein namoona rates hain. Stateart tafseel dekh kar qeemat confirm karega.',
         'نمونہ تخمینے میں مثالی نرخ استعمال ہوتے ہیں۔ اسٹیٹ آرٹ تفصیلات دیکھ کر حتمی قیمت بتائے گا۔')}</p>
       <section className="picker">

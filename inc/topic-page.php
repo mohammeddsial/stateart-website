@@ -14,6 +14,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
 <ul class="cs-tags">
 <?php if ( ! empty( $topic['brief'] ) && empty( $topic['labels'] ) ) : ?>
+<?php stateart_calculator_link( get_queried_object()->post_name ); ?>
 <li><a href="#pricing"><?php echo esc_html( $topic['jump_label'] ?? 'Media services' ); ?> ↓</a></li>
 <?php else : ?>
 <?php stateart_calculator_link( $calc_tab ?: get_queried_object()->post_name ); ?><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?>

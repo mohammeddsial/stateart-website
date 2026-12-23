@@ -181,15 +181,17 @@
   const special = ['Flex','SMD'].includes(type);
   const service = Array.from(options.querySelectorAll('input[name=service]'))
     .find(input => input.value === type && !input.closest('[data-calc-quote]'));
-  if (!special && !service) return;
-  const label=type+' quote';
+  const page = JSON.parse(document.getElementById('sa-service-pages')?.textContent || '[]')
+    .find(item => 'service:'+item.id === type);
+  if (!special && !service && !page) return;
+  const label=(page?.name || type)+' quote';
   const summary=label+' request\n'+description.slice(0,700);
   const previous=field.value.startsWith(last)?field.value.slice(last.length):field.value;
   field.value=summary+'\n\n'+previous.trimStart();
   last=summary;
   field.dispatchEvent(new Event('input',{bubbles:true}));
   let box = service;
-  if (special) {
+  if (special || page) {
     let chip = options.querySelector('[data-calc-quote]');
     if (!chip) {
       chip = document.createElement('label');
@@ -198,9 +200,9 @@
       options.prepend(chip);
       form.addEventListener('reset', () => { chip.remove(); last = ''; }, {once:true});
     }
-    chip.querySelector('span').textContent = urQuote ? (type==='Flex'?'فلیکس کا تخمینہ':'ایس ایم ڈی کا تخمینہ') : label;
+    chip.querySelector('span').textContent = page ? (urQuote ? page.ur : page.name) : urQuote ? (type==='Flex'?'فلیکس کا تخمینہ':'ایس ایم ڈی کا تخمینہ') : label;
     box = chip.querySelector('input');
-    box.value = label;
+    box.value = page?.name || label;
   }
   box.checked = true;
   box.dispatchEvent(new Event('change',{bubbles:true}));
