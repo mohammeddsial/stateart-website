@@ -189,6 +189,42 @@
         "name": "Map, architectural and engineering plan printing",
         "description": "Print from a PDF at the drawing's stated scale. Measure one known dimension on the first sheet before running the full set.",
         "brief": "Specify the sheet size, scale, black-and-white or colour output and copies per drawing. Tell us whether the sets should be folded or rolled."
+      },
+      "envelopes": {
+        "name": "Envelopes",
+        "description": "Choose the envelope after fixing the size of the letter or card inside. Keep the logo and return address clear of the flap, window and stamp area.",
+        "brief": "Send the insert size, quantity, paper weight and print colours. State whether you need a window, a self-seal strip or a padded envelope.",
+        "related": [
+          "printing",
+          "presentation-folders"
+        ]
+      },
+      "presentation-folders": {
+        "name": "Presentation folders",
+        "description": "A folder with glued pockets holds A4 sheets firmly. Add a spine if you will insert a thick proposal, because a flat fold bulges and will not close.",
+        "brief": "Tell us the number of sheets, one or two pockets and whether you want card slits. Include the quantity, lamination and any foil or spot UV area.",
+        "related": [
+          "printing",
+          "envelopes"
+        ]
+      },
+      "notepads-memo-pads": {
+        "name": "Notepads and memo pads",
+        "description": "A glued pad lets each sheet tear away cleanly, while a wire-bound pad keeps notes together. Print the logo lightly so there is room to write.",
+        "brief": "Share the page size, sheets per pad, number of pads and glue edge. Ask for a stiff backing board if people will write without a desk.",
+        "related": [
+          "printing",
+          "calendars-planners"
+        ]
+      },
+      "calendars-planners": {
+        "name": "Calendars and planners",
+        "description": "A desk calendar stays in view on a small stand, while a wall planner gives a team space to write. Check public holidays before approving the pages.",
+        "brief": "Send the format, size, quantity and photos for each month. Place the order well before the new year so proofing and delivery do not run into January.",
+        "related": [
+          "printing",
+          "notepads-memo-pads"
+        ]
       }
     }
   },
@@ -301,6 +337,42 @@
         "related": [
           "packaging",
           "tuck-end-cartons"
+        ]
+      },
+      "drawer-boxes": {
+        "name": "Drawer and slide boxes",
+        "description": "A tray slides out of a printed sleeve, which suits jewellery, perfume and small gifts. Test the fit with the final lining, since a tight tray is hard to open.",
+        "brief": "Share the product size and weight, quantity and board thickness. Tell us if you want a ribbon pull, thumb cut or shaped insert.",
+        "related": [
+          "packaging",
+          "printed-cups"
+        ]
+      },
+      "resealable-pouches": {
+        "name": "Stand-up and resealable pouches",
+        "description": "A base fold lets the pouch stand on a shelf, and a zip closes it after opening. Coffee, spices and dry fruit need different barriers against air and moisture.",
+        "brief": "Send the product, fill weight, shelf life and sealing method. Test filled samples and confirm the material is suitable for food before the full order.",
+        "related": [
+          "packaging",
+          "food-cartons"
+        ]
+      },
+      "food-cartons": {
+        "name": "Food cartons and takeaway containers",
+        "description": "Match the carton to the meal. Fried food needs vents to release steam, while gravy needs a lined container with a secure lid.",
+        "brief": "List each dish, portion weight, serving temperature and delivery time. Try a sample with hot food and ask for the food-contact details of the board, coating and ink.",
+        "related": [
+          "packaging",
+          "resealable-pouches"
+        ]
+      },
+      "printed-cups": {
+        "name": "Printed paper cups",
+        "description": "A double-wall cup is easier to hold with hot tea or coffee. A single wall works for cold drinks and costs less to store and ship.",
+        "brief": "Share the drink, cup capacity, quantity and lid size. Keep small text away from the seam and check a printed sample with the matching lid.",
+        "related": [
+          "packaging",
+          "food-cartons"
         ]
       }
     }
@@ -555,6 +627,15 @@
           "outdoor-advertising",
           "street-furniture-advertising"
         ]
+      },
+      "mobile-advertising-vans": {
+        "name": "Mobile advertising vans and floats",
+        "description": "A branded van can stop near a market, school or launch venue where a fixed board is unavailable. Plan slow streets and safe stops so people can read it.",
+        "brief": "Send the areas, dates, daily hours and whether you need a screen, sound or promoters. Confirm the driver, fuel, route permission and location record in the quote.",
+        "related": [
+          "outdoor-advertising",
+          "bridge-advertising"
+        ]
       }
     },
     "meta": "Plan outdoor advertising in Lahore with Stateart. Compare billboards, digital screen airtime, pole streamers and vehicle branding by route and budget."
@@ -649,6 +730,15 @@
         "related": [
           "smd-screens",
           "conference-displays"
+        ]
+      },
+      "screen-maintenance": {
+        "name": "Screen maintenance and spare modules",
+        "description": "Keep a few modules from the original batch, because a later batch can show a different colour. Regular cleaning and a check of fans and power supplies help find faults early.",
+        "brief": "Send the screen size, pixel pitch, module label and a photo of the fault. Ask for the visit charge, parts cost and response time separately.",
+        "related": [
+          "smd-screens",
+          "video-walls"
         ]
       }
     },
@@ -782,6 +872,24 @@
         "related": [
           "brand-activations",
           "door-to-door-promotions"
+        ]
+      },
+      "mall-activations": {
+        "name": "Mall activations",
+        "description": "Shoppers pass a kiosk from several sides, so keep the demonstration visible from each walkway. Give staff one short opening line and a clear next step.",
+        "brief": "Send the preferred malls, dates, floor space and activity. We quote the mall rent, kiosk, staff and samples separately once the mall confirms the space.",
+        "related": [
+          "brand-activations",
+          "venue-permissions"
+        ]
+      },
+      "venue-permissions": {
+        "name": "Venue permissions",
+        "description": "We can apply to a mall, campus or local authority for your activity. The venue makes the final decision, so confirm approval before printing dates on anything.",
+        "brief": "Share the activity plan, dates, layout, sound level and staff count. Official fees and deposits are paid by the client and listed separately in the quote.",
+        "related": [
+          "brand-activations",
+          "mall-activations"
         ]
       }
     },
@@ -1000,6 +1108,15 @@
         "name": "Infographics and presentation templates",
         "description": "An infographic should answer one question at a glance. A presentation template needs editable text, charts and image spaces so your team can reuse it.",
         "brief": "Send the checked figures, brand files and software you use. List the slide types you need, such as cover, chart, team and contact."
+      },
+      "brand-strategy": {
+        "name": "Brand strategy and consulting",
+        "description": "Decide who the brand serves and why they should choose it before drawing a logo. A short written strategy gives the design team something to test ideas against.",
+        "brief": "Share your customers, competitors, prices and business goals. Agree the interviews, workshops and final document you will receive before work starts.",
+        "related": [
+          "branding",
+          "infographics-presentations"
+        ]
       }
     }
   },
@@ -1109,6 +1226,15 @@
         "related": [
           "public-relations",
           "celebrity-endorsements"
+        ]
+      },
+      "press-ad-booking": {
+        "name": "Newspaper and magazine ad booking",
+        "description": "A front-page strip and an inside half page do different jobs. Compare the edition, page position and publication day as well as the rate.",
+        "brief": "Send the city, publication, ad size, colour and preferred dates. Allow time for artwork approval and keep a copy of the published page.",
+        "related": [
+          "media-planning",
+          "sports-music-partnerships"
         ]
       }
     }

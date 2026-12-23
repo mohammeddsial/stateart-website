@@ -16,11 +16,11 @@ function check_product( $ok, $where ) {
 require dirname( __DIR__ ) . '/inc/service-types.php';
 require dirname( __DIR__ ) . '/inc/localize.php';
 $locked = false;
-foreach ( array( 'printing' => 24, 'packaging' => 12, 'corporate-gifts' => 13, 'signage' => 6, 'retail-branding' => 3,
-	'outdoor-advertising' => 4, 'smd-screens' => 10, 'project-execution' => 2, 'interiors-fit-outs' => 1, 'flags' => 4,
-	'brand-activations' => 6, 'digital-marketing' => 6, 'video-production' => 6, 'flex-printing' => 2, '3d-sign-boards' => 3,
-	'billboard-advertising' => 2, 'transit-advertising' => 1, 'vehicle-branding' => 1, 'branding' => 1, 'events-stages' => 6,
-	'exhibition-stands' => 1, 'exhibition-stall-fabrication' => 1, 'trade-marketing' => 1, 'media-planning' => 1, 'public-relations' => 2,
+foreach ( array( 'printing' => 28, 'packaging' => 16, 'corporate-gifts' => 13, 'signage' => 6, 'retail-branding' => 3,
+	'outdoor-advertising' => 5, 'smd-screens' => 11, 'project-execution' => 2, 'interiors-fit-outs' => 1, 'flags' => 4,
+	'brand-activations' => 8, 'digital-marketing' => 6, 'video-production' => 6, 'flex-printing' => 2, '3d-sign-boards' => 3,
+	'billboard-advertising' => 2, 'transit-advertising' => 1, 'vehicle-branding' => 1, 'branding' => 2, 'events-stages' => 6,
+	'exhibition-stands' => 1, 'exhibition-stall-fabrication' => 1, 'trade-marketing' => 1, 'media-planning' => 2, 'public-relations' => 2,
 ) as $slug => $count ) {
 	$url   = home_url( '/services/' . $slug . '/' );
 	$page  = array( 'type' => in_array( $slug, array( 'flex-printing', '3d-sign-boards', 'retail-branding', 'smd-screens', 'brand-activations', 'digital-marketing', 'video-production', 'billboard-advertising', 'vehicle-branding', 'exhibition-stall-fabrication', 'media-planning', 'public-relations' ), true ) ? 'page' : 'service', 'url' => $url );
@@ -55,4 +55,4 @@ check_product( ! stateart_page_types( $page ), 'Locked page' );
 $locked = false;
 $page['url'] = home_url( '/articles/printing/' );
 check_product( ! stateart_page_types( $page ), 'Unrelated page' );
-echo "All one hundred and nineteen bilingual service types and offers passed.\n";
+echo "All one hundred and thirty-three bilingual service types and offers passed.\n";
