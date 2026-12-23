@@ -1,6 +1,16 @@
 // Keep quote IDs and summaries in the original language. Only localize controls.
 const calcUrdu = document.documentElement.lang === 'ur';
+// Isolate equations so Urdu direction never reverses width, height or count.
+function calcNumber(value) {
+  return document.documentElement.lang === 'ur' ? '\u2066'+value+'\u2069' : value;
+}
 const calcLabels = {
+  "ft":"فٹ", "in":"انچ", "m":"میٹر", "cm":"سینٹی میٹر", "mm":"ملی میٹر",
+  "sq ft":"مربع فٹ", "m²":"مربع میٹر", "screens":"اسکرینیں", "nits":"نٹس",
+  "Products per set":"ہر سیٹ کی اشیا","Original specification":"اصل تفصیل","Requested":"مطلوبہ سائز","Screens":"اسکرینوں کی تعداد",
+  "Cabinet layout":"کیبنٹ کی ترتیب","Total area":"کل رقبہ","Area per piece":"فی عدد رقبہ",
+  "Total frame edge":"فریم کے تمام کناروں کی لمبائی","Aspect ratio":"تناسب","Viewing distance":"دیکھنے کا فاصلہ",
+  "Typical brightness":"عمومی چمک","Stateart Smart Estimator":"اسٹیٹ آرٹ اسمارٹ ایسٹیمیٹر",
   "Width": "چوڑائی",
   "Height": "اونچائی",
   "Depth": "گہرائی",
@@ -316,8 +326,15 @@ function createServicePlanner(pricing) {
       artwork.dispatchEvent(new Event('input',{bubbles:true}));
       artwork.focus();
     };
+    const upload = document.createElement('div');
+    upload.className = 'gift-upload';
+    const titleButton = document.createElement('span');
+    titleButton.textContent = 'فائل منتخب کریں';
+    const filename = document.createElement('bdi');
+    filename.setAttribute('aria-live','polite');
     artwork.oninput = () => {
       const item = artwork.files[0];
+      filename.textContent = item?.name || 'کوئی فائل منتخب نہیں کی گئی';
       const invalid = item && (!/\.(pdf|png|jpe?g)$/i.test(item.name) || !item.size || item.size>5*1024*1024);
       const message = invalid ? label('Choose a PDF, JPG or PNG up to 5 MB.|5 MB tak ki PDF, JPG ya PNG chunein.') : '';
       artwork.setCustomValidity(message);
@@ -326,7 +343,10 @@ function createServicePlanner(pricing) {
       remove.hidden = !item;
     };
     artwork.oninput();
-    file.append(caption,artwork,help,remove);
+    if(language === 'ur-PK'){
+      upload.append(artwork,titleButton,filename);
+      file.append(caption,upload,help,remove);
+    }else file.append(caption,artwork,help,remove);
     form.append(file);
   }
 
@@ -353,7 +373,7 @@ function createServicePlanner(pricing) {
       wrap.className = field.type === 'text' || field.type === 'rate' ? 'f full' : 'f';
       const caption = document.createElement('span');
       let title = label(field.label);
-      if (field.type === 'size') title += ' (' + unit + ')';
+      if (field.type === 'size') title += ' (' + calcLabel(unit) + ')';
       const control = document.createElement(field.choices ? 'select' : 'input');
       control.name = field.name;
       if (field.choices) {
@@ -403,16 +423,17 @@ function createServicePlanner(pricing) {
       return;
     }
     const numbers = {};
-    const lines = [languages(spec.name,'en')];
+    const summaryLabel = text => languages(text,language==='ur-PK'?'ur-PK':'en');
+    const lines = [summaryLabel(spec.name)];
     if (selected === 'corporate-gifts' && gifts.size) {
-      lines.push('Products per set: ' + giftProducts.filter(p=>gifts.has(p)).map(p=>languages(p,'en')).join(', '));
+      lines.push(calcLabel('Products per set')+': ' + giftProducts.filter(p=>gifts.has(p)).map(p=>summaryLabel(p)).join(', '));
     }
     for (const field of spec.fields) {
       let value = values[field.name];
       if (!value) continue;
-      if (field.choices) value = languages(field.choices[value],'en');
+      if (field.choices) value = summaryLabel(field.choices[value]);
       if (field.type === 'size' || field.type === 'count') numbers[field.name] = Number(value);
-      lines.push(languages(field.label,'en') + ': ' + value + (field.type === 'size' ? ' ' + unit : ''));
+      lines.push(summaryLabel(field.label) + ': ' + value + (field.type === 'size' ? ' ' + calcLabel(unit) : ''));
     }
     const total = spec.calculate(numbers);
     const areaM = spec.unit ? total * metres[unit] ** 2 : null;
@@ -421,20 +442,20 @@ function createServicePlanner(pricing) {
     let main = format(total);
     const extra = [];
     if (spec.unit) {
-      main = format(billingQuantity) + ' ' + billingUnit;
-      extra.push(imperial ? format(areaM) + ' m²' : format(areaFt) + ' sq ft');
-      if (numbers.qty > 1) extra.push(format(billingQuantity/numbers.qty) + ' ' + billingUnit + label(' each| fi piece'));
+      main = format(billingQuantity) + ' ' + calcLabel(billingUnit);
+      extra.push(imperial ? format(areaM) + ' ' + calcLabel('m²') : format(areaFt) + ' ' + calcLabel('sq ft'));
+      if (numbers.qty > 1) extra.push(format(billingQuantity/numbers.qty) + ' ' + calcLabel(billingUnit) + label(' each| fi piece'));
       if (numbers.scale) {
         const cm = metres[unit] * 100 / numbers.scale;
-        extra.push(format(numbers.width * cm) + ' × ' + format(numbers.depth * cm) + ' cm');
+        extra.push(calcNumber(format(numbers.width * cm) + ' × ' + format(numbers.depth * cm)) + ' ' + calcLabel('cm'));
       }
     } else {
-      extra.push(spec.fields.filter(field => field.type === 'count').map(field => numbers[field.name]).join(' × '));
+      extra.push(calcNumber(spec.fields.filter(field => field.type === 'count').map(field => numbers[field.name]).join(' × ')));
     }
     byId('resultLabel').textContent = label(spec.result);
     byId('totalValue').textContent = main;
     details.textContent = extra.join(' · ');
-    lines.push(languages(spec.result,'en') + ': ' + main + ' (' + extra.join(', ') + ')');
+    lines.push(summaryLabel(spec.result) + ': ' + main + ' (' + extra.join(', ') + ')');
     const price = pricing.measured(selected,billingUnit,billingQuantity,numbers.qty||1,undefined,values);
     cost.hidden = !price;
     if(price){

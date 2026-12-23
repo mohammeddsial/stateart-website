@@ -163,3 +163,41 @@ html[lang=ur] .tool-footer{font-size:15px;line-height:2.3}
  #specSheet :is(h1,h2){margin:12pt 0;line-height:1.5}
  #specSheet p{padding:4pt 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 }
+
+/* Urdu controls use the leading edge for text and the opposite edge for the arrow. */
+html[lang=ur] #calculator select {
+  padding-inline:10px 34px; background-position:left 10px center; text-align:start; min-width:0;
+}
+html[lang=ur] #calculator :is(.f, .row > *, .stat, .project-head, .production-options) {min-width:0}
+html[lang=ur] #calculator :is(.big,.stat b,.production-options legend,#estimateCost,#fCost,#sCost,.pp-note,#breakdown,.sub) {
+  line-height:2.2; letter-spacing:normal; overflow-wrap:anywhere;
+}
+html[lang=ur] #calculator .big {line-height:1.55}
+html[lang=ur] #calculator .big small {margin:0;margin-inline-start:.4em}
+html[lang=ur][dir=rtl] #calculator :is(input[type=text],input[type=search],#fSub,#sSub,#totalValue) {direction:rtl;text-align:right}
+html[lang=ur] #calculator :is(.pp-value,.pp-detail) {text-align:right}
+html[lang=ur] #calculator #fCostBox {grid-column:1/-1}
+html[lang=ur] #calculator .gift-upload {position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px;overflow-wrap:anywhere}
+html[lang=ur] #calculator .gift-upload span {padding:6px 14px;background:var(--navy);color:white;border-radius:6px}
+html[lang=ur] #calculator .gift-upload:focus-within {outline:2px solid var(--navy);outline-offset:3px}
+html[lang=ur] #calculator #projectFields .gift-upload input {position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;margin:0}
+html[lang=ur] #calculator .gift-upload:has([aria-invalid=true]) + small {color:#ac005a}
+html[lang=ur] #calculator :is(input[type=number],input[type=email],input[type=date],#sRes,#sRatio) {direction:ltr;text-align:right;unicode-bidi:isolate}
+html[lang=ur] #calculator :is(.finish-list,.gift-choices) input[type=checkbox] {min-height:0}
+html[lang=ur] #calculator :is(.seg button,.type span,.stat span,.f,.chip,.note) {font-size:15px}
+html[lang=ur] #calculator .project-head {flex-wrap:wrap}
+html[lang=ur] #calculator #unit {min-width:120px}
+html[lang=ur] #calculator .row3 {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){
+  html[lang=ur] #calculator .row3 {grid-template-columns:1fr 1fr}
+  html[lang=ur] #calculator .row3 > :last-child {grid-column:1/-1}
+  html[lang=ur] #calculator .big {font-size:clamp(26px,8vw,36px)}
+  html[lang=ur] #calculator .stat b {font-size:16px}
+  html[lang=ur] #calculator .types {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+  html[lang=ur] #calculator :is(.row3,.types,#projectFields,.pp-panel #printFields) {grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  html[lang=ur] #specSheet,html[lang=ur] #specSheet :is(h1,h2,p) {direction:rtl;text-align:right;line-height:2.2;letter-spacing:normal}
+}

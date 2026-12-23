@@ -3,7 +3,7 @@ import card from '../lib/mock-card.json';
 import {labels,type Choices,type Locale} from './sample';
 
 const names:Record<string,string>={
-  'Frontlit Flex':'فرنٹ لٹ فلیکس','Vinyl':'ونائل','Kraft Board':'کرافٹ بورڈ','Acrylic':'ایکریلک',
+  'Art Card 300 GSM':'آرٹ کارڈ 300 GSM','Frontlit Flex':'فرنٹ لٹ فلیکس','Vinyl':'ونائل','Kraft Board':'کرافٹ بورڈ','Acrylic':'ایکریلک',
   'Brushed metal':'برشڈ دھات','Raised acrylic':'ابھری ہوئی ایکریلک','Stainless steel':'سٹین لیس سٹیل',
   'Modular panels':'ماڈیولر پینل','Custom joinery':'حسبِ ضرورت جوڑائی','Shell scheme':'شیل سکیم',
   'Timber frame':'لکڑی کا فریم','Modular platform':'ماڈیولر پلیٹ فارم','Timber platform':'لکڑی کا پلیٹ فارم',
@@ -70,7 +70,7 @@ export function prepareSpecs(id:string,lang:Locale,choices:Choices){
     item.textContent=value;
     sheet.append(item);
   }
-  add('strong','Stateart Smart Estimator   /   stateart.pk');
+  add('strong',lang==='ur-PK'?'اسٹیٹ آرٹ اسمارٹ ایسٹیمیٹر   /   stateart.pk':'Stateart Smart Estimator   /   stateart.pk');
   add('h1',t('Production specifications','Production ki tafseel','پیداوار کی تفصیلات'));
   add('h2',(byId('service') as HTMLSelectElement).selectedOptions[0]?.textContent??'');
   const dedicated=id==='smd'||id==='flex';
@@ -93,10 +93,13 @@ export function prepareSpecs(id:string,lang:Locale,choices:Choices){
     const amount=(key:string)=>Number((fields.namedItem(key) as HTMLInputElement).value);
     add('h2',t('Total quantity','Kul tadaad','کل تعداد')+' · '+amount('copies')*amount('designs'));
   }else if(id==='smd'){
-    for(const key of ['sSz','sSub','sRes','sArea','sRatio','sView','sBright'])add('p',text(key));
+    for(const key of ['sSz','sSub','sRes','sArea','sRatio','sView','sBright']){
+      const caption=byId(key).closest('.stat')?.querySelector('[data-t]')?.textContent;
+      add('p',(caption?caption+' · ':'')+text(key));
+    }
   }else if(id==='flex'){
     add('p',text('fSub'));
-    add('p',text('fM2')+' m²');
+    add('p',text('fM2')+(lang==='ur-PK'?' مربع میٹر':' m²'));
     add('p',t('Frame edge','Frame ka kinara','فریم کا کنارہ')+' · '+text('fRun'));
   }else{
     add('h2',text('resultLabel')+' · '+text('totalValue'));

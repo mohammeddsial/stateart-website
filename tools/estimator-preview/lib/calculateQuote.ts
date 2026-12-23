@@ -84,7 +84,8 @@ export function validateCard(card:Card):string[] {
 
 // Prices are converted to paisa; percentages to basis points. Dimensions are
 // hundredths of mm or ft. Round just once per displayed line, then compute tax.
-function price(card:Card,s:Service,x:Selection):Quote {
+type SheetLabel=(pieces:number,sheets:number,waste:number)=>string;
+function price(card:Card,s:Service,x:Selection,sheetLabel?:SheetLabel):Quote {
   if (!count(x.quantity)) return error('Enter a whole quantity between 1 and 1,000,000.');
   if (x.quantity<s.moq) return error('Minimum order: '+s.moq+' '+(s.quantityLabel||'items').toLowerCase()+'.');
   if ((s.factors?.length??0)!==(x.factors?.length??0)) return error('Complete each required quantity.');
@@ -115,7 +116,7 @@ function price(card:Card,s:Service,x:Selection):Quote {
     // Choose the tier by ordered pieces. Bill impressions per 1,000 parent sheets.
     const divisor=thousand*(x.double?one:B(2));
     base+=round(marked*sheets*divisor+hundredths(tier.rate)*sheets*discount,scale*divisor);
-    usage=up+' up · '+sheets+' sheets incl. '+s.waste+'% waste';
+    usage=sheetLabel ? sheetLabel(Number(up),Number(sheets),s.waste) : up+' up · '+sheets+' sheets incl. '+s.waste+'% waste';
   } else if (s.pricingModel==='AREA_BASED') {
     const metric=s.dimensionUnit==='m';
     const min=metric?0.1:0.25;
@@ -144,12 +145,12 @@ function price(card:Card,s:Service,x:Selection):Quote {
     unit:money(round(total,qty)),process:tier.name,usage};
 }
 
-export function calculateQuote(card:Card, selection:Selection):Quote {
+export function calculateQuote(card:Card, selection:Selection, sheetLabel?:SheetLabel):Quote {
   const service=card.services.find(s=>s.id===selection.service && s.active);
   if (!service) return error('Choose an available service.');
   const issues=validateCard({...card,services:[service]});
   if (issues.length) return error(issues[0]);
-  const quote=price(card,service,selection);
+  const quote=price(card,service,selection,sheetLabel);
   if (quote.error || service.pricingModel!=='SHEET_BASED') return quote;
   for (const quantity of [...new Set([500,1000,5000,...service.tiers.filter(t=>t.active).map(t=>t.min)])].sort((a,b)=>a-b)) {
     if (quantity<=selection.quantity || selection.quantity*5<quantity*4) continue;

@@ -23,7 +23,7 @@ export function sampleBreakdown(base:number,extras:number,lang:Locale){
   ].filter(Boolean).join('\n');
   const title=t('Sample estimate','Misali andaza','نمونہ تخمینہ');
   return {total,detail,title,amount:title+' · '+money(total),display:detail+'\n'+title+' · '+money(total),
-    summary:'Sample only · '+money(total)};
+    summary:(lang==='ur-PK'?'نمونہ تخمینہ':'Sample only')+' · '+money(total)};
 }
 
 function addonCost(s:Service,choices:Choices,pieces:number,sqft:number){
@@ -68,7 +68,9 @@ export function createSamplePricing(options:(slug:string)=>Choices,locale:()=>Lo
     if(sheet){
       const addons=spec.finish==='none'?[]:[spec.finish];
       const result=calculateQuote({...catalog,tax:0},{...defaults(s),size,material,quantity:copies,
-        double:spec.sides==='two',addons});
+        double:spec.sides==='two',addons}, locale()==='ur-PK'
+          ? (pieces,sheets,waste)=>'ہر شیٹ پر '+pieces+' عدد، '+waste+'٪ ضیاع سمیت کل '+sheets+' شیٹس۔'
+          : undefined);
       if(result.error)return null;
       base=round(result.base*designs);
       extras=round(result.extras*designs);

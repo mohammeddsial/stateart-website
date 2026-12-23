@@ -16,14 +16,18 @@ const source=document.querySelector<HTMLTemplateElement>('#calculator-copy')!.co
 const copy=Object.fromEntries(Array.from(source.querySelectorAll<HTMLElement>('[data-t]'),el=>[el.dataset.t!,el.textContent]));
 const embedded=document.documentElement.classList.contains('embedded');
 
-function ProjectCalculator({children}:{children:ReactNode}){
+type PaneProps={children:ReactNode;urdu:boolean};
+function ProjectCalculator({children,urdu}:PaneProps){
   return (
   <section className="pane" id="project" aria-labelledby="projectTitle">
     <div className="card">
       <div className="project-head">
         <h2 id="projectTitle"></h2>
         <label id="measure"><span data-t="units">{copy.units}</span>
-          <select id="unit"><option>ft</option><option>m</option><option>cm</option><option>in</option></select>
+          <select id="unit">
+            <option value="ft">{urdu?'فٹ':'ft'}</option><option value="m">{urdu?'میٹر':'m'}</option>
+            <option value="cm">{urdu?'سینٹی میٹر':'cm'}</option><option value="in">{urdu?'انچ':'in'}</option>
+          </select>
         </label>
       </div>
       <form id="projectFields"></form>
@@ -44,17 +48,17 @@ function ProjectCalculator({children}:{children:ReactNode}){
   );
 }
 
-function FlexCalculator({children}:{children:ReactNode}){
+function FlexCalculator({children,urdu}:PaneProps){
   return (
-  <section className="pane" id="flex" role="tabpanel" aria-label="Flex printing">
+  <section className="pane" id="flex" role="tabpanel" aria-label={urdu?'فلیکس پرنٹنگ':'Flex printing'}>
     <div className="card">
       <h2 data-t="fType">{copy.fType}</h2>
-      <div className="types" id="fT" role="group" aria-label="Flex type"></div>
+      <div className="types" id="fT" role="group" aria-label={urdu?'فلیکس کی قسم':'Flex type'}></div>
       <h2 data-t="size">{copy.size}</h2>
-      <div className="seg" id="fUnit" role="group" aria-label="Unit">
-        <button type="button" data-u="ft" aria-pressed="true">ft</button>
-        <button type="button" data-u="in" aria-pressed="false">inch</button>
-        <button type="button" data-u="m" aria-pressed="false">metre</button>
+      <div className="seg" id="fUnit" role="group" aria-label={urdu?'پیمائش کی اکائی':'Unit'}>
+        <button type="button" data-u="ft" aria-pressed="true">{urdu?'فٹ':'ft'}</button>
+        <button type="button" data-u="in" aria-pressed="false">{urdu?'انچ':'inch'}</button>
+        <button type="button" data-u="m" aria-pressed="false">{urdu?'میٹر':'metre'}</button>
       </div>
       <div className="row">
         <label className="f"><span data-t="w">{copy.w}</span><input type="number" inputMode="decimal" id="fW" min="0" step="any" defaultValue="6"/></label>
@@ -88,16 +92,16 @@ function FlexCalculator({children}:{children:ReactNode}){
   );
 }
 
-function ScreenCalculator({children}:{children:ReactNode}){
+function ScreenCalculator({children,urdu}:PaneProps){
   return (
-  <section className="pane" id="smd" role="tabpanel" aria-label="SMD screens">
+  <section className="pane" id="smd" role="tabpanel" aria-label={urdu?'ایس ایم ڈی اسکرینیں':'SMD screens'}>
     <div className="card">
       <h2 data-t="sModel">{copy.sModel}</h2>
-      <div className="types t3" id="sM" role="group" aria-label="Screen model"></div>
+      <div className="types t3" id="sM" role="group" aria-label={urdu?'اسکرین کا ماڈل':'Screen model'}></div>
       <h2 data-t="sSize">{copy.sSize}</h2>
-      <div className="seg" id="sUnit" role="group" aria-label="Unit">
-        <button type="button" data-u="m" aria-pressed="true">metre</button>
-        <button type="button" data-u="ft" aria-pressed="false">ft</button>
+      <div className="seg" id="sUnit" role="group" aria-label={urdu?'پیمائش کی اکائی':'Unit'}>
+        <button type="button" data-u="m" aria-pressed="true">{urdu?'میٹر':'metre'}</button>
+        <button type="button" data-u="ft" aria-pressed="false">{urdu?'فٹ':'ft'}</button>
       </div>
       <div className="row">
         <label className="f"><span data-t="w">{copy.w}</span><input type="number" inputMode="decimal" id="sW" min="0" step="any" placeholder="4"/></label>
@@ -108,7 +112,7 @@ function ScreenCalculator({children}:{children:ReactNode}){
           <select id="sP"></select></label>
         <label className="f"><span data-t="cab">{copy.cab}</span>
           <select id="sC">
-            <option value="auto">Auto</option>
+            <option value="auto">{urdu?'خودکار':'Auto'}</option>
             <option value="640x480">640 × 480</option>
             <option value="500x500">500 × 500</option>
             <option value="500x1000">500 × 1000</option>
@@ -169,7 +173,7 @@ function Calculator(){
       const picker=document.querySelector<HTMLSelectElement>('#service')!;
       select({id,language,title,names:Object.fromEntries(Array.from(picker.options,o=>[o.value,o.text]))});
     },options,
-      (id:string)=>describe(id,options(id),'en'));
+      (id:string)=>describe(id,options(id),document.documentElement.lang==='ur'?'ur-PK':'en'));
   },[]);
   const {id,language}=selection;
   const urdu=language==='ur-PK';
@@ -220,9 +224,9 @@ function Calculator(){
     <p id="estimateHelp"></p>
     <button type="button" id="clearSpec">Remove reference</button>
   </details>
-      <ProjectCalculator>{pane==='project' && optionsPanel}</ProjectCalculator>
-      <FlexCalculator>{pane==='flex' && optionsPanel}</FlexCalculator>
-      <ScreenCalculator>{pane==='smd' && optionsPanel}</ScreenCalculator>
+      <ProjectCalculator urdu={urdu}>{pane==='project' && optionsPanel}</ProjectCalculator>
+      <FlexCalculator urdu={urdu}>{pane==='flex' && optionsPanel}</FlexCalculator>
+      <ScreenCalculator urdu={urdu}>{pane==='smd' && optionsPanel}</ScreenCalculator>
       <button type="button" className="spec-print" onClick={()=>{if(controller.current?.valid()){prepareSpecs(id,locale,options(id));window.print()}}}>
         {t('Print specifications / Save PDF','Tafseel print karein / PDF','تفصیلات پرنٹ کریں یا پی ڈی ایف محفوظ کریں')}
       </button>

@@ -150,16 +150,17 @@ function calcF(){
  const u=segVal('fUnit'),w=num('fW')*toFt[u],h=num('fH')*toFt[u],q=Math.max(1,Math.round(num('fQ'))||1);
  const each=w*h,tot=each*q;
  const price=pricing.measured('flex','sq ft',tot,q,fType==='vinyl'?'vinyl':'flex');
- $('fTot').innerHTML=fmt(tot)+'<small>sq ft</small>';
- $('fSub').textContent=q+' × '+fmt(each)+' sq ft  ('+fmt(w)+' × '+fmt(h)+' ft)';
+ $('fTot').innerHTML=fmt(tot)+'<small>'+calcLabel('sq ft')+'</small>';
+ $('fSub').textContent=calcNumber(q+' × '+fmt(each))+' '+calcLabel('sq ft')+'  ('+calcNumber(fmt(w)+' × '+fmt(h))+' '+calcLabel('ft')+')';
  $('fEach').textContent=fmt(each);
  $('fM2').textContent=fmt(tot/M2FT);
- $('fRun').textContent=fmt(2*(w+h)*q,1)+' ft';
+ $('fRun').textContent=fmt(2*(w+h)*q,1)+' '+calcLabel('ft');
  $('fCost').textContent=price?.display || '—';
  $('fTypeName').textContent=calcLabel(FT_TYPES[fType].n);
  const p=$('fPrev'),sc=Math.min(240/(w||1),130/(h||1));p.style.width=Math.max(14,w*sc)+'px';p.style.height=Math.max(14,h*sc)+'px';
- p.textContent=fmt(w,1)+' × '+fmt(h,1)+' ft';
+ p.textContent=calcNumber(fmt(w,1)+' × '+fmt(h,1))+' '+calcLabel('ft');
  fText=`${FT_TYPES[fType].n}: ${fmt(w)} × ${fmt(h)} ft × ${q} = ${fmt(tot)} sq ft`+(price?'\n'+price.summary:'');
+ if(calcUrdu)fText=calcLabel(FT_TYPES[fType].n)+' · '+$('fSub').textContent+' = '+fmt(tot)+' مربع فٹ'+(price?'\n'+price.summary:'');
  save();
 }
 ['fW','fH','fQ'].forEach(i=>$(i).addEventListener('input',calcF));
@@ -190,20 +191,22 @@ function calcS(){
  const aw=cols*cw,ah=rows*ch;
  const px=Math.round(aw/p),py=Math.round(ah/p);
  const showU=u==='ft'?'ft':'m',cv=v=>u==='ft'?v/1000/FT:v/1000;
- $('sSz').innerHTML=fmt(cv(aw))+' × '+fmt(cv(ah))+'<small>'+showU+'</small>';
- $('sSub').textContent=cols+' × '+rows+' = '+(cols*rows*q)+' '+t('cabs')+(q>1?' ('+q+' screens)':'')+' · '+cw+'×'+ch+' mm';
+ $('sSz').innerHTML=calcNumber(fmt(cv(aw))+' × '+fmt(cv(ah)))+'<small>'+calcLabel(showU)+'</small>';
+ $('sSub').textContent=calcNumber(cols+' × '+rows+(q>1?' × '+q:'')+' = '+(cols*rows*q))+' '+t('cabs')+(q>1?' ('+q+' '+calcLabel('screens')+')':'')+' · '+calcNumber(cw+'×'+ch)+' '+calcLabel('mm');
  $('sRes').textContent=fmt(px,0)+' × '+fmt(py,0);
- const a=aw*ah/1e6*q;$('sArea').textContent=fmt(a)+' m²';$('sAreaFt').textContent=fmt(a*M2FT,0)+' sq ft · ';
+ const a=aw*ah/1e6*q;$('sArea').textContent=fmt(a)+' '+calcLabel('m²');$('sAreaFt').textContent=fmt(a*M2FT,0)+' '+calcLabel('sq ft')+' · ';
  const price=pricing.measured('smd','m²',a,q,sModel==='outdoor'?'premium':'standard');
  $('sCost').hidden=!price;
  $('sCost').textContent=price?.display || '';
  $('sRatio').textContent=ratio(aw,ah);
- $('sView').textContent=fmt(p,1)+' – '+fmt(p*3,0)+' m';
+ $('sView').textContent=calcNumber(fmt(p,1)+' – '+fmt(p*3,0))+' '+calcLabel('m');
  const s=$('sPrev'),mw=240,mh=130,sc=Math.min(mw/aw,mh/ah);s.style.width=aw*sc+'px';s.style.height=ah*sc+'px';
  s.style.gridTemplateColumns=`repeat(${cols},1fr)`;s.style.gridTemplateRows=`repeat(${rows},1fr)`;
  const n=Math.min(cols*rows,600);s.innerHTML='<i></i>'.repeat(n);
- $('sModelName').textContent=calcLabel(SM_MODELS[sModel].n);$('sBright').textContent=SM_MODELS[sModel].br;
+ $('sModelName').textContent=calcLabel(SM_MODELS[sModel].n);const brightness=SM_MODELS[sModel].br;
+ $('sBright').textContent=calcUrdu?(sModel==='rental'?'اندر 1,000 نٹس، باہر 4,500 نٹس':calcNumber(brightness.split(' nits')[0])+' نٹس'):brightness;
  sText=`SMD ${SM_MODELS[sModel].n} P${p}: ${fmt(cv(aw))} × ${fmt(cv(ah))} ${showU}, ${cols}×${rows} cabinets, ${fmt(px,0)}×${fmt(py,0)} px`+(q>1?`, ${q} screens`:'')+(price?'\n'+price.summary:'');
+ if(calcUrdu)sText=calcLabel(SM_MODELS[sModel].n)+' · P'+p+' · '+$('sSz').textContent+' · '+$('sRes').textContent+' پکسل'+(price?'\n'+price.summary:'');
  save();
 }
 ['sW','sH','sQ'].forEach(i=>$(i).addEventListener('input',calcS));['sP','sC'].forEach(i=>$(i).addEventListener('change',calcS));
@@ -324,7 +327,7 @@ function currentBrief() {
   const brief=calculatorBrief();
   if(!brief)return null;
   const notes=describeOptions(tab);
-  const reference=$('estimateSource').hidden?'':'Original specification: '+estimate.summary;
+  const reference=$('estimateSource').hidden?'':calcLabel('Original specification')+': '+estimate.summary;
   const summary=[brief.summary,notes,reference].filter(Boolean).join('\n');
   return {...brief,summary:summary.slice(0,700)};
 }
@@ -342,15 +345,15 @@ function calculatorBrief() {
     }
   }
   const prefix = flex ? 'f' : 's';
-  const requested = 'Requested: ' + $(prefix+'W').value + ' × ' + $(prefix+'H').value + ' ' + segVal(prefix+'Unit');
+  const requested = calcLabel('Requested') + ': ' + calcNumber($(prefix+'W').value + ' × ' + $(prefix+'H').value) + ' ' + calcLabel(segVal(prefix+'Unit'));
   const summary = flex
     ? [requested, fText,
-       'Area per piece: ' + $('fEach').textContent + ' sq ft',
-       'Total area: ' + $('fM2').textContent + ' m²', 'Total frame edge: ' + $('fRun').textContent].join('\n')
-    : [requested, sText, 'Screens: ' + $('sQ').value, 'Cabinet layout: ' + $('sSub').textContent,
-       'Total area: ' + $('sAreaFt').textContent + $('sArea').textContent,
-       'Aspect ratio: ' + $('sRatio').textContent, 'Viewing distance: ' + $('sView').textContent,
-       'Typical brightness: ' + $('sBright').textContent].join('\n');
+       calcLabel('Area per piece') + ': ' + $('fEach').textContent + ' ' + calcLabel('sq ft'),
+       calcLabel('Total area') + ': ' + $('fM2').textContent + ' ' + calcLabel('m²'), calcLabel('Total frame edge') + ': ' + $('fRun').textContent].join('\n')
+    : [requested, sText, calcLabel('Screens') + ': ' + $('sQ').value, calcLabel('Cabinet layout') + ': ' + $('sSub').textContent,
+       calcLabel('Total area') + ': ' + $('sAreaFt').textContent + $('sArea').textContent,
+       calcLabel('Aspect ratio') + ': ' + $('sRatio').textContent, calcLabel('Viewing distance') + ': ' + $('sView').textContent,
+       calcLabel('Typical brightness') + ': ' + $('sBright').textContent].join('\n');
   return {type:flex ? 'Flex' : 'SMD',summary};
 }
 
@@ -427,10 +430,11 @@ $('share').onclick = async () => {
   if (tab === 'printing' && product && Object.hasOwn(window.stateartPrintCatalog?.products || {}, product)) {
     url.searchParams.set('product', product);
   }
-  const text = brief.summary + '\nStateart Smart Estimator ' + url.href;
+  const title=calcLabel('Stateart Smart Estimator');
+  const text = brief.summary + '\n'+title+' ' + url.href;
   if (navigator.share) {
     try {
-      await navigator.share({title:'Stateart Smart Estimator',text});
+      await navigator.share({title,text});
       return;
     } catch (error) {
       if (error.name === 'AbortError') return;

@@ -253,18 +253,19 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
     const quantity = designs * copies;
     const item = products[product];
     const price = quotes.find(row => row.copies === copies);
-    const lines = ['Printing - ' + item.label[0]];
+    const lang = locale === 2 ? 2 : 0;
+    const lines = [(lang ? 'پرنٹنگ' : 'Printing') + ' - ' + item.label[lang]];
     const chosen = element('dl','pp-specs');
     for (const [key,id] of Object.entries(spec)) {
       const field = fields[key];
       const value = field.options[id];
       chosen.append(element('dt','',field.label[locale]),element('dd','',value[locale]));
-      lines.push(field.label[0] + ': ' + value[0]);
+      lines.push(field.label[lang] + ': ' + value[lang]);
     }
     const breakdown = format.format(designs) + ' × ' + format.format(copies);
     chosen.append(element('dt','',t('designs')), element('dd','',format.format(designs)),
       element('dt','',t('copies')), element('dd','',format.format(copies)));
-    receipt.replaceChildren(element('p','pp-brand','Stateart   /   stateart.pk'),
+    receipt.replaceChildren(element('p','pp-brand',lang?'اسٹیٹ آرٹ   /   stateart.pk':'Stateart   /   stateart.pk'),
       element('h2','',t('sheet') + ' · ' + item.label[locale]),chosen);
     const quantityText = index => {
       const unit = item.unit[index];
@@ -272,16 +273,16 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
       return format.format(quantity) + ' ' + (quantity === 1 ? unit : plural[unit] || unit);
     };
     const count = quantityText(locale);
-    lines.push('Designs: ' + designs, 'Copies per design: ' + copies, 'Total quantity: ' + quantityText(0));
+    lines.push(labels.designs[lang]+': '+designs,labels.copies[lang]+': '+copies,(lang?'کل تعداد':'Total quantity')+': '+quantityText(lang));
     const total = element('strong','pp-value',price ? currency(price.total) : count);
     const detail = element('p','pp-detail');
-    detail.append(element('bdi','',price ? breakdown + ' = ' + count : breakdown));
+    detail.append(element('bdi','',price ? (locale===2 ? calcNumber(breakdown+' = '+format.format(quantity))+' '+item.unit[locale] : breakdown + ' = ' + count) : calcNumber(breakdown)));
     if (price) {
       total.dir = 'ltr';
       detail.append(' · ' + t('each') + ' ',element('bdi','',unitCost(price.unit)));
       lines.push(price.summary);
     } else {
-      lines.push('Price on request');
+      lines.push(lang?'قیمت درخواست پر':'Price on request');
     }
     summary = lines.join('\n');
     headline.replaceChildren(element('p','',price ? price.title : t('total')),total,detail);
