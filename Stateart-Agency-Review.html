@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stateart · Agency service review</title>
+<style>
+:root{--ink:#451638;--paper:#FFF8EF;--accent:#FFE600;--rule:#d2bfbf;--detail:#694f60;--white:#fff;--pad:clamp(16px,5vw,72px)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',sans-serif}
+.wrap{max-width:1264px;padding:0 var(--pad);margin:auto}
+header{background:var(--ink);color:var(--paper);padding:24px 0 36px}
+nav,.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav,.label,summary,.n{font:700 12px/1.4 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+nav{padding-bottom:32px}nav a,header span{color:var(--accent)}
+h1,h2,h3,p{margin:0}h1{font:400 clamp(42px,6vw,80px)/1 Georgia,serif;letter-spacing:-.045em}
+header p{margin-top:18px;max-width:71ch}h2{font-size:24px;letter-spacing:-.03em}h3{font-size:17px;line-height:1.3}
+section{padding:32px 0}a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:4px;background:var(--white);padding:9px 11px;min-width:0}
+button,select,summary{cursor:pointer}button{background:var(--accent);border-color:var(--ink);font-weight:650;padding:10px 18px}
+button:hover{color:var(--paper);background:var(--ink)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.line{border-bottom:2px solid var(--ink);padding-bottom:16px}.line strong{font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:32px minmax(185px,1fr) minmax(260px,1.6fr) 200px;gap:12px 18px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.n{padding-top:3px}.row p,.meta,.hint{font-size:15px;color:var(--detail)}.row a{font-size:14px}.decision{display:grid;gap:8px}.decision input{font-size:14px}
+.evidence{display:block;width:fit-content;margin:8px 0 0;font-size:12px;font-weight:650;color:var(--detail)}
+.limit{background:var(--accent);color:var(--ink);padding:1px 6px}
+.hint{margin:12px 0 2px}summary{padding:20px 0;border-block:1px solid var(--ink);font-size:14px}
+.departments{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin:20px 0 36px}.departments p{margin-top:6px}
+.controls{justify-content:start;margin:16px 0}textarea{width:100%;min-height:220px;font-size:15px}footer{padding:0 0 36px}
+@media(max-width:880px){.row{grid-template-columns:24px 1fr 200px;gap:8px 14px}.row p{grid-column:2}.decision{grid-column:3;grid-row:1/3}.evidence{margin-top:4px}}
+@media(max-width:620px){.row{grid-template-columns:20px 1fr}.decision{grid-column:2;grid-row:auto}.departments{grid-template-columns:1fr}nav{font-size:11px}.controls{gap:10px}.line{gap:6px}header{padding-bottom:26px}}
+@media print{.controls,nav a,button,.decision input:placeholder-shown{display:none}header{background:var(--paper);color:var(--ink)}header span{color:inherit}.row,.departments article{break-inside:avoid}textarea{display:none}#print{display:block!important;white-space:pre-wrap}}
+</style></head>
+<body><div style="padding:16px 4%;font:600 15px/1.7 system-ui;color:#272032;background:#faf4ea;text-align:left" dir="ltr"><a style="color:#6c2050" href="reports.html">All reports</a> &nbsp;·&nbsp; <a style="color:#6c2050" href="service-gaps.html">Interactive comparison</a> &nbsp;·&nbsp; <a style="color:#6c2050" href="Stateart-service-coverage-after-44.html">Latest coverage</a></div><header><div class="wrap">
+<nav>Stateart &nbsp; / &nbsp; Earlier review &nbsp; 01 <a href="#reply">Review answers ↓</a></nav>
+<h1>Agency <span>service review</span></h1>
+<p id="totals">Stateart offers 16 of the 18 services, including five with a partner. TV and radio advertising are excluded. TV and digital commercial production remain available.</p>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="review"><div class="line"><h2 id="review">Agency services</h2><strong id="progress" aria-live="polite"></strong></div>
+<p class="hint">These decisions come from Stateart. “Stateart” means the service is offered directly, without a claim that every step is in-house. Edits are private to this browser.</p>
+<p class="hint"><strong>Partner references</strong> · <a href="https://waraqlabs.com/" target="_blank" rel="noopener noreferrer">Waraq Labs ↗</a> describes software development and UX research. <a href="https://getdesign.io/" target="_blank" rel="noopener noreferrer">Get Design ↗</a> lists social media design, development and UX research. The five partner assignments come from Stateart. The websites do not independently confirm their full scope.</p>
+<noscript>Enable JavaScript to use the checklist.</noscript><div id="rows"></div>
+</section>
+<details><summary>Proposed navigation · 8 departments and 26 original service pages</summary>
+<p class="hint">Each original page appears once. The homepage and media planning are additional destinations. Keep the existing URLs and leave empty departments out of public navigation until their services are confirmed.</p>
+<div class="departments" id="map"></div>
+</details>
+<section id="reply"><h2>Your decisions</h2><p class="hint" id="storage">Copy your answers into the chat. Nothing is sent or published here.</p>
+<div class="controls"><button id="copy">Copy answers</button><button id="save">Save text file</button><span id="notice" role="status"></span></div>
+<textarea id="result" aria-label="Answers ready to copy" readonly></textarea><div hidden id="print"></div>
+</section>
+</main><footer class="wrap meta">Stateart · Internal planning only · 23 December 2026</footer>
+<script>
+const media='media-planning';
+const items=[
+['Advertising campaign strategy','Campaigns','Set the objective, define the audience and shape the creative idea.',media],
+['Media planning','Campaigns','Plan channels, schedules, production and measurement for the supported formats.',media],
+['TV advertising and buying','Copy correction','Remove offers to plan TV placements or book airtime. Keep commercial production under item 10.','tv-advertising'],
+['Radio advertising','Copy correction','Remove radio placement, airtime and radio campaign examples from English and Urdu pages.',media],
+['Newspaper advertising','Print media','Plan newspaper advertising around edition, size and publication dates.',media],
+['Billboard space booking','Copy correction','Booking is available. Revise the instruction that clients must book directly with the site owner. Quote space separately from print and installation.','billboard-advertising'],
+['Digital screen ad slots','Copy correction','Digital advertising slots are available. Separate screen airtime from hardware rental and installation.','outdoor-advertising'],
+['Facebook, Instagram and Google Ads','Paid media','Manage paid campaigns with a delivery partner. Separate ad spend from management fees.','digital-marketing'],
+['Social media management','Digital marketing','Agree on the platforms and ongoing account responsibilities with the partner.','digital-marketing'],
+['TVC and DVC production','Production','Produce TV and digital commercials. Broadcast placement and TV airtime buying are excluded.','video-production'],
+['Commercial photography','Production','Include commercial photography as a client service.'],
+['Influencer marketing','Campaigns','Plan creator briefs around the audience, product and launch date.','public-relations'],
+['Public relations','Campaigns','Prepare press material and coordinate publication outreach.','public-relations'],
+['Roadshows and product sampling','Activations','Plan roadshows and sampling around locations, dates and the product trial.','brand-activations'],
+['Market research','Research','Define the audience, research question and deliverables with the partner.'],
+['Website and app development','Development','Stateart confirmed website and application development outside the five named partner services.'],
+['SEO for clients','Digital marketing','Offer search engine optimisation with the delivery partner.'],
+['Animation and motion graphics','Production','Agree on animation style, duration and delivery formats with the partner.']
+];
+const groups=[
+['Advertising & Strategy','Homepage|/'],
+['Media Planning & Buying','Media planning|media-planning'],
+['Creative & Branding','Branding|branding','Custom calligraphy|custom-calligraphy'],
+['Digital Marketing'],['Production & Films'],
+['Outdoor & Signage','Outdoor advertising|outdoor-advertising','Billboards|billboard-advertising','Signage|signage','3D sign boards|3d-sign-boards','Vehicle branding|vehicle-branding','Retail branding|retail-branding','SMD screens|smd-screens'],
+['Events & Activations','Events and stages|events-stages','Exhibition stands|exhibition-stands','Exhibition stall fabrication|exhibition-stall-fabrication','Festive décor|festive-decor','Lights|lights'],
+['Printing & Fabrication','Printing|printing','Flex printing|flex-printing','Packaging|packaging','Albums|albums','Flags|flags','Corporate gifts|corporate-gifts','Trophies|trophies','Medals|medals','Architectural models|architectural-models','Interiors and fit-outs|interiors-fit-outs','Sculptures and monuments|sculptures-monuments','Project execution|project-execution']
+];
+const $=id=>document.getElementById(id);
+const link=(name,slug)=>'<a target="_blank" rel="noopener noreferrer" href="https://stateart.pk'+(slug==='/'?'/':'/services/'+slug+'/')+'">'+name+' ↗</a>';
+const num=i=>String(i+1).padStart(2,'0');
+$('map').innerHTML=groups.map(([title,...pages],i)=>`<article><h3>${num(i)} &nbsp; ${title}</h3><p>${pages.map(p=>link(...p.split('|'))).join(' · ')||'No dedicated page in the original 26.'}</p>${i===1?'<p class="meta">Include newspaper ads, billboard bookings and screen slots. Exclude TV and radio placements.</p>':''}</article>`).join('');
+const options=['Pending','Stateart','With partner','Unavailable'];
+const key='stateart.step01.confirmed.20261223';
+const initial=i=>[3,4].includes(i)?'Unavailable':[8,9,15,17,18].includes(i)?'With partner':'Stateart';
+let stored=[];
+try{stored=JSON.parse(localStorage.getItem(key)||'[]')||[]}catch{}
+const rows=items.map(([name,status,question,page],i)=>{
+ const row=document.createElement('article');
+ row.className='row';
+ row.innerHTML=`<span class="n">${num(i)}</span><div><h3>${name}</h3><span class="evidence ${status==='Existing limit'?'limit':''}">${status}</span></div><p>${question} ${page?link('See page',page):''}</p><div class="decision"><select aria-label="Delivery for ${name}"></select><input aria-label="Scope note for ${name}" placeholder="Optional scope note"></div>`;
+ const select=row.querySelector('select'),note=row.querySelector('input');
+ options.forEach(v=>select.add(new Option(v,v)));
+ select.value=options.includes(stored[i]?.[0])?stored[i][0]:initial(i+1);
+ if(status==='Copy correction') row.querySelector('.evidence').classList.add('limit');
+ note.value=stored[i]?.[1]||'';
+ $('rows').append(row);
+ return [select,note];
+});
+function update(){
+ const values=rows.map(([s,n])=>[s.value,n.value]);
+ const count=v=>values.filter(([value])=>value===v).length;
+ $('totals').textContent=(count('Stateart')+count('With partner'))+' services offered · '+count('Stateart')+' by Stateart · '+count('With partner')+' with a partner · '+count('Unavailable')+' unavailable · '+count('Pending')+' pending';
+ $('progress').textContent=values.filter(([v])=>v!=='Pending').length+' / 18 decisions';
+ $('notice').textContent='';
+ const lines=options.slice(1).concat(options[0]).map(status=>{
+  const matches=values.flatMap(([v,n],i)=>v===status?[num(i)+' '+items[i][0]+(n.trim()?' — '+n.trim():'')]:[]);
+  return matches.length?[status,...matches].join('\n'):'';
+ });
+ $('result').value=['Stateart agency services · Step 01',$('totals').textContent,'Partner references · https://waraqlabs.com/ and https://getdesign.io/',...lines].filter(Boolean).join('\n\n');
+ $('print').textContent=$('result').value;
+ try{
+  localStorage.setItem(key,JSON.stringify(values));
+  $('storage').textContent='Saved in this browser only. Copy your answers into the chat or save a text file. Nothing is sent or published here.';
+ }catch{$('storage').textContent='Browser storage is unavailable. Copy or save your answers before closing this file.'}
+}
+$('rows').addEventListener('input',update);update();
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('result').value);$('notice').textContent='Answers copied.'}
+ catch{$('result').focus();$('result').select();$('notice').textContent='Press Ctrl+C to copy the selected text.'}
+};
+$('save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([$ ('result').value],{type:'text/plain;charset=utf-8'}));
+ a.download='Stateart-agency-decisions.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+</script></body></html>
