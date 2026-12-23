@@ -18,4 +18,26 @@ check( '' === stateart_style_css( array( 'h2_color' => 'red;}</style><script>', 
 $html = stateart_style_inject( '<head><link></head><body>', ':root{--navy:#000}' );
 check( '<head><link><style id="stateart-style">:root{--navy:#000}</style></head><body>' === $html, 'injected last in head' );
 check( '<head></head>' === stateart_style_inject( '<head></head>', '' ), 'no empty style tag' );
+function lum( $h ) { $v = array(); foreach ( str_split( substr( $h, 1 ), 2 ) as $x ) { $c = hexdec( $x ) / 255; $v[] = $c <= .03928 ? $c / 12.92 : pow( ( $c + .055 ) / 1.055, 2.4 ); } return .2126 * $v[0] + .7152 * $v[1] + .0722 * $v[2]; }
+function ratio( $a, $b ) { $x = lum( $a ); $y = lum( $b ); return ( max( $x, $y ) + .05 ) / ( min( $x, $y ) + .05 ); }
+$palettes = stateart_style_palettes();
+check( array( 'current', 'original', 'emerald', 'charcoal', 'terracotta' ) === array_keys( $palettes ), 'five palettes' );
+foreach ( $palettes as $slug => $palette ) {
+	$c = $palette['colors'];
+	check( ratio( $c['navy'], $c['paper'] ) >= 7, "$slug headings readable" );
+	check( ratio( $c['mute'], $c['paper'] ) >= 4.5, "$slug muted text readable" );
+	check( ratio( $c['navy'], $c['yellow'] ) >= 4.5, "$slug button text readable" );
+}
+check( '' === stateart_style_css( array( 'palette' => 'current' ) ), 'current palette prints nothing' );
+check( '' === stateart_style_css( array( 'palette' => 'nope' ) ), 'unknown palette ignored' );
+$css = stateart_style_css( array( 'palette' => 'original' ) );
+check( str_contains( $css, '--navy:#1a2a5e' ) && str_contains( $css, '--paper:#ffffff' ) && str_contains( $css, '--ink-3:#26335e' ), 'original palette applies' );
+$css = stateart_style_css( array( 'palette' => 'emerald', 'yellow' => '#ff0000' ) );
+check( str_contains( $css, '--navy:#0f3d33' ) && str_contains( $css, '--yellow:#ff0000' ), 'single picker overrides palette' );
+$bar = stateart_style_switcher_html( $palettes, 'https://x.test/wp-admin/customize.php?a=1&b=2' );
+foreach ( array_keys( $palettes ) as $slug ) { check( str_contains( $bar, 'data-palette="' . $slug . '"' ), "switcher has $slug" ); }
+check( str_contains( $bar, '"--navy":"#0f3d33"' ) && str_contains( $bar, 'data-palette=""' ), 'colours and reset' );
+check( str_contains( $bar, 'a=1&amp;b=2' ), 'link escaped' );
 echo "PASS style controls\n";
+
+

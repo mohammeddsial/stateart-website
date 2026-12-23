@@ -103,7 +103,7 @@ function stateart_estimator_link( $tab = '' ) {
         $url = add_query_arg( 'tab', $tab, $url );
     }
     ?>
-    <li style="padding:0;background:#ffe600;color:#451638"><a style="display:block;padding:12px 18px;font-weight:600" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Smart Estimator', 'stateart' ); ?> <span aria-hidden="true">↗</span></a></li>
+    <li style="padding:0;background:var(--yellow,#ffe600);color:var(--navy,#451638)"><a style="display:block;padding:12px 18px;font-weight:600" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Smart Estimator', 'stateart' ); ?> <span aria-hidden="true">↗</span></a></li>
     <?php
 }
 

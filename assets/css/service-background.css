@@ -3,7 +3,7 @@
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  background:#FFF8EF;
+  background:var(--paper);
   --scene-position:75% 50%;
   --shade:linear-gradient(90deg,rgba(255,248,239,.98),rgba(255,248,239,.94) 30%,rgba(255,248,239,.86) 49%,rgba(255,248,239,.06) 73%,transparent 90%);
 }
@@ -21,12 +21,12 @@
   padding-right:48%;
 }
 .service-intro>.cs-hero.svc-hero {gap:28px;padding-bottom:0}
-.service-intro .cs-title {color:#592D4D;font-size:clamp(42px,4.75vw,90px);max-width:100%;text-wrap:balance;overflow-wrap:break-word}
-.service-intro .cs-title .k,.service-intro .cs-statement {color:#451638}
-.service-intro .cs-tags li {background:#FFF8EFd9;border:1px solid #45163825}
+.service-intro .cs-title {color:var(--ink-2);font-size:clamp(42px,4.75vw,90px);max-width:100%;text-wrap:balance;overflow-wrap:break-word}
+.service-intro .cs-title .k,.service-intro .cs-statement {color:var(--navy)}
+.service-intro .cs-tags li {background:color-mix(in srgb,var(--paper) 85.1%,transparent);border:1px solid color-mix(in srgb,var(--navy) 14.51%,transparent)}
 .service-intro>.cs-statement {padding-block:clamp(36px,4vw,68px) clamp(48px,5vw,92px)}
 .service-intro .cs-statement h2 {font-size:clamp(28px,2.6vw,52px);max-width:26ch}
-.service-intro .cs-statement .w:not(.lit) {color:#76566B}
+.service-intro .cs-statement .w:not(.lit) {color:var(--mute)}
 .service-intro .cs-lead {margin-top:24px;max-width:50ch}
 @media(min-width:961px){
   .service-intro:not([style*="oz-developers-1.webp"])::before,
@@ -39,18 +39,18 @@
   }
 }
 @media(max-width:960px){
-  .service-intro {--shade:linear-gradient(90deg,#FFF8EFf7 25%,#FFF8EFdf 60%,transparent 98%)}
+  .service-intro {--shade:linear-gradient(90deg,color-mix(in srgb,var(--paper) 96.86%,transparent) 25%,color-mix(in srgb,var(--paper) 87.45%,transparent) 60%,transparent 98%)}
   .service-intro>.cs-hero.svc-hero,.service-intro>.cs-statement {padding-right:36%}
 }
 @media(max-width:720px){
-  .service-intro {--shade:none;background:#FFF8EF;padding-top:calc(70px + 53vw)}
+  .service-intro {--shade:none;background:var(--paper);padding-top:calc(70px + 53vw)}
   .service-intro::before,.service-intro::after {
     bottom:auto;height:66.667vw;background-position:50% 50%;
     mask-image:linear-gradient(black 65%,transparent 100%);
   }
   .service-intro::after {mask-image:linear-gradient(transparent 58%,#0008 77%,transparent 98%)}
   .service-intro>.cs-hero.svc-hero,.service-intro>.cs-statement {padding-right:var(--pad)}
-  .service-intro>.cs-hero.svc-hero {padding-top:42px;gap:20px;background:linear-gradient(transparent,#FFF8EFed 78px,#FFF8EF 150px)}
+  .service-intro>.cs-hero.svc-hero {padding-top:42px;gap:20px;background:linear-gradient(transparent,color-mix(in srgb,var(--paper) 92.94%,transparent) 78px,var(--paper) 150px)}
   .service-intro .cs-title {font-size:clamp(35px,8.6vw,54px)}
   .service-intro .cs-tags li {padding:8px 12px}
 }
