@@ -8,17 +8,25 @@
  if(!field||!options||!emailField)return;
  let last='';
  const giftType='Corporate gifts & awards';
- let designInput, designHint, designClear;
+ let designInput, designHint, designClear,designService;
+ function prepareDesign(service,file,expected){
+  designService=service;
+  if(designInput){
+   designInput.value='';
+   designInput.disabled=false;
+   designInput.closest('label').hidden=false;
+  }
+  showDesign(file,expected||!!file);
+ }
  function showDesign(file,expected=false){
+  const artwork=designService!==giftType;
   if(!designInput){
    const label=document.createElement('label');
    const title=document.createElement('span');
    title.className='field-label';
    title.textContent=urQuote?'ڈیزائن فائل (اختیاری)':'Design file (optional)';
    designInput=document.createElement('input');
-   designInput.name='gift-design';
    designInput.type='file';
-   designInput.accept='.pdf,.jpg,.jpeg,.png';
    designInput.setAttribute('aria-describedby','gift-file-hint');
    designHint=document.createElement('span');
    designHint.id='gift-file-hint';
@@ -33,7 +41,7 @@
    field.closest('label').after(label,designClear);
    function updateService(){
     if(!designInput)return;
-    const active=[...options.querySelectorAll('input:checked')].some(el=>el.value===giftType);
+    const active=[...options.querySelectorAll('input:checked')].some(el=>el.value===designService);
     designInput.disabled=!active;
     if(!active){designInput.value='';showDesign()}
     designInput.closest('label').hidden=!active;
@@ -44,6 +52,8 @@
     label.remove();designClear.remove();designInput=null;
    },{once:true});
   }
+  designInput.name=artwork?'quote-design':'gift-design';
+  designInput.accept=artwork?'.jpg,.jpeg,.png,.webp':'.pdf,.jpg,.jpeg,.png';
   if(file && !designInput.files.length){
    try{
     const transfer=new DataTransfer();
@@ -53,11 +63,14 @@
   }
   const item=designInput.files[0];
   const missing=expected&&!item;
-  const invalid=item&&(!/\.(pdf|png|jpe?g)$/i.test(item.name)||!item.size||item.size>5242880);
+  const invalid=item&&(!item.size || (artwork
+   ? (!/\.(webp|png|jpe?g)$/i.test(item.name)||item.size>10485760)
+   : (!/\.(pdf|png|jpe?g)$/i.test(item.name)||item.size>5242880)));
+  const imageHint=urQuote?'جے پی جی، پی این جی یا ویب پی، زیادہ سے زیادہ ۱۰ ایم بی۔':'JPG, PNG or WebP up to 10 MB.';
   const error=missing?(urQuote?'فائل دوبارہ منتخب کریں یا فائل کے بغیر جاری رکھیں۔':'Reselect the design file or continue without it.'):
-   invalid?(urQuote?'۵ ایم بی تک پی ڈی ایف، جے پی جی یا پی این جی منتخب کریں۔':'Choose a PDF, JPG or PNG up to 5 MB.'):'';
+   invalid?(artwork?imageHint:(urQuote?'۵ ایم بی تک پی ڈی ایف، جے پی جی یا پی این جی منتخب کریں۔':'Choose a PDF, JPG or PNG up to 5 MB.')):'';
   designInput.setCustomValidity(error);
-  designHint.textContent=error||(urQuote?'پی ڈی ایف، جے پی جی یا پی این جی، زیادہ سے زیادہ ۵ ایم بی۔':'PDF, JPG or PNG up to 5 MB.');
+  designHint.textContent=error||(artwork?(item?(urQuote?'یہ ڈیزائن درخواست کے ساتھ اسٹیٹ آرٹ کو بھیجا جائے گا۔':'This design will be sent to Stateart with your request.'):imageHint):(urQuote?'پی ڈی ایف، جے پی جی یا پی این جی، زیادہ سے زیادہ ۵ ایم بی۔':'PDF, JPG or PNG up to 5 MB.'));
   designClear.hidden=!item&&!missing;
   designClear.textContent=missing?(urQuote?'فائل کے بغیر جاری رکھیں':'Continue without file'):(urQuote?'فائل ہٹائیں':'Remove file');
  }
@@ -191,7 +204,13 @@
   }
   box.checked = true;
   box.dispatchEvent(new Event('change',{bubbles:true}));
-  if(type===giftType)showDesign(design,expected);
+  if(type===giftType||special)prepareDesign(special?label:giftType,design,expected);
+  else if(designInput){
+   designInput.value='';
+   designInput.disabled=true;
+   designInput.closest('label').hidden=true;
+   designClear.hidden=true;
+  }
   clearContact();
   if (/^[a-f0-9]{32}$/.test(waRef)) {
     const receipt = document.createElement('label');

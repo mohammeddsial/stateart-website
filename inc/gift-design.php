@@ -1,6 +1,30 @@
 <?php
-/** Optional corporate-gift artwork, sent only to the team with the existing brief. */
+/** Estimator attachments. Flex and SMD originals stay in Desk, separate from gift email attachments. */
 defined( 'ABSPATH' ) || exit;
+
+add_filter(
+	'rest_request_before_callbacks',
+	static function ( $response, $handler, $request ) {
+		$files = $request->get_file_params();
+		$file  = $files['quote-design'] ?? null;
+		if ( is_wp_error( $response ) || ! $file || UPLOAD_ERR_NO_FILE === ( $file['error'] ?? null ) ) {
+			return $response;
+		}
+		$route = $request->get_route();
+		$cf7   = '/contact-form-7/v1/contact-forms/' . stateart_cf7_id() . '/feedback' === $route;
+		if ( ! $cf7 && '/stateart/v1/brief' !== $route ) {
+			return $response;
+		}
+		$body   = $request->get_body_params();
+		$result = apply_filters( 'stateart_prepare_client_design', false, $file, $body[ $cf7 ? 'your-services' : 'services' ] ?? '', $request );
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+		return true === $result ? $response : new WP_Error( 'design_unavailable', 'Cannot attach this design right now.', array( 'status' => 503 ) );
+	},
+	10,
+	3
+);
 
 function stateart_gift_attachment( $files, $services ) {
 	$file = $files['gift-design'] ?? null;

@@ -48,7 +48,7 @@ function ProjectCalculator({children,urdu}:PaneProps){
   );
 }
 
-// Artwork is local to this pane. Never include it in a brief, share URL or stored draft.
+// Keep each original in its own picker. Only a quotation request may transfer it.
 function ArtworkPreview({screen=false,locale}:{screen?:boolean;locale:Locale}){
   const t=labels(locale);
   const id=screen?'sArtwork':'fArtwork';
@@ -63,7 +63,7 @@ function ArtworkPreview({screen=false,locale}:{screen?:boolean;locale:Locale}){
     const url=URL.createObjectURL(file);
     const image=new Image();
     image.onload=()=>setSrc(url);
-    image.onerror=()=>{setError('format');setFile(null)};
+    image.onerror=()=>{if(picker.current)picker.current.value='';setError('format');setFile(null)};
     image.src=url;
     return ()=>{
       image.onload=image.onerror=null;
@@ -82,10 +82,12 @@ function ArtworkPreview({screen=false,locale}:{screen?:boolean;locale:Locale}){
       <input hidden type="file" id={id} ref={picker} accept="image/jpeg,image/png,image/webp"
         aria-label={add} onChange={e=>{
           const chosen=e.currentTarget.files?.[0];
-          e.currentTarget.value='';
           if(!chosen)return;
-          if(!['image/jpeg','image/png','image/webp'].includes(chosen.type))return setError('format');
-          if(chosen.size>10*1024*1024)return setError('size');
+          if(!['image/jpeg','image/png','image/webp'].includes(chosen.type)||!chosen.size||chosen.size>10*1024*1024){
+            e.currentTarget.value='';
+            setFile(null);
+            return setError(chosen.size>10*1024*1024?'size':'format');
+          }
           setError(null);
           setFile(chosen);
         }}/>
@@ -95,12 +97,15 @@ function ArtworkPreview({screen=false,locale}:{screen?:boolean;locale:Locale}){
         </svg>{file?replace:add}
       </button>
       {file && <button type="button" className="art-remove" onClick={()=>{
+        if(picker.current)picker.current.value='';
         setFile(null);setError(null);button.current?.focus({preventScroll:true});
       }}>{t('Remove','Hataein','ہٹائیں')}</button>}
     </div>
     <p className="note" id={id+'Hint'}>
       {!file && <><bdi dir="ltr">JPG, PNG, WebP · 10 MB</bdi><br/></>}
-      {t('Preview only. Your image stays on this device.','Sirf preview ke liye. Tasveer yahin rahegi.','صرف پیش منظر کے لیے۔ تصویر اسی ڈیوائس پر رہے گی۔')}
+      {t('Your design goes to Stateart when you submit the quote request. You can remove it first.',
+        'Quotation ki darkhwast bhejne par design Stateart ko milega. Aap pehle isay hata sakte hain.',
+        'کوٹیشن کی درخواست بھیجنے پر ڈیزائن اسٹیٹ آرٹ کو ملے گا۔ آپ اسے پہلے ہٹا سکتے ہیں۔')}
     </p>
     {error && <p role="alert">{error==='size'
       ?t('Choose an image up to 10 MB.','10 MB tak ki tasveer chunein.','۱۰ ایم بی تک کی تصویر منتخب کریں۔')

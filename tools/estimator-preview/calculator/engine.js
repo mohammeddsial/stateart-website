@@ -357,7 +357,8 @@ function calculatorBrief() {
        calcLabel('Total area') + ': ' + $('sAreaFt').textContent + $('sArea').textContent,
        calcLabel('Aspect ratio') + ': ' + $('sRatio').textContent, calcLabel('Viewing distance') + ': ' + $('sView').textContent,
        calcLabel('Typical brightness') + ': ' + $('sBright').textContent].join('\n');
-  return {type:flex ? 'Flex' : 'SMD',summary};
+  const design=$(prefix+'Artwork')?.files?.[0];
+  return {type:flex ? 'Flex' : 'SMD',summary,design};
 }
 
 const clientEmail = $('clientEmail');
