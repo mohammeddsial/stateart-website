@@ -36,7 +36,7 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
     await p.waitForFunction(id=>document.querySelector('#service').value===id,id);
   };
   const ids=await p.locator('.directory-list button').evaluateAll(rows=>rows.map(n=>n.dataset.id));
-  assert.equal(ids.length,26);
+  assert.equal(ids.length,38);
   const products=await p.locator('#printProduct option').evaluateAll(rows=>rows.map(n=>n.value));
   assert.equal(products.length,22);
   for(const width of [390,1440,320]){
@@ -76,7 +76,7 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
         }
       }
     }
-    console.log('PASS',width,'Urdu results: 26 services, 21 print products and general printing');
+    console.log('PASS',width,'Urdu results: 38 services, 21 print products and general printing');
   }
   assert.deepEqual(errors,[]);
   await p.close();
