@@ -113,7 +113,7 @@
 
 /* ---------- full-screen sections with a short scroll hold ---------- */
 @media (min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
- .hold::after{content:"";display:block;height:220px}
+ .hold::after{content:"";display:block;height:var(--hold-end,220px)}
  .hold>.screen{position:sticky;top:0;box-sizing:border-box;min-height:100vh;align-content:safe center;padding-top:96px;padding-bottom:40px}
  .reveal-wrap .intro{min-height:100vh;align-content:safe center}
  /* about two wheel notches on the agency section before the services panel starts to rise */
@@ -208,6 +208,12 @@
 @keyframes slide-zoom{from{transform:scale(1.28)}to{transform:scale(1)}}
 @keyframes slide-copy{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.svc-slide{position:relative}}
+
+/* narrower desktops: shorter tour, so the pinned estimator stays in view */
+@media (min-width:901px) and (max-width:1199px) and (min-height:600px){
+ .screen .tour-steps span{display:none}
+ .screen .tour-stage{height:clamp(300px,calc(100vh - 430px),520px)}
+}
 
 /* ---------- wide screens: tour steps beside the screen, so the whole tour fits ---------- */
 @media (min-width:1200px){

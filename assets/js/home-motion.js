@@ -104,6 +104,8 @@
   const back=tour.querySelector('.tour-back'),next=tour.querySelector('.tour-next'),label=next.textContent;
   const WIDTH=1280,HEIGHT=1420,EDGE=20,PHONE_VIEW=340;
   let at=0;
+  /* replaced on desktop, where the page scroll drives the tour */
+  let go=i=>{at=i;show()};
   /* put the tooltip beside the highlighted area, wherever there is room, with its arrow on it */
   const GAP_TIP=16,PAD=12;
   const point=(box,sw,sh)=>{
@@ -125,7 +127,7 @@
    tip.style.setProperty('--ax',within(cx-l,0,tw)+'px');
    tip.style.setProperty('--ay',within(cy-t,0,th)+'px');
   };
-  steps.forEach((li,i)=>li.firstElementChild.addEventListener('click',()=>{at=i;show()}));
+  steps.forEach((li,i)=>li.firstElementChild.addEventListener('click',()=>go(i)));
   const show=()=>{
    const [x,y,w,h]=steps[at].dataset.rect.split(',').map(Number);
    const sw=stage.clientWidth,sh=sw<700?PHONE_VIEW:stage.clientHeight;
@@ -142,8 +144,21 @@
    next.textContent=at===steps.length-1?next.dataset.again:label;
    point({left:tx+x*k,top:ty+y*k,width:w*k,height:h*k},sw,sh);
   };
-  next.addEventListener('click',()=>{at=(at+1)%steps.length;show()});
-  back.addEventListener('click',()=>{at=Math.max(0,at-1);show()});
+  next.addEventListener('click',()=>go((at+1)%steps.length));
+  back.addEventListener('click',()=>go(Math.max(0,at-1)));
+  /* about one mouse wheel notch per step, so the section holds for four notches */
+  const NOTCH=110;
+  tour.scrollWithPage=(section,hold)=>{
+   hold.style.setProperty('--hold-end',steps.length*NOTCH+'px');
+   const start=()=>hold.getBoundingClientRect().top+scrollY-parseFloat(section.style.top||0);
+   const follow=()=>{
+    const step=Math.max(0,Math.min(steps.length-1,Math.floor((scrollY-start())/NOTCH)));
+    if(step!==at){at=step;show()}
+   };
+   go=i=>{at=i;show();scrollTo({top:start()+i*NOTCH+NOTCH/2,behavior:'instant'})};
+   addEventListener('scroll',follow,{passive:true});
+   follow();
+  };
   new ResizeObserver(show).observe(stage);
   tour.classList.add('ready');
  }
@@ -182,6 +197,11 @@
    box.before(hold);hold.append(box);
    box.classList.add('screen');
    pinAll.observe(box);
+   const guided=box.querySelector('.tour');
+   if(guided&&guided.scrollWithPage){
+    box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px';
+    guided.scrollWithPage(box,hold);
+   }
   });
  }
 
