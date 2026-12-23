@@ -129,7 +129,7 @@ function stateart_fields() {
 
 	$f['hero_title'] = array( 'hero', __( 'Hero headline (new line = line break)', 'stateart' ), 'textarea', $d['hero']['title'] );
 	$f['hero_link']  = array( 'hero', __( 'Scroll link text', 'stateart' ), 'text', $d['hero']['link'] );
-	$f['hero_tagline'] = array( 'hero', __( 'Line under the hero logo (empty = hidden)', 'stateart' ), 'text', 'Print · Signage · Advertising' );
+	$f['hero_tagline'] = array( 'hero', __( 'Line under the hero logo (empty = hidden)', 'stateart' ), 'text', 'Advertising · Media · Print' );
 	$f['hero_video'] = array( 'hero', __( 'Hero video (MP4, optional). When set it plays instead of the slideshow; image 1 is shown while it loads.', 'stateart' ), 'video', '' );
 	for ( $i = 1; $i <= 8; $i++ ) {
 		/* translators: %d: slide number */
@@ -227,8 +227,8 @@ function stateart_fields() {
 	$f['cases_title']   = array( 'cases', __( 'Case studies page: grey words of the headline', 'stateart' ), 'text', $d['cases']['title'] );
 
 
-	$f['seo_title']       = array( 'seo', __( 'Home page title in Google (about 60 letters)', 'stateart' ), 'text', 'Stateart | Print, Signage & Advertising Company in Lahore' );
-	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is a print, signage, advertising and project execution company in Lahore, Pakistan. Branding, signage, printing and campaigns, from concept to concrete.' );
+	$f['seo_title']       = array( 'seo', __( 'Home page title in Google (about 60 letters)', 'stateart' ), 'text', 'Advertising & Media Agency in Lahore | Stateart' );
+	$f['seo_description'] = array( 'seo', __( 'Home page description in Google and AI answers (about 155 letters)', 'stateart' ), 'textarea', 'Stateart is an advertising and media agency in Lahore. We plan TV, radio, print and digital campaigns, produce videos and make signs and displays in-house.' );
 	$f['seo_image']       = array( 'seo', __( 'Share image for WhatsApp, Facebook, LinkedIn (1200 x 630)', 'stateart' ), 'image', stateart_asset( 'img/social-preview.png' ) );
 	$f['seo_city']        = array( 'seo', __( 'City', 'stateart' ), 'text', 'Lahore' );
 	$f['seo_phone']       = array( 'seo', __( 'Business phone with country code, e.g. +92 42 1234567 (shown on the Contact page and to Google and AI)', 'stateart' ), 'text', '+92 311 7778601' );
@@ -236,9 +236,9 @@ function stateart_fields() {
 	$f['seo_founded']     = array( 'seo', __( 'Year founded, e.g. 2009', 'stateart' ), 'text', '2006' );
 	$f['seo_alt_name']    = array( 'seo', __( 'Other name people search for, e.g. Stateart Pakistan', 'stateart' ), 'text', 'Stateart Pakistan' );
 	$f['seo_social']      = array( 'seo', __( 'Profile links, one per line (Facebook, X, LinkedIn, YouTube, Instagram, TikTok, Pinterest, Google Business Profile). Shown as icons in the footer and on the Contact page', 'stateart' ), 'textarea', "https://www.facebook.com/stateartpk/\nhttps://x.com/stateartpk\nhttps://www.linkedin.com/company/145615256/\nhttps://www.youtube.com/@stateartpk\nhttps://www.instagram.com/stateartpk/\nhttps://www.tiktok.com/@stateartpk\nhttps://www.pinterest.com/stateartpakistan/" );
-	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Printing\nSignage\nAdvertising\nBranding\nProject execution\nOutdoor advertising\nMedia planning" );
+	$f['seo_topics']      = array( 'seo', __( 'What you do, one per line (added to the service titles for Google and AI)', 'stateart' ), 'textarea', "Advertising\nMedia planning\nTV and radio advertising\nNewspaper and magazine advertising\nDigital marketing\nSocial media management\nVideo production\nBrand activations\nPR and influencer campaigns\nCampaign reporting\nPrinting\nSignage\nBranding\nProject execution\nOutdoor advertising" );
 	$f['faq']             = array( 'seo', __( 'Home page FAQ: one per line, Question | Answer (shown on the page and to Google and AI)', 'stateart' ), 'textarea', implode( "\n", array(
-		'What does Stateart do? | Stateart is a print, signage, advertising and project execution company in Lahore. We design, print, fabricate and install, from business cards and brochures to shop signboards, billboards and full branch rollouts.',
+		'What does Stateart do? | Stateart is an advertising and media agency in Lahore with in-house production. We plan campaigns, produce commercials, run digital ads and manage brand activations. We also print and install signs and retail displays.',
 		'Where is Stateart located? | Our office is at Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore. Production is at Royal Park, near Jin Plaza, Lakshami Chowk, McLeod Road, Lahore.',
 		'Do you design and produce in-house? | Yes. Our studio designs the work and our own production unit in Lahore prints and fabricates it, then our team installs it.',
 		'What signage do you make? | Shop front signboards, 3D acrylic and metal letters, LED and backlit signs, panaflex, office and wayfinding signs, and building signs.',

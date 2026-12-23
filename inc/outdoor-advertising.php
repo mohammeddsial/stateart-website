@@ -11,7 +11,7 @@ function stateart_outdoor_service( $service ) {
 	$service['phone'] = '+923117778601';
 	$service['faq'] = array(
 		array( 'What is outdoor advertising?', 'Outdoor advertising, also called out-of-home (OOH) advertising, puts a message in public places. A billboard reaches people passing one site, while branded vehicles carry the message along a route.' ),
-		array( 'How much does a billboard cost in Lahore?', 'The quote depends on the exact site, display size, lighting and booking dates. Ask for the cost of renting the space separately from artwork, printing, installation and removal. Send a location pin and dates to Stateart for an itemised quote.' ),
+		array( 'How much does a billboard cost in Lahore?', 'Book the space with the site owner. Rent depends on location, lighting and dates. Send Stateart the approved dimensions and a site photo for a separate design, printing and installation quote.' ),
 		array( 'Can Stateart print and install an ad on a site I have already booked?', 'Yes. Send the site dimensions, the media owner’s artwork specifications, the access window and a photo of the frame. We can quote for production and fitting separately.' ),
 		array( 'Who arranges permission for an outdoor display?', 'Agree with the site owner and installation team who will obtain the required permissions. We check the approved position, dates and access before installation. A proposed location is subject to availability.' ),
 		array( 'How soon can an outdoor campaign go live?', 'The schedule depends on site confirmation, artwork approval, production and installation access. Share your launch date and the number of sites so we can confirm the production deadline before you book.' ),

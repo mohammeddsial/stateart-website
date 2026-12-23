@@ -1,4 +1,71 @@
 {
+  "media-planning": {
+    "parent": "outdoor-advertising",
+    "title": "Media planning in Lahore",
+    "seo_title": "Media Planning for Lahore Campaigns",
+    "seo_description": "Plan TV, radio, press and digital advertising in Lahore. Stateart helps you choose channels, produce ads and measure campaign results.",
+    "cover": "oz-developers-4",
+    "heading": "Where will your customers see or hear your ad?",
+    "lead": "Start with your audience, budget and launch date. Stateart builds a media plan for Lahore campaigns with a channel mix, schedule, production list and a way to measure results.",
+    "buying": [
+      "Media and creative services",
+      [
+        [
+          "TV, radio and print advertising",
+          "Choose programmes and airtime for TV and radio, or editions and ad sizes for newspapers and magazines. We plan placements around the dates your offer runs."
+        ],
+        [
+          "Digital ads and social media management",
+          "We run Google and YouTube ads, manage social accounts and plan paid campaigns on Facebook, Instagram, TikTok and LinkedIn."
+        ],
+        [
+          "TV commercials, video and reels",
+          "A TV commercial has time to tell a story. For a short vertical reel, we bring the product and offer into the opening shot."
+        ],
+        [
+          "PR and influencer campaigns",
+          "We prepare press material, contact relevant publications and brief creators on the product, audience and release date."
+        ],
+        [
+          "Brand activations and in-store promotions",
+          "For a product trial, we plan sampling, staff activity and retail displays so shoppers can try the product where they buy it."
+        ],
+        [
+          "Campaign reporting and analytics",
+          "Compare spend and reach by channel. We report clicks, enquiries and confirmed orders separately when those records are available."
+        ]
+      ]
+    ],
+    "steps_title": "Sample brief for a Lahore store opening",
+    "steps": [
+      [
+        "Set the objective",
+        "Example brief. Bring families near Gulberg to a new shop on opening weekend. The shop has a display window and a product video. What can we run within the launch budget?"
+      ],
+      [
+        "Compare two placements",
+        "A radio spot can repeat the address during the drive home. An Instagram reel can show the entrance and link to directions. Compare airtime, ad spend and editing costs before splitting the budget."
+      ],
+      [
+        "Check what happened",
+        "Use a different offer code on each channel. Ask the shop team to record redemptions at checkout and compare them with the campaign spend."
+      ],
+      [
+        "Outdoor production",
+        "Clients arrange billboard, roadside and transit bookings with the media owner. We produce and install graphics for booked sites. Digital billboard and SMD airtime are outside our service."
+      ]
+    ],
+    "brief": "Send your objective, audience, locations, dates and budget range. Include any artwork or media space you already have.",
+    "related": [
+      "branding",
+      "Explore brand identity and design"
+    ],
+    "project": [
+      "oz-developers",
+      "OZ Developers outdoor campaign",
+      "See how one design changes between a roadside panel and a moving vehicle. This example shows the artwork and production."
+    ]
+  },
   "flex-printing": {
     "parent": "printing",
     "title": "Flex & panaflex printing in Lahore",
@@ -110,7 +177,7 @@
     "seo_title": "Billboard Advertising Costs in Lahore",
     "seo_description": "Compare billboard rental and printing costs in Lahore. Calculate the area of each face and check mounting, lighting and removal before booking.",
     "cover": "oz-developers-4",
-    "lead": "Compare billboard sites, print sizes and booking terms for a Lahore campaign. Use the face count to budget for both sides of a hoarding.",
+    "lead": "Book the billboard directly with the site owner. Stateart designs, prints and installs the artwork. Calculate the print area for one or both sides below.",
     "heading": "How to compare two locations",
     "steps": [
       [
@@ -119,7 +186,7 @@
       ],
       [
         "Separate rent from production",
-        "Record the site code, display dates and number of faces. List artwork adaptation, printing, mounting, lighting and removal on separate lines. Confirm availability and permissions before booking."
+        "Confirm rent, permits and display dates with the site owner. Ask Stateart to price artwork, printing, mounting and removal separately."
       ],
       [
         "Agree on proof of display",

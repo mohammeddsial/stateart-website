@@ -56,6 +56,10 @@ get_header();
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'intro_title' ) ); ?></h2>
   <div class="intro-foot">
     <p class="lines"><?php echo stateart_br( stateart_mod( 'intro_text' ) ); ?></p>
+    <?php $campaign_page = stateart_page( 'services/media-planning' ); ?>
+    <?php if ( $campaign_page && ! $campaign_page->post_password ) : ?>
+    <a class="u" href="<?php echo esc_url( get_permalink( $campaign_page ) ); ?>">Plan a campaign ↗</a>
+    <?php endif; ?>
   </div>
   <img class="intro-storefront" width="1280" height="853" src="<?php echo esc_url( get_template_directory_uri() . '/assets/css/stateart-storefront.jpeg' ); ?>" alt="Stateart shopfront with colourful window graphics and a pavement sign">
 </section>

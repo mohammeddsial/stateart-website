@@ -152,13 +152,20 @@ function stateart_ur_head( $html, $path ) {
 	$plain = static function ( $value ) {
 		return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( strip_tags( str_replace( '<br>', ' ', $value ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
 	};
-	$title = '/' === $path ? 'لاہور میں پرنٹنگ، سائن بورڈ اور اشتہارات' : $plain( $heading[1] );
+	$title = '/' === $path ? 'لاہور میں ایڈورٹائزنگ اور میڈیا ایجنسی' : $plain( $heading[1] );
+	// On the home and About pages the first paragraph is a short section label.
+	$agency_page = in_array( $path, array( '/', '/about/' ), true );
+	if ( $agency_page && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
+		$title = $plain( $translated[1] );
+	}
 	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
 		$title .= ' | اسٹیٹ آرٹ';
 	}
 	$desc = $title;
-	if ( '/' === $path ) {
-		$desc = 'لاہور میں اسٹیٹ آرٹ کی ٹیم ڈیزائن سے پرنٹنگ، سائن بورڈ کی تیاری اور تنصیب تک آپ کے منصوبے پر کام کرتی ہے۔ ہم پورے پاکستان میں خدمات فراہم کرتے ہیں۔';
+	if ( $agency_page && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {
+		$desc = $plain( $lead[1] );
+	} elseif ( $agency_page ) {
+		$desc = 'اسٹیٹ آرٹ لاہور کی ایڈورٹائزنگ اور میڈیا ایجنسی ہے۔ ہماری ٹیم اشتہاری مہم کی منصوبہ بندی، ڈیزائن، پرنٹنگ اور تنصیب کا کام خود کرتی ہے۔';
 	} elseif ( preg_match( '~<p\b[^>]*(?:class="[^"]*(?:cs-lead|jr-lead|page-lead)|data-t="intro)[^>]*>(.*?)</p>~is', $html, $lead ) ) {
 		$desc = $plain( $lead[1] ) ?: $title;
 	} elseif ( false !== strpos( $html, 'class="jr-body pad"' ) && preg_match( '~<meta\s+name=["\']description["\']\s+content="([^"]*\p{Arabic}[^"]*)"~iu', $html, $lead ) ) {

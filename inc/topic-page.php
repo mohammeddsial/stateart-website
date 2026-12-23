@@ -12,7 +12,13 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <?php if ( $calc_tab ) : ?><a class="calc-jump" href="#estimate"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="1" width="16" height="20" rx="3"/><path d="M6 6h8M6 11h.1m4 0h.1m4 0h.1M6 16h.1m4 0h.1m4 0h.1"/></svg><?php echo esc_html( $calc_label ); ?> calculator <span aria-hidden="true">↓</span></a><?php endif; ?>
 <section class="cs-hero svc-hero pad">
 <h1 class="cs-title"><span class="k"><?php echo esc_html( $heading ); ?></span> in Lahore</h1>
-<ul class="cs-tags"><?php stateart_calculator_link( $calc_tab ?: get_queried_object()->post_name ); ?><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?><li><a href="#contact">Get a quote ↓</a></li></ul>
+<ul class="cs-tags">
+<?php if ( ! empty( $topic['brief'] ) ) : ?>
+<li><a href="#pricing">Media services ↓</a></li>
+<?php else : ?>
+<?php stateart_calculator_link( $calc_tab ?: get_queried_object()->post_name ); ?><?php if ( ! $calc_tab ) : ?><li><a href="#estimate">Calculate quantities ↓</a></li><?php endif; ?>
+<?php endif; ?>
+<li><a href="#contact">Get a quote ↓</a></li></ul>
 </section>
 <section class="cs-statement pad"><h2 class="fill"><?php echo esc_html( $topic['heading'] ); ?></h2>
 <p class="cs-lead"><?php echo esc_html( $topic['lead'] ); ?></p></section></div>
@@ -56,7 +62,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <p><?php echo esc_html( $topic['project'][2] ); ?></p></div>
 </section>
 <?php endif; ?>
-<?php if ( ! $calc_tab ) : ?>
+<?php if ( ! $calc_tab && ! empty( $topic['labels'] ) ) : ?>
 <section class="cs-row pad service-guide" id="estimate"><h2>Quantity calculator</h2>
 <div class="cs-body">
 <form id="quantity" style="display:grid;gap:1rem;margin-bottom:2rem">
@@ -91,7 +97,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 </ul></div>
 </section>
 <?php endif; ?>
-<section class="cs-row pad service-guide"><h2>Before you order</h2><div class="cs-body"><ul class="sv-list">
+<section class="cs-row pad service-guide"><h2><?php echo esc_html( $topic['steps_title'] ?? 'Before you order' ); ?></h2><div class="cs-body"><ul class="sv-list">
 <?php foreach ( $topic['steps'] as $step ) : ?>
 <li><strong><?php echo esc_html( $step[0] ); ?></strong><br><?php echo esc_html( $step[1] ); ?></li>
 <?php endforeach; ?>
@@ -105,7 +111,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 </ul></div></section>
 <?php if ( $calc_tab ) : ?></div></div><?php endif; ?>
 <section class="cta pad" id="contact"><h2 class="fill">Request a quote</h2>
-<p>Share your measurements, quantity, location and deadline.</p>
+<p><?php echo esc_html( $topic['brief'] ?? 'Share your measurements, quantity, location and deadline.' ); ?></p>
 <a class="cta-btn" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Stateart ↗</a>
 <a class="u" href="tel:+923117778601">0311 7778601</a></section>
 </main>

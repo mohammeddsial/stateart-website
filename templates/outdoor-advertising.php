@@ -62,13 +62,13 @@ $s['guide'] = array(
 	'price_title'      => 'What does outdoor advertising cost in Lahore?',
 	'price_factors'    => array(
 		'Two billboards of the same size can have different prices. The location and booking period affect the rent. The artwork, materials and site access determine the cost of producing and fitting the display.',
-		'Media space. Compare the exact site, direction of view, lighting and start and end dates. If you have booked the space, send the booking specifications.',
+		'Arrange billboard, roadside and transit space with the media owner. Stateart handles artwork, printing and installation. We do not sell digital billboard or SMD screen airtime.',
 		'Design and production. List the sizes, quantities, print materials and number of artwork versions. A second layout for a vehicle changes the design work.',
 		'Installation and removal. Include transport, height, access hours and any lifting equipment. Agree on maintenance visits and a removal date before signing off.',
 	),
 	'quote_title'      => 'Get an outdoor advertising quote',
 	'quote_checklist'  => array( 'Send the location or route, dates, size and quantity.' ),
-	'quote_note'       => 'Include a site photo and tell us whether you already have artwork and media space.',
+	'quote_note'       => 'Include a photo of the site and the artwork specifications from the media owner.',
 	'office'           => array(
 		'phone'   => '0311 7778601',
 		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',

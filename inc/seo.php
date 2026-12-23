@@ -45,10 +45,10 @@ function stateart_seo_cut( $text, $len = 158 ) {
 /** Page-specific summaries shared by metadata and visible introductory text. */
 function stateart_page_summary( $page ) {
 	$summaries = array(
-		'about' => 'Stateart is a Lahore-based print, signage and advertising company. Meet the team behind our design, production and installation services.',
+		'about' => 'Meet the team at Stateart, a Lahore advertising and media agency. See how our designers, printers and installers turn campaign plans into finished work.',
 		'contact' => 'Contact Stateart in Lahore for printing, signage and advertising. Share your project size, quantity, location and deadline to request a quote.',
 		'how-we-work' => 'See how Stateart takes your project from brief and site survey through design, approval, production and installation in Lahore.',
-		'services' => 'Explore Stateart services in Lahore: printing, signage, outdoor advertising, branding, event setups, exhibition stands, packaging and fit-outs.',
+		'services' => 'Plan a campaign in Lahore with Stateart. Explore media planning, TV and radio ads, digital marketing, brand activations, printing and signage.',
 		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
 		'terms' => 'Terms for using the Stateart website: quotes and prices, project images, copyright, the details you send us and how to contact our Lahore office.',
 	);
@@ -162,7 +162,8 @@ add_filter(
 		/* Plain pages (About, Contact, How we work, FAQ): add what and where. */
 		if ( ! is_front_page() && is_page() && ! $title ) {
 			$t    = single_post_title( '', false );
-			$tail = ' | ' . __( 'Print & Signage in Lahore', 'stateart' ) . ' | ' . get_bloginfo( 'name' );
+			$focus = is_page( 'about' ) ? __( 'Advertising & Media Agency in Lahore', 'stateart' ) : __( 'Print & Signage in Lahore', 'stateart' );
+			$tail = ' | ' . $focus . ' | ' . get_bloginfo( 'name' );
 			if ( $t && false === mb_stripos( $t, 'Lahore' ) && mb_strlen( $t . $tail ) <= 65 ) {
 				return $t . $tail;
 			}
@@ -292,7 +293,7 @@ function stateart_schema( $p ) {
 				function ( $sv ) {
 					return array( '@type' => 'Offer', 'itemOffered' => array( '@type' => 'Service', 'name' => $sv['name'], 'url' => $sv['url'] ) );
 				},
-				stateart_services()
+				stateart_agent_services( false )
 			)
 		),
 	);
