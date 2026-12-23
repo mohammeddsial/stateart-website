@@ -1170,3 +1170,7 @@ html:not([dir=rtl]) .sa-panel .sa-dept-title{font-size:13px;letter-spacing:.075e
 @media(min-width:768px){
 .foot .foot-cols{grid-column:1/-1;grid-template-columns:minmax(0,4fr) minmax(0,1fr);margin-top:36px}
 }
+
+/* Footer links: underline only on hover and keyboard focus. */
+.foot a.u,.foot a .u{background-size:0 1px;background-position:0 100%}
+.foot a.u:hover,.foot a.u:focus-visible,.foot a:hover .u,.foot a:focus-visible .u{background-size:100% 1px}
