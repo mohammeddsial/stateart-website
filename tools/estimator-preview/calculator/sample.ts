@@ -61,7 +61,8 @@ export function createSamplePricing(options:(slug:string)=>Choices,locale:()=>Lo
     const s=service(isCard?'cards':'printing');
     const choice=options('printing');
     const material=spec.stock+spec.gsm;
-    let base:number,extras:number,usage='';
+    let base:number,extras:number,usage='',cheaperCopies:number|undefined;
+    const t=labels(locale());
     const size=isCard?'Card':spec.size?.toUpperCase();
     const sheet=(isCard && spec.size==='card' || product==='flyer' && ['A4','A5','A6','DL'].includes(size))
       && s.materials.some(m=>m.id===material) && ['none','matte','uv'].includes(spec.finish);
@@ -74,7 +75,13 @@ export function createSamplePricing(options:(slug:string)=>Choices,locale:()=>Lo
       if(result.error)return null;
       base=round(result.base*designs);
       extras=round(result.extras*designs);
-      usage=result.usage;
+      const method=result.process==='Digital'?t('Digital','Digital','ڈیجیٹل'):
+        result.process==='Offset'?t('Offset','Offset','آفسیٹ'):
+        result.process==='Bulk offset'?t('Bulk offset','Bulk offset','بلک آفسیٹ'):result.process;
+      usage=method+' · '+result.usage;
+      if(result.nudge && result.nudge.total<result.total && result.nudge.quantity*designs<=1_000_000){
+        cheaperCopies=result.nudge.quantity;
+      }
     }else{
       // Only a per-item example is available for the remaining print formats.
       base=quantity*20;
@@ -82,12 +89,11 @@ export function createSamplePricing(options:(slug:string)=>Choices,locale:()=>Lo
     }
     extras+=addonCost(s,choice,quantity,0);
     const result=sampleBreakdown(base,extras,locale());
-    const t=labels(locale());
     const note=sheet?t('Per design','Har design','فی ڈیزائن')+' · '+usage:
       t('Flat sample rate per item. Stock and finishing require review.',
         'Har item ka misali rate. Kaghaz aur finishing ki tasdeeq baqi hai.',
         'فی عدد نمونہ ریٹ۔ کاغذ اور فنشنگ کی قیمت کی تصدیق باقی ہے۔');
-    return result?{...result,copies,quantity,unit:round(result.total/quantity),note}:null;
+    return result?{...result,copies,quantity,unit:round(result.total/quantity),note,cheaperCopies}:null;
   }
   return {measured,print};
 }

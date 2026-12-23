@@ -25,6 +25,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
     each: ['Per item', 'Fi piece', 'فی عدد'],
     amount: ['Total', 'Kul', 'مجموعہ'],
     compare: ['Compare quantities', 'Tadaad ka muqabla', 'مختلف تعداد کا موازنہ'],
+    lower: ['Lower total', 'Kam kul qeemat', 'کم مجموعی قیمت'],
     pick: ['Set copies per design', 'Har design ki tadaad chunein', 'فی ڈیزائن تعداد منتخب کریں'],
     invalid: ['Enter whole numbers from 1 to 1,000,000.', '1 se 1,000,000 tak poore adad likhein.', '1 سے 10 لاکھ تک پورے عدد لکھیں۔'],
     limit: ['Choose up to 1,000,000 items in total.', 'Kul tadaad 10 lakh se zyada na ho.', 'کل تعداد 10 لاکھ سے زیادہ نہ ہو۔'],
@@ -203,7 +204,7 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
   }
 
   function compare(job, quotes) {
-    const choices = [...new Set([job.copies,...comparison(product)])]
+    const choices = [...new Set([job.copies,...comparison(product),...quotes.map(row=>row.copies)])]
       .filter(n => n * job.designs <= limit).sort((a,b) => a-b);
     table.hidden = choices.length < 2;
     if (table.hidden) return;
@@ -288,6 +289,12 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
     headline.replaceChildren(element('p','',price ? price.title : t('total')),total,detail);
     output.hidden = false;
     compare(job,quotes);
+    const saving = price && quotes.find(row=>row.copies===price.cheaperCopies && row.total<price.total);
+    if (saving) {
+      const suggestion=element('p','pp-saving',t('lower')+' · '+t('copies')+' ');
+      suggestion.append(element('bdi','',format.format(saving.copies)),' · ',element('bdi','',currency(saving.total)));
+      headline.append(suggestion);
+    }
     const status = price ? price.detail+'\n'+price.note : t('quote');
     note.textContent = [status,t('note')].filter(Boolean).join(' ');
   }
@@ -317,7 +324,13 @@ window.createPrintProducts = function createPrintProducts({form, onRefresh, pric
     }
     const job={spec,designs:Number(designs),copies:Number(copies)};
     const quantities=[...new Set([job.copies,...comparison(product)])].filter(n=>n*job.designs<=limit);
-    show(job,quantities.map(n=>pricing.print(product,job,n)).filter(Boolean));
+    const quotes=quantities.map(n=>pricing.print(product,job,n)).filter(Boolean);
+    const current=quotes.find(row=>row.copies===job.copies);
+    if (current?.cheaperCopies && !quantities.includes(current.cheaperCopies)) {
+      const alternative=pricing.print(product,job,current.cheaperCopies);
+      if (alternative && alternative.total<current.total) quotes.push(alternative);
+    }
+    show(job,quotes);
   }
 
   return {render,update,active,leave,brief() {

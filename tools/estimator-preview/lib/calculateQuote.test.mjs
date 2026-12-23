@@ -11,19 +11,55 @@ const quote=(change={},service=flyers)=>calculateQuote(card,{...defaults(service
 test('published mock defaults and line rounding',()=>{
   assert.deepEqual(validateCard(card),[]);
   for(const s of card.services) assert.ok(quote({},s).total>0);
-  assert.deepEqual(quote(),{base:13878, extras:2500, design:0, tax:2948.04,total:19326.04,unit:19.33,process:'Offset',usage:'6 up · 180 sheets incl. 8% waste'});
-  assert.equal(quote({double:false}).base,13320);
+  assert.deepEqual(quote(),{base:11502, extras:2500, design:0, tax:2520.36,total:16522.36,unit:16.52,process:'Digital',usage:'6 up · 180 sheets incl. 8% waste'});
+  assert.equal(quote({double:false}).base,9882);
   assert.equal(quote({addons:['uv','design','matte']}).extras,6500);
   assert.equal(quote({addons:['uv','design','matte']}).design,3000);
 });
 test('slab edges, MOQ, quantity and actual savings',()=>{
-  for(const [quantity,process] of [[500,'Digital'],[501,'Offset'],[5000,'Offset'],[5001,'Bulk offset']]) assert.equal(quote({quantity}).process,process);
+  for(const [quantity,process] of [[500,'Digital'],[501,'Digital'],[2116,'Digital'],[2117,'Offset'],[5000,'Offset'],[5001,'Bulk offset']]) assert.equal(quote({quantity}).process,process);
   for(const quantity of [0,1.1,1000001,NaN]) assert.ok(quote({quantity}).error);
   assert.ok(quote({quantity:99},cards).error);
   assert.equal(quote({quantity:799}).nudge,undefined);
-  assert.deepEqual(quote({quantity:950}).nudge,{quantity:1000,unit:19.33,total:19326.04});
+  assert.equal(quote({quantity:950}).nudge,undefined);
+  assert.deepEqual(quote({quantity:5000}).nudge,{quantity:5001,unit:15.02,total:75125.04});
+  assert.equal(quote({quantity:4999}).nudge.quantity,5001);
   assert.equal(quote({quantity:4800}).nudge.quantity,5000);
   assert.equal(quote({quantity:490,addons:['design']}).nudge.quantity,500);
+});
+test('the lowest eligible press depends on actual parent sheets and sides',()=>{
+  const run=(quantity,params={})=>calculateQuote({...card,tax:0},{...defaults(flyers),quantity,...params});
+  assert.equal(run(500).total,7001);
+  assert.equal(run(501).total,7067.40);
+  assert.equal(run(1000).total,14002);
+  assert.equal(run(5001).total,63665.29);
+  assert.equal(run(2117,{size:'A5'}).process,'Digital');
+  assert.equal(run(4233,{double:false}).process,'Digital');
+  assert.equal(run(4234,{double:false}).process,'Offset');
+  assert.equal(quote({quantity:5001},cards).process,'Digital');
+  assert.equal(quote({quantity:100000},cards).process,'Bulk offset');
+  assert.equal(run(501,{size:'Custom',width:570,height:900}).process,'Offset');
+  assert.equal(run(500,{size:'Custom',width:570,height:900}).process,'Digital');
+});
+test('sheet selection respects active minima, discounts and edits without relying on tier names or order',()=>{
+  const draft=structuredClone(card);
+  const tiers=draft.services[0].tiers;
+  const input=defaults(flyers);
+  const run=()=>calculateQuote(draft,input);
+  const offset=tiers[1];
+  offset.name='Other press';
+  offset.setup=0;
+  tiers.reverse();
+  assert.equal(run().process,'Other press');
+  offset.active=false;
+  assert.equal(run().process,'Digital');
+  offset.active=true;
+  offset.rate=20000;
+  assert.equal(run().process,'Digital');
+  offset.discount=10;
+  assert.equal(run().process,'Other press');
+  offset.min=1001;
+  assert.equal(run().process,'Digital');
 });
 test('custom dimensions include bleed, can rotate and must actually fit',()=>{
   const custom=(width,height)=>quote({size:'Custom',width,height});

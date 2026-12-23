@@ -209,6 +209,7 @@ export default function Admin({card,publish}:{card:Card;publish:(card:Card)=>voi
           </div>:<p>No active materials for this service.</p>}
         </>}
         {tab==='Volume tiers' && <>
+          {service.pricingModel==='SHEET_BASED' && <p>The estimate uses the lowest eligible press cost, including setup and discounts. Earlier options remain available at higher quantities.</p>}
           <p>Each tier starts at its minimum quantity{service.factors?.length?' after applying all quantity multipliers':''}. Rates are in PKR per {service.pricingModel==='SHEET_BASED'?'1,000 double-sided parent sheets (23 × 36 inches)':basis}.</p>
           {service.tiers.map(t=><Row key={t.id} item={t} change={v=>changeTier(t.id,v)}>
             <Num label="From" value={t.min} integer min={1} onChange={min=>changeTier(t.id,{min})}/>

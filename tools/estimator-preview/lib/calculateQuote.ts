@@ -91,8 +91,10 @@ function price(card:Card,s:Service,x:Selection,sheetLabel?:SheetLabel):Quote {
   if ((s.factors?.length??0)!==(x.factors?.length??0)) return error('Complete each required quantity.');
   const units=totalUnits(x);
   if (!units) return error('Use positive whole numbers, up to 1,000,000 units in total.');
-  const tier=s.tiers.filter(t=>t.active && t.min<=units).sort((a,b)=>b.min-a.min)[0];
-  if (!tier) return error('No active pricing tier covers this quantity.');
+  const eligible=s.tiers.filter(t=>t.active && t.min<=units).sort((a,b)=>b.min-a.min);
+  if (!eligible.length) return error('No active pricing tier covers this quantity.');
+  // Area and fixed rates are volume slabs. Sheet rates are competing press options.
+  let tier=eligible[0];
   const stock=s.materials.find(m=>m.id===x.material && m.active);
   const fixed=s.pricingModel==='FIXED_DESIGN';
   if (!fixed && !stock) return error('Select an available material.');
@@ -113,9 +115,17 @@ function price(card:Card,s:Service,x:Selection,sheetLabel?:SheetLabel):Quote {
     const up=normal>turned?normal:turned;
     if (!up) return error('This size with bleed does not fit a 23 × 36 inch sheet.');
     const sheets=ceil(qty*waste,up*scale);
-    // Choose the tier by ordered pieces. Bill impressions per 1,000 parent sheets.
+    // Compare the actual run, including setup, in paisa. Finishing and tax are
+    // common to every press. On a tie, keep the highest eligible minimum.
     const divisor=thousand*(x.double?one:B(2));
-    base+=round(marked*sheets*divisor+hundredths(tier.rate)*sheets*discount,scale*divisor);
+    const paper=marked*sheets*divisor;
+    const runCost=(option:typeof tier)=>hundredths(option.setup)+round(
+      paper+hundredths(option.rate)*sheets*(scale-hundredths(option.discount)),scale*divisor);
+    base=runCost(tier);
+    for (const option of eligible.slice(1)) {
+      const cost=runCost(option);
+      if (cost<base) { tier=option; base=cost; }
+    }
     usage=sheetLabel ? sheetLabel(Number(up),Number(sheets),s.waste) : up+' up · '+sheets+' sheets incl. '+s.waste+'% waste';
   } else if (s.pricingModel==='AREA_BASED') {
     const metric=s.dimensionUnit==='m';
@@ -155,9 +165,11 @@ export function calculateQuote(card:Card, selection:Selection, sheetLabel?:Sheet
   for (const quantity of [...new Set([500,1000,5000,...service.tiers.filter(t=>t.active).map(t=>t.min)])].sort((a,b)=>a-b)) {
     if (quantity<=selection.quantity || selection.quantity*5<quantity*4) continue;
     const larger=price(card,service,{...selection,quantity});
-    if (!larger.error && larger.unit<quote.unit) {
+    // Prefer an actual reduction in total over a lower per-piece rate alone.
+    if (larger.error) continue;
+    const lowerTotal=larger.total<Math.min(quote.total,quote.nudge?.total??quote.total);
+    if (lowerTotal || (!quote.nudge && larger.unit<quote.unit)) {
       quote.nudge={quantity,unit:larger.unit,total:larger.total};
-      break;
     }
   }
   return quote;

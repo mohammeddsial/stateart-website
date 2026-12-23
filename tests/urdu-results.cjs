@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),calc=path.join(root,'assets/calculator')
 const live=process.argv.includes('--live'),host=live?'https://stateart.pk':'https://preview.invalid';
 const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/calculator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
 (async()=>{
- const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||undefined});
+ const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||undefined,args:['--disable-gpu']});
  try{
   const p=await b.newPage({serviceWorkers:'block'});
   const errors=[];
@@ -27,7 +27,7 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
   await p.evaluate(()=>document.fonts.ready);
   assert.equal(await p.evaluate(()=>document.dir),'rtl');
   assert.match(await p.innerText('#printResult'),/ہر شیٹ پر 6 عدد، 8٪ ضیاع سمیت کل 180 شیٹس/);
-  assert.match(await p.innerText('#printResult'),/16,378/);
+  assert.match(await p.innerText('#printResult'),/14,002/);
   await p.evaluate(()=>{window.print=()=>{};Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharePreview=data.text}})});
   const pick=async id=>{
     await p.locator('.browse button').evaluate(e=>e.click());
@@ -57,7 +57,8 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
         });
         const test=id+'/'+product+' @ '+width;
         assert(result.overflow<=1,test+' overflows '+result.overflow);
-        const remaining=result.text.replace(/\bGSM\b/g,'').match(/[A-Za-z]{3,}/g);
+        // Preserve the artwork upload's exact file-format legend in either locale.
+        const remaining=result.text.replace('JPG, PNG, WebP · 10 MB','').replace(/\bGSM\b/g,'').match(/[A-Za-z]{3,}/g);
         assert.equal(remaining,null,test+' '+remaining);
         if(id==='smd')assert.match(result.text,/اسکرینیں.*ملی میٹر/);
         if(process.env.TEST_SHOTS&&['flyer','flex','smd','packaging'].includes(product||id)&&width!==1440){
@@ -77,5 +78,6 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
     console.log('PASS',width,'Urdu results: 26 services, 21 print products and general printing');
   }
   assert.deepEqual(errors,[]);
+  await p.close();
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
