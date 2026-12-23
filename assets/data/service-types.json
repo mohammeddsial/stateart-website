@@ -379,5 +379,49 @@
       }
     },
     "meta": "Plan an office, shop or restaurant fit-out in Lahore. Request custom wallpaper printing and fitting with a layout for doors, counters and feature walls."
+  },
+  "flags": {
+    "items": {
+      "table-flags": {
+        "name": "Table and conference flags",
+        "description": "For two flags on one conference table, mark which design goes on the left as seen by the audience. Check that both logos stay clear of the stitched pole sleeves.",
+        "brief": "Send a photo of the holder, pole diameter, flag dimensions, quantity per design and event date. If you need a base or a twin holder, ask about availability separately.",
+        "related": [
+          "corporate-gifts",
+          "conference-kits"
+        ]
+      }
+    },
+    "meta": "Get a quote for custom flag printing in Lahore. Compare handheld, outdoor and conference table flags by size, fabric, pole fittings and quantity."
+  },
+  "brand-activations": {
+    "items": {
+      "campus-office-activations": {
+        "name": "Campus and office activations",
+        "description": "A campus sampling counter may be busiest between classes. For an office demonstration, agree on a time with the host team and check how many people can try the product at once.",
+        "brief": "Confirm permission with each venue. Share the available space, dates, hours, staffing needs and sample quantities. Record the number of samples handed out at each location separately."
+      }
+    },
+    "meta": "Plan brand activations in Lahore for shops, campuses and offices. Compare product sampling and live demos by venue, staffing, display size and shift hours."
+  },
+  "digital-marketing": {
+    "items": {
+      "business-websites": {
+        "name": "Business websites and campaign landing pages",
+        "description": "Stateart builds business websites and landing pages. A clinic website can cover several services, while an ad for one branch can lead to its hours, location and appointment form.",
+        "brief": "Send the page list, languages, available content and form fields. Agree on who will host the site, receive enquiries and update the pages after handover."
+      }
+    },
+    "meta": "Plan digital marketing in Lahore with Stateart and our digital partner. Match Google and social ads to business websites and campaign landing pages."
+  },
+  "video-production": {
+    "items": {
+      "event-photo-video": {
+        "name": "Event photography and video coverage",
+        "description": "For a product launch, mark the exact time of the reveal on the programme. List the photographs you need for the press and the moments you want in the highlights video.",
+        "brief": "Share the venue, crew access times, coverage hours and filming permissions. Specify the length of the edit and whether you need a vertical reel, a wide video or both."
+      }
+    },
+    "meta": "Plan video production in Lahore for TV commercials, product demos, social reels and brand events. Request a quote for filming, photography and editing."
   }
 }

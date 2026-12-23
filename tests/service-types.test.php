@@ -17,9 +17,11 @@ require dirname( __DIR__ ) . '/inc/service-types.php';
 require dirname( __DIR__ ) . '/inc/localize.php';
 $locked = false;
 foreach ( array( 'printing' => 18, 'packaging' => 6, 'corporate-gifts' => 7, 'signage' => 1, 'retail-branding' => 2,
-	'outdoor-advertising' => 1, 'smd-screens' => 3, 'project-execution' => 1, 'interiors-fit-outs' => 1, ) as $slug => $count ) {
+	'outdoor-advertising' => 1, 'smd-screens' => 3, 'project-execution' => 1, 'interiors-fit-outs' => 1,
+	'flags' => 1, 'brand-activations' => 1, 'digital-marketing' => 1, 'video-production' => 1,
+) as $slug => $count ) {
 	$url   = home_url( '/services/' . $slug . '/' );
-	$page  = array( 'type' => in_array( $slug, array( 'retail-branding', 'smd-screens' ), true ) ? 'page' : 'service', 'url' => $url );
+	$page  = array( 'type' => in_array( $slug, array( 'retail-branding', 'smd-screens', 'brand-activations', 'digital-marketing', 'video-production' ), true ) ? 'page' : 'service', 'url' => $url );
 	$group = stateart_page_types( $page );
 	check_product( count( $group['items'] ) === $count, $slug );
 	check_product( strlen( $group['meta'] ) <= 160 && $group['meta'] !== stateart_ur_text( $group['meta'] ), 'Metadata ' . $slug );
@@ -50,4 +52,4 @@ check_product( ! stateart_page_types( $page ), 'Locked page' );
 $locked = false;
 $page['url'] = home_url( '/articles/printing/' );
 check_product( ! stateart_page_types( $page ), 'Unrelated page' );
-echo "All forty bilingual service types and offers passed.\n";
+echo "All forty-four bilingual service types and offers passed.\n";
