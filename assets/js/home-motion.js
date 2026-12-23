@@ -185,6 +185,62 @@
   });
  }
 
+ /* "Our process": the steps become cards that ride an arc as the page scrolls. */
+ const process=document.querySelector('.home .proof-process');
+ if(process&&matchMedia('(min-height:560px) and (prefers-reduced-motion: no-preference)').matches){
+  const pane=document.createElement('div'),cards=[...process.querySelectorAll('.proof-steps li')];
+  pane.className='arc-pane';
+  pane.append(...process.children);
+  process.append(pane);
+  process.classList.add('arc');
+  process.style.setProperty('--n',cards.length);
+  cards.forEach((card,i)=>card.style.setProperty('--i',i));
+  const REST=.15,TINTS=['#d9a300','#1494c9','#d0287c','#6d7fd1','#e2761b'];
+  let waiting=false;
+  const turn=()=>{
+   waiting=false;
+   const travel=process.offsetHeight-pane.offsetHeight;
+   const k=Math.max(0,Math.min(1,-process.getBoundingClientRect().top/travel))*(cards.length-1);
+   /* each card rests at the top for a moment before the next one swings in */
+   const step=Math.floor(k),f=Math.max(0,Math.min(1,(k-step-REST)/(1-REST*2)));
+   const at=step+f*f*(3-2*f);
+   pane.style.setProperty('--p',at.toFixed(3));
+   pane.style.setProperty('--tint',TINTS[Math.round(at)%TINTS.length]);
+  };
+  const queueTurn=()=>{if(!waiting){waiting=true;requestAnimationFrame(turn)}};
+  addEventListener('scroll',queueTurn,{passive:true});
+  addEventListener('resize',queueTurn);
+  turn();
+ }
+
+ /* Capabilities, values and industries: square tiles tilt up into place as the page scrolls. */
+ const groups=[...document.querySelectorAll('.home :is(.proof-metrics,.proof-principles,.tiles)')];
+ groups.forEach(group=>{
+  group.classList.add('pop');
+  [...group.children].forEach((tile,i)=>tile.style.setProperty('--side',i%2?1:-1));
+ });
+ if(groups.length&&!reduced.matches){
+  /* share of the screen a tile travels while settling, and the delay between neighbours */
+  const RUN=.4,LAG=.09;
+  let pending=false;
+  const settle=()=>{
+   pending=false;
+   groups.forEach(group=>{
+    const top=group.getBoundingClientRect().top;
+    [...group.children].forEach(tile=>{
+     const column=Math.round(tile.offsetLeft/(tile.offsetWidth||1));
+     const t=Math.max(0,Math.min(1,(innerHeight-top-tile.offsetTop)/(innerHeight*RUN)-column*LAG));
+     tile.style.setProperty('--t',t.toFixed(3));
+    });
+   });
+  };
+  const queueSettle=()=>{if(!pending){pending=true;requestAnimationFrame(settle)}};
+  groups.forEach(group=>group.classList.add('scrub'));
+  addEventListener('scroll',queueSettle,{passive:true});
+  addEventListener('resize',queueSettle);
+  settle();
+ }
+
  /* Services: "( )" opens and the service pills fly in one by one. */
  document.querySelectorAll('.home .services .svc li').forEach((li,i)=>li.style.setProperty('--i',i));
 })();
