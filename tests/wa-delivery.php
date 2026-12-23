@@ -1,7 +1,7 @@
 <?php
 // Isolated PHP CLI fixtures. Never send a message, write a real brief or contact a network.
 if ( 'cli' !== PHP_SAPI || defined( 'ABSPATH' ) ) exit;
-const DAY_IN_SECONDS = 86400;
+const DAY_IN_SECONDS = 86400, HOUR_IN_SECONDS = 3600;
 const ABSPATH = __DIR__, STATEART_YCLOUD_WABA_ID = '1234', STATEART_YCLOUD_SIGNING_SECRET = 'example', STATEART_YCLOUD_API_KEY = 'example';
 $meta = $sends = $sessions = array();
 $fail_write = false;
@@ -61,3 +61,35 @@ foreach(['read','sent','failed','delivered','unknown'] as $s)status_fixture($s);
 check_delivery($before===$meta&&stateart_wa_receipt_status(7)==='read','idempotence and ordering');
 check_delivery(count($sends)===1,'no replies or resends');
 echo "PASS: correlated signed receipt milestones, retries, conflicts, duplicates, mismatched accounts and no response loops.\n";
+
+// The provider, storage and all outgoing requests above are in-memory fixtures.
+function stateart_estimator_directory(){
+	return [['id'=>'media-planning','name'=>'Media planning','ur'=>'میڈیا پلاننگ','media'=>true]];
+}
+function wp_salt(){return 'fixture';}
+function home_url($path){return 'https://example.invalid'.$path;}
+function add_option($key,$value,...$args){
+	static $claims=[];
+	if(isset($claims[$key]))return false;
+	return $claims[$key]=true;
+}
+function wp_schedule_single_event(...$args){}
+class MenuFixture extends CallbackFixture {
+	function get_body(){return json_encode(['type'=>'whatsapp.inbound_message.received','whatsappInboundMessage'=>$this->msg]);}
+}
+foreach(['Hi'=>'services','services'=>'group:media','group:media'=>'service:media-planning','service:media-planning'=>'calculate:media-planning','calculate:media-planning'=>''] as $choice=>$expected){
+	$msg=['wabaId'=>'1234','from'=>'+12025550111','to'=>'+923117778601','sendTime'=>gmdate('c'),'wamid'=>'fixture-'.$choice];
+	$msg+=$choice==='Hi'?['type'=>'text','text'=>['body'=>'Hi']]:['type'=>'interactive','interactive'=>['type'=>'list_reply','list_reply'=>['id'=>$choice]]];
+	$event=new MenuFixture($msg);
+	$count=count($sends);
+	check_delivery(stateart_ycloud_webhook($event)->status===200,$choice);
+	stateart_ycloud_webhook($event);
+	check_delivery(count($sends)===$count+1,'one reply per selection');
+	$reply=end($sends);
+	if($expected){
+		check_delivery(in_array($expected,array_column($reply['interactive']['action']['sections'][0]['rows'],'id'),true),$expected);
+	}else{
+		check_delivery(str_contains($reply['text']['body'],'/calculator/?tab=media-planning#wa='),'media link');
+	}
+}
+echo "PASS: simulated WhatsApp Hi to Media Planning estimator with duplicate callbacks.\n";

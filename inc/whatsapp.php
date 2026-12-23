@@ -34,7 +34,7 @@ add_action( 'parse_request', static function() {
 }, -110 );
 
 function stateart_wa_catalog() {
-	return array(
+	$groups = array(
 		'print' => array( 'Print & packaging', 'پرنٹنگ اور پیکیجنگ', array(
 			'printing' => 'Printing|پرنٹنگ', 'flex' => 'Flex printing|فلیکس پرنٹنگ',
 			'packaging' => 'Packaging design|پیکیجنگ ڈیزائن', 'albums' => 'Albums|البمز',
@@ -61,6 +61,36 @@ function stateart_wa_catalog() {
 			'corporate-gifts' => 'Corporate gifts & awards|کارپوریٹ تحائف', 'medals' => 'Medals|میڈلز', 'trophies' => 'Trophies|ٹرافیاں',
 		) ),
 	);
+	// Keep the familiar short titles and aliases, then add published estimator pages.
+	$known = array();
+	foreach ( $groups as $group ) {
+		$known += $group[2];
+	}
+	foreach ( stateart_estimator_directory() as $page ) {
+		$id = $page['id'];
+		if ( isset( $known[ $id ] ) || 'cards' === $id ) continue;
+		$key = $page['media'] ? 'media' : 'other';
+		if ( ! isset( $groups[ $key ] ) ) {
+			$groups[ $key ] = $page['media']
+				? array( 'Media & campaigns', 'میڈیا اور مہمات', array() )
+				: array( 'Other services', 'دیگر خدمات', array() );
+		}
+		$labels = str_replace( '|', '–', array( $page['name'], $page['ur'] ) );
+		$groups[ $key ][2][ $id ] = implode( '|', $labels );
+	}
+	return $groups;
+}
+
+// Keep action IDs within WhatsApp's limit even for long WordPress permalinks.
+function stateart_wa_service_key( $slug ) {
+	return strlen( $slug ) > 180 ? '~' . hash( 'sha256', $slug ) : $slug;
+}
+
+function stateart_wa_short_label( $text, $length ) {
+	if ( preg_match( '/^(.{' . ( $length - 1 ) . '})../us', $text, $match ) ) {
+		return rtrim( $match[1] ) . '…';
+	}
+	return $text;
 }
 
 function stateart_wa_text( $body ) {
@@ -70,12 +100,14 @@ function stateart_wa_text( $body ) {
 function stateart_wa_list( $body, $options, $ur ) {
 	$rows = array();
 	foreach ( $options as $id => $label ) {
-		$rows[] = array( 'id' => $id, 'title' => $label );
+		$row = array( 'id' => $id, 'title' => stateart_wa_short_label( $label, 24 ) );
+		if ( $label !== $row['title'] ) $row['description'] = stateart_wa_short_label( $label, 72 );
+		$rows[] = $row;
 	}
 	return array(
 		'type' => 'interactive',
 		'interactive' => array(
-			'type' => 'list', 'body' => array( 'text' => $body ),
+			'type' => 'list', 'body' => array( 'text' => stateart_wa_short_label( $body, 1024 ) ),
 			'action' => array(
 				'button' => $ur ? 'انتخاب کریں' : 'Choose an option',
 				'sections' => array( array( 'rows' => $rows ) ),
@@ -131,6 +163,8 @@ function stateart_wa_reply( $from, $message ) {
 			'estimator' => 'calculator', 'smart estimator' => 'calculator', 'estimate' => 'calculator',
 			'stateart smart estimator' => 'calculator', 'تخمینہ' => 'calculator',
 			'services' => 'services', 'calculator' => 'calculator', 'quote' => 'quote', 'quotation' => 'quote',
+			'explore services' => 'services', 'get a quotation' => 'quote', 'choose an option' => 'menu',
+			'media planning' => 'service:media-planning', 'میڈیا پلاننگ' => 'service:media-planning',
 			'team' => 'team', 'status' => 'status', 'portfolio' => 'portfolio',
 		);
 		$choice = $commands[ rtrim( $text, '!.?' ) ] ?? '';
@@ -144,13 +178,6 @@ function stateart_wa_reply( $from, $message ) {
 	$ur = 'ur' === get_transient( $key . '_lang' );
 	$back = array( 'menu' => $ur ? 'مرکزی مینیو' : 'Main menu' );
 	$team = array( 'team' => $ur ? 'ٹیم سے بات کریں' : 'Talk to our team' );
-	$groups = stateart_wa_catalog();
-	$services = array();
-	$categories = array();
-	foreach ( $groups as $slug => $group ) {
-		$categories[ 'group:' . $slug ] = $group[ $ur ? 1 : 0 ];
-		$services += $group[2];
-	}
 	if ( 'team' === $choice ) {
 		return stateart_wa_text( $ur ? 'اپنا سوال اسی چیٹ میں لکھیں یا 0311 7778601 پر کال کریں۔' : 'Leave your question in this chat for our team or call 0311 7778601. Type MENU to return.' );
 	}
@@ -166,19 +193,38 @@ function stateart_wa_reply( $from, $message ) {
 	if ( 'calculator' === $choice ) {
 		return stateart_wa_estimator( $from, $key, $message, $ur );
 	}
-	if ( in_array( $choice, array( 'services', 'quote' ), true ) ) {
-		return stateart_wa_list( $ur ? 'آپ کو کون سی سروس چاہیے؟' : 'Which category do you need?', $categories + $back, $ur );
-	}
 	list( $step, $slug ) = array_pad( explode( ':', $choice, 2 ), 2, '' );
-	if ( 'group' === $step && isset( $groups[ $slug ] ) ) {
-		$rows = array();
-		foreach ( $groups[ $slug ][2] as $id => $title ) {
-			$rows[ 'service:' . $id ] = explode( '|', $title )[ $ur ? 1 : 0 ];
+	if ( in_array( $step, array( 'services', 'quote', 'group', 'service', 'calculate', 'details' ), true ) ) {
+		$groups = stateart_wa_catalog();
+		$categories = $services = array();
+		foreach ( $groups as $category => $group ) {
+			$categories[ 'group:' . $category ] = $group[ $ur ? 1 : 0 ];
+			foreach ( $group[2] as $id => $title ) {
+				$services[ stateart_wa_service_key( $id ) ] = array( $id, $title );
+			}
 		}
+		if ( in_array( $step, array( 'services', 'quote' ), true ) ) {
+			return stateart_wa_list( $ur ? 'آپ کو کون سی سروس چاہیے؟' : 'Which category do you need?', $categories + $back, $ur );
+		}
+	}
+	if ( 'group' === $step ) {
+		list( $slug, $page ) = array_pad( explode( ':', $slug, 2 ), 2, '0' );
+	}
+	if ( 'group' === $step && isset( $groups[ $slug ] ) ) {
+		// Seven services leave room for previous, next and main menu (ten rows total).
+		$pages = array_chunk( $groups[ $slug ][2], 7, true );
+		$page = isset( $pages[ $page ] ) ? (int) $page : 0;
+		$rows = array();
+		foreach ( $pages[ $page ] as $id => $title ) {
+			$rows[ 'service:' . stateart_wa_service_key( $id ) ] = explode( '|', $title )[ $ur ? 1 : 0 ];
+		}
+		if ( isset( $pages[ $page + 1 ] ) ) $rows[ 'group:' . $slug . ':' . ( $page + 1 ) ] = $ur ? 'مزید سروسز' : 'More services';
+		if ( $page ) $rows[ 'group:' . $slug . ':' . ( $page - 1 ) ] = $ur ? 'پچھلی سروسز' : 'Previous services';
 		return stateart_wa_list( $groups[ $slug ][ $ur ? 1 : 0 ], $rows + $back, $ur );
 	}
 	if ( isset( $services[ $slug ] ) ) {
-		$name = explode( '|', $services[ $slug ] )[ $ur ? 1 : 0 ];
+		list( $service_id, $title ) = $services[ $slug ];
+		$name = explode( '|', $title )[ $ur ? 1 : 0 ];
 		if ( 'service' === $step ) {
 			return stateart_wa_list( $name, array(
 				'calculate:' . $slug => $ur ? 'اسمارٹ ایسٹیمیٹر' : 'Smart Estimator',
@@ -187,11 +233,11 @@ function stateart_wa_reply( $from, $message ) {
 			) + $team + $back, $ur );
 		}
 		if ( 'details' === $step ) {
-			$page = array( 'flex' => 'flex-printing', 'smd' => 'smd-screens' )[ $slug ] ?? $slug;
-			return stateart_wa_text( $name . "\n" . home_url( '/services/' . $page . '/' ) . "\nMENU" );
+			$page = array( 'flex' => 'flex-printing', 'smd' => 'smd-screens' )[ $service_id ] ?? $service_id;
+			return stateart_wa_text( $name . "\n" . home_url( ( $ur ? '/urdu' : '' ) . '/services/' . rawurlencode( $page ) . '/' ) . "\nMENU" );
 		}
 		if ( 'calculate' === $step ) {
-			return stateart_wa_estimator( $from, $key, $message, $ur, $slug, $name );
+			return stateart_wa_estimator( $from, $key, $message, $ur, $service_id, $name );
 		}
 	}
 	return stateart_wa_list(
