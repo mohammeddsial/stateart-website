@@ -55,8 +55,10 @@ const gridCards=$$('.list-work .grid > .card');
 const gridSizes=gridCards.map(card=>['short','tall','wide'].find(size=>card.classList.contains(size)));
 // Show 12 at a time; "Load more" adds the next 12 of the current filter.
 const moreBox=$('.cs-more'),moreBtn=moreBox&&$('.cs-more-btn',moreBox),per=moreBtn?(+moreBtn.dataset.per||12):Infinity;
-let curFilter='all',limit=per;
-const inFilter=card=>curFilter==='all'||(card.dataset.group||'').split(' ').includes(curFilter);
+let curFilter='all',curIndustry='all',limit=per;
+const hasService=(card,key)=>key==='all'||(card.dataset.group||'').split(' ').includes(key);
+const hasIndustry=(card,key)=>key==='all'||(card.dataset.industry||'').split(' ').includes(key);
+const inFilter=card=>hasService(card,curFilter)&&hasIndustry(card,curIndustry);
 const renderGrid=focusFrom=>{
  let slot=0,firstNew=null;
  gridCards.forEach(card=>{
@@ -78,8 +80,20 @@ const renderGrid=focusFrom=>{
  if(firstNew)firstNew.focus({preventScroll:true});
 };
 $$('.cs-filter button').forEach(b=>b.addEventListener('click',()=>{
- curFilter=b.dataset.filter;limit=per;
- $$('.cs-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const group=b.closest('.cs-filter');
+ if(group.hasAttribute('data-industry-filter'))curIndustry=b.dataset.filter;
+ else curFilter=b.dataset.filter;
+ limit=per;
+ // Only show choices that have a match in the other dimension.
+ $$('.cs-filter button').forEach(btn=>{
+  const industry=btn.closest('.cs-filter').hasAttribute('data-industry-filter');
+  const key=btn.dataset.filter;
+  const possible=key==='all'||gridCards.some(card=>industry?
+   hasService(card,curFilter)&&hasIndustry(card,key):
+   hasIndustry(card,curIndustry)&&hasService(card,key));
+  btn.hidden=!possible;
+ });
+ $$('button',group).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  renderGrid();
 }));
 if(moreBtn)moreBtn.addEventListener('click',()=>{const from=limit;limit+=per;renderGrid(from)});

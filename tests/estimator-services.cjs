@@ -17,7 +17,7 @@ assert(live || /^http:\/\/127\.0\.0\.1:\d+$/.test(host));
    const p=await context.newPage(),errors=[];
    p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
    const base=host+lang;
-   await p.goto(base+'/calculator/?tab=media-planning',{waitUntil:'domcontentloaded'});
+   await p.goto(base+'/estimator/?tab=media-planning',{waitUntil:'domcontentloaded'});
    await p.waitForSelector('#service',{state:'attached'});
    const pick=async id=>{
     await p.click('.browse button');

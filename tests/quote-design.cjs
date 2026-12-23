@@ -27,7 +27,7 @@ const fixture={name:'sample-original.png',mimeType:'image/png',buffer:original};
    return route.abort();
   });
   const p=await context.newPage();
-  await p.goto(host+lang+'/calculator/?tab='+tab,{waitUntil:'domcontentloaded'});
+  await p.goto(host+lang+'/estimator/?tab='+tab,{waitUntil:'domcontentloaded'});
   await p.fill('#clientEmail','preview@example.invalid');
   await p.waitForSelector('#calculator[data-pricing=ready]');
   if(tab==='smd'){await p.fill('#sW','3.2');await p.fill('#sH','2.88')}

@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..'),calc=path.join(root,'assets/calculator')
 const host='https://preview.invalid';
 const php=code=>execFileSync('php',['-r',code],{cwd:root,encoding:'utf8'});
 const en=fs.readFileSync(path.join(calc,'index.html'),'utf8');
-const ur=php("require 'inc/localize.php';echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/calculator/','https://preview.invalid','/assets');");
+const ur=php("require 'inc/localize.php';echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/estimator/','https://preview.invalid','/assets');");
 const seed=String.raw`
 ob_start(); require 'tests/print-pricing.php'; ob_end_clean();
 $spec=['size'=>'a4','stock'=>'art','gsm'=>'150','sides'=>'two','ink'=>'cmyk','finish'=>'matte'];
@@ -34,7 +34,7 @@ assert.equal(normal.quotes[0].total,5025);
   await p.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
    if(u.origin!==host||req.method()!=='GET')return route.abort();
-   if(u.pathname.endsWith('/calculator/'))return route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:en});
+   if(u.pathname.endsWith('/estimator/'))return route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:en});
    if(u.pathname.startsWith('/wp-json/')){
     assert(!req.headers().referer&&!req.headers().cookie&&!u.href.includes('private'));
     if(u.pathname.endsWith('/quotation-rates'))return offline?route.abort():route.fulfill({json:published});
@@ -58,7 +58,7 @@ assert.equal(normal.quotes[0].total,5025);
   const amount=(selector,part)=>p.waitForFunction(([s,v])=>document.querySelector(s)?.textContent.includes(v),[selector,part]);
   const select=async id=>{await p.selectOption('#service',id,{force:true});};
   for(const lang of ['en','ur']){
-   const url=host+(lang==='ur'?'/urdu':'')+'/calculator/?tab=printing&product=flyer';
+   const url=host+(lang==='ur'?'/urdu':'')+'/estimator/?tab=printing&product=flyer';
    await p.goto(url);
    await amount('.pp-value','5,025');
    assert.match(await p.innerText('.pp-headline'),lang==='ur'?/اسٹیٹ آرٹ/:/Stateart print estimate/);

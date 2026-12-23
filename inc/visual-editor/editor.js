@@ -9,7 +9,7 @@
 	const metaKey = '_stateart_editor_values';
 	const owns = ( obj, key ) => !! key && Object.prototype.hasOwnProperty.call( obj, key );
 	const field = key => owns( defaults, key ) ? key : null;
-	const base = new URL( config.assetBase || ( calculator ? '/calculator/' : '/' ), location.origin );
+	const base = new URL( config.assetBase || ( calculator ? '/estimator/' : '/' ), location.origin );
 
 	// Parse once in an inert document. Never insert imported markup into the editor.
 	const template = document.createElement( 'template' );

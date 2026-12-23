@@ -14,18 +14,18 @@ get_header();
 <?php stateart_page_hero( get_the_title( get_queried_object_id() ), sprintf( /* translators: %s: site name */ __( 'at %s', 'stateart' ), get_bloginfo( 'name' ) ), stateart_page_summary( 'how-we-work' ) ); ?>
 <?php stateart_page_body(); ?>
 <section class="cs-row pad how-steps" aria-labelledby="how-steps-title">
-  <h2 id="how-steps-title" class="rv"><?php esc_html_e( 'Step by step', 'stateart' ); ?></h2>
+  <h2 id="how-steps-title" class="rv"><?php esc_html_e( 'From brief to launch', 'stateart' ); ?></h2>
   <div class="cs-body rv"><ol class="sv-list">
 <?php foreach ( array(
-	array( __( 'Brief', 'stateart' ), __( 'Tell us what you need, where it goes, the size or quantity, your budget and your deadline. Our Client Servicing team replies with questions or a first estimate.', 'stateart' ) ),
-	array( __( 'Site survey and measurement', 'stateart' ), __( 'For signs, fit-outs, stages and installations, our team visits the site to measure, take photos and check power and access, so the design fits first time.', 'stateart' ) ),
-	array( __( 'Design and approval', 'stateart' ), __( 'Our studio prepares the design, with a visual on your own site photo where it helps. Nothing goes into production until you approve the design, materials and quote.', 'stateart' ) ),
-	array( __( 'Production and printing', 'stateart' ), __( 'We print and fabricate at our own production unit on McLeod Road, Lahore, and check every piece against the approved design before it leaves.', 'stateart' ) ),
-	array( __( 'Installation and handover', 'stateart' ), __( 'Our crew installs, wires and tests everything on site, in Lahore or other cities, then hands over with photos of the finished work.', 'stateart' ) ),
+	array( __( 'Define the brief', 'stateart' ), __( 'Tell us what you’re promoting, who you want to reach, the cities, budget and launch date. Together we decide what a good result would look like.', 'stateart' ) ),
+	array( __( 'Choose the media', 'stateart' ), __( 'We compare formats, locations and dates. For physical displays, we measure the site and check access and power. Your estimate separates media costs from production.', 'stateart' ) ),
+	array( __( 'Review the creative work', 'stateart' ), __( 'You see how the idea works in each format, from a short video to a billboard. We agree on the wording, artwork, materials and price before production.', 'stateart' ) ),
+	array( __( 'Produce and check the ads', 'stateart' ), __( 'We prepare files for each screen or publication. Our Lahore workshop prints and builds the displays, then checks colours, dimensions and finishes.', 'stateart' ) ),
+	array( __( 'Launch and verify', 'stateart' ), __( 'We check that ads appear as booked. Our crews install and test the displays, then share site photos so you can see the finished work at each location.', 'stateart' ) ),
 ) as $stateart_step ) : ?>
     <li><strong><?php echo esc_html( $stateart_step[0] ); ?></strong><br><?php echo esc_html( $stateart_step[1] ); ?></li>
 <?php endforeach; ?>
-    <li><?php esc_html_e( 'One Client Servicing desk stays with you from the first brief to the handover.', 'stateart' ); ?></li>
+    <li><?php esc_html_e( 'You have one Stateart contact for approvals, questions and changes throughout the campaign.', 'stateart' ); ?></li>
   </ol>
   <p><button class="cta-btn small" data-brief><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button></p></div>
 </section>

@@ -1413,14 +1413,108 @@
    ]
   ],
   "gallery": [
-   {"src": "studies/sculptures-2", "artwork": "sculptures-2", "client": "", "case": "", "video": false, "concept": true, "alt": "Sculpted travellers passing a cloth bundle down from a maroon railway carriage", "w": 1536, "h": 1024, "caption": "Partition by Rail", "description": "Inspired by the Azadi Museum at Wagah Border, this scene captures the moment a traveller on the carriage roof lowers a bundle into waiting hands."},
-   {"src": "studies/sculptures-3", "artwork": "sculptures-3", "client": "", "case": "", "video": false, "concept": true, "alt": "Three white portrait busts on brick plinths beside a heritage train", "w": 1536, "h": 1024, "caption": "Portraits at Nawa-e-Rehbran", "description": "This interpretation of Nawa-e-Rehbran at Wagah Border places three pale portrait busts against brick arches. A locomotive is visible through the last arch."},
-   {"src": "studies/sculptures-4", "artwork": "sculptures-4", "client": "", "case": "", "video": false, "concept": true, "alt": "White memorial with a lattice arch and two smaller panels", "w": 1536, "h": 1024, "caption": "Memorial Arches", "description": "A geometric screen frames the central bust. The two lower arches echo its outline. The inscriptions in this illustration are approximate."},
-   {"src": "studies/sculptures-5", "artwork": "sculptures-5", "client": "", "case": "", "video": false, "concept": true, "alt": "Angular red gateways above a stone path in a sunlit garden", "w": 1536, "h": 1024, "caption": "Folded Garden Gateways", "description": "Three red gateways follow the bend in a garden path. Light catches a different face of each fold as the sun drops."},
-   {"src": "studies/sculptures-6", "artwork": "sculptures-6", "client": "", "case": "", "video": false, "concept": true, "alt": "White letters spelling DREAM among slender red poles in a plaza", "w": 1536, "h": 1024, "caption": "A Word Across the Plaza", "description": "White letters on separate red poles line up to spell DREAM from one spot on the square."},
-   {"src": "studies/sculptures-7", "artwork": "sculptures-7", "client": "", "case": "", "video": false, "concept": true, "alt": "Red poles with glowing white tips lining a walkway at night", "w": 1536, "h": 1024, "caption": "A Walk Between Lights", "description": "Two rows of red poles leave a clear path through the square. Their illuminated tips reflect in the wet paving."},
-   {"src": "studies/sculptures-8", "artwork": "sculptures-8", "client": "", "case": "", "video": false, "concept": true, "alt": "White letters spelling IMAGINE on rainbow-coloured rods in a gallery", "w": 1536, "h": 1024, "caption": "Letters in the Gallery", "description": "Seven white letters rise on coloured rods to spell IMAGINE. Afternoon light casts a second set of letters across the floor."},
-   {"src": "studies/sculptures-1", "artwork": "sculptures-1", "client": "", "case": "", "video": false, "concept": true, "alt": "Sculpture concept with three folded brass petals on a circular plinth", "w": 1536, "h": 1024},
+   {
+    "src": "studies/sculptures-2",
+    "artwork": "sculptures-2",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Sculpted travellers passing a cloth bundle down from a maroon railway carriage",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Partition by Rail",
+    "description": "Inspired by the Azadi Museum at Wagah Border, this scene captures the moment a traveller on the carriage roof lowers a bundle into waiting hands."
+   },
+   {
+    "src": "studies/sculptures-3",
+    "artwork": "sculptures-3",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Three white portrait busts on brick plinths beside a heritage train",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Portraits at Nawa-e-Rehbran",
+    "description": "This interpretation of Nawa-e-Rehbran at Wagah Border places three pale portrait busts against brick arches. A locomotive is visible through the last arch."
+   },
+   {
+    "src": "studies/sculptures-4",
+    "artwork": "sculptures-4",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "White memorial with a lattice arch and two smaller panels",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Memorial Arches",
+    "description": "A geometric screen frames the central bust. The two lower arches echo its outline. The inscriptions in this illustration are approximate."
+   },
+   {
+    "src": "studies/sculptures-5",
+    "artwork": "sculptures-5",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Angular red gateways above a stone path in a sunlit garden",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Folded Garden Gateways",
+    "description": "Three red gateways follow the bend in a garden path. Light catches a different face of each fold as the sun drops."
+   },
+   {
+    "src": "studies/sculptures-6",
+    "artwork": "sculptures-6",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "White letters spelling DREAM among slender red poles in a plaza",
+    "w": 1536,
+    "h": 1024,
+    "caption": "A Word Across the Plaza",
+    "description": "White letters on separate red poles line up to spell DREAM from one spot on the square."
+   },
+   {
+    "src": "studies/sculptures-7",
+    "artwork": "sculptures-7",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Red poles with glowing white tips lining a walkway at night",
+    "w": 1536,
+    "h": 1024,
+    "caption": "A Walk Between Lights",
+    "description": "Two rows of red poles leave a clear path through the square. Their illuminated tips reflect in the wet paving."
+   },
+   {
+    "src": "studies/sculptures-8",
+    "artwork": "sculptures-8",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "White letters spelling IMAGINE on rainbow-coloured rods in a gallery",
+    "w": 1536,
+    "h": 1024,
+    "caption": "Letters in the Gallery",
+    "description": "Seven white letters rise on coloured rods to spell IMAGINE. Afternoon light casts a second set of letters across the floor."
+   },
+   {
+    "src": "studies/sculptures-1",
+    "artwork": "sculptures-1",
+    "client": "",
+    "case": "",
+    "video": false,
+    "concept": true,
+    "alt": "Sculpture concept with three folded brass petals on a circular plinth",
+    "w": 1536,
+    "h": 1024
+   },
    {
     "src": "sculptures-monuments/01",
     "w": 744,
@@ -2437,5 +2531,505 @@
    }
   ],
   "group": "print"
+ },
+ {
+  "slug": "advertising-agency",
+  "name": "Advertising Agency",
+  "title_k": "Advertising agency",
+  "title": "in Lahore",
+  "seo_title": "Advertising Agency in Lahore for Brand Campaigns | Stateart",
+  "desc": "Plan a product launch, shop opening or brand campaign with Stateart in Lahore. Get a media plan, ad designs and an estimate for production and placement.",
+  "tags": [
+   "Campaign strategy",
+   "Media planning",
+   "Ad production",
+   "Brand activations"
+  ],
+  "statement": "What should people do after they see your ad?",
+  "lead": "Tell us what you’re launching, where your customers are and when you need to reach them. We’ll recommend where to advertise, design the ads and show you what each part costs.",
+  "items": [
+   "Campaign strategy and creative direction, including the main message, headline and artwork.",
+   "Media planning and booking for billboards, digital screens and newspapers.",
+   "Commercial photography, TV commercials and video ads for digital platforms.",
+   "Product sampling, roadshows, influencer campaigns and public relations.",
+   "Printing, fabrication and installation of signs, shop displays and exhibition stands."
+  ],
+  "process_title": "From brief to launch",
+  "process": [
+   "Agree on the audience, the offer and the action you want people to take.",
+   "Compare media options by location, timing and cost. Check site measurements and artwork requirements.",
+   "Review the proposed ads, schedule and estimate before approving bookings and production.",
+   "Produce the approved artwork, book the placements and install any physical displays.",
+   "Check the placements against the schedule and review installation photos and available campaign results."
+  ],
+  "why": "A roadside sign has seconds to make its point. A product display can carry the details. Our Lahore studio designs for both, and our own workshop prints and builds the displays our crews install.",
+  "faq": [
+   [
+    "Can you work with our existing designs?",
+    "Yes. Send the editable artwork, brand guidelines and any approved wording. We’ll check sizes, image quality and readability for each placement."
+   ],
+   [
+    "Can I book just one billboard or screen?",
+    "Yes. Share the road or neighbourhood, dates and budget. We’ll check availability and separate the cost of the space from artwork, printing or video production."
+   ],
+   [
+    "Do you buy TV or radio airtime?",
+    "No. We produce TV and digital commercials, but we do not plan or buy television or radio airtime."
+   ],
+   [
+    "Which services involve a partner?",
+    "We work with specialist partners on paid social and Google Ads, social media management, market research, SEO and animation. Stateart coordinates the brief and approvals."
+   ],
+   [
+    "How do we know whether the campaign worked?",
+    "Choose a measure before launch, such as enquiries or offer redemptions. A placement photo confirms the ad ran. To count responses, use a dedicated link, code or enquiry number."
+   ]
+  ],
+  "gallery": [
+   {
+    "src": "studies/punjab-government-1",
+    "artwork": "punjab-government-1",
+    "case": "punjab-government",
+    "client": "Punjab Government",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A roadside panel in Gulberg uses one short message for passing traffic."
+   },
+   {
+    "src": "studies/gsk-1",
+    "artwork": "gsk-1",
+    "case": "gsk",
+    "client": "GSK",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A retail stand displays two product ranges to shoppers coming from either end of the aisle."
+   },
+   {
+    "src": "studies/netpac-1",
+    "artwork": "netpac-1",
+    "case": "netpac",
+    "client": "Netpac",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A roadshow stage brings the event name and partner logos into the same camera frame."
+   }
+  ],
+  "group": "agency"
+ },
+ {
+  "slug": "creative-campaigns",
+  "group": "agency",
+  "gallery": [
+   {
+    "src": "studies/coca-cola-1",
+    "artwork": "coca-cola-1",
+    "case": "coca-cola",
+    "client": "Coca-Cola",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "An illustrated street arch puts the name above the road and brings the celebration down to eye level."
+   },
+   {
+    "src": "studies/hush-puppies-1",
+    "artwork": "hush-puppies-1",
+    "case": "hush-puppies",
+    "client": "Hush Puppies",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "The store name stays above the door while the window screen shows a changing selection of shoes on sale."
+   },
+   {
+    "src": "studies/honda-1",
+    "artwork": "honda-1",
+    "case": "honda",
+    "client": "Honda",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "Two cars frame the launch message so the audience can see the headline even after the reveal."
+   }
+  ],
+  "name": "Creative Campaigns",
+  "title_k": "Creative campaigns",
+  "title": "in Lahore",
+  "seo_title": "Creative Advertising Campaigns in Lahore | Stateart",
+  "desc": "Plan a creative campaign with Stateart in Lahore. Get a campaign idea, English and Urdu copy, and artwork for outdoor ads, video, social media and retail displays.",
+  "tags": [
+   "Campaign concepts",
+   "Copywriting",
+   "Art direction",
+   "Ad production"
+  ],
+  "statement": "What should people remember about your brand?",
+  "lead": "Start with one thing you want people to remember. Our Lahore team turns it into a headline and a visual, then shows you how the idea will look on the street, on a phone and inside a shop.",
+  "items": [
+   "Define who the campaign is for, what you’re offering and what you want people to do next.",
+   "Write the campaign line and supporting copy in English, Urdu or both.",
+   "Choose the main image, colours and type, then show how they work together in sample layouts.",
+   "Plan the shots, props and locations for any photography or video the concept needs.",
+   "Prepare the approved files for each placement and check print proofs, screen crops and final edits."
+  ],
+  "process_title": "Example campaign for a lunch deal",
+  "process": [
+   "A restaurant wants nearby office workers to bring a colleague for lunch on weekdays.",
+   "We pair the line “Lunch for two. Noon to three.” with a photo of two plates and a shared dish.",
+   "On the road, the headline sits above the two plates. On a phone, a hand slides the second plate into the frame.",
+   "At the counter, the same photo helps customers find the deal. The menu card gives the price, the included dishes and the weekday hours."
+  ],
+  "why": "Our designers can take a print proof into the workshop and hold it against the actual display. That’s where we check whether a fold hides the offer or a window frame cuts through the headline.",
+  "faq": [
+   [
+    "Can you build a campaign around an existing idea?",
+    "Yes. Send the idea, any approved wording and your brand guidelines. We can develop the visual, write the remaining copy and prepare the versions you need."
+   ],
+   [
+    "Can you write the campaign in Urdu and English?",
+    "Yes. We write each version for the way people speak and check how the line reads at its intended size. You review both versions before production."
+   ],
+   [
+    "Can we commission the concept alone?",
+    "Yes. We can quote for the campaign line, main visual and sample layouts. Tell us if another team will handle production so we can agree on the files they need."
+   ],
+   [
+    "Does the creative fee include media space?",
+    "We quote media space separately. If you already have a booking, send the dimensions, file specifications and delivery deadline."
+   ],
+   [
+    "How early should we start?",
+    "Share the date your first ad needs to appear. We’ll work back from it to allow time for approvals, photography, editing, printing and installation as needed."
+   ]
+  ]
+ },
+ {
+  "slug": "trade-marketing",
+  "group": "agency",
+  "gallery": [
+   {
+    "src": "studies/hush-puppies-4",
+    "artwork": "hush-puppies-4",
+    "case": "hush-puppies",
+    "client": "Hush Puppies",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A window display concept pairs the sandal on screen with the same style on a stand below."
+   },
+   {
+    "src": "studies/metco-2",
+    "artwork": "metco-2",
+    "case": "metco",
+    "client": "Metco",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A dealer poster puts the Metco mark above the circuit breakers so buyers can identify both from a few steps away."
+   },
+   {
+    "src": "studies/make-up-shake-up-4",
+    "artwork": "make-up-shake-up-4",
+    "case": "make-up-shake-up",
+    "client": "Make Up Shake Up",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "The lower window introduces the cosmetics range while the clear glass above keeps the shelves in view."
+   }
+  ],
+  "name": "Trade Marketing & Retail Activation",
+  "title_k": "Trade marketing & retail activation",
+  "title": "in Lahore",
+  "seo_title": "Trade Marketing & Retail Activation in Lahore | Stateart",
+  "desc": "Plan a retail promotion in Lahore with Stateart. Get dealer kits, shelf displays and point-of-sale materials, with installation and photo checks at each outlet.",
+  "tags": [
+   "Dealer kits",
+   "Shelf displays",
+   "In-store offers",
+   "Store visits"
+  ],
+  "statement": "Will the offer on the shelf match the price at the till?",
+  "lead": "A promotion can look right in the artwork and still confuse shoppers if the sign sits beside the wrong pack. We work with your sales team and retailers to put the offer next to the right product in every participating store.",
+  "items": [
+   "Agree on the products, pack sizes, participating outlets and promotion dates with your sales team.",
+   "Check where each retailer allows a display and whether there is stock to fill it.",
+   "Make a sample display and test it with the actual packs before printing the full order.",
+   "Print and pack materials by outlet, then give the store team a photo showing where each piece goes.",
+   "Check the installation, flag missing stock or conflicting prices and agree on a date to remove the offer."
+  ],
+  "process_title": "A two-pack offer in 12 Lahore shops",
+  "process": [
+   "In this example, a tea brand offers a discount on two 250 g packs. The 500 g pack beside them is full price.",
+   "Four supermarkets get an end-of-aisle display. Eight smaller shops get shelf cards with the same pack photo, price and closing date.",
+   "Before opening, the shop team scans two eligible packs together. If the discount is missing, they hold the signs until the price is corrected.",
+   "At the end of the week, the brand reviews installation photos and stock gaps by shop. Receipts show how many transactions included the pair."
+  ],
+  "why": "A shelf card can hide a price label. A loaded tray can make the last pack hard to reach. In our Lahore workshop, we can test both with your product and adjust the display before making copies for every shop.",
+  "faq": [
+   [
+    "What is trade marketing?",
+    "Trade marketing helps a brand sell through distributors, dealers and retailers. Retail activation is the part shoppers see in the store, such as an offer on a shelf or a display at checkout."
+   ],
+   [
+    "Can we test the offer in one shop first?",
+    "Yes. Choose a shop with a typical shelf layout. We can check the fit, ask staff to restock the display and revise the kit before you order more."
+   ],
+   [
+    "Can our distributor install the materials?",
+    "Yes. We can label the packs by route and outlet, include a layout photo and agree on which views your team should photograph after installation."
+   ],
+   [
+    "What happens if the product is out of stock?",
+    "We flag the outlet for your sales team. You can arrange a refill, move the display to an approved location or delay the promotion at that shop."
+   ],
+   [
+    "How do we know what sold?",
+    "Store photos confirm placement. If retailers share sales records, we can compare units sold before and during the offer and flag days when stock ran out."
+   ]
+  ]
+ },
+ {
+  "slug": "transit-advertising",
+  "group": "agency",
+  "gallery": [
+   {
+    "src": "studies/halka-phulka-1",
+    "artwork": "halka-phulka-1",
+    "case": "halka-phulka",
+    "client": "Halka Phulka",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A bilingual food truck design fits the name around a serving hatch, windows and wheel arches."
+   },
+   {
+    "src": "studies/oz-developers-4",
+    "artwork": "oz-developers-4",
+    "case": "oz-developers",
+    "client": "OZ Developers",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "The Lahore Sky concept puts the building silhouette above a short project name on a moving display."
+   }
+  ],
+  "name": "Transit Advertising",
+  "title_k": "Transit advertising",
+  "title": "in Lahore",
+  "seo_title": "Transit Advertising in Lahore | Fleet Campaigns | Stateart",
+  "desc": "Plan advertising on delivery vans, food trucks and approved vehicle panels in Lahore. Compare routes, artwork, fitting time and costs with Stateart.",
+  "tags": [
+   "Route planning",
+   "Fleet campaigns",
+   "Vehicle graphics",
+   "Installation"
+  ],
+  "statement": "Who sees your vehicles on a normal working day?",
+  "lead": "A delivery van passes shopkeepers on its morning route. The same van may spend half an hour parked outside a busy market. We map those moments and design a message for each side of the vehicle.",
+  "items": [
+   "Compare regular routes, stopping points and operating hours with the areas you want to cover.",
+   "Check vehicle photos and measurements, including door seams, handles and loading panels.",
+   "Prepare side and rear layouts for approval on each vehicle type.",
+   "Print, finish and fit approved graphics in batches around the delivery schedule.",
+   "Record each fitted vehicle and flag panels that need a repair or a change of message."
+  ],
+  "process_title": "Example route from Gulberg to DHA",
+  "process": [
+   "A bakery wants to promote its breakfast boxes along the routes its vans already cover.",
+   "The team marks early deliveries to offices in Gulberg and longer stops near shops in DHA.",
+   "The side panel shows the box and bakery name. The rear doors carry a short ordering line that stays clear of the centre seam.",
+   "After a trial week, the bakery compares the route log with enquiries that mention the van. It counts confirmed orders separately."
+  ],
+  "why": "Our Lahore team can check the first van with the doors open and closed. If the sliding door covers the product name during a delivery, we can move it before printing the rest of the fleet.",
+  "faq": [
+   [
+    "How is this different from vehicle branding?",
+    "Vehicle branding covers the graphics and fitting. A transit campaign also considers which vehicles travel through your target areas, at what times and for how long."
+   ],
+   [
+    "Can you arrange space on buses or at stations?",
+    "Send the route, operator and dates. Space on public transport or at a station depends on the operator’s permission and available inventory. We quote it only after confirmation."
+   ],
+   [
+    "Can we start with a single van?",
+    "Yes. One vehicle lets you check the design on the road and measure the time needed for fitting before scheduling the rest."
+   ],
+   [
+    "How do we measure reach?",
+    "Route logs show where a vehicle travelled. They cannot tell us how many people saw the ad. A dedicated enquiry number or offer code can help measure responses."
+   ]
+  ]
+ },
+ {
+  "slug": "digital-outdoor-advertising",
+  "group": "agency",
+  "gallery": [
+   {
+    "src": "studies/pepsi-1",
+    "artwork": "pepsi-1",
+    "case": "pepsi",
+    "client": "Pepsi",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A portrait layout puts the Pepsi identity on a tall display."
+   },
+   {
+    "src": "studies/hush-puppies-2",
+    "artwork": "hush-puppies-2",
+    "case": "hush-puppies",
+    "client": "Hush Puppies",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "The sale headline stays fixed while the shoes change."
+   },
+   {
+    "src": "studies/digital-event-displays-1",
+    "artwork": "digital-event-displays-1",
+    "case": "digital-event-displays",
+    "client": "Digital Event Displays",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A freestanding display shows how a graphic reads from an aisle."
+   }
+  ],
+  "name": "Digital Outdoor Advertising (DOOH)",
+  "title_k": "Digital outdoor advertising (DOOH)",
+  "title": "in Lahore",
+  "seo_title": "Digital Outdoor Advertising (DOOH) in Lahore | Stateart",
+  "desc": "Compare digital screen ad slots in Lahore by location, hours, spot length and repeat frequency. Stateart prepares the artwork and books approved placements.",
+  "tags": [
+   "Screen locations",
+   "Ad slots",
+   "Playback schedules",
+   "Screen artwork"
+  ],
+  "statement": "How often will your ad appear?",
+  "lead": "Two screens on the same road can offer different schedules. We compare the direction each one faces, the times it runs and how often your ad returns in the rotation.",
+  "items": [
+   "Shortlist screens along the routes your customers use.",
+   "Request available slots and file specifications from operators.",
+   "Adapt the design to each screen and check the running time.",
+   "Book the approved schedule and request available playback records."
+  ],
+  "process_title": "Example of a lunch promotion",
+  "process": [
+   "A restaurant wants to reach office workers before lunch. We compare screens on the approach to its branch.",
+   "If a ten-second ad plays once in a two-minute loop, it has 30 scheduled plays in an uninterrupted hour.",
+   "After the run, compare the operator’s log with the schedule. Count offer redemptions separately."
+  ],
+  "why": "We check the message against the viewing distance. A large price and a familiar landmark may be easier to read from the road than a full menu.",
+  "faq": [
+   [
+    "Do I need to rent a screen?",
+    "For an existing advertising screen, you can book a slot. A temporary event screen needs its own equipment and installation quote."
+   ],
+   [
+    "Can I use my own video?",
+    "Send the original file. We check the aspect ratio, resolution and duration against the operator’s requirements."
+   ],
+   [
+    "Does a playback count tell me how many people saw the ad?",
+    "A playback log counts displays of the file. An audience estimate needs a separate source and method."
+   ]
+  ]
+ },
+ {
+  "slug": "newspaper-advertising",
+  "group": "agency",
+  "gallery": [
+   {
+    "src": "studies/metco-2",
+    "artwork": "metco-2",
+    "case": "metco",
+    "client": "Metco",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A retail poster groups the product range under the maker’s mark."
+   },
+   {
+    "src": "studies/kips-school-1",
+    "artwork": "kips-school-1",
+    "case": "kips-school",
+    "client": "KIPS School",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A school sign separates the campus name from the main identity."
+   },
+   {
+    "src": "studies/forks-n-knives-1",
+    "artwork": "forks-n-knives-1",
+    "case": "forks-n-knives",
+    "client": "Forks n Knives",
+    "concept": true,
+    "video": false,
+    "w": 1536,
+    "h": 1024,
+    "alt": "A lightbox gives the meal price priority over the smaller details."
+   }
+  ],
+  "name": "Newspaper Advertising",
+  "title_k": "Newspaper advertising",
+  "title": "in Lahore",
+  "seo_title": "Newspaper Advertising in Lahore | Stateart",
+  "desc": "Book a newspaper ad in Lahore. Compare city editions, column sizes, publication dates and file deadlines with Stateart before approving the proof.",
+  "tags": [
+   "City editions",
+   "Display ads",
+   "Press artwork",
+   "Booking"
+  ],
+  "statement": "Which edition should carry your announcement?",
+  "lead": "A school opening admissions in Lahore may need a local edition and a clear closing date. We check the space, prepare the ad and confirm the publication schedule with the newspaper.",
+  "items": [
+   "Compare publications by language, city and intended readers.",
+   "Confirm the available space and artwork deadline.",
+   "Prepare an Urdu or English proof at the booked size.",
+   "Submit approved files and request a copy of the printed page."
+  ],
+  "process_title": "An admissions notice from draft to print",
+  "process": [
+   "Start with the campus name, classes, closing date and admissions number.",
+   "Print a proof at actual size and ask someone to read the date and dial the number.",
+   "After publication, file the page with its edition and date. Log admissions enquiries separately."
+  ],
+  "why": "Our Lahore print team can check small type on paper before the file goes to the publisher. A line that looks clear on a large monitor may disappear in a narrow column.",
+  "faq": [
+   [
+    "Can we choose a particular page?",
+    "Tell us your preferred section and a second choice. The publisher must confirm the position and rate."
+   ],
+   [
+    "When do you need the artwork?",
+    "Deadlines vary by publication and edition. We check the cut-off before agreeing on a design schedule."
+   ],
+   [
+    "Can you resize an existing ad?",
+    "Yes. Send editable artwork and the approved text. We can rearrange the layout and return a proof for review."
+   ]
+  ]
  }
 ]

@@ -17,7 +17,7 @@ const host='https://preview.invalid';
    const url=new URL(route.request().url());
    if(url.origin!==host || route.request().method()!=='GET')return route.abort();
    if(url.pathname.startsWith('/wp-json/'))return route.fulfill({json:{mode:'off'}});
-   const calc=url.pathname.startsWith('/calculator/');
+   const calc=url.pathname.startsWith('/estimator/');
    const dir=calc?path.join(root,'assets/calculator'):path.join(estimator,'out');
    const file=path.join(dir,url.pathname.replace(/^\/(calculator|estimator-preview)\//,'')||'index.html');
    if(!file.startsWith(dir)||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.abort();
@@ -43,7 +43,7 @@ const host='https://preview.invalid';
   for(const {id} of services){
     const slug=id==='cards'?'printing':id;
     await page.goto(host+'/estimator-preview/?tab='+id);
-    await page.waitForURL('**/calculator/**');
+    await page.waitForURL('**/estimator/**');
     await page.waitForSelector('#service option',{state:'attached'});
     await page.waitForSelector('#calculator[data-pricing=ready]');
     assert.equal(await page.inputValue('#service'),slug,id);

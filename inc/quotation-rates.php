@@ -158,7 +158,7 @@ function stateart_rate_screen() {
 	?>
 	<div class="wrap" style="max-width:1050px">
 	<h1>Quotation Rates</h1>
-	<p>Manage the PKR estimates used by the website calculator and quotes started on WhatsApp.</p>
+	<p>Manage the PKR estimates used by the website estimator and quotes started on WhatsApp.</p>
 	<?php if ( isset( $_GET['updated'] ) ) : ?><div class="notice notice-success"><p>Rates saved. Check the Published column to see what customers can use.</p></div><?php endif; ?>
 	<div class="notice notice-info inline"><p><strong><?php echo empty( $data['live'] ) ? 'Public rates are off.' : 'Published rates are active.'; ?></strong>
 	 Sample values are for testing. Editing or uploading a CSV updates the draft only. Only use customer-facing prices, never internal costs.</p></div>
@@ -181,7 +181,7 @@ function stateart_rate_screen() {
 		$label = explode( '|', $labels[ $slug ] ?? $slug )[0];
 		$args = array( 'rates' => 'sample', 'tab' => $slug );
 		if ( 'printing' === $slug ) $args['product'] = 'general';
-		$preview = add_query_arg( $args, home_url( '/calculator/' ) );
+		$preview = add_query_arg( $args, home_url( '/estimator/' ) );
 		?>
 		<tr><td><label for="rate-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></label></td>
 		<td><?php echo esc_html( $basis[ $slug ] ?? $units[ $row['unit'] ] ); ?></td>

@@ -3,14 +3,14 @@ defined('ABSPATH') || exit;
 $study = stateart_current_case()['study'];
 ?>
 <style>
-.sa-study{padding-block:4vw;color:#182236;background:#f6f6f4}
-.sa-study article{display:grid;grid-template-columns:1.32fr 1fr;gap:4vw;align-items:center;padding:3rem 0;border-top:1px solid #ccd0d6}
+.sa-study{padding-block:4vw;color:#451638;background:#F6EDE6}
+.sa-study article{display:grid;grid-template-columns:1.32fr 1fr;gap:4vw;align-items:center;padding:3rem 0;border-top:1px solid #DFCDC9}
 .sa-study img{width:100%;height:auto;max-height:85vh;object-fit:contain}
 .sa-study h2{font-size:clamp(25px,3vw,48px);line-height:1.12;margin:14px 0}
 .sa-study p,.sa-study summary{font:normal 17px/1.55 Arial,sans-serif;margin:12px 0}
 .sa-study small,.sa-study b{display:block;font:600 13px/1.6 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .sa-study summary{cursor:pointer;text-decoration:underline}
-.sa-study .sa-img-note{font-size:14px;line-height:1.5;color:#5a6272;border-left:2px solid #ccd0d6;padding-left:12px}
+.sa-study .sa-img-note{font-size:14px;line-height:1.5;color:#76566B;border-left:2px solid #DFCDC9;padding-left:12px}
 .sa-study [lang=ur] b{font-weight:bold}
 .sa-study aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 @media(max-width:760px){.sa-study article{grid-template-columns:1fr;padding:2rem 0}}

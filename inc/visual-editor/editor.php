@@ -53,7 +53,7 @@ function sa_visual_admin_config( $post ) {
 		'postType' => $post->post_type,
 		'restBase' => 'post' === $post->post_type ? 'posts' : 'pages',
 		'calculator' => $calc,
-		'assetBase' => home_url( $path ),
+		'assetBase' => home_url( $calc ? '/estimator/' : $path ),
 		'nativeLink' => add_query_arg( 'sa-native', '1', get_edit_post_link( $id, 'raw' ) ),
 		'block' => wp_json_file_decode( __DIR__ . '/block.json', array( 'associative' => true ) ),
 		'styles' => sa_visual_styles( $data, $calc ),

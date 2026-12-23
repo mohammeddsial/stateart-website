@@ -270,13 +270,13 @@
     "jump_label": "Rates and booking",
     "steps_title": "How to compare billboard rates in Lahore",
     "faq_title": "Billboard booking questions",
-    "calculator_title": "Billboard print area calculator",
+    "calculator_title": "Billboard print area estimator",
     "share_cover": true,
     "breadcrumb_label": "Billboard advertising",
     "faq": [
       [
         "How much does it cost to rent a billboard in Lahore?",
-        "The rate depends on the exact location, traffic direction, face size, lighting and booking period. Send a map pin or preferred route, dates and budget for a current quote. The calculator measures print area only."
+        "The rate depends on the exact location, traffic direction, face size, lighting and booking period. Send a map pin or preferred route, dates and budget for a current quote. The estimator measures print area only."
       ],
       [
         "Can you print and fit a billboard I have already booked?",
@@ -453,7 +453,7 @@
       ],
       [
         "Need airtime on an existing screen?",
-        "Stateart also books digital screen airtime. For an ad slot, send the area, dates, daily hours and clip length. The screen calculator covers equipment only."
+        "Stateart also books digital screen airtime. For an ad slot, send the area, dates, daily hours and clip length. The screen estimator covers equipment only."
       ]
     ],
     "labels": [

@@ -1217,5 +1217,310 @@
     ],
     "anchors": true,
     "cover": "albums-2"
+  },
+  "advertising-agency": {
+    "comparison_title": "What are you promoting?",
+    "options": [
+      [
+        "A new product",
+        "Show the pack on a billboard, demonstrate the product in a short video and offer samples where people can buy it."
+      ],
+      [
+        "A shop opening",
+        "Use nearby screens to announce the opening date. Repeat the same offer on the shopfront and give people a landmark to look for."
+      ],
+      [
+        "A trade show",
+        "Put your stand number on invitations. Give visitors a reason to stop at the stand, such as a live demo, and a way to request a follow-up."
+      ]
+    ],
+    "price_title": "What affects the budget?",
+    "price_factors": [
+      "Media space depends on the location, dates and length of the booking. Screen rates also depend on how often your ad runs.",
+      "Creative costs depend on the number of designs, sizes and languages, and whether you need a photo or video shoot.",
+      "Production costs vary with materials, quantities, transport, site access and installation hours."
+    ],
+    "quote_title": "What to include in your brief",
+    "quote_checklist": [
+      "Your product, target customers and the offer you want them to remember.",
+      "Cities or neighbourhoods, launch date and campaign duration.",
+      "An approximate budget and any artwork, photos or media bookings you already have."
+    ],
+    "quote_note": "If you haven’t chosen a medium yet, share your goal and budget. We’ll suggest a starting point.",
+    "projects_title": "Campaign concepts",
+    "projects": [
+      [
+        "punjab-government",
+        "Punjab Government",
+        "A roadside panel in Gulberg uses one short message for passing traffic."
+      ],
+      [
+        "gsk",
+        "GSK",
+        "A retail stand displays two product ranges to shoppers coming from either end of the aisle."
+      ],
+      [
+        "netpac",
+        "Netpac",
+        "A roadshow stage brings the event name and partner logos into the same camera frame."
+      ]
+    ],
+    "faq": [],
+    "anchors": true,
+    "cover": "punjab-government-1"
+  },
+  "creative-campaigns": {
+    "comparison_title": "One idea, three formats",
+    "options": [
+      [
+        "A roadside billboard",
+        "We pair a short line with one image. We check the design from a distance so a driver can pick out the brand and the offer in a glance."
+      ],
+      [
+        "A short video",
+        "We sketch the opening shot, the product in use and the final frame. Captions carry the message when someone watches with the sound off."
+      ],
+      [
+        "A shop display",
+        "The window repeats the campaign image. At the shelf, we make room for the price, available sizes and the details a shopper needs to decide."
+      ]
+    ],
+    "price_title": "What affects the creative fee?",
+    "price_factors": [
+      "How many original ideas you want to review, how many languages you need and who will approve revisions.",
+      "Whether we can use your existing images or need a shoot, illustration or animation. We work with a specialist partner on animation.",
+      "The number of sizes, video lengths and print files. We list printing, fabrication, installation and media bookings separately."
+    ],
+    "quote_title": "Send a creative brief",
+    "quote_checklist": [
+      "Describe your product, the customer you have in mind and the offer you want to promote.",
+      "Share your logo, existing photos, brand guidelines and any wording that must appear.",
+      "List the places the campaign will run, your launch date and your budget range."
+    ],
+    "quote_note": "If you only have a rough idea, send it in a few lines. We’ll help you decide which pieces to make first.",
+    "projects_title": "Campaign ideas in practice",
+    "projects": [
+      [
+        "coca-cola",
+        "Coca-Cola",
+        "An illustrated street arch puts the name above the road and brings the celebration down to eye level."
+      ],
+      [
+        "hush-puppies",
+        "Hush Puppies",
+        "The store name stays above the door while the window screen shows a changing selection of shoes on sale."
+      ],
+      [
+        "honda",
+        "Honda",
+        "Two cars frame the launch message so the audience can see the headline even after the reveal."
+      ]
+    ],
+    "faq": [],
+    "anchors": true,
+    "cover": "coca-cola-1"
+  },
+  "trade-marketing": {
+    "comparison_title": "What goes in each shop?",
+    "options": [
+      [
+        "Dealer sales kits",
+        "A product sheet lets the dealer compare models or pack sizes with a buyer. A matching poster shows which products qualify for the offer."
+      ],
+      [
+        "Shelf strips and price cards",
+        "Place the offer directly below the qualifying pack. Leave the barcode and regular price label visible so staff can check the item."
+      ],
+      [
+        "End-of-aisle displays",
+        "Use the end of a supermarket aisle to group the products in a bundle. Leave room to pick up each item and a clear route for staff to refill the shelves."
+      ],
+      [
+        "Checkout counters",
+        "For small packs, a counter tray puts the product within reach. A short price card lets the cashier explain the offer while scanning the order."
+      ]
+    ],
+    "price_title": "What changes the cost per outlet?",
+    "price_factors": [
+      "The number of shop formats determines how many layouts and samples we need to prepare.",
+      "A printed shelf card for a weekend offer costs less to make than a reusable stand with adjustable shelves. We price each item and quantity separately.",
+      "Delivery routes, installation hours and return visits affect the fieldwork budget. Ask for separate prices for supply only and full installation."
+    ],
+    "quote_title": "Send your outlet list",
+    "quote_checklist": [
+      "List the participating shops by city and store type. Include a photo and measurements for each typical space.",
+      "Share the product photos, pack dimensions, offer price, eligible sizes and promotion dates.",
+      "Tell us your budget and who will deliver, install, restock and remove the materials."
+    ],
+    "quote_note": "If the outlet list is still changing, start with one example of each shop type. We can estimate the cost of a kit for each.",
+    "projects_title": "Retail display examples",
+    "projects": [
+      [
+        "hush-puppies",
+        "Hush Puppies",
+        "A window display concept pairs the sandal on screen with the same style on a stand below."
+      ],
+      [
+        "metco",
+        "Metco",
+        "A dealer poster puts the Metco mark above the circuit breakers so buyers can identify both from a few steps away."
+      ],
+      [
+        "make-up-shake-up",
+        "Make Up Shake Up",
+        "The lower window introduces the cosmetics range while the clear glass above keeps the shelves in view."
+      ]
+    ],
+    "faq": [],
+    "anchors": true,
+    "cover": "hush-puppies-4"
+  },
+  "transit-advertising": {
+    "comparison_title": "Where will the message be seen?",
+    "options": [
+      [
+        "Passing traffic",
+        "Give the long side panel to one product image and a short line. Check that the wheel arches leave the name intact."
+      ],
+      [
+        "Traffic behind the vehicle",
+        "Use a simple rear message. Keep important lettering off door handles and hinges, and leave lights and registration plates clear."
+      ],
+      [
+        "A parked food truck",
+        "Show the menu and ordering point with the serving hatch raised. Check the closed view too, when the truck is moving."
+      ]
+    ],
+    "price_title": "What affects the cost?",
+    "price_factors": [
+      "The size and shape of the panels, the amount of coverage and the number of vehicle models.",
+      "The vinyl, protective finish, fitting location and any removal of previous graphics.",
+      "Any confirmed operator fee or space rental is separate from artwork, printing and fitting."
+    ],
+    "quote_title": "Send your route and vehicle details",
+    "quote_checklist": [
+      "City, regular stops, operating hours and campaign dates.",
+      "Number of vehicles, make and model, plus photos of the sides and rear.",
+      "Your offer, budget and the dates each vehicle is available for fitting."
+    ],
+    "quote_note": "For third-party vehicles, include any written approval and panel specifications from the operator.",
+    "projects_title": "Vehicle display concepts",
+    "projects": [
+      [
+        "halka-phulka",
+        "Halka Phulka",
+        "A bilingual food truck design fits the name around a serving hatch, windows and wheel arches."
+      ],
+      [
+        "oz-developers",
+        "OZ Developers",
+        "The Lahore Sky concept puts the building silhouette above a short project name on a moving display."
+      ]
+    ],
+    "faq": [],
+    "anchors": true,
+    "cover": "halka-phulka-1"
+  },
+  "digital-outdoor-advertising": {
+    "comparison_title": "Where will people see it?",
+    "options": [
+      [
+        "Roadside screens",
+        "Check the traffic direction, sightline and distance to the next turn."
+      ],
+      [
+        "Shopping centres",
+        "Compare entrances and walkways by their position relative to the shop."
+      ],
+      [
+        "Different times of day",
+        "Ask whether the operator can schedule separate morning and evening offers."
+      ]
+    ],
+    "price_title": "What changes the screen fee?",
+    "price_factors": [
+      "The location and the days and hours you select.",
+      "The length of each spot and its share of the rotation.",
+      "The number of video versions or still images we need to prepare."
+    ],
+    "quote_title": "Request screen options",
+    "quote_checklist": [
+      "Share the area, route and preferred travel direction.",
+      "Give us your campaign dates and preferred hours.",
+      "Include your media budget and the artwork you have."
+    ],
+    "quote_note": "We check availability before you approve a booking.",
+    "projects_title": "Screen design examples",
+    "projects": [
+      [
+        "pepsi",
+        "Pepsi",
+        "A portrait layout puts the Pepsi identity on a tall display."
+      ],
+      [
+        "hush-puppies",
+        "Hush Puppies",
+        "The sale headline stays fixed while the shoes change."
+      ],
+      [
+        "digital-event-displays",
+        "Digital Event Displays",
+        "A freestanding display shows how a graphic reads from an aisle."
+      ]
+    ],
+    "faq": [],
+    "anchors": true,
+    "cover": "pepsi-1"
+  },
+  "newspaper-advertising": {
+    "comparison_title": "Three booking decisions",
+    "options": [
+      [
+        "Edition",
+        "Choose cities where readers can visit, order or apply."
+      ],
+      [
+        "Space",
+        "Match column width and height to the headline, image and essential details."
+      ],
+      [
+        "Issue date",
+        "Allow readers enough time to act before the offer or deadline passes."
+      ]
+    ],
+    "price_title": "How the newspaper quote works",
+    "price_factors": [
+      "The newspaper quotes for the edition, space and position.",
+      "Colour and repeat insertions can change the total.",
+      "We show copywriting, translation and layout costs separately."
+    ],
+    "quote_title": "Send a publication brief",
+    "quote_checklist": [
+      "Name the publication or describe your readers.",
+      "List cities, preferred dates and a budget range.",
+      "Attach approved wording, logos and a contact number."
+    ],
+    "quote_note": "Flag any wording that must appear exactly as supplied.",
+    "projects_title": "Layout references from other formats",
+    "projects": [
+      [
+        "metco",
+        "Metco",
+        "A retail poster groups the product range under the maker’s mark."
+      ],
+      [
+        "kips-school",
+        "KIPS School",
+        "A school sign separates the campus name from the main identity."
+      ],
+      [
+        "forks-n-knives",
+        "Forks n Knives",
+        "A lightbox gives the meal price priority over the smaller details."
+      ]
+    ],
+    "faq": [],
+    "anchors": true,
+    "cover": "metco-2"
   }
 }

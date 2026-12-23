@@ -8,6 +8,7 @@ function wp_parse_url( $url, $component ) { return parse_url( $url, $component )
 function __( $s ) { return $s; }
 function esc_attr( $s ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
 function esc_url( $s ) { return esc_attr( $s ); }
+function did_action() { return 0; }
 function get_theme_mod( $name, $fallback ) { global $mods; return $mods[ $name ] ?? $fallback; }
 function check_pin( $ok, $message ) { if ( ! $ok ) throw new RuntimeException( $message ); }
 require dirname( __DIR__ ) . '/inc/content.php';

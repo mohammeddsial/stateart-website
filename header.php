@@ -9,7 +9,7 @@
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f1a36">
+<meta name="theme-color" content="#451638">
 <?php if ( is_front_page() ) : ?>
 <meta name="p:domain_verify" content="0af033e73e5dcc35ed1525d03a0dfae0">
 <?php endif; ?>

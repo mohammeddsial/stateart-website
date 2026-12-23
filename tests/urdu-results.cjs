@@ -3,7 +3,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),calc=path.join(root,'assets/calculator');
 const live=process.argv.includes('--live'),host=live?'https://stateart.pk':'https://preview.invalid';
-const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/calculator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
+const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/estimator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
 (async()=>{
  const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||undefined,args:['--disable-gpu']});
  try{
@@ -14,7 +14,7 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
   if(!live)await p.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==host)return route.abort();
-    if(u.pathname.endsWith('/calculator/'))return route.fulfill({body:html,contentType:'text/html; charset=utf-8'});
+    if(u.pathname.endsWith('/estimator/'))return route.fulfill({body:html,contentType:'text/html; charset=utf-8'});
     if(u.pathname.includes('wp-json'))return route.fulfill({json:{}});
     for(const dir of [calc,path.join(root,'assets/css'),process.env.TEST_FONTS].filter(Boolean)){
       const f=path.join(dir,path.basename(u.pathname));
@@ -22,7 +22,7 @@ const html=execFileSync('php',['-r',"require 'inc/localize.php';echo stateart_re
     }
     return route.abort();
   });
-  await p.goto(host+'/urdu/calculator/?tab=printing&product=flyer',{waitUntil:'domcontentloaded'});
+  await p.goto(host+'/urdu/estimator/?tab=printing&product=flyer',{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#printProduct');
   await p.waitForSelector('#calculator[data-pricing=ready]');
   await p.evaluate(()=>document.fonts.ready);

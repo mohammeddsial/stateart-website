@@ -47,7 +47,7 @@ $('calcLocale').addEventListener('click',async e=>{
  if(link.hasAttribute('aria-busy'))return;
  link.setAttribute('aria-busy','true');
  const next=calcUrdu?'en':'ur';
- const dest=new URL(next==='ur'?'/urdu/calculator/':'/calculator/',location.origin);
+ const dest=new URL(next==='ur'?'/urdu/estimator/':'/estimator/',location.origin);
  try{
    const response=await fetch(dest,{mode:'same-origin',referrerPolicy:'no-referrer'});
    if(!response.ok)throw Error('Missing translation');
@@ -428,7 +428,7 @@ $('quote').addEventListener('click',event => {
 $('share').onclick = async () => {
   const brief = currentBrief();
   if (!brief) return;
-  const url = new URL(calcUrdu ? '/urdu/calculator/' : '/calculator/', location.origin);
+  const url = new URL(calcUrdu ? '/urdu/estimator/' : '/estimator/', location.origin);
   url.searchParams.set('tab', tab);
   const product = new URLSearchParams(location.search).get('product');
   if (tab === 'printing' && product && Object.hasOwn(window.stateartPrintCatalog?.products || {}, product)) {

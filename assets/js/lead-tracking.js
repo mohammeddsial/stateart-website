@@ -5,7 +5,7 @@
   window.stateartTrackingLoaded = true;
   const measurementId = 'G-WDG86F2KY6';
   const live = /^(www\.)?stateart\.pk$/.test(location.hostname);
-  const calculatorPath = /^\/(?:urdu\/)?calculator\/(?:index\.html)?$/;
+  const calculatorPath = /^\/(?:urdu\/)?(?:estimator|calculator)\/(?:index\.html)?$/;
   const calculator = calculatorPath.test(location.pathname);
   const embedded = calculator && !!window.frameElement;
   const sources = ['facebook','instagram','youtube','x','linkedin','tiktok','pinterest','threads','behance','google','bing','website','google_ads','bing_ads','facebook_ads','instagram_ads','meta_ads','google_business'];

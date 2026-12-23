@@ -87,8 +87,8 @@ for(const host of ['localhost','127.0.0.1','stateart-website.vercel.app']) {
 }
 async function workerTest(prefix) {
  const src=readFileSync(path.join(trackingRoot,'assets/calculator/sw.js'),'utf8');
- const scope='https://stateart.pk'+prefix+'/calculator/', listeners={}, removed=[];
- const key=prefix?'stateart-calculator-ur-v':'stateart-calculator-v';
+ const scope='https://stateart.pk'+prefix+'/estimator/', listeners={}, removed=[];
+ const key=prefix?'stateart-estimator-ur-v':'stateart-estimator-v';
  let installed;
  const self={registration:{scope},addEventListener:(name,fn)=>listeners[name]=fn,clients:{claim(){}},skipWaiting(){}};
  let activeVersion;
@@ -121,10 +121,10 @@ async function workerTest(prefix) {
  assert.equal(link.window.dataLayer[2][1],'whatsapp_click');
  assert.equal(link.window.dataLayer[2][2].sa_enquiry_source,'x');
  assert(!JSON.stringify(link.window.dataLayer).includes('923117778601'));
- const app=setup('stateart.pk','/calculator/',true);
+ const app=setup('stateart.pk','/estimator/',true);
  assert.equal(app.scripts.length,1);
  assert.equal(app.window.dataLayer[1][0],'config');
- assert.equal(app.window.dataLayer[1][2].page_location,'https://stateart.pk/calculator/');
+ assert.equal(app.window.dataLayer[1][2].page_location,'https://stateart.pk/estimator/');
  app.click('https://wa.me/923117778601','whatsapp');
  assert.equal(app.window.dataLayer.length,2,'invalid calculator chat attempt is not tracked');
  app.emit('stateart:whatsapp-open');assert.equal(app.window.dataLayer[2][1],'whatsapp_click');
@@ -133,7 +133,7 @@ async function workerTest(prefix) {
 {
  const focus={target:{closest:()=>true}};
  for(const prefix of ['','/urdu']){
-  const source=setup('stateart.pk',prefix+'/calculator/');
+  const source=setup('stateart.pk',prefix+'/estimator/');
   source.emit('stateart:quotation-start');
   const handoff={referrer:source.context.location.href,hash:'#calc-quote=Flex&summary=private&emailRef=private'};
   const contact=setup('stateart.pk',prefix+'/contact/',false,false,handoff);
@@ -147,12 +147,12 @@ async function workerTest(prefix) {
   assert.equal(contact.events.at(-1)[1],'quotation_start');
   assert.equal(contact.events.at(-1)[2].contact_source,'website');
  }
- const preview=setup('stateart.pk','/contact/',false,false,{referrer:'https://stateart-website.vercel.app/calculator/',hash:'#calc-quote=Flex&summary=private'});
+ const preview=setup('stateart.pk','/contact/',false,false,{referrer:'https://stateart-website.vercel.app/estimator/',hash:'#calc-quote=Flex&summary=private'});
  preview.emit('focusin',focus);
  assert.equal(preview.events[0][1],'quotation_start','Preview redirects have no production start yet');
  const page=setup('stateart.pk','/services/flex-printing/');
  page.window.stateartQuote=()=>{};
- const frame=setup('stateart.pk','/calculator/',true,true,{parent:page.window});
+ const frame=setup('stateart.pk','/estimator/',true,true,{parent:page.window});
  for(let i=0;i<2;i++){
   frame.emit('stateart:quotation-start');
   page.emit('focusin',focus);
@@ -163,7 +163,7 @@ async function workerTest(prefix) {
  assert.equal(frame.events.length,0);
 }
 {
- const app=setup('stateart.pk','/urdu/calculator/',true,true);
+ const app=setup('stateart.pk','/urdu/estimator/',true,true);
  assert.equal(app.scripts.length,0,'embedded calculator reuses parent Google tag');
  app.emit('stateart:quotation-start');assert.equal(app.events[0][1],'quotation_start');
  app.window.gtag=()=>{throw Error('blocked analytics')};

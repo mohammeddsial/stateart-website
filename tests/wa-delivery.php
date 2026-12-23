@@ -89,7 +89,7 @@ foreach(['Hi'=>'services','services'=>'group:media','group:media'=>'service:medi
 	if($expected){
 		check_delivery(in_array($expected,array_column($reply['interactive']['action']['sections'][0]['rows'],'id'),true),$expected);
 	}else{
-		check_delivery(str_contains($reply['text']['body'],'/calculator/?tab=media-planning#wa='),'media link');
+		check_delivery(str_contains($reply['text']['body'],'/estimator/?tab=media-planning#wa='),'media link');
 	}
 }
 echo "PASS: simulated WhatsApp Hi to Media Planning estimator with duplicate callbacks.\n";

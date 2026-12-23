@@ -47,7 +47,7 @@ function stateart_page_summary( $page ) {
 	$summaries = array(
 		'about' => 'Meet the team at Stateart, a Lahore advertising and media agency. See how our designers, printers and installers turn campaign plans into finished work.',
 		'contact' => 'Contact Stateart in Lahore for printing, signage and advertising. Share your project size, quantity, location and deadline to request a quote.',
-		'how-we-work' => 'See how Stateart takes your project from brief and site survey through design, approval, production and installation in Lahore.',
+		'how-we-work' => 'Tell us who you want to reach and when. We plan the media, develop the ads and check each placement against the plan you approve.',
 		'services' => 'Explore Stateart services in Lahore. Book billboard space and digital screen airtime, produce a TV commercial or plan a brand activation.',
 		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
 		'terms' => 'Terms for using the Stateart website: quotes and prices, project images, copyright, the details you send us and how to contact our Lahore office.',
@@ -163,6 +163,12 @@ add_filter(
 		}
 		if ( stateart_seo_plugin() ) {
 			return $title;
+		}
+		if ( ! $title && is_page( 'about' ) ) {
+			return 'About Stateart | Advertising & Media Agency in Lahore';
+		}
+		if ( ! $title && is_page( 'how-we-work' ) ) {
+			return 'How We Plan and Launch Campaigns | Stateart';
 		}
 		/* Plain pages (About, Contact, How we work, FAQ): add what and where. */
 		if ( ! is_front_page() && is_page() && ! $title ) {
@@ -580,7 +586,7 @@ add_action(
 						}
 					}
 					if ( file_exists( get_template_directory() . '/inc/calculator.php' ) ) {
-						$urls[] = array( 'loc' => home_url( '/calculator/' ) );
+						$urls[] = array( 'loc' => home_url( '/estimator/' ) );
 					}
 					$urls[] = array( 'loc' => stateart_cases_url(), 'lastmod' => stateart_cases_latest() );
 					$dates = stateart_case_dates();

@@ -105,7 +105,7 @@ get_header();
   <div class="grid">
 <?php foreach ( stateart_case_grid( true ) as $c ) { stateart_case_card( $c ); } ?>
   </div>
-  <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">View all case studies <span aria-hidden="true">→</span></a></div>
+  <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">Explore Our Work <span aria-hidden="true">→</span></a></div>
 </section>
 
 <!-- 8. Client index -->
@@ -180,7 +180,8 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
 <!-- 13. Contact call to action -->
 <section class="cta pad" id="contact">
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); ?></h2>
-  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( stateart_mod( 'cta_button' ) ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button>
+  <?php $home_cta = stateart_mod( 'cta_button' ); if ( 'Get a quote' === $home_cta ) { $home_cta = 'Start a Campaign'; } ?>
+  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( $home_cta ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( $home_cta ); ?></button>
   <?php if ( stateart_booking_url() ) : ?><p class="cta-call"><?php esc_html_e( 'Prefer to talk first?', 'stateart' ); ?> <?php stateart_booking_link( 'u' ); ?> ↓</p><?php endif; ?>
 </section>
 
@@ -203,7 +204,7 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
 (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});
 Cal("inline",{elementOrSelector:"#book-cal",calLink:el.getAttribute('data-cal'),layout:"month_view"});
-Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#00aeef"}},hideEventTypeDetails:false,layout:"month_view"});
+Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#FFE600"}},hideEventTypeDetails:false,layout:"month_view"});
 };
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'600px'});io.observe(el)}else go();})();
 </script>

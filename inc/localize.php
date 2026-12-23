@@ -13,6 +13,9 @@ function stateart_ur_text( $text ) {
 	static $dict;
 	if ( null === $dict ) {
 		$dict = json_decode( file_get_contents( __DIR__ . '/../assets/data/urdu.json' ), true ) ?: array();
+		if ( defined( 'STATEART_URDU_PATH' ) && in_array( STATEART_URDU_PATH, array( '/about/', '/how-we-work/' ), true ) ) {
+			$dict += json_decode( file_get_contents( __DIR__ . '/../assets/data/urdu-company.json' ), true ) ?: array();
+		}
 	}
 	$key = stateart_ur_key( $text );
 	if ( preg_match( '/^(\d{1,2}) ([A-Z][a-z]+) (\d{4})$/', $key, $date ) ) {
@@ -126,6 +129,7 @@ function stateart_ur_markup( $token, $origin ) {
 /** Keep the animated title span, using the Urdu order for split headings. */
 function stateart_ur_heading( $html, $path ) {
 	$fixed = array(
+		'/services/advertising-agency/' => array( 'لاہور میں', 'ایڈورٹائزنگ ایجنسی' ),
 		'/about/'       => array( 'اسٹیٹ آرٹ', 'کا تعارف' ),
 		'/contact/'     => array( 'اپنے منصوبے کے لیے', 'ہم سے رابطہ کریں' ),
 		'/how-we-work/' => array( 'اسٹیٹ آرٹ', 'کا طریقۂ کار' ),
@@ -161,6 +165,9 @@ function stateart_ur_head( $html, $path ) {
 			&& 'media-planning' === ( stateart_topics()[ basename( $path ) ]['parent'] ?? '' ) );
 	if ( ( $agency_page || $campaign ) && preg_match( '~<title>([^<]*\p{Arabic}[^<]*)</title>~iu', $html, $translated ) ) {
 		$title = $plain( $translated[1] );
+	}
+	if ( '/how-we-work/' === $path ) {
+		$title = 'اسٹیٹ آرٹ اشتہاری مہم کیسے چلاتا ہے؟';
 	}
 	if ( false === strpos( $title, 'اسٹیٹ آرٹ' ) ) {
 		$title .= ' | اسٹیٹ آرٹ';
@@ -222,7 +229,7 @@ function stateart_render_urdu( $html, $path, $origin, $assets ) {
 		$css = stateart_ur_escape( $assets . '/css/urdu.css?v=' . filemtime( __DIR__ . '/../assets/css/urdu.css' ) );
 		$font = stateart_ur_escape( $assets . '/fonts/noto-nastaliq-urdu-v1.woff2' );
 		$html = str_replace( '</head>', '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . $font . '"><link rel="stylesheet" href="' . $css . '"></head>', $html );
-		$html = str_replace( 'href="/urdu/calculator/" lang="ur" dir="rtl">اردو</a>', 'href="/calculator/" lang="en" dir="ltr">English</a>', $html );
+		$html = str_replace( 'href="/urdu/estimator/" lang="ur" dir="rtl">اردو</a>', 'href="/estimator/" lang="en" dir="ltr">English</a>', $html );
 	}
 	// Existing English pages retain their expandable Urdu stories. The Urdu
 	// variant displays those translations in-place without duplicating them.

@@ -12,7 +12,7 @@ get_header();
 <main id="main">
 <section class="cs-hero svc-hero pad">
   <h1 class="cs-title"><span class="k">State Art</span> Printing Press</h1>
-  <ul class="cs-tags" aria-label="Press location and contact"><?php stateart_calculator_link( 'printing' ); ?>
+  <ul class="cs-tags" aria-label="Press location and contact"><?php stateart_estimator_link( 'printing' ); ?>
     <li>Royal Park, Lahore</li><li>City Tower · F14</li><li>Open 24/7</li>
     <li><a href="tel:<?php echo esc_attr( $press['phone'] ); ?>">Call <?php echo esc_html( $press['display'] ); ?> ↗</a></li>
   </ul>

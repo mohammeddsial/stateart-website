@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),calc=path.join(root,'assets/calculator');
 const live=process.argv.includes('--live'),host=live?'https://stateart.pk':'https://preview.invalid';
 const html=fs.readFileSync(path.join(calc,'index.html'),'utf8');
-const ur=live?'':execFileSync('php',['-r',"require 'inc/localize.php'; echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/calculator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
+const ur=live?'':execFileSync('php',['-r',"require 'inc/localize.php'; echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/estimator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
 (async()=>{
  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||undefined,timeout:110000,args:['--disable-gpu']});
  try {
@@ -19,12 +19,12 @@ const ur=live?'':execFileSync('php',['-r',"require 'inc/localize.php'; echo stat
    if(u.protocol==='blob:')return route.continue();
    if(u.origin!==host || req.method()!=='GET')return route.abort();
    if(live)return route.continue();
-   if(u.pathname.endsWith('/calculator/'))return route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:html});
+   if(u.pathname.endsWith('/estimator/'))return route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:html});
    if(u.pathname.includes('wp-json'))return route.fulfill({json:{mode:'off',rates:{},quotes:[]}});
    const f=path.join(calc,path.basename(u.pathname));
    return fs.existsSync(f)&&fs.statSync(f).isFile()?route.fulfill({path:f}):route.abort();
   });
-  await page.goto(host+(lang==='ur'?'/urdu':'')+'/calculator/?tab=flex',{waitUntil:'domcontentloaded'});
+  await page.goto(host+(lang==='ur'?'/urdu':'')+'/estimator/?tab=flex',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#flex .art-choose');
   const fixture={name:'private-design.png',mimeType:'image/png',buffer:fs.readFileSync(path.join(calc,'icons/icon-512.png'))};
   const shot=async id=>{

@@ -290,6 +290,66 @@ function stateart_mod( $key ) {
 			}
 		}
 	}
+	// Keep the two company pages independent of the homepage and respect saved Customizer values.
+	if ( did_action( 'wp' ) && isset( $f[ $key ] ) && $v === $f[ $key ][3] && is_page( array( 'about', 'how-we-work' ) ) ) {
+		static $company_copy = array(
+			'about' => array(
+				'intro_kicker' => 'Our agency',
+				'intro_title' => 'An advertising and media agency in Lahore.',
+				'intro_text' => 'Since 2006, Stateart has worked with more than 3,000 clients across Pakistan, including KFC, Pepsi and the Government of Punjab.' . "\n" . 'We plan campaigns around the people you want to reach. Our designers adapt the same idea for a phone screen, a roadside billboard or a shop window.' . "\n" . 'Our Lahore workshop prints and builds the displays. Our crews install them on site.',
+				'proof_title' => 'Our work in Pakistan.' . "\n" . 'What you can expect.',
+				'proof_2_title' => 'Stateart at a glance',
+				'proof_2_items' => 'Serving clients since | 2006' . "\n" . 'Clients served | 3k+' . "\n" . 'Studio and workshop | Lahore' . "\n" . 'Point of contact | One',
+				'proof_3_title' => 'Working with us',
+				'proof_3_items' => 'We agree on the audience, goal and launch date. | A clear brief' . "\n" . 'You see media and production costs separately. | An itemised estimate' . "\n" . 'You approve the design before we make it. | Your sign-off' . "\n" . 'We check dimensions and materials against the approved artwork. | Production checks' . "\n" . 'Our crew shares photos of the finished installation. | A record of the work',
+				'cta_title' => 'Have a campaign in mind?' . "\n" . 'Let’s talk.',
+			),
+			'how-we-work' => array(
+				'proof_title' => 'A shop opening' . "\n" . 'in Lahore.',
+				'proof_1_title' => 'The launch plan',
+				'proof_1_items' => 'Set the goal | Bring nearby shoppers in on opening day' . "\n" . 'Pick the locations | Choose screens along the main approach road' . "\n" . 'Make the offer clear | Show the opening date, offer and address' . "\n" . 'Prepare the shopfront | Print window graphics and fit the sign' . "\n" . 'Check the launch | Confirm screen timings and photograph the storefront',
+				'proof_2_title' => 'What shoppers see',
+				'proof_2_items' => 'Social ads | Date' . "\n" . 'Roadside screens | Route' . "\n" . 'Shopfront sign | Name' . "\n" . 'Window graphics | Offer',
+				'cta_title' => 'What are you launching?' . "\n" . 'Tell us about it.',
+			),
+		);
+		$page_slug = get_queried_object()->post_name;
+		return $company_copy[ $page_slug ][ $key ] ?? $v;
+	}
+	// Homepage copy only. Preserve saved Customizer edits and the defaults used by inner pages.
+	if ( did_action( 'wp' ) && is_front_page() && isset( $f[ $key ] ) && $v === $f[ $key ][3] ) {
+		static $home_copy = array(
+			'hero_tagline' => 'Advertising & Media Agency',
+			'hero_title' => 'From Creative Strategy' . "\n" . 'to Real-World Execution.',
+			'hero_link' => 'Meet Stateart',
+			'ticker_1' => 'Campaign strategy. Media planning.',
+			'ticker_2' => 'Design. Print. Install.',
+			'intro_kicker' => 'Our agency',
+			'intro_title' => 'One campaign, from screen to street.',
+			'intro_text' => 'Stateart is an advertising and media agency in Lahore. We’ve worked with brands across Pakistan since 2006.' . "\n" . 'For a product launch, we plan where to reach your customers and adapt one idea for social ads, billboards and shop displays.' . "\n" . 'Our team designs, prints, builds and installs the displays. Our clients include KFC, Pepsi, Toppy and the Government of Punjab.',
+			'proof_title' => 'How we run a campaign.' . "\n" . 'From brief to launch.',
+			'proof_1_items' => '01 Campaign brief | Audience, goals and budget' . "\n" . '02 Media plan | Channels, locations and dates' . "\n" . '03 Creative approval | Message, copy and artwork' . "\n" . '04 Ad production | Film, print and fabrication' . "\n" . '05 Launch and checks | Check placements and installations',
+			'solutions_title' => 'What does your' . "\n" . 'campaign need?',
+			'cta_title' => 'Planning a campaign?' . "\n" . 'Let’s talk.',
+		);
+		if ( isset( $home_copy[ $key ] ) ) {
+			return $home_copy[ $key ];
+		}
+		if ( 'faq' === $key ) {
+			$answers = array(
+				'What does Stateart do?' => 'What does Stateart do? | Stateart plans advertising campaigns, develops the creative idea and produces the ads. We also book billboards, digital screen slots and newspaper ads, and run roadshows and product sampling.',
+				'Do you design and produce in-house?' => 'Which services do you handle in-house? | Our Lahore team handles design, printing, fabrication and installation. We work with specialist partners on paid search and social ads, social media management, market research, SEO and animation.',
+				'What signage do you make?' => 'Do you produce TV and digital commercials? | Yes. We produce commercials for television and digital platforms. We do not plan or buy TV or radio airtime.',
+				'How do I get a quote?' => 'What should I include in a campaign brief? | Tell us what you’re promoting, who you want to reach, the cities you have in mind and your launch date. Include a budget range if you have one. We’ll use it to recommend media and estimate production costs.',
+			);
+			$rows = stateart_lines( $v );
+			foreach ( $rows as $i => $row ) {
+				$question = trim( explode( '|', $row, 2 )[0] );
+				$rows[ $i ] = $answers[ $question ] ?? $row;
+			}
+			return implode( "\n", $rows );
+		}
+	}
 	if ( 'email' === $key && ! $v ) {
 		$v = stateart_domain_email();
 	}
@@ -548,7 +608,7 @@ function stateart_whatsapp_link( $class, $label ) {
 }
 
 function stateart_brief_button() {
-	echo '<button type="button" class="nav-brief" data-brief aria-haspopup="dialog" aria-controls="brief-dialog"><span class="u">' . esc_html__( 'Get a quote', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<button type="button" class="nav-brief" data-brief aria-label="' . esc_attr__( 'Get a quote', 'stateart' ) . '" aria-haspopup="dialog" aria-controls="brief-dialog"><span class="u">' . esc_html__( 'Get a quote', 'stateart' ) . '</span><span class="arrow-circle" aria-hidden="true">→</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 

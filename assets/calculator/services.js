@@ -6,6 +6,7 @@ function calcNumber(value) {
 }
 const calcLabels = {
   "Campaign goal":"مہم کا مقصد","Target audience":"ہدف کے صارفین","Target cities":"مطلوبہ شہر",
+  "Campaign duration": "مہم کا دورانیہ", "One day": "ایک دن", "One week": "ایک ہفتہ", "Two weeks": "دو ہفتے", "One month": "ایک ماہ", "Three months": "تین ماہ", "Other duration": "دیگر دورانیہ", "Transit advertising": "ٹرانزٹ ایڈورٹائزنگ", "Newspapers": "اخبارات", "In-store or event": "دکان یا تقریب", "Outdoor comparison": "آؤٹ ڈور ذرائع کا موازنہ", "Route, site or landmark": "راستہ، جگہ یا قریبی نشان", "Billboard and digital screen": "بل بورڈ اور ڈیجیٹل اسکرین", "Digital screen and transit": "ڈیجیٹل اسکرین اور گاڑی پر اشتہار", "Billboard and transit": "بل بورڈ اور گاڑی پر اشتہار", "All three formats": "تینوں ذرائع", "No comparison needed": "موازنہ درکار نہیں", "Compare the rental period with the number of screen plays.": "جگہ کے کرایے کی مدت کا اسکرین پر اشتہار چلنے کی تعداد سے موازنہ کریں۔", "Compare screen hours with vehicle routes and stops.": "اسکرین کے اوقات کا گاڑی کے راستوں اور قیام سے موازنہ کریں۔", "Compare a fixed site with the areas a vehicle covers.": "ایک مقررہ جگہ کا گاڑی کے راستے میں آنے والے علاقوں سے موازنہ کریں۔", "Compare site rent, screen slots and approved vehicle space.": "جگہ کے کرایے، اسکرین کے وقت اور گاڑی کی منظور شدہ جگہ کا موازنہ کریں۔",
   "Preferred channel":"ترجیحی ذریعہ","Outdoor advertising and digital screens":"بل بورڈز اور ڈیجیٹل اسکرینیں",
   "Digital media":"ڈیجیٹل میڈیا","Radio":"ریڈیو","Print media":"پرنٹ میڈیا","Multiple channels":"متعدد ذرائع",
   "Launch date":"مہم شروع کرنے کی تاریخ","Budget in PKR":"بجٹ روپے میں",
@@ -270,13 +271,25 @@ function createServicePlanner(pricing, extraServices = []) {
     if (Object.hasOwn(catalog,page.id)) continue;
     const fields = page.media ? [
       text('goal','Campaign goal|Muhim ka maqsad'),
-      ...(page.id === 'media-planning' ? [option('channel','Preferred channel|Pasandeeda zariya',[
+      option('channel','Preferred channel|Pasandeeda zariya',[
         'Decide later|Baad mein','Outdoor advertising and digital screens|Billboards aur digital screens',
-        'Digital media|Digital media','Radio|Radio','Print media|Print media','Multiple channels|Mukhtalif zaraye'
-      ])] : []),
+        'Digital media|Digital media','Print media|Print media','Multiple channels|Mukhtalif zaraye',
+        'Transit advertising|Gaari par ishtihar','Newspapers|Akhbarat','In-store or event|Dukan ya taqreeb'
+      ]),
       text('audience','Target audience|Kin logon tak pohanchna hai'),
       text('city','Target cities|Matlooba shehar'),
       {...date,label:'Launch date|Muhim shuru karne ki tareekh'},
+      option('duration','Campaign duration|Muhim ki muddat',[
+        'Decide later|Baad mein','One day|Aik din','One week|Aik hafta','Two weeks|Do haftay',
+        'One month|Aik mahina','Three months|Teen mahinay','Other duration|Doosri muddat'
+      ]),
+      ...(['media-planning','digital-outdoor-advertising','transit-advertising','advertising-agency'].includes(page.id) ? [
+        option('compare','Outdoor comparison|Outdoor ka muqabla',[
+          'No comparison needed|Muqabla zaroori nahin','Billboard and digital screen|Billboard aur screen',
+          'Digital screen and transit|Screen aur gaari','Billboard and transit|Billboard aur gaari','All three formats|Teenon zaraye'
+        ]),
+        text('site','Route, site or landmark|Raasta ya jagah')
+      ] : []),
       {name:'budget',label:'Budget in PKR|Budget rupay mein',type:'rate',optional:true}
     ] : [text('details','Project details|Kaam ki tafseel'),city,{...date,label:'Required by|Kab tak chahiye'}];
     catalog[page.id] = {name:page.name,page,fields};
@@ -462,7 +475,13 @@ function createServicePlanner(pricing, extraServices = []) {
     if (spec.page) {
       byId('resultLabel').textContent = label('Pricing|Qeemat');
       byId('totalValue').textContent = label('On request|Darkhwast par');
-      details.textContent = values.city || '';
+      const compareTip = [
+        '', 'Compare the rental period with the number of screen plays.',
+        'Compare screen hours with vehicle routes and stops.',
+        'Compare a fixed site with the areas a vehicle covers.',
+        'Compare site rent, screen slots and approved vehicle space.'
+      ][Number(values.compare)] || '';
+      details.textContent = [values.city, compareTip && label(compareTip)].filter(Boolean).join(' · ');
       cost.hidden = true;
       cost.textContent = '';
       byId('projectRateHint').hidden = true;

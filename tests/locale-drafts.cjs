@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const live=process.argv.includes('--live'),host=live?'https://stateart.pk':'https://preview.invalid';
 const root=path.resolve(__dirname,'..'),calc=path.join(root,'assets/calculator');
 const en=fs.readFileSync(path.join(calc,'index.html'),'utf8');
-const ur=execFileSync('php',['-r',"require 'inc/localize.php'; echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/calculator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
+const ur=execFileSync('php',['-r',"require 'inc/localize.php'; echo stateart_render_urdu(file_get_contents('assets/calculator/index.html'),'/urdu/estimator/','https://preview.invalid','/assets');"],{cwd:root,encoding:'utf8'});
 (async()=>{
  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||undefined,args:['--disable-gpu']});
  try{
@@ -20,12 +20,12 @@ const ur=execFileSync('php',['-r',"require 'inc/localize.php'; echo stateart_ren
    if(u.origin!==host)return route.abort();
    assert.equal(req.method(),'GET');
    assert(!req.url().includes('example.invalid'));
-   if(u.pathname.endsWith('/calculator/'))return unavailable?route.abort():route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:en});
+   if(u.pathname.endsWith('/estimator/'))return unavailable?route.abort():route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:en});
    if(u.pathname.includes('wp-json'))return route.fulfill({json:{mode:'off',rates:{},quotes:[]}});
    const f=path.join(calc,path.basename(u.pathname));
    return fs.existsSync(f)&&fs.statSync(f).isFile()?route.fulfill({path:f}):route.abort();
   });
-  await p.goto(host+(start==='ur'?'/urdu':'')+'/calculator/?tab=printing&product=flyer',{waitUntil:'domcontentloaded'});
+  await p.goto(host+(start==='ur'?'/urdu':'')+'/estimator/?tab=printing&product=flyer',{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#printProduct');
   await p.waitForSelector('#calculator[data-pricing=ready]');
   await p.fill('#clientEmail','draft@example.invalid');

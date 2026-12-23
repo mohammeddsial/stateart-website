@@ -21,15 +21,15 @@ $stateart_logos = stateart_clients()['logos'];
 </section>
 <?php stateart_page_body(); ?>
 <section class="cs-row pad about-teams" aria-labelledby="about-teams-title">
-  <h2 id="about-teams-title" class="rv"><?php esc_html_e( 'Our teams', 'stateart' ); ?></h2>
-  <div class="cs-body rv"><p><?php esc_html_e( 'Our Lahore team handles design, printing, fabrication and installation. We work with a specialist partner on paid ads, social media management, market research, SEO and animation.', 'stateart' ); ?></p><ul class="sv-list">
+  <h2 id="about-teams-title" class="rv"><?php esc_html_e( 'Who does what', 'stateart' ); ?></h2>
+  <div class="cs-body rv"><p><?php esc_html_e( 'Your Stateart contact coordinates the work with our Lahore team and brings in specialist partners when your campaign needs them.', 'stateart' ); ?></p><ul class="sv-list">
 <?php foreach ( array(
-	array( __( 'In-house design team', 'stateart' ), __( 'Branding, artwork, 3D visuals and production drawings, made in our Lahore studio.', 'stateart' ) ),
-	array( __( 'Our own print facility', 'stateart' ), __( 'Stateart owns its print facility. We do not send your job to a third-party press, so quality and timelines stay in our hands.', 'stateart' ) ),
-	array( __( 'On-site fabrication team', 'stateart' ), __( 'Our crew builds, installs, wires and tests signs, stages and fit-outs on site, in Lahore and other cities.', 'stateart' ) ),
-	array( __( 'Sales and marketing team', 'stateart' ), __( 'Your first point of contact for briefs, quotes and campaign planning.', 'stateart' ) ),
-	array( __( 'IT development team', 'stateart' ), __( 'We build websites and apps and prepare content for digital displays.', 'stateart' ) ),
-	array( __( 'Construction and real estate team', 'stateart' ), __( 'Civil work, structures and project support for developers, from sales centres to site branding.', 'stateart' ) ),
+	array( __( 'Campaign strategy', 'stateart' ), __( 'We define the audience, message and budget with you, whether you’re opening a branch or launching a product.', 'stateart' ) ),
+	array( __( 'Media planning and booking', 'stateart' ), __( 'We compare locations, dates and costs, then book billboard space, digital screen slots and newspaper ads.', 'stateart' ) ),
+	array( __( 'Design, film and photography', 'stateart' ), __( 'Our studio creates brand identities and campaign artwork. We photograph products and produce commercials for TV and digital platforms.', 'stateart' ) ),
+	array( __( 'Printing and fabrication', 'stateart' ), __( 'At our own Lahore facility, we print packaging and graphics and build signs, retail displays and exhibition stands.', 'stateart' ) ),
+	array( __( 'Installation and events', 'stateart' ), __( 'Our crews survey sites, fit displays and test illuminated signs. We also organise roadshows and product sampling.', 'stateart' ) ),
+	array( __( 'Digital campaigns and research', 'stateart' ), __( 'We work with specialist partners on paid social and Google Ads, social media management, market research, SEO and animation.', 'stateart' ) ),
 ) as $stateart_team ) : ?>
     <li><strong><?php echo esc_html( $stateart_team[0] ); ?></strong><br><?php echo esc_html( $stateart_team[1] ); ?></li>
 <?php endforeach; ?>

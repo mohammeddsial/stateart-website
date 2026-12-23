@@ -28,7 +28,7 @@ function stateart_estimator_directory() {
 			'id'    => rawurldecode( $slug ),
 			'name'  => $name,
 			'ur'    => stateart_ur_text( $name ),
-			'media' => 'media-planning' === $slug || 'media-planning' === ( $topics[ $slug ]['parent'] ?? '' ),
+			'media' => in_array( $slug, array( 'media-planning', 'advertising-agency', 'creative-campaigns', 'brand-activations', 'trade-marketing', 'transit-advertising', 'digital-outdoor-advertising', 'newspaper-advertising', 'digital-marketing', 'video-production', 'public-relations' ), true ) || 'media-planning' === ( $topics[ $slug ]['parent'] ?? '' ),
 		);
 	}
 	return $items;
@@ -55,7 +55,7 @@ function stateart_estimator_purge( $id, $page, $update = false, $before = null )
 			continue;
 		}
 		if ( 'services' === $item->post_name || ( $root && (int) $item->post_parent === (int) $root->ID ) ) {
-			foreach ( array( '/calculator/', '/urdu/calculator/', '/contact/', '/urdu/contact/' ) as $path ) {
+			foreach ( array( '/estimator/', '/urdu/estimator/', '/contact/', '/urdu/contact/' ) as $path ) {
 				do_action( 'litespeed_purge_url', home_url( $path ) );
 			}
 			break;

@@ -1,0 +1,1090 @@
+{
+  "printing": {
+    "print-products": {
+      "en": {
+        "heading": "What to check on a print proof",
+        "items": [
+          [
+            "Flyers",
+            "Read the offer at the finished size. For a two-sided flyer, turn it over the way a reader would and check the back is upright."
+          ],
+          [
+            "Folded brochures",
+            "Give the open and folded sizes. Fold a paper copy to see which panel opens first and where a map or phone number crosses a crease."
+          ],
+          [
+            "Business cards",
+            "Group quantities by person. Test the smallest phone number and scan any QR code on the finished card before approving every version."
+          ],
+          [
+            "Letterheads",
+            "Print a sample letter on your office printer. Check the top margin, footer and space for a signature on a full page."
+          ],
+          [
+            "Notebooks",
+            "Specify sheets or writable pages. Write on both sides of a sample sheet with the pen your team normally uses."
+          ],
+          [
+            "Booklets",
+            "Supply pages in reading order and mark blank pages. Check that images spanning two pages still line up on the bound proof."
+          ],
+          [
+            "Stickers",
+            "Send the container or a photo of its curve. Apply one sample and check whether the edges lift where the surface bends."
+          ],
+          [
+            "Envelopes",
+            "Insert the folded letter and any enclosure. If the envelope has a window, move the contents slightly to check that the address stays visible."
+          ],
+          [
+            "Carbonless bill books",
+            "Specify the starting number and copies per set. Fill in a sample bill and check the last copy, especially totals and signatures."
+          ],
+          [
+            "Posters",
+            "Measure the visible area inside the frame. View the headline from the expected reading distance before increasing the type or trimming the picture."
+          ],
+          [
+            "Certificates",
+            "Proof one short and one long name. For bilingual awards, confirm the spelling in both languages and leave room for the seal."
+          ],
+          [
+            "Invitation cards",
+            "Test the card and inserts inside the envelope. Open the printed map link and confirm the date and entrance with the host."
+          ],
+          [
+            "File folders",
+            "Fill the pocket with the usual document stack. Check that the flap closes and the business card slot holds the card securely."
+          ],
+          [
+            "Product catalogues",
+            "Match each product code to its photo and ordering table. Flag prices that change often so you can compare a separate price insert."
+          ],
+          [
+            "Desk calendars",
+            "Check the year, starting weekday and month sequence. Turn every page on the assembled base to see whether the binding obscures dates."
+          ],
+          [
+            "Diaries",
+            "Choose a daily or weekly spread. Open a proof near the spine and check the writing space on the left and right pages."
+          ],
+          [
+            "Registers",
+            "Fill in one complete row with realistic entries. Adjust any narrow columns before repeating the grid throughout the book."
+          ],
+          [
+            "Answer sheets",
+            "Approve a blank master with the roll-number area, page sequence and margins marked. Identify any loose continuation sheets separately."
+          ],
+          [
+            "Admission and office forms",
+            "Try filling the form by hand with fictional details. Check space for long addresses, multiple phone numbers and office stamps."
+          ],
+          [
+            "Notepads",
+            "Choose the glued edge and sheets per pad. Tear off one sheet and check that the printed border stays intact."
+          ],
+          [
+            "Digital print orders",
+            "List each file, copy count, paper size and colour requirement. Mark pages that must start on a new sheet when printing on both sides."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "پرنٹ کے نمونے میں کیا دیکھیں؟",
+        "items": [
+          [
+            "فلائر",
+            "اصل سائز میں پیشکش پڑھیں۔ دونوں طرف پرنٹ ہو تو صفحہ پلٹ کر دیکھیں کہ دوسری طرف تحریر سیدھی ہے۔"
+          ],
+          [
+            "تہہ دار بروشر",
+            "کھلے اور تہہ شدہ سائز بتائیں۔ نمونہ تہہ کر کے دیکھیں کہ کون سا حصہ پہلے کھلتا ہے اور کہیں نقشہ یا فون نمبر تہہ پر تو نہیں آ رہا۔"
+          ],
+          [
+            "وزیٹنگ کارڈ",
+            "ہر شخص کے کارڈوں کی تعداد الگ بتائیں۔ چھوٹے حروف میں فون نمبر پڑھیں اور تیار کارڈ پر کیو آر کوڈ اسکین کریں۔"
+          ],
+          [
+            "لیٹر ہیڈ",
+            "دفتر کے پرنٹر سے نمونے پر خط نکالیں۔ اوپر کا حاشیہ، نیچے کی تحریر اور دستخط کی جگہ دیکھیں۔"
+          ],
+          [
+            "نوٹ بکس",
+            "شیٹوں یا لکھنے والے صفحات کی تعداد واضح کریں۔ اپنے معمول کے قلم سے نمونے کے دونوں طرف لکھ کر دیکھیں۔"
+          ],
+          [
+            "کتابچے",
+            "صفحات پڑھنے کی ترتیب میں بھیجیں اور خالی صفحات کی نشاندہی کریں۔ جلد بند نمونے میں دونوں صفحات پر پھیلی تصویر کا جوڑ دیکھیں۔"
+          ],
+          [
+            "اسٹیکر",
+            "ڈبہ یا اس کے خم کی تصویر بھیجیں۔ نمونہ چپکا کر دیکھیں کہ خم پر کنارے اٹھ تو نہیں رہے۔"
+          ],
+          [
+            "لفافے",
+            "تہہ شدہ خط اور ساتھ کے کاغذات ڈالیں۔ کھڑکی والے لفافے میں کاغذ ہلا کر دیکھیں کہ پتہ نظر آتا رہے۔"
+          ],
+          [
+            "کاربن کے بغیر بل بکس",
+            "ابتدائی نمبر اور ہر سیٹ کی نقول بتائیں۔ نمونہ بل بھر کر آخری نقل پر خاص طور پر رقم اور دستخط دیکھیں۔"
+          ],
+          [
+            "پوسٹر",
+            "فریم کے اندر نظر آنے والی جگہ ناپیں۔ حروف یا تصویر کا سائز بدلنے سے پہلے متوقع فاصلے سے سرخی پڑھیں۔"
+          ],
+          [
+            "اسناد",
+            "ایک مختصر اور ایک طویل نام کا نمونہ دیکھیں۔ دونوں زبانوں میں املا کی تصدیق کریں اور مہر کی جگہ چھوڑیں۔"
+          ],
+          [
+            "دعوت نامے",
+            "کارڈ اور اضافی پرچیاں لفافے میں ڈال کر دیکھیں۔ نقشے کا لنک کھولیں اور میزبان سے تاریخ اور داخلی راستے کی تصدیق کریں۔"
+          ],
+          [
+            "فائل فولڈر",
+            "جیب میں معمول کے مطابق کاغذ رکھیں۔ دیکھیں کہ فولڈر بند ہوتا ہے اور وزیٹنگ کارڈ اپنی جگہ رہتا ہے۔"
+          ],
+          [
+            "مصنوعات کے کیٹلاگ",
+            "ہر چیز کا کوڈ تصویر اور آرڈر کی فہرست سے ملائیں۔ بار بار بدلنے والی قیمتوں کے لیے الگ پرچی کا انتخاب دیکھیں۔"
+          ],
+          [
+            "میز کے کیلنڈر",
+            "سال، ہفتے کے پہلے دن اور مہینوں کی ترتیب دیکھیں۔ مکمل اسٹینڈ پر صفحے پلٹ کر دیکھیں کہ بائنڈنگ تاریخیں نہ چھپائے۔"
+          ],
+          [
+            "ڈائریاں",
+            "روزانہ یا ہفتہ وار ترتیب منتخب کریں۔ جلد کے پاس نمونہ کھول کر دونوں صفحات پر لکھنے کی جگہ دیکھیں۔"
+          ],
+          [
+            "رجسٹر",
+            "نمونے کی ایک پوری سطر بھر کر دیکھیں۔ پورا رجسٹر چھاپنے سے پہلے تنگ خانوں کو چوڑا کروا لیں۔"
+          ],
+          [
+            "امتحانی جوابی کاپیاں",
+            "رول نمبر کی جگہ، صفحات کی ترتیب اور حاشیوں والا خالی نمونہ منظور کریں۔ اضافی کھلے صفحات الگ بتائیں۔"
+          ],
+          [
+            "داخلے اور دفتر کے فارم",
+            "فرضی معلومات سے فارم ہاتھ سے بھریں۔ طویل پتے، فون نمبروں اور دفتر کی مہر کے لیے جگہ دیکھیں۔"
+          ],
+          [
+            "نوٹ پیڈ",
+            "گوند والا کنارہ اور فی پیڈ شیٹوں کی تعداد بتائیں۔ ایک شیٹ اتار کر دیکھیں کہ چھپا ہوا حاشیہ سلامت رہے۔"
+          ],
+          [
+            "ڈیجیٹل پرنٹ کے آرڈر",
+            "ہر فائل، نقول کی تعداد، سائز اور رنگ لکھیں۔ دو طرفہ پرنٹ میں وہ صفحات بتائیں جنہیں نئی شیٹ پر شروع کرنا ہے۔"
+          ]
+        ]
+      }
+    },
+    "print-methods": {
+      "en": {
+        "heading": "Compare six printing methods",
+        "items": [
+          [
+            "Sheet-fed offset",
+            "For a repeated brochure design, compare the plate and setup cost across the full run. Ask how the unit price changes at a second quantity."
+          ],
+          [
+            "Digital printing",
+            "For short runs or changing names, compare the cost per version. Approve a first copy on the paper chosen for the order."
+          ],
+          [
+            "UV roll-to-roll",
+            "For flexible film or banner material, compare the usable roll width with the artwork. Agree where any joins will fall and whether white ink is needed."
+          ],
+          [
+            "UV flatbed",
+            "For rigid sheets, confirm the board material and thickness. Ask for a test on the chosen surface to check ink adhesion and colour."
+          ],
+          [
+            "DTF transfer",
+            "For a garment logo, send the fabric and print dimensions. Review the feel of the transfer on a sample garment and check the result after washing."
+          ],
+          [
+            "Sublimation",
+            "Check that the fabric or coated item is suitable for sublimation. Compare a sample on the actual base colour, particularly for pale artwork."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "پرنٹنگ کے چھ طریقوں کا موازنہ",
+        "items": [
+          [
+            "شیٹ فیڈ آفسیٹ",
+            "ایک ہی ڈیزائن کے بروشر میں پلیٹ اور تیاری کا خرچ پوری تعداد پر تقسیم کر کے دیکھیں۔ دوسری تعداد پر فی کاپی قیمت بھی پوچھیں۔"
+          ],
+          [
+            "ڈیجیٹل پرنٹنگ",
+            "کم تعداد یا مختلف ناموں کے لیے ہر ورژن کی قیمت دیکھیں۔ منتخب کاغذ پر پہلی کاپی منظور کریں۔"
+          ],
+          [
+            "یو وی رول ٹو رول",
+            "لچک دار فلم یا بینر کے لیے رول کی قابل استعمال چوڑائی ڈیزائن سے ملائیں۔ جوڑ کی جگہ اور سفید سیاہی کی ضرورت طے کریں۔"
+          ],
+          [
+            "یو وی فلیٹ بیڈ",
+            "سخت شیٹ کے لیے بورڈ کا مواد اور موٹائی بتائیں۔ منتخب سطح پر رنگ اور سیاہی کی گرفت جانچنے کے لیے نمونہ مانگیں۔"
+          ],
+          [
+            "ڈی ٹی ایف ٹرانسفر",
+            "لباس پر لوگو کے لیے کپڑے کی قسم اور پرنٹ کی پیمائش بھیجیں۔ نمونے پر پرنٹ چھو کر دیکھیں اور دھلائی کے بعد نتیجہ جانچیں۔"
+          ],
+          [
+            "سبلیمیشن",
+            "تصدیق کریں کہ کپڑا یا کوٹنگ والی چیز سبلیمیشن کے لیے موزوں ہے۔ خصوصاً ہلکے ڈیزائن کا نمونہ اصل پس منظر پر دیکھیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "packaging": {
+    "pack-formats": {
+      "en": {
+        "heading": "Test the fit of ten pack formats",
+        "items": [
+          [
+            "Folding cartons",
+            "Close a sample around the product and any leaflet. Check the top flap clears the item and the front panel stays flat."
+          ],
+          [
+            "Corrugated shipping cartons",
+            "List the number of retail packs per carton and their combined weight. Test the packing pattern with dividers in place."
+          ],
+          [
+            "E-commerce mailers",
+            "Pack a typical order with its padding and returns slip. Check the closed dimensions and leave a flat area for the delivery label."
+          ],
+          [
+            "Rigid gift boxes",
+            "Fit each gift in the insert. Leave finger space for lifting it out and check that a card inside the lid does not press on the product."
+          ],
+          [
+            "Magnetic closures",
+            "Test the closure with the finished wrap, ribbon and contents. Check that the lid meets the front edge evenly after repeated opening."
+          ],
+          [
+            "Sleeve and tray boxes",
+            "Slide the loaded tray in both directions. Check the pull tab is reachable and the sleeve does not scrape the printed finish."
+          ],
+          [
+            "Window cartons",
+            "Place the product in its normal position. Mark the area the buyer should see and check the opening does not cut across a fold."
+          ],
+          [
+            "Kraft boxes",
+            "Compare the logo on the proposed brown board with a white-board sample. Check small lettering and light colours under shop lighting."
+          ],
+          [
+            "Food and bakery packs",
+            "Measure the tallest decoration and the base board. Tell us whether the contents are wrapped and specify any food-contact material requirements before approval."
+          ],
+          [
+            "Paper bags",
+            "Place the widest box flat in the base. Check side folds and handle clearance with the full order packed inside."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "پیکنگ کی دس اقسام کا سائز جانچیں",
+        "items": [
+          [
+            "تہہ ہونے والے ڈبے",
+            "پروڈکٹ اور ہدایت نامہ رکھ کر نمونہ بند کریں۔ اوپر کا ڈھکن آسانی سے بند ہو اور سامنے کا حصہ ہموار رہے۔"
+          ],
+          [
+            "نالیدار گتے کے ترسیلی کارٹن",
+            "فی کارٹن پیکٹوں کی تعداد اور کل وزن بتائیں۔ اندرونی تقسیم لگا کر پیکٹوں کی ترتیب آزمائیں۔"
+          ],
+          [
+            "آن لائن آرڈر کے میلر بکس",
+            "عام آرڈر میں حفاظتی تہہ اور واپسی کی پرچی رکھیں۔ بند ڈبہ ناپیں اور ترسیلی لیبل کی ہموار جگہ دیکھیں۔"
+          ],
+          [
+            "سخت گتے کے گفٹ بکس",
+            "ہر تحفہ اپنے خانے میں رکھیں۔ نکالنے کے لیے انگلی کی جگہ رکھیں اور دیکھیں کہ ڈھکن کا کارڈ تحفے پر دباؤ نہ ڈالے۔"
+          ],
+          [
+            "مقناطیسی ڈھکن",
+            "حتمی کاغذ، ربن اور سامان کے ساتھ ڈھکن آزمائیں۔ کئی بار کھولنے کے بعد بھی اس کا کنارہ برابر بند ہونا چاہیے۔"
+          ],
+          [
+            "غلاف اور ٹرے والے ڈبے",
+            "بھری ٹرے دونوں طرف سرکائیں۔ کھینچنے کی پٹی آسانی سے ملے اور غلاف پرنٹ کو نہ رگڑے۔"
+          ],
+          [
+            "کھڑکی والے ڈبے",
+            "پروڈکٹ معمول کی جگہ رکھیں۔ جو حصہ دکھانا ہے اسے نشان لگائیں اور دیکھیں کہ کھڑکی تہہ پر نہ آئے۔"
+          ],
+          [
+            "کرافٹ ڈبے",
+            "مجوزہ بھورے بورڈ اور سفید بورڈ پر لوگو کا موازنہ کریں۔ دکان کی روشنی میں چھوٹی تحریر اور ہلکے رنگ دیکھیں۔"
+          ],
+          [
+            "کھانے اور بیکری کی پیکنگ",
+            "سب سے اونچی سجاوٹ اور نیچے کا بورڈ ناپیں۔ بتائیں کہ چیز لپٹی ہوئی ہے یا نہیں اور منظوری سے پہلے غذا سے لگنے والے مواد کی شرائط دیں۔"
+          ],
+          [
+            "کاغذی تھیلے",
+            "سب سے چوڑا ڈبہ نیچے سیدھا رکھیں۔ پورا آرڈر ڈال کر دونوں طرف کی تہیں اور ہینڈل کی جگہ جانچیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "signage": {
+    "sign-support": {
+      "en": {
+        "heading": "What will hold the sign?",
+        "items": [
+          [
+            "Individual letters",
+            "A clean wall can carry individual letters. Request a full-size fixing template and a view showing the cable exit behind each lit letter."
+          ],
+          [
+            "Backing panel",
+            "A panel can cover old fixing marks. Confirm the finish at its edges and how the installer will reach the power supply later."
+          ],
+          [
+            "Projecting sign",
+            "For an entrance along an arcade, compare one or two visible faces. Check the landlord’s projection limits before selecting the bracket."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "سائن بورڈ کس طرح لگے گا؟",
+        "items": [
+          [
+            "الگ حروف",
+            "ہموار دیوار پر الگ حروف لگ سکتے ہیں۔ اصل سائز کا سانچہ اور روشن حروف کے پیچھے تاروں کا راستہ مانگیں۔"
+          ],
+          [
+            "پچھلا پینل",
+            "پینل سے پرانے سوراخ چھپ سکتے ہیں۔ کناروں کی فنش اور بعد میں پاور سپلائی تک رسائی کا طریقہ طے کریں۔"
+          ],
+          [
+            "باہر نکلا ہوا سائن",
+            "مارکیٹ کی راہداری کے لیے ایک یا دو رخ کا موازنہ کریں۔ بریکٹ منتخب کرنے سے پہلے انتظامیہ سے باہر نکلنے کی حد معلوم کریں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "outdoor-advertising": {
+    "outdoor-sites": {
+      "en": {
+        "heading": "Compare routes and locations",
+        "items": [
+          [
+            "Main Boulevard, Gulberg",
+            "For a shop opening, compare a face before the turn with a site across the road. Photograph both from the approaching customer’s side and mark the last useful turn."
+          ],
+          [
+            "Bahria Town, Lahore",
+            "For an evening restaurant offer, compare a lit panel near the destination with a digital slot on the approach. Check the lighting or playback hours against opening times."
+          ],
+          [
+            "Across several neighbourhoods",
+            "Compare a fixed face with a branded delivery vehicle using the actual route and operating days. These examples are for planning. We confirm available sites, dates and booking costs before you commit."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "راستوں اور مقامات کا موازنہ",
+        "items": [
+          [
+            "مین بلیوارڈ، گلبرگ",
+            "دکان کے افتتاح کے لیے موڑ سے پہلے لگے بورڈ کا سڑک پار والے مقام سے موازنہ کریں۔ گاہک کی آمد کی سمت سے دونوں کی تصاویر لیں اور آخری مناسب موڑ دکھائیں۔"
+          ],
+          [
+            "بحریہ ٹاؤن، لاہور",
+            "شام کی پیشکش کے لیے ریسٹورنٹ کے قریب روشن بورڈ اور راستے میں ڈیجیٹل اسکرین کے وقت کا موازنہ کریں۔ روشنی اور اشتہار چلنے کے اوقات دکان کے اوقات سے ملائیں۔"
+          ],
+          [
+            "متعدد علاقوں میں",
+            "مستقل بورڈ کا موازنہ برانڈ والی گاڑی کے اصل راستے اور دنوں سے کریں۔ یہ مثالیں منصوبہ بندی کے لیے ہیں۔ بکنگ سے پہلے دستیاب مقامات، تاریخوں اور قیمت کی تصدیق کریں گے۔"
+          ]
+        ]
+      }
+    }
+  },
+  "branding": {
+    "identity-tests": {
+      "en": {
+        "heading": "Try the identity at two sizes",
+        "items": [
+          [
+            "On a receipt",
+            "Print the smallest version of the mark in one colour. Ask for a simplified version if thin lines close up or small letters merge."
+          ],
+          [
+            "Across the street",
+            "Place the proposed shop name on a straight-on photo of the frontage. Check that the Urdu and English names share enough space at the actual sign width."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "برانڈ کی شناخت دو سائز میں آزمائیں",
+        "items": [
+          [
+            "رسید پر",
+            "لوگو کی سب سے چھوٹی شکل ایک رنگ میں پرنٹ کریں۔ باریک لکیریں یا حروف ملیں تو سادہ شکل مانگیں۔"
+          ],
+          [
+            "سڑک کی دوسری جانب سے",
+            "دکان کے سامنے کی تصویر پر مجوزہ نام لگائیں۔ بورڈ کی اصل چوڑائی پر اردو اور انگریزی دونوں کے لیے جگہ دیکھیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "project-execution": {
+    "handover-plan": {
+      "en": {
+        "heading": "Close each site visit",
+        "items": [
+          [
+            "Before handover",
+            "Take a wide view and a detail photo from the approved drawing. Record the branch code, installed quantity and any change made on site."
+          ],
+          [
+            "Return work",
+            "List each outstanding item with a responsible contact and revisit date. Keep replacements separate from additions to the original order."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ہر مقام پر کام کی تکمیل",
+        "items": [
+          [
+            "حوالگی سے پہلے",
+            "منظور شدہ نقشے کے مطابق پوری جگہ اور اہم حصے کی تصویر لیں۔ برانچ کوڈ، نصب شدہ تعداد اور تبدیلی لکھیں۔"
+          ],
+          [
+            "باقی کام",
+            "ہر باقی کام کے ساتھ ذمہ دار فرد اور واپسی کی تاریخ لکھیں۔ تبدیلی اور اضافی آرڈر الگ رکھیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "events-stages": {
+    "event-cues": {
+      "en": {
+        "heading": "Rehearse the programme on stage",
+        "items": [
+          [
+            "From the back row",
+            "Project the longest speaker name and the most detailed slide. Watch from a rear seat to check that the lectern and camera positions leave the screen clear."
+          ],
+          [
+            "At the reveal",
+            "Run the lighting change, product entrance and camera shot together. Mark where the presenter pauses so the product stays visible in the photograph."
+          ],
+          [
+            "After the last guest",
+            "Confirm when the crew can enter and which branded pieces the organiser will keep. Label reusable backdrops and product plinths before loading."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "اسٹیج پر پروگرام کی مشق کریں",
+        "items": [
+          [
+            "آخری قطار سے",
+            "طویل ترین نام اور سب سے زیادہ تفصیل والی سلائیڈ دکھائیں۔ آخری قطار سے دیکھیں کہ روسٹرم اور کیمرے اسکرین کے سامنے تو نہیں آ رہے۔"
+          ],
+          [
+            "رونمائی کے وقت",
+            "روشنی کی تبدیلی، پروڈکٹ کی آمد اور کیمرے کا شاٹ ساتھ آزمائیں۔ میزبان کے رکنے کی جگہ طے کریں تاکہ تصویر میں پروڈکٹ واضح ہو۔"
+          ],
+          [
+            "آخری مہمان کے بعد",
+            "عملے کی آمد کا وقت اور منتظم کے پاس رہنے والا سامان طے کریں۔ دوبارہ استعمال والے پس منظر اور اسٹینڈ پر لوڈنگ سے پہلے نشان لگائیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "exhibition-stands": {
+    "visitor-trial": {
+      "en": {
+        "heading": "Walk through a product demo",
+        "items": [
+          [
+            "At the aisle",
+            "Use the organiser’s floor plan to mark open sides. Check whether a visitor approaching from either direction can identify the product before reaching the counter."
+          ],
+          [
+            "During a trial",
+            "Put the actual sample on the counter. Allow space for the presenter, a visitor and a second person watching without blocking the neighbouring stand."
+          ],
+          [
+            "After a conversation",
+            "Agree how the sales team will note a sample request or demonstration booking. Count enquiries separately from brochures handed out."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "اسٹال پر عملی مظاہرہ آزمائیں",
+        "items": [
+          [
+            "راہداری میں",
+            "منتظم کے نقشے پر کھلی سمتیں دکھائیں۔ دیکھیں کہ دونوں طرف سے آنے والے لوگ کاؤنٹر تک پہنچنے سے پہلے پروڈکٹ پہچان سکیں۔"
+          ],
+          [
+            "آزمائش کے دوران",
+            "اصل نمونہ کاؤنٹر پر رکھیں۔ پیش کرنے والے، گاہک اور دیکھنے والے کی ایسی جگہ رکھیں کہ ساتھ والے اسٹال کا راستہ بند نہ ہو۔"
+          ],
+          [
+            "گفتگو کے بعد",
+            "طے کریں کہ سیلز ٹیم نمونے یا مظاہرے کی درخواست کیسے درج کرے گی۔ رابطوں اور تقسیم کیے ہوئے بروشر کی تعداد الگ رکھیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "interiors-fit-outs": {
+    "room-trial": {
+      "en": {
+        "heading": "Test the busiest corner",
+        "items": [
+          [
+            "Customer route",
+            "Mark the proposed counter and furniture footprints on the floor. Walk from the entrance to the till with a shopping bag or tray."
+          ],
+          [
+            "Staff access",
+            "Open cabinet doors and drawers on the plan. Confirm staff can reach storage when a colleague is using the counter."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "مصروف ترین جگہ جانچیں",
+        "items": [
+          [
+            "گاہک کا راستہ",
+            "فرش پر مجوزہ کاؤنٹر اور فرنیچر کی جگہ دکھائیں۔ بیگ یا ٹرے لے کر دروازے سے کاؤنٹر تک چل کر دیکھیں۔"
+          ],
+          [
+            "عملے کی رسائی",
+            "نقشے پر الماری اور دراز کھلنے کی جگہ دکھائیں۔ دیکھیں کہ کاؤنٹر کے استعمال کے دوران سامان تک رسائی باقی رہے۔"
+          ]
+        ]
+      }
+    }
+  },
+  "architectural-models": {
+    "scale-check": {
+      "en": {
+        "heading": "How large will the site look?",
+        "items": [
+          [
+            "At 1 to 100",
+            "A 30 metre frontage becomes 30 centimetres on the model. This leaves more space for entrances, balconies and facade detail."
+          ],
+          [
+            "At 1 to 200",
+            "The same frontage becomes 15 centimetres. Check the full site, base and protective cover against the available table and delivery doorway."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ماڈل میں جگہ کتنی بڑی ہوگی؟",
+        "items": [
+          [
+            "ایک اور سو کا تناسب",
+            "۳۰ میٹر چوڑا سامنے کا حصہ ماڈل میں ۳۰ سینٹی میٹر ہوگا۔ دروازوں، بالکونیوں اور سامنے کی تفصیل کے لیے زیادہ جگہ ملے گی۔"
+          ],
+          [
+            "ایک اور دو سو کا تناسب",
+            "وہی حصہ ۱۵ سینٹی میٹر ہوگا۔ پوری جگہ، بیس اور حفاظتی کور کا سائز میز اور داخلی دروازے سے ملائیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "sculptures-monuments": {
+    "model-review": {
+      "en": {
+        "heading": "Review the small model first",
+        "items": [
+          [
+            "Looking up",
+            "View the model from the angle a visitor will see after installation. Include the proposed plinth height when judging proportions."
+          ],
+          [
+            "Surface and lettering",
+            "Compare a finish sample in daylight and shadow. Approve every name and date on a separate inscription proof before casting or engraving."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "پہلے چھوٹا نمونہ دیکھیں",
+        "items": [
+          [
+            "نیچے سے منظر",
+            "نمونہ اس زاویے سے دیکھیں جہاں سے لوگ نصب ہونے کے بعد دیکھیں گے۔ تناسب جانچتے وقت چبوترے کی اونچائی شامل کریں۔"
+          ],
+          [
+            "سطح اور تحریر",
+            "دھوپ اور سائے میں سطح کا نمونہ دیکھیں۔ ڈھلائی یا کندہ کاری سے پہلے الگ نمونے پر نام اور تاریخیں منظور کریں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "festive-decor": {
+    "seasonal-plan": {
+      "en": {
+        "heading": "Plan for the next season",
+        "items": [
+          [
+            "Reusable pieces",
+            "Separate the frame and lighting from dated greetings or sponsor panels. Ask which graphics can be replaced without rebuilding the display."
+          ],
+          [
+            "Packing after removal",
+            "Number each section on an assembly photo. Agree on packing sizes and storage space before ordering a large entrance feature."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "اگلے موسم کی تیاری",
+        "items": [
+          [
+            "دوبارہ استعمال کا سامان",
+            "فریم اور روشنی کو تاریخ والے پیغام یا اسپانسر پینل سے الگ رکھیں۔ معلوم کریں کہ ڈسپلے دوبارہ بنائے بغیر کون سا ڈیزائن بدلا جا سکتا ہے۔"
+          ],
+          [
+            "اتارنے کے بعد پیکنگ",
+            "تنصیب کی تصویر پر ہر حصے کو نمبر دیں۔ بڑے داخلی ڈسپلے سے پہلے پیکنگ کا سائز اور ذخیرے کی جگہ طے کریں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "corporate-gifts": {
+    "gift-proof": {
+      "en": {
+        "heading": "Check one complete gift set",
+        "items": [
+          [
+            "Personalisation",
+            "Test the longest recipient name on the smallest item. Match each name to its card and box label on a single packing list."
+          ],
+          [
+            "Delivery batches",
+            "Separate gifts for the event desk from individual deliveries. Specify the number of unmarked spares for late additions."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ایک مکمل تحفہ جانچیں",
+        "items": [
+          [
+            "نام کی تخصیص",
+            "سب سے چھوٹی چیز پر طویل ترین نام آزمائیں۔ ایک ہی فہرست میں ہر نام کو کارڈ اور ڈبے کے لیبل سے ملائیں۔"
+          ],
+          [
+            "ترسیل کی کھیپیں",
+            "تقریب میں دیے جانے والے اور الگ بھیجے جانے والے تحفے تقسیم کریں۔ آخر میں شامل ہونے والوں کے لیے بے نام اضافی تحفوں کی تعداد بتائیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "custom-calligraphy": {
+    "script-proof": {
+      "en": {
+        "heading": "Review the full inscription",
+        "items": [
+          [
+            "Before production",
+            "Send the exact approved text, including marks and line breaks. Ask the person responsible for the wording to check the final outlines."
+          ],
+          [
+            "At wall scale",
+            "Try a full-size paper section across a corner or panel joint. Keep dots and small marks clear of any seams."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "مکمل عبارت کی جانچ",
+        "items": [
+          [
+            "تیاری سے پہلے",
+            "منظور شدہ عبارت اعراب اور سطروں کی ترتیب کے ساتھ بھیجیں۔ عبارت کے ذمہ دار فرد سے حتمی خاکہ چیک کروائیں۔"
+          ],
+          [
+            "دیوار کے سائز پر",
+            "اصل سائز میں کاغذ کا نمونہ کونے یا پینل کے جوڑ پر رکھیں۔ نقطے اور اعراب جوڑوں سے الگ رہیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "medals": {
+    "medal-set": {
+      "en": {
+        "heading": "Sort medals before the ceremony",
+        "items": [
+          [
+            "Count by event",
+            "List each category and finish. A relay team may need several medals for one result, so count recipients as well as winning places."
+          ],
+          [
+            "Check the reverse",
+            "Attach the ribbon to one sample and turn the medal over. Check the engraving reads upright and the event year is correct."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "تقریب سے پہلے تمغوں کی ترتیب",
+        "items": [
+          [
+            "مقابلے کے حساب سے تعداد",
+            "ہر زمرہ اور رنگ لکھیں۔ ریلے ٹیم کے ایک نتیجے پر کئی تمغے درکار ہو سکتے ہیں، اس لیے افراد بھی گنیں۔"
+          ],
+          [
+            "پچھلا رخ دیکھیں",
+            "نمونے پر ربن لگا کر تمغہ پلٹیں۔ کندہ تحریر سیدھی ہو اور مقابلے کا سال درست ہو۔"
+          ]
+        ]
+      }
+    }
+  },
+  "albums": {
+    "spread-test": {
+      "en": {
+        "heading": "Check the opening spread",
+        "items": [
+          [
+            "Across the centre",
+            "Open a bound sample at the first photograph. Move faces and small captions away from the centre if the binding hides part of the image."
+          ],
+          [
+            "At the edges",
+            "Review the trim on a full-page photo and the margins on a bordered one. Label versions separately if family copies have different covers."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ابتدائی دو صفحات دیکھیں",
+        "items": [
+          [
+            "درمیانی جوڑ",
+            "جلد بند نمونہ پہلی تصویر پر کھولیں۔ جوڑ تصویر چھپاتا ہو تو چہرے اور مختصر تحریر درمیان سے ہٹائیں۔"
+          ],
+          [
+            "کناروں پر",
+            "پورے صفحے کی تصویر کی کٹائی اور فریم والی تصویر کا حاشیہ دیکھیں۔ مختلف سرورق والی نقول الگ نشان زد کریں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "trophies": {
+    "trophy-list": {
+      "en": {
+        "heading": "Match each award to the winner",
+        "items": [
+          [
+            "One row per award",
+            "Pair the recipient with the category, year, model and base size. Check the longest title on the smallest engraving plate."
+          ],
+          [
+            "Presentation order",
+            "Number the boxes in stage order. Put the same number on the presenter’s list so the team can find the next trophy quickly."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ہر انعام اور فاتح کا نام ملائیں",
+        "items": [
+          [
+            "ہر انعام کی الگ سطر",
+            "نام کے ساتھ زمرہ، سال، ماڈل اور بیس کا سائز لکھیں۔ سب سے چھوٹی تختی پر طویل ترین عنوان جانچیں۔"
+          ],
+          [
+            "تقسیم کی ترتیب",
+            "اسٹیج کی ترتیب سے ڈبوں کو نمبر دیں۔ میزبان کی فہرست میں بھی یہی نمبر لکھیں تاکہ اگلی ٹرافی فوراً مل سکے۔"
+          ]
+        ]
+      }
+    }
+  },
+  "lights": {
+    "lighting-trial": {
+      "en": {
+        "heading": "Compare the light on site",
+        "items": [
+          [
+            "After dark",
+            "Photograph the same wall with the surrounding shop lights on and off. Check whether nearby lighting changes the colour of your sign."
+          ],
+          [
+            "Service access",
+            "Ask the installer to mark access panels and replaceable units on the handover drawing. Keep the fixture model with that drawing."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "مقام پر روشنی کا موازنہ",
+        "items": [
+          [
+            "اندھیرے کے بعد",
+            "آس پاس کی دکانوں کی روشنیاں جلا اور بجھا کر ایک ہی دیوار کی تصویر لیں۔ نشان کے رنگ میں فرق دیکھیں۔"
+          ],
+          [
+            "دیکھ بھال کی جگہ",
+            "تنصیب کرنے والے سے نقشے پر کھلنے والے پینل اور بدلنے والے حصے دکھوائیں۔ لائٹ کا ماڈل اسی نقشے کے ساتھ رکھیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "flags": {
+    "flag-pair": {
+      "en": {
+        "heading": "Check the flag from both sides",
+        "items": [
+          [
+            "Reading direction",
+            "Hold the sample against daylight and read the logo from behind. Ask for separate faces if both sides must read in the same direction."
+          ],
+          [
+            "Pole fitting",
+            "Measure the pole and show the fixing end in a photo. Try the sleeve on the actual pole before producing the remaining flags."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "جھنڈے کے دونوں رخ دیکھیں",
+        "items": [
+          [
+            "تحریر کی سمت",
+            "نمونہ روشنی کے سامنے رکھ کر پیچھے سے لوگو دیکھیں۔ دونوں طرف سیدھی تحریر درکار ہو تو الگ رخ بنوانے کا پوچھیں۔"
+          ],
+          [
+            "ڈنڈے پر گرفت",
+            "ڈنڈا ناپیں اور جڑنے والے سرے کی تصویر دکھائیں۔ باقی جھنڈے بنانے سے پہلے اصل ڈنڈے پر کپڑے کی نالی آزمائیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "flex-printing": {
+    "banner-fit": {
+      "en": {
+        "heading": "Allow for the frame",
+        "items": [
+          [
+            "Visible area",
+            "Give both the outer frame size and the visible opening. Keep the offer clear of folded edges or a covering strip."
+          ],
+          [
+            "Several sizes",
+            "For a shop banner and a narrow side panel, approve two layouts. Stretching one file can distort the logo."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "فریم کی جگہ شامل کریں",
+        "items": [
+          [
+            "نظر آنے والا حصہ",
+            "فریم کی بیرونی پیمائش اور اندر کا نظر آنے والا سائز دیں۔ پیشکش تہہ والے کنارے یا پٹی سے دور رکھیں۔"
+          ],
+          [
+            "مختلف سائز",
+            "دکان کے بینر اور تنگ سائیڈ پینل کے لیے دو ڈیزائن منظور کریں۔ ایک فائل کھینچنے سے لوگو بگڑ سکتا ہے۔"
+          ]
+        ]
+      }
+    }
+  },
+  "3d-sign-boards": {
+    "letter-proof": {
+      "en": {
+        "heading": "Compare one finished letter",
+        "items": [
+          [
+            "In daylight",
+            "Look at the face colour and side return from the shop entrance. On a corner site, the sides may be visible before the front."
+          ],
+          [
+            "With the lights on",
+            "Ask for a sample against the proposed backing. Check whether a textured wall breaks up the halo around the letter."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ایک تیار حرف دیکھیں",
+        "items": [
+          [
+            "دن کی روشنی میں",
+            "دکان کے دروازے سے سامنے اور کنارے کا رنگ دیکھیں۔ کونے کی جگہ پر حروف کے کنارے پہلے دکھائی دے سکتے ہیں۔"
+          ],
+          [
+            "روشن حالت میں",
+            "مجوزہ پس منظر پر نمونہ مانگیں۔ دیکھیں کہ ناہموار دیوار پر حرف کے گرد روشنی یکساں رہتی ہے یا نہیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "billboard-advertising": {
+    "face-comparison": {
+      "en": {
+        "heading": "One site or two smaller faces?",
+        "items": [
+          [
+            "One main approach",
+            "For a showroom on a single approach road, confirm the face is visible before the turn. Ask us to check availability for the campaign dates."
+          ],
+          [
+            "Two directions",
+            "For branches serving different routes, compare one face per route over the same dates. Include both prints, both installations and separate site rents."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ایک مقام یا دو چھوٹے بورڈ؟",
+        "items": [
+          [
+            "ایک مرکزی راستہ",
+            "ایک راستے والے شوروم کے لیے دیکھیں کہ موڑ سے پہلے بورڈ دکھائی دے۔ مہم کی تاریخوں پر دستیابی ہم سے معلوم کریں۔"
+          ],
+          [
+            "دو سمتیں",
+            "مختلف راستوں پر برانچوں کے لیے ایک ہی مدت میں ہر راستے کا ایک بورڈ دیکھیں۔ دونوں پرنٹس، تنصیب اور الگ کرائے شامل کریں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "exhibition-stall-fabrication": {
+    "build-access": {
+      "en": {
+        "heading": "Will the largest piece fit?",
+        "items": [
+          [
+            "Loading route",
+            "Compare the longest wall section with the loading door, lift and tightest turn. Agree where the section can split before the graphics are printed."
+          ],
+          [
+            "Trial assembly",
+            "Align two adjoining panels in the workshop. Check that text clears the seam and that the crew can reach hidden fasteners during dismantling."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "کیا سب سے بڑا حصہ گزر سکے گا؟",
+        "items": [
+          [
+            "سامان کا راستہ",
+            "دیوار کے سب سے لمبے حصے کا سائز دروازے، لفٹ اور تنگ موڑ سے ملائیں۔ پرنٹ سے پہلے جوڑ کی جگہ طے کریں۔"
+          ],
+          [
+            "آزمائشی جوڑ",
+            "ورکشاپ میں ساتھ والے دو پینل ملائیں۔ تحریر جوڑ سے دور ہو اور اتارتے وقت عملہ چھپے ہوئے جوڑ کھول سکے۔"
+          ]
+        ]
+      }
+    }
+  },
+  "vehicle-branding": {
+    "fleet-proof": {
+      "en": {
+        "heading": "Approve one vehicle per body type",
+        "items": [
+          [
+            "On the road",
+            "Check the rear view from the next parked vehicle. Move the phone number clear of handles and panel gaps before printing the fleet set."
+          ],
+          [
+            "At delivery",
+            "Photograph the side with the delivery door open and closed. A sliding door can hide a product name or divide the logo."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ہر قسم کی ایک گاڑی منظور کریں",
+        "items": [
+          [
+            "سڑک پر",
+            "پیچھے کھڑی گاڑی سے منظر دیکھیں۔ پوری کھیپ سے پہلے فون نمبر ہینڈل اور پینل کے جوڑ سے دور رکھیں۔"
+          ],
+          [
+            "ترسیل کے وقت",
+            "سامان کا دروازہ کھول اور بند کر کے سائیڈ کی تصویر لیں۔ سرکنے والا دروازہ نام چھپا سکتا ہے یا لوگو تقسیم کر سکتا ہے۔"
+          ]
+        ]
+      }
+    }
+  },
+  "retail-branding": {
+    "changeover": {
+      "en": {
+        "heading": "Plan the change of offer",
+        "items": [
+          [
+            "Permanent graphics",
+            "Keep the store identity and opening hours on a separate layer from a short promotion. Mark which panels should remain after the offer ends."
+          ],
+          [
+            "Replacement packs",
+            "Send staff a photo of the current shelf and the new arrangement. Label the old cards for removal so two prices never appear together."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "پیشکش کی تبدیلی طے کریں",
+        "items": [
+          [
+            "مستقل گرافکس",
+            "دکان کا نام اور اوقات مختصر پیشکش سے الگ رکھیں۔ بتائیں کہ پیشکش ختم ہونے پر کون سے پینل رہیں گے۔"
+          ],
+          [
+            "تبدیلی کا سامان",
+            "عملے کو موجودہ شیلف اور نئی ترتیب کی تصویر دیں۔ ہٹانے والے کارڈ نشان زد کریں تاکہ دو قیمتیں اکٹھی نظر نہ آئیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "smd-screens": {
+    "screen-booking": {
+      "en": {
+        "heading": "Ad slot or screen hire?",
+        "items": [
+          [
+            "Existing screen",
+            "To book an ad, send the site, dates and clip length. Ask how frequently the clip repeats and what playback record is available."
+          ],
+          [
+            "Temporary installation",
+            "For your own event, give the nearest viewing distance and stage dimensions. Include setup, rehearsal, operator time and removal in the hire request."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "اشتہاری وقت یا اسکرین کا کرایہ؟",
+        "items": [
+          [
+            "موجودہ اسکرین",
+            "اشتہار بک کرنے کے لیے مقام، تاریخیں اور دورانیہ بھیجیں۔ پوچھیں اشتہار کتنی بار چلے گا اور اس کا کیا ریکارڈ ملے گا۔"
+          ],
+          [
+            "عارضی تنصیب",
+            "تقریب کے لیے قریب ترین ناظر کا فاصلہ اور اسٹیج کی پیمائش دیں۔ کرائے میں تنصیب، مشق، آپریٹر کا وقت اور سامان ہٹانا شامل کروائیں۔"
+          ]
+        ]
+      }
+    }
+  }
+}

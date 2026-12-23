@@ -32,7 +32,7 @@ get_header();
   <ul class="cs-tags">
     <?php if ( isset( $directory['media-planning'] ) ) : ?><li><a href="<?php echo esc_url( $directory['media-planning']['url'] ); ?>">Plan a campaign ↗</a></li><?php endif; ?>
     <li><a href="<?php echo esc_url( stateart_cases_url() ); ?>">Explore creative work ↗</a></li>
-    <?php stateart_calculator_link(); ?>
+    <?php stateart_estimator_link(); ?>
   </ul>
 </section>
 <section class="service-directory pad" aria-labelledby="service-directory-title">

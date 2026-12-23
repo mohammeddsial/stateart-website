@@ -1,5 +1,5 @@
 <?php
-/** Stateart Calculator. Credentials live in wp-config.php, never in the public calculator. */
+/** Stateart Smart Estimator and WhatsApp service menus. */
 defined( 'ABSPATH' ) || exit;
 
 // Only public channel names and a fixed destination. Never put a client identifier in a link.
@@ -68,7 +68,7 @@ function stateart_wa_catalog() {
 	}
 	foreach ( stateart_estimator_directory() as $page ) {
 		$id = $page['id'];
-		if ( isset( $known[ $id ] ) || 'cards' === $id ) continue;
+		if ( isset( $known[ $id ] ) || in_array( $id, array( 'cards', '.', '..' ), true ) || preg_match( '~[/\\\\\x00-\x1F]~', $id ) ) continue;
 		$key = $page['media'] ? 'media' : 'other';
 		if ( ! isset( $groups[ $key ] ) ) {
 			$groups[ $key ] = $page['media']
@@ -83,7 +83,7 @@ function stateart_wa_catalog() {
 
 // Keep action IDs within WhatsApp's limit even for long WordPress permalinks.
 function stateart_wa_service_key( $slug ) {
-	return strlen( $slug ) > 180 ? '~' . hash( 'sha256', $slug ) : $slug;
+	return ! preg_match( '/^[a-zA-Z0-9_-]{1,180}$/D', (string) $slug ) ? '~' . hash( 'sha256', $slug ) : $slug;
 }
 
 function stateart_wa_short_label( $text, $length ) {
@@ -135,16 +135,33 @@ function stateart_wa_welcome() {
 // The main menu and service shortcuts use the same private, expiring chat reference.
 function stateart_wa_estimator( $from, $key, $message, $ur, $slug = '', $name = '' ) {
 	$expires = (int) ( $message['timestamp'] ?? 0 ) + 23 * HOUR_IN_SECONDS;
-	if ( $expires <= time() ) return null;
+	$lifetime = $expires - time();
+	if ( $lifetime <= 0 ) return null;
 	$ref = bin2hex( random_bytes( 16 ) );
-	set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires, stateart_ycloud_ready() ), $expires - time() );
-	$url = home_url( $ur ? '/urdu/calculator/' : '/calculator/' );
-	if ( $slug ) $url .= '?tab=' . rawurlencode( $slug );
+	if ( false === set_transient( 'sa_wa_ref_' . $ref, array( $from, $key, $expires, stateart_ycloud_ready() ), $lifetime ) ) return null;
+	$url = home_url( $ur ? '/urdu/estimator/' : '/estimator/' );
+	if ( '' !== $slug ) $url .= '?tab=' . rawurlencode( $slug );
 	$prompt = $ur
-		? 'تفصیلات درج کریں، آرڈر کی درخواست دبائیں اور فارم بھیجیں۔ اسی چیٹ میں رسید کے لیے واٹس ایپ رسید کا انتخاب کریں۔'
-		: 'Enter your details, tap Request order and submit the form. Select the WhatsApp receipt option to get a receipt in this chat.';
+		? 'تفصیلات درج کریں، آرڈر کی درخواست دبائیں اور فارم بھیجیں۔ اسی چیٹ میں رسید کے لیے واٹس ایپ رسید کا انتخاب کریں۔ یہ ذاتی لنک ۲۳ گھنٹے تک کارآمد ہے۔'
+		: 'Enter your details, tap Request order and submit the form. Select the WhatsApp receipt option to get a receipt in this chat. This private link expires in 23 hours.';
 	$title = 'Stateart Smart Estimator' . ( $name ? ' · ' . $name : '' );
 	return stateart_wa_text( $title . "\n" . $prompt . "\n" . $url . '#wa=' . $ref );
+}
+
+// Match a complete service name or slug only. Ordinary correspondence goes to the team.
+function stateart_wa_service_command( $text ) {
+	$normalise = static function ( $label ) {
+		$label = str_replace( array( '-', '&', '+' ), array( ' ', ' and ', ' plus ' ), strtolower( $label ) );
+		return trim( preg_replace( '/\s+/u', ' ', $label ) );
+	};
+	$query = $normalise( $text );
+	if ( '' === $query || strlen( $query ) > 300 ) return '';
+	foreach ( stateart_estimator_directory() as $service ) {
+		foreach ( array( $service['id'], $service['name'], $service['ur'] ) as $label ) {
+			if ( $query === $normalise( $label ) ) return 'service:' . stateart_wa_service_key( $service['id'] );
+		}
+	}
+	return '';
 }
 
 function stateart_wa_reply( $from, $message ) {
@@ -156,6 +173,7 @@ function stateart_wa_reply( $from, $message ) {
 		$text = trim( $tag[1] );
 		if ( 'hi stateart, i would like to discuss a project.' === $text ) $text = 'hi';
 	}
+	if ( ! is_string( $choice ) ) return null;
 	if ( ! $choice ) {
 		$commands = array(
 			'hi' => 'menu', 'hello' => 'menu', 'hey' => 'menu', 'menu' => 'menu', 'start' => 'menu',
@@ -167,7 +185,8 @@ function stateart_wa_reply( $from, $message ) {
 			'media planning' => 'service:media-planning', 'میڈیا پلاننگ' => 'service:media-planning',
 			'team' => 'team', 'status' => 'status', 'portfolio' => 'portfolio',
 		);
-		$choice = $commands[ rtrim( $text, '!.?' ) ] ?? '';
+		$text = rtrim( $text, '!.?' );
+		$choice = $commands[ $text ] ?? stateart_wa_service_command( $text );
 		// Leave customer correspondence, files and conversations with staff alone.
 		if ( ! $choice ) return null;
 	}
@@ -200,7 +219,7 @@ function stateart_wa_reply( $from, $message ) {
 		foreach ( $groups as $category => $group ) {
 			$categories[ 'group:' . $category ] = $group[ $ur ? 1 : 0 ];
 			foreach ( $group[2] as $id => $title ) {
-				$services[ stateart_wa_service_key( $id ) ] = array( $id, $title );
+				$services[ stateart_wa_service_key( $id ) ] = array( (string) $id, $title );
 			}
 		}
 		if ( in_array( $step, array( 'services', 'quote' ), true ) ) {

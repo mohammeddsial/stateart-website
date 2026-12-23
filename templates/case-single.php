@@ -111,6 +111,8 @@ $section_body = static function ( $index ) use ( $p, $s, $sources ) {
 	return $html;
 };
 $row( __( 'Introduction', 'stateart' ), $intro );
+require_once get_template_directory() . '/inc/portfolio-notes.php';
+stateart_portfolio_story( $c['slug'] );
 if (isset($c['study'])) {
     require __DIR__.'/study-gallery.php';
 } elseif ( ! empty( $c['gallery'] ) ) {

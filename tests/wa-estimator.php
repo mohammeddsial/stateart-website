@@ -40,7 +40,7 @@ ensure(reply('en')['interactive']===$welcome);
 foreach(['en','ur'] as $language){
  $main=reply($language)['interactive']['action']['sections'][0]['rows'];
  ensure(in_array('calculator',array_column($main,'id'),true));
- $path=$language==='ur'?'/urdu/calculator/':'/calculator/';
+ $path=$language==='ur'?'/urdu/estimator/':'/estimator/';
  $n=0;
  foreach(stateart_wa_catalog() as $group){
   foreach($group[2] as $slug=>$name){
@@ -86,7 +86,7 @@ foreach(['en','ur'] as $lang){
  ensure($media===reply('','Media Planning'));
  ensure($media['interactive']['body']['text']===($lang==='ur'?'میڈیا پلاننگ':'Media planning'));
  $actions=menu_ids($media);
- ensure(str_contains(reply($actions[0])['text']['body'],$prefix.'/calculator/?tab=media-planning#wa='));
+ ensure(str_contains(reply($actions[0])['text']['body'],$prefix.'/estimator/?tab=media-planning#wa='));
  ensure(str_contains(reply($actions[1])['text']['body'],$prefix.'/services/media-planning/'));
 }
 for($i=0;$i<16;$i++)$pages[]=fixture_page('new-'.$i,'Test | خدمات '.str_repeat('ڈیزائن ',20).$i);
