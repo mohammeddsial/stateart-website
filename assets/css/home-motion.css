@@ -374,3 +374,16 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .home .quote-field{background:#d9f3fd}
 .home .quote-back i{background:#fff}
 .home .quote-back b{background:#8edcfa}
+/* films open from a dot (script): nothing behind the stack, so the screen before shows round the dot */
+.home .svc-full.svc-dot{background:none}
+.home .svc-full.svc-dot .svc-slide{margin-bottom:90vh;box-shadow:none}
+.home .svc-full.svc-dot .svc-slide:last-child{margin-bottom:0}
+.home .svc-full.svc-dot::after{height:90vh}
+.home .svc-full.svc-dot .svc-slide-copy>*{animation:none}
+/* case studies: heading screen in pale magenta, ribbons in magenta shades */
+.case-field{position:relative;height:calc(200vh + 600px);margin-bottom:-100vh;background:#fde8f3}
+.case-screen{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fde8f3}
+.case-screen i{position:absolute;background:color-mix(in srgb,var(--magenta) 20%,transparent);translate:calc((1 - clamp(0,(var(--show,0) - var(--wait))*2.4,1)) * var(--from) * 101%) 0}
+.case-screen i:nth-child(even){background:color-mix(in srgb,var(--magenta) 11%,transparent)}
+.home .case-field .rise-title{position:relative;top:auto;margin:0;opacity:1;translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
+.home .case-field+.work{position:relative;z-index:2;background:var(--paper)}

@@ -178,7 +178,7 @@
    const wrap=about.parentElement,field=document.createElement('div'),title=document.createElement('h2');
    frame=document.createElement('div');
    field.className='rise-field';title.className='rise-title';frame.className='rise-window';
-   title.textContent=document.documentElement.lang.startsWith('ur')?'ہماری خدمات':'Our services';
+   title.textContent=document.documentElement.lang.startsWith('ur')?'خدمات':'Services';
    field.style.setProperty('--some',`url(${tileArt(52,100,83,true)})`);
    field.style.setProperty('--tiles',`url(${tileArt(52,100,83)})`);
    frame.innerHTML='<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
@@ -431,7 +431,7 @@
   const field=document.createElement('div'),title=document.createElement('h2');
   const held=flow.parentElement.classList.contains('hold')?flow.parentElement:flow;
   field.className='rise-field quote-field';title.className='rise-title';
-  title.textContent=document.documentElement.lang.startsWith('ur')?'ہمارا تخمینہ کار':'Our Quote Estimator';
+  title.textContent=document.documentElement.lang.startsWith('ur')?'تخمینہ کار':'Quote Estimator';
   /* plain cyan first; the background and heading stay put while the estimator slides over */
   const back=document.createElement('div');
   back.className='quote-back';back.setAttribute('aria-hidden','true');/* 7 hairlines down make 8 columns (fewer show on small screens), each starting at its own moment; rows follow across */
@@ -473,6 +473,25 @@
    band.style.setProperty('--cover',Math.max(0,Math.min(1,1-slides.getBoundingClientRect().top/innerHeight)).toFixed(3));
   };
   addEventListener('scroll',surface,{passive:true});surface();
+ }
+
+ /* Before the case studies: pale magenta, ribbons that slide in from both sides with the
+    scroll, then the work rises over the pinned heading. */
+ const work=slides?.nextElementSibling;
+ if(work?.classList.contains('work')&&!reduced.matches){
+  const band=document.createElement('div'),screen=document.createElement('div'),title=document.createElement('h2');
+  band.className='case-field';screen.className='case-screen';title.className='rise-title';
+  title.textContent=document.documentElement.lang.startsWith('ur')?'کیس اسٹڈیز':'Case Studies';
+  /* top %, height %, width %, from the right?, order */
+  screen.innerHTML=[[4,11,62,0,0],[17,7,38,1,2],[27,4,24,0,5],[68,5,30,1,4],[76,8,46,0,1],[87,12,70,1,3]]
+   .map(([y,h,w,end,n])=>`<i aria-hidden="true" style="top:${y}%;height:${h}%;width:${w}%;${end?'right:0;--from:1':'left:0;--from:-1'};--wait:${n*.11}"></i>`).join('');
+  screen.append(title);band.append(screen);work.before(band);
+  const sweep=()=>{
+   const top=band.getBoundingClientRect().top;
+   band.style.setProperty('--show',Math.max(0,Math.min(1,(innerHeight*.5-top)/700)).toFixed(3));
+   band.style.setProperty('--cover',Math.max(0,Math.min(1,1-work.getBoundingClientRect().top/innerHeight)).toFixed(3));
+  };
+  addEventListener('scroll',sweep,{passive:true});sweep();
  }
 
  /* "Our process": the steps become cards that ride an arc as the page scrolls. */
@@ -535,8 +554,8 @@
   settle();
  }
 
- /* Service slides: the whole slide opens its service; its copy sinks and fades as the
-    next one rises over it. */
+ /* Service slides: the whole slide opens its service. Each film opens from a dot over
+    the one before, then its copy appears and it holds; the copy sinks as the next opens. */
  const panels=[...document.querySelectorAll('.home .svc-slide')];
  panels.forEach(panel=>panel.addEventListener('click',event=>{
   if(!event.target.closest('a'))panel.querySelector('a')?.click();
@@ -545,19 +564,43 @@
  panels.forEach(panel=>{
   const media=panel.querySelector(':scope>video,:scope>img');
   if(!media)return;
-  const fill=media.cloneNode();fill.className='svc-fill';fill.setAttribute('aria-hidden','true');
+  /* a film is never loaded twice: its fill is a tiny canvas painted from the one video */
+  const film=media.tagName==='VIDEO',fill=film?document.createElement('canvas'):media.cloneNode();
+  fill.className='svc-fill';fill.setAttribute('aria-hidden','true');
   media.before(fill);
+  if(!film)return;
+  fill.width=64;fill.height=36;
+  const brush=fill.getContext('2d');
+  const paint=()=>{
+   const w=media.videoWidth,h=media.videoHeight;
+   if(!w||!brush)return;
+   const k=Math.max(64/w,36/h);
+   brush.drawImage(media,(64-w*k)/2,(36-h*k)/2,w*k,h*k);
+  };
+  media.addEventListener('loadeddata',paint);
+  media.addEventListener('timeupdate',paint);
  });
  if(panels.length&&!reduced.matches){
-  const sink=()=>panels.forEach((panel,i)=>{
-   const next=panels[i+1],copy=panel.querySelector('.svc-slide-copy');
-   if(!next||!copy)return;
-   const q=Math.max(0,Math.min(1,1-next.getBoundingClientRect().top/innerHeight));
-   copy.style.transform=`translateY(${(q*180).toFixed(1)}px)`;
-   copy.style.opacity=Math.max(0,1-q*1.5).toFixed(3);
-  });
-  addEventListener('scroll',sink,{passive:true});
-  sink();
+  const stack=panels[0].parentElement,clamp=v=>Math.max(0,Math.min(1,v));
+  stack.classList.add('svc-dot');
+  const open=()=>{
+   const top=stack.getBoundingClientRect().top,h=panels[0].offsetHeight;
+   const step=h+parseFloat(getComputedStyle(panels[0]).marginBottom);
+   const reach=Math.hypot(panels[0].offsetWidth,h)/2;
+   panels.forEach((panel,i)=>{
+    const past=-(top+i*step),grow=clamp(1+past/innerHeight),copy=panel.querySelector('.svc-slide-copy');
+    /* while it opens, the slide is held in place instead of riding up with the page */
+    panel.style.transform=past<0&&grow>0?`translateY(${past.toFixed(1)}px)`:'';
+    panel.style.clipPath=grow>=1?'':`circle(${grow?(8+reach*grow**1.7).toFixed(1):0}px at 50% 50%)`;
+    if(!copy)return;
+    const appear=clamp(past/(innerHeight*.35)),leave=i<panels.length-1?clamp(1+(past-step)/innerHeight):0;
+    copy.style.transform=`translateY(${((1-appear)*60+leave*180).toFixed(1)}px)`;
+    copy.style.opacity=clamp(appear-leave*1.5).toFixed(3);
+   });
+  };
+  addEventListener('scroll',open,{passive:true});
+  addEventListener('resize',open);
+  open();
  }
 
  /* Service slides: each video plays only while its slide is on screen. */
