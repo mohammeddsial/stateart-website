@@ -526,6 +526,13 @@
  panels.forEach(panel=>panel.addEventListener('click',event=>{
   if(!event.target.closest('a'))panel.querySelector('a')?.click();
  }));
+ /* the whole film stays visible; a blurred copy of it fills the rest of the width */
+ panels.forEach(panel=>{
+  const media=panel.querySelector(':scope>video,:scope>img');
+  if(!media)return;
+  const fill=media.cloneNode();fill.className='svc-fill';fill.setAttribute('aria-hidden','true');
+  media.before(fill);
+ });
  if(panels.length&&!reduced.matches){
   const sink=()=>panels.forEach((panel,i)=>{
    const next=panels[i+1],copy=panel.querySelector('.svc-slide-copy');

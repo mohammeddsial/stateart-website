@@ -354,3 +354,10 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 /* the circle screen stays put while the films rise over it, its heading drifting down behind them */
 .top-field{height:calc(200vh + 900px);margin-bottom:-100vh}
 .home .top-field .rise-title{translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
+/* headings as large as the reference, with the colour line scaled to match */
+.home .rise-title{font-weight:500;font-size:clamp(54px,8vw,168px);letter-spacing:-.025em;line-height:.98;text-wrap:balance}
+.home .rise-title::after{width:clamp(200px,26vw,500px);height:clamp(9px,.9vw,16px);margin-top:.3em}
+.home .svc-slide>:is(img,video):not(.svc-fill){object-fit:contain;animation:none}
+.home .svc-slide>.svc-fill{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);aspect-ratio:auto;border-radius:0;object-fit:cover;filter:blur(36px) brightness(.6)}
+/* the heading is already on the gradient as it arrives; only the circles wait for the scroll */
+.home .top-field .rise-title{opacity:1;transform:none}
