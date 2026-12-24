@@ -169,28 +169,51 @@
   tour.classList.add('ready');
  }
 
- /* The "Our agency" section stays put and blurs while the black services panel rises over it. */
+ /* "Our agency" stays put; a tiled colour field sweeps up over it, its heading stops
+    in the middle of the screen, and the services window rises over the heading. */
  const about=document.querySelector('.reveal-wrap .intro'),stageBox=document.querySelector('.reveal-wrap .stage');
  if(about&&stageBox){
-  const still=reduced.matches;
-  let queued=false;
+  let queued=false,frame=stageBox;
+  if(!reduced.matches){
+   const wrap=about.parentElement,field=document.createElement('div'),title=document.createElement('h2');
+   frame=document.createElement('div');
+   field.className='rise-field';title.className='rise-title';frame.className='rise-window';
+   title.textContent=document.documentElement.lang.startsWith('ur')?'ہماری خدمات':'Our services';
+   field.style.setProperty('--tiles',`url(${tileArt()})`);
+   frame.innerHTML='<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
+   stageBox.before(field);
+   frame.append(stageBox);
+   field.append(title,frame);
+   wrap.classList.add('rise');
+  }
   const paint=()=>{
    queued=false;
-   const p=Math.max(0,Math.min(1,1-stageBox.getBoundingClientRect().top/innerHeight));
-   if(p>.7)stageBox.classList.add('open');
-   if(still)return;
-   about.style.filter=p>0&&p<1?`blur(${(p*16).toFixed(1)}px)`:'';
-   about.style.opacity=1-p*.6;
-   stageBox.style.clipPath=p<1?`inset(0 ${((1-p)*28).toFixed(1)}px round ${((1-p)*24).toFixed(1)}px)`:'';
+   if(frame.getBoundingClientRect().top<innerHeight*.35)stageBox.classList.add('open');
   };
   const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
   /* a section taller than the screen pins only once its end is in view */
-  const pin=()=>{[about,stageBox].forEach(box=>{box.style.top=Math.min(0,innerHeight-box.offsetHeight)+'px'});queue()};
+  const pin=()=>{
+   about.style.top=Math.min(0,innerHeight-about.offsetHeight)+'px';
+   frame.style.top=Math.min(16,innerHeight-frame.offsetHeight-16)+'px';
+   queue();
+  };
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',pin);
   const sizes=new ResizeObserver(pin);
-  sizes.observe(about);sizes.observe(stageBox);
+  sizes.observe(about);sizes.observe(frame);
   pin();
+ }
+
+ /* a repeating patch of brand-yellow squares, each a slightly different shade */
+ function tileArt(){
+  const COUNT=8,SIZE=110,canvas=document.createElement('canvas'),ink=canvas.getContext('2d');
+  canvas.width=canvas.height=COUNT*SIZE;
+  for(let y=0;y<COUNT;y++)for(let x=0;x<COUNT;x++){
+   const shade=(x*37+y*61+x*y*13)%9;
+   ink.fillStyle=`hsl(${52+shade%3} 98% ${54+shade*1.6}%)`;
+   ink.fillRect(x*SIZE,y*SIZE,SIZE,SIZE);
+  }
+  return canvas.toDataURL();
  }
 
  /* "What does your campaign need?": the cards slide sideways while the section stays put. */
