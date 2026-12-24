@@ -751,7 +751,7 @@
   const build=()=>screens.forEach(box=>{
    /* plain colour when it lands; shapes arrive with the next scroll */
    const next=box.nextElementSibling,past=-box.mark.getBoundingClientRect().top;
-   box.style.setProperty('--show',unit((past-innerHeight*.05)/(innerHeight*.6)).toFixed(3));
+   box.style.setProperty('--show',unit(past/(innerHeight*.45)).toFixed(3));
    box.style.setProperty('--cover',next?unit(1-next.getBoundingClientRect().top/innerHeight).toFixed(3):0);
   });
   if(screens.length){

@@ -410,7 +410,7 @@ html[lang^="ur"] .home .sec-badge{letter-spacing:0}
 /* heading screens: the next block rises over each one */
 .home .dark.deck .proof-rows{display:block;margin:0;border:0;gap:0}
 .deck-screen{position:sticky;top:0;z-index:1;height:100vh;margin:0 calc(-1 * var(--pad)) 110vh;overflow:hidden;display:grid;place-items:center;background:var(--deck)}
-.home .dark.deck .proof-rows>:not(.deck-screen){position:sticky;z-index:1;box-sizing:border-box;min-height:100vh;margin:0 calc(-1 * var(--pad));padding:96px var(--pad) 48px;background:var(--deck);border:0;box-shadow:0 -24px 50px -24px #0006}
+.home .dark.deck .proof-rows>:not(.deck-screen,.deck-mark){position:sticky;z-index:1;box-sizing:border-box;min-height:100vh;margin:0 calc(-1 * var(--pad));padding:96px var(--pad) 48px;background:var(--deck);border:0;box-shadow:0 -24px 50px -24px #0006}
 .home .dark.deck .proof-rows>:is(.proof-portfolio,.proof-values,.deck-block){display:flex;flex-direction:column;justify-content:center}
 .home .dark.deck .proof-rows>:is(.proof-portfolio,.proof-values)>*{width:100%}
 .deck-text{position:relative;z-index:1;padding:0 var(--pad);text-align:center;translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
@@ -466,3 +466,7 @@ html[lang^="ur"] .home .sec-badge{letter-spacing:0}
 .home .dark.deck :is(.proof-portfolio,.proof-values){margin-bottom:70vh}
 /* the process cards swing wider than the page; keep that from scrolling it sideways */
 .home .proof-process{overflow-x:clip}
+/* the marker only records where a screen starts; it must take no room */
+.home .dark.deck .deck-mark,.home .deck-mark{display:block;position:static;height:0;min-height:0;margin:0;padding:0}
+/* one scroll on each heading screen before the next block rises */
+.home .dark.deck .deck-screen,.home .deck-screen{margin-bottom:60vh}
