@@ -21,7 +21,10 @@
    items.push(logo);
    if(i%2){const shape=el('span','logo-tile shape');dress(shape);items.push(shape)}
   });
-  rows.replaceChildren(...items);
+  /* a small Stateart logo in a white square holds the middle of the middle row */
+  const mark=document.querySelector('.nav-logo svg'),heart=el('span','mosaic-heart');
+  if(mark)heart.append(mark.cloneNode(true));
+  rows.replaceChildren(...items,heart);
   /* on a desktop screen the cells shrink so logos, score and slider share one screen */
   /* phones and tablets show whole columns, so no logo is cut at the edge */
   const wide=rows.parentElement.clientWidth||innerWidth,per=wide<=900?(wide<600?3:5):0;
@@ -35,7 +38,9 @@
   const at=new Map(),queue=[...items];
   const key=(x,y)=>x+','+y;
   const taken=()=>new Set([...at.values()].map(p=>key(p.x,p.y)));
-  const gaps=()=>{const t=taken(),out=[];for(let y=0;y<lines;y++)for(let x=0;x<cols;x++)if(!t.has(key(x,y)))out.push({x,y});return out};
+  const core=()=>{const span=cols%2?1:2;return{x:Math.floor((cols-span)/2),y:Math.floor((lines-1)/2),span}};
+  const held_=(x,y)=>{const c=core();return y===c.y&&x>=c.x&&x<c.x+c.span};
+  const gaps=()=>{const t=taken(),out=[];for(let y=0;y<lines;y++)for(let x=0;x<cols;x++)if(!t.has(key(x,y))&&!held_(x,y))out.push({x,y});return out};
   const place=(item,x,y)=>{item.style.transform=`translate(${x*pitch}px,${y*pitch}px)`};
   const move=(item,x,y)=>{at.set(item,{x,y});place(item,x,y)};
   const hide=item=>{item.classList.add('away');at.delete(item);queue.push(item)};
@@ -47,7 +52,11 @@
    item.style.transition='';item.style.transitionDelay=delay+'ms';
    item.classList.remove('away');move(item,cell.x,cell.y);
   };
-  const size=()=>{rows.style.width=cols*pitch-GAP+'px';rows.style.height=lines*pitch-GAP+'px'};
+  const size=()=>{
+   rows.style.width=cols*pitch-GAP+'px';rows.style.height=lines*pitch-GAP+'px';
+   const c=core();
+   heart.style.transform=`translate(${c.x*pitch+(c.span*pitch-GAP-cell)/2}px,${c.y*pitch}px)`;heart.style.width=heart.style.height=cell+'px';
+  };
   items.forEach(item=>item.classList.add('away'));
   size();
   const share=()=>still?1:FILLED;
@@ -82,7 +91,7 @@
   const resize=()=>{
    cols=cols===full?narrow:full;
    size();
-   [...at].forEach(([item,p])=>{if(p.x>=cols)hide(item)});
+   [...at].forEach(([item,p])=>{if(p.x>=cols||held_(p.x,p.y))hide(item)});
    if(at.size>Math.round(cols*lines*FILLED)){const all=[...at.keys()];while(at.size>Math.round(cols*lines*FILLED))hide(all.splice(pick(all.length),1)[0])}
    fill(true);
   };
@@ -623,7 +632,7 @@
   ['.home .quote-field .rise-title',['Instant pricing','Choose a service, add the details and see a sample estimate.'],['فوری قیمت','سروس چنیں، تفصیل لکھیں اور نمونہ تخمینہ دیکھیں۔']],
   ['.home .top-field .rise-title',['Our work','Services we design, make and install.'],['ہمارا کام','وہ خدمات جو ہم ڈیزائن، تیار اور نصب کرتے ہیں۔']],
   ['.home .case-field .rise-title',['Proof','Campaigns we have taken from design to delivery.'],['ثبوت','مہمات جو ہم نے ڈیزائن سے ڈیلیوری تک مکمل کیں۔']],
-  ['.home .dark.screen>h2',['Our method','Every step planned, approved and checked.'],['ہمارا طریقہ','ہر مرحلہ منصوبہ بندی، منظوری اور جانچ کے ساتھ۔']],
+  ['.home .dark>h2',['Our method','Every step planned, approved and checked.'],['ہمارا طریقہ','ہر مرحلہ منصوبہ بندی، منظوری اور جانچ کے ساتھ۔']],
   ['.home .dark-kicker',['Clients','Brands and organisations across many sectors.'],['ہمارے کلائنٹس','مختلف شعبوں کے برانڈز اور ادارے۔']],
   ['.home .plans h2',['Solutions','Pick the kind of work and see what is included.'],['حل','کام کی قسم چنیں اور دیکھیں کہ اس میں کیا شامل ہے۔']],
   ['.home .faq-h',['FAQs','Short answers before you get in touch.'],['سوالات','رابطے سے پہلے مختصر جوابات۔']],
@@ -645,4 +654,110 @@
   title.after(line('sec-desc',desc));
  });
  document.querySelectorAll('.home :is(.proof-eyebrow,.intro-kicker)').forEach(el=>el.classList.add('sec-badge'));
+ /* The dark section and the client wall: each heading gets a full screen of its own, in
+    the section's colour, and whatever follows rises over it. */
+ const dark=document.querySelector('.home .dark'),rowsBox=dark?.querySelector('.proof-rows');
+ const clients=document.querySelector('.home .clients');
+ if(!reduced.matches){
+  const unit=v=>Math.max(0,Math.min(1,v)),screens=[],blocks=[];
+  /* shades of the section's own colour on the dark screens, greys on the white one */
+  const shade=n=>['#ffffff','#000000','#c77fb0'][n%3];
+  const decor={
+   ribbons:()=>[[4,11,62,0],[17,7,38,1],[27,4,24,0],[68,5,30,1],[76,8,46,0],[87,12,70,1]]
+    .map(([y,h,w,end],n)=>`<i style="top:${y}%;height:${h}%;width:${w}%;${end?'right:0;--from:1':'left:0;--from:-1'};--c:${shade(n)};--wait:${n*.09}"></i>`),
+   squares:()=>[[6,8],[78,6],[18,70],[86,58],[64,82],[4,44],[90,26],[38,6],[46,86],[70,20],[26,16],[10,84],[56,10],[80,76]]
+    .map(([x,y],n)=>`<i style="left:${x}%;top:${y}%;--c:${shade(n)};--wait:${n*.045}"></i>`),
+   circles:(colour=shade)=>[[50,50,62],[12,20,24],[86,78,30],[82,14,18],[16,80,20],[94,46,12],[6,52,14],[50,50,96],[30,14,9],[70,88,11]]
+    .map(([x,y,d],n)=>`<i class="${n%3===2||n===7?'ring':''}" style="left:${x}%;top:${y}%;width:${d}vmin;--c:${colour(n)};--wait:${n*.06}"></i>`),
+   bubbles:()=>decor.circles(n=>['#8c8c8c','#b9b9b9','#5f5f5f'][n%3]),
+   lines:()=>Array.from({length:14},(_,n)=>n<7?`<i style="left:${(n+1)*12.5}%;--wait:${n*.05}"></i>`:`<b style="top:${(n-6)*12.5}%;--wait:${(n-7)*.05}"></b>`)
+  };
+  const screen=(kind,parts)=>{
+   const box=document.createElement('div'),art=document.createElement('div'),text=document.createElement('div');
+   box.className='deck-screen';art.className='deck-art '+kind;art.setAttribute('aria-hidden','true');text.className='deck-text';
+   art.innerHTML=decor[kind]().join('');
+   text.append(...parts);box.append(art,text);screens.push(box);
+   /* stays where the screen starts, to measure how far the page has moved past it */
+   const mark=document.createElement('i');mark.className='deck-mark';box.mark=mark;
+   return box;
+  };
+  const headline=source=>{
+   const h=document.createElement('h2');h.className='deck-title';
+   h.textContent=(source.innerText||source.textContent).trim().replace(/\.$/,'');
+   return h;
+  };
+  if(dark&&rowsBox){
+   dark.classList.add('deck');
+   dark.style.setProperty('--deck',getComputedStyle(dark).backgroundColor);
+   const top=dark.querySelector(':scope>h2');
+   if(top){
+    const badge=top.previousElementSibling,desc=top.nextElementSibling;
+    const first=screen('ribbons',[badge,headline(top),desc]);
+    rowsBox.prepend(first.mark,first);
+    top.hidden=true;
+   }
+   [['.proof-portfolio','squares'],['.proof-values','circles']].forEach(([which,kind])=>{
+    const article=rowsBox.querySelector(which),head=article?.querySelector('.proof-feature-head');
+    if(!head)return;
+    const title=head.querySelector('h3');
+    const front=screen(kind,[head.querySelector('.proof-eyebrow'),headline(title),head.querySelector('.proof-summary'),head.querySelector('.proof-link')].filter(Boolean));
+    article.before(front.mark,front);
+    head.remove();
+    /* the cards become a list with its own short heading */
+    const list=article.querySelector('dl,ol');
+    if(!list)return;
+    const values=list.tagName==='OL',sub=document.createElement('h3');
+    sub.className='deck-sub';
+    sub.textContent=urdu?(values?'آپ کیا توقع رکھ سکتے ہیں':'ایک ٹیم سے آپ کو کیا ملتا ہے'):(values?'What you can expect':'What one team gives you');
+    list.classList.remove('pop','scrub');
+    list.classList.add(values?'deck-cols':'deck-rows');
+    article.prepend(sub);
+   });
+   const kicker=dark.querySelector(':scope>.dark-kicker'),tiles=dark.querySelector(':scope>.tiles');
+   if(kicker&&tiles){
+    const badge=kicker.previousElementSibling,desc=kicker.nextElementSibling,block=document.createElement('div');
+    block.className='deck-block';
+    const front=screen('lines',[badge,headline(kicker),desc]);
+    rowsBox.append(front.mark,front,block);
+    block.append(tiles);kicker.remove();
+    /* one line under each industry, in the order they are listed */
+    const about=urdu?['سائٹ برانڈنگ، ماڈلز اور لانچ ایونٹس','مینو، سائن بورڈ اور پیکجنگ','عوامی مہمات اور سڑک کے نشانات','دکان کی برانڈنگ اور ڈسپلے','ایونٹس، ٹرافیاں اور تمغے','لیبل، پرچار اور آؤٹ ڈور اشتہارات','نمائشی اسٹال اور ڈسپلے','شو روم برانڈنگ اور ایونٹس','رہنما نشانات اور پرنٹ','پیکجنگ اور تشہیری مواد','ڈبے، ڈسپلے اور کیٹلاگ','اسٹور سجاوٹ اور مہمات','سائٹ سائن ایج اور ہورڈنگز','تہوار کی سجاوٹ اور اشتہارات','اندرونی سائن ایج اور تحائف','اسٹیج، اسکرین اور روشنی']
+     :['Site branding, scale models and launch events','Menus, signboards and food packaging','Public campaigns and roadside signs','Shopfront branding and displays','Events, trophies and medals','Labels, promotions and outdoor ads','Exhibition stands and product displays','Showroom branding and events','Wayfinding signs and printed material','Packaging and promotional material','Boxes, displays and catalogues','Store décor and campaigns','Site signage and hoardings','Festive décor and advertising','Interior signs and guest gifts','Stages, screens and lighting'];
+    tiles.classList.add('deck-industries');
+    [...tiles.children].forEach((li,i)=>{if(about[i])li.append(line('tile-text',about[i]))});
+   }
+   blocks.push(...[...rowsBox.children].filter(e=>!e.classList.contains('deck-mark')));
+  }
+  if(clients){
+   const [badge,title,desc]=urdu?['ہمارے کلائنٹس','جن برانڈز کے ساتھ ہم نے کام کیا','خوراک اور ریٹیل سے لے کر حکومت اور رئیل اسٹیٹ تک۔']:['Our clients','Brands we work with','From food and retail to government and real estate.'];
+   const h=document.createElement('h2');h.className='deck-title';h.textContent=title;
+   const intro=screen('bubbles',[line('sec-badge',badge),h,line('sec-desc',desc)]);
+   intro.classList.add('light');
+   clients.before(intro.mark,intro);
+   clients.classList.add('over-intro');
+  }
+  /* every dark block sticks once its end is on screen, so the next one can cover it */
+  const pin=()=>blocks.forEach(b=>{b.style.top=Math.min(0,innerHeight-b.offsetHeight)+'px'});
+  /* list rows arrive early and are all in place before the next screen can rise over them */
+  const arrive=()=>document.querySelectorAll('.deck-rows,.deck-cols').forEach(list=>{
+   const t=(innerHeight*.95-list.getBoundingClientRect().top)/(innerHeight*.35);
+   [...list.children].forEach((row,i)=>row.style.setProperty('--r',unit(t-i*.12).toFixed(3)));
+  });
+  addEventListener('scroll',()=>requestAnimationFrame(arrive),{passive:true});
+  arrive();
+  const build=()=>screens.forEach(box=>{
+   /* plain colour when it lands; shapes arrive with the next scroll */
+   const next=box.nextElementSibling,past=-box.mark.getBoundingClientRect().top;
+   box.style.setProperty('--show',unit((past-innerHeight*.05)/(innerHeight*.6)).toFixed(3));
+   box.style.setProperty('--cover',next?unit(1-next.getBoundingClientRect().top/innerHeight).toFixed(3):0);
+  });
+  if(screens.length){
+   const watch=new ResizeObserver(pin);
+   blocks.forEach(b=>watch.observe(b));
+   addEventListener('resize',pin);
+   addEventListener('scroll',build,{passive:true});
+   pin();build();
+   dispatchEvent(new Event('resize'));
+  }
+ }
 })();
