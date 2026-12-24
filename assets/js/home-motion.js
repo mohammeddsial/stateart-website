@@ -190,7 +190,13 @@
   const paint=()=>{
    queued=false;
    if(frame.getBoundingClientRect().top<innerHeight*.35)stageBox.classList.add('open');
-   if(scrub)scrub();
+   if(scrub){
+    scrub();
+    /* inset and rounded while it moves over the yellow, full screen once it is in place */
+    const off=frame.getBoundingClientRect().top-Math.min(0,innerHeight-frame.offsetHeight);
+    const gap=Math.min(innerWidth*.03,Math.abs(off)*.16);
+    stageBox.style.clipPath=gap>.5?`inset(0 ${gap.toFixed(1)}px round ${(gap*.6).toFixed(1)}px)`:'';
+   }
   };
   const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
   /* a section taller than the screen pins only once its end is in view */
@@ -261,12 +267,13 @@
  }
 
  /* a repeating patch of brand-yellow squares, each a slightly different shade */
- function tileArt(hue=52,sat=98,light=54){
+ function tileArt(hue=52,sat=98,light=54,checks=false){
   const COUNT=8,SIZE=110,canvas=document.createElement('canvas'),ink=canvas.getContext('2d');
   canvas.width=canvas.height=COUNT*SIZE;
   for(let y=0;y<COUNT;y++)for(let x=0;x<COUNT;x++){
    const shade=(x*37+y*61+x*y*13)%9;
-   ink.fillStyle=`hsl(${hue+shade%3} ${sat}% ${light+shade*1.6}%)`;
+   /* a scatter of black boxes among the colour */
+   ink.fillStyle=checks&&(x*3+y*5+x*y)%7===0?'#0b0b0e':`hsl(${hue+shade%3} ${sat}% ${light+shade*1.6}%)`;
    ink.fillRect(x*SIZE,y*SIZE,SIZE,SIZE);
   }
   return canvas.toDataURL();
@@ -406,9 +413,9 @@
   const field=document.createElement('div'),title=document.createElement('h2'),tabs=document.createElement('div');
   const held=flow.parentElement.classList.contains('hold')?flow.parentElement:flow;
   field.className='rise-field quote-field';title.className='rise-title';tabs.className='quote-tabs';
-  title.textContent=document.documentElement.lang.startsWith('ur')?'آسان کوٹیشن':'Our Quote Easy';
+  title.textContent=document.documentElement.lang.startsWith('ur')?'ہمارا تخمینہ کار':'Our Quote Estimator';
   tabs.setAttribute('aria-hidden','true');tabs.innerHTML='<i></i><i></i><i></i>';
-  field.style.setProperty('--tiles',`url(${tileArt(196,100,47)})`);
+  field.style.setProperty('--tiles',`url(${tileArt(196,100,47,true)})`);
   held.before(tabs);
   field.append(title,tabs,held);
   agencyWrap.after(field);

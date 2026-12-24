@@ -316,3 +316,5 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .quote-tabs i:nth-child(3){background:var(--navy)}
 .quote-field>.hold,.quote-field>.flow{position:relative;z-index:1}
 .quote-field .flow{background:var(--paper);border-radius:26px 26px 0 0}
+.quote-field .rise-title{color:#fff;font-size:clamp(44px,7.4vw,132px);text-shadow:0 2px 6px #000c,0 0 36px #000a}
+.quote-field .flow{margin-inline:clamp(10px,3vw,48px);border-radius:26px;box-shadow:0 30px 70px -30px #000c}
