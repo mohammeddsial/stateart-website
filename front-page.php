@@ -171,13 +171,6 @@ foreach ( $slides as $n => $slide ) :
   <div class="work-more"><a class="view-all" href="<?php echo esc_url( stateart_cases_url() ); ?>">Explore Our Work <span aria-hidden="true">→</span></a></div>
 </section>
 
-<!-- 8. Client index -->
-<section class="index pad" aria-label="<?php esc_attr_e( 'Client index', 'stateart' ); ?>">
-  <div class="index-rule"></div>
-  <ul class="names" id="names"></ul>
-  <div class="index-peek" aria-hidden="true"><img alt=""></div>
-</section>
-
 <!-- 9. How we work (dark) -->
 <!-- Estimator with a guided tour -->
 <section class="flow pad" aria-labelledby="flow-title">

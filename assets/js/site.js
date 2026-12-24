@@ -47,7 +47,7 @@ const ico={
  c:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="32" height="32" rx="16"/><rect x="14" y="14" width="16" height="16"/></svg>'
 };
 /* ---------- render ---------- */
-$('#names').innerHTML=index.map(x=>{const inner=`<span class="t">${esc(x.sector)}</span><span class="n"><span>${esc(x.name)}</span></span><span class="l">${esc(x.location)}</span>`;return `<li data-img="${esc(x.image)}">${x.url?`<a class="names-a" href="${esc(x.url)}" aria-label="${esc(x.name)}${urBrief?' کا کام دیکھیں':': view project'}">${inner}<span class="go" aria-hidden="true">${urBrief?'کام دیکھیں ↖':'View project ↗'}</span></a>`:inner}</li>`}).join('');
+if($('#names'))$('#names').innerHTML=index.map(x=>{const inner=`<span class="t">${esc(x.sector)}</span><span class="n"><span>${esc(x.name)}</span></span><span class="l">${esc(x.location)}</span>`;return `<li data-img="${esc(x.image)}">${x.url?`<a class="names-a" href="${esc(x.url)}" aria-label="${esc(x.name)}${urBrief?' کا کام دیکھیں':': view project'}">${inner}<span class="go" aria-hidden="true">${urBrief?'کام دیکھیں ↖':'View project ↗'}</span></a>`:inner}</li>`}).join('');
 /* preload client hover images only on hover devices, once the list is close to view (not on every page load) */
 {const pre=()=>index.forEach(x=>{if(x.image){const i=new Image();i.decoding='async';i.src=x.image}});const ul=$('#names');if(ul&&matchMedia('(hover:hover) and (pointer:fine)').matches){if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();pre()}},{rootMargin:'900px'});o.observe(ul)}else pre()}}
 $('#industries').innerHTML=industries.map(x=>`<li>${esc(x)}</li>`).join('');
@@ -188,7 +188,7 @@ let lastSvcGlobal=null;
 /* ---------- cursor, hover stacks, index peek ---------- */
 if(fine){
  const c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<div class="cursor-ball"><span></span></div>';document.body.append(c);
- const lab=$('span',c),peek=$('.index-peek'),peekImg=$('img',peek);
+ const lab=$('span',c),peek=$('.index-peek'),peekImg=peek&&$('img',peek);
  let mx=0,my=0,cx=0,cy=0,sx=0,sy=0,px=0,py=0,lastSvc=null,lastName=null;
  addEventListener('pointermove',e=>{
   mx=e.clientX;my=e.clientY;const t=e.target.closest?e.target:document.body;
@@ -200,7 +200,7 @@ if(fine){
  },{passive:true});
  /* the follow loop sleeps once the cursor has settled, so idle tabs use no CPU */
  let looping=false;function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;px+=(mx-px)*.14;py+=(my-py)*.14;
-  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;if(Math.abs(mx-cx)+Math.abs(my-cy)+Math.abs(mx-px)+Math.abs(my-py)>.3)requestAnimationFrame(loop);else looping=false}
+  c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(peek)peek.style.transform=`translate3d(${px-150}px,${py-110}px,0)`;if(Math.abs(mx-cx)+Math.abs(my-cy)+Math.abs(mx-px)+Math.abs(my-py)>.3)requestAnimationFrame(loop);else looping=false}
  addEventListener('pointermove',()=>{if(!looping){looping=true;requestAnimationFrame(loop)}},{passive:true});
 }
 
