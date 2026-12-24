@@ -196,7 +196,7 @@
   /* a section taller than the screen pins only once its end is in view */
   const pin=()=>{
    about.style.top=Math.min(0,innerHeight-about.offsetHeight)+'px';
-   frame.style.top=Math.min(16,innerHeight-frame.offsetHeight-16)+'px';
+   frame.style.top=Math.min(0,innerHeight-frame.offsetHeight)+'px';
    queue();
   };
   addEventListener('scroll',queue,{passive:true});
@@ -228,7 +228,7 @@
    const box=frame.getBoundingClientRect(),field=frame.parentElement;
    const hold=parseFloat(getComputedStyle(field,'::after').height)||1;
    /* a window that fits the screen plays while pinned; a taller one plays as it arrives */
-   const p=box.height<=innerHeight
+   const p=stage.offsetHeight<=innerHeight+1
     ?clamp(1-(field.getBoundingClientRect().bottom-box.bottom)/hold)
     :clamp((innerHeight*.7-box.top)/(box.height*.6));
    const split=ease(p/.4),narrow=innerWidth<=900;
