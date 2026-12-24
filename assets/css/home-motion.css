@@ -281,3 +281,28 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
  .tour-steps button::before{grid-row:span 2}
  .tour-steps span{font-size:12px;line-height:1.35}
 }
+
+/* ---------- services scene played by the scroll ---------- */
+.rise-field{--hold:1300px}
+.stage.scrub :is(.svc-bracket,.svc-side,.work-more){transition:none}
+.stage.scrub .svc-bracket{opacity:1}
+.stage.scrub .svc a{transition:background-color .3s,color .3s;transition-delay:0s}
+.svc-lines{position:absolute;inset:0;z-index:-1;--x:calc(16% - 12% * var(--open,0));--y:calc(38% - 24% * var(--open,0));pointer-events:none}
+.svc-lines i{position:absolute;background:rgba(255,255,255,.14)}
+.svc-lines i:nth-of-type(-n+2){left:0;right:0;height:1px}
+.svc-lines i:nth-of-type(n+3){top:0;bottom:0;width:1px}
+.svc-lines i:nth-of-type(1){top:var(--y)}
+.svc-lines i:nth-of-type(2){bottom:var(--y)}
+.svc-lines i:nth-of-type(3){left:var(--x)}
+.svc-lines i:nth-of-type(4){right:var(--x)}
+.svc-lines b{position:absolute;width:7px;height:7px;background:#fff}
+.svc-lines b:nth-of-type(-n+2){top:calc(var(--y) - 3px)}
+.svc-lines b:nth-of-type(n+3){bottom:calc(var(--y) - 3px)}
+.svc-lines b:nth-of-type(odd){left:calc(var(--x) - 3px)}
+.svc-lines b:nth-of-type(even){right:calc(var(--x) - 3px)}
+/* two-line headlines that part far enough to clear the pills */
+@media (min-width:901px){
+ .services.stage.scrub{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .stage.scrub .svc-side{width:13ch;justify-self:start;position:relative;z-index:1}
+ .stage.scrub .svc-side.end{justify-self:end}
+}

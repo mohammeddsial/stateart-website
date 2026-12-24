@@ -186,9 +186,11 @@
    field.append(title,frame);
    wrap.classList.add('rise');
   }
+  const scrub=frame===stageBox?null:splitScene(stageBox,frame);
   const paint=()=>{
    queued=false;
    if(frame.getBoundingClientRect().top<innerHeight*.35)stageBox.classList.add('open');
+   if(scrub)scrub();
   };
   const queue=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
   /* a section taller than the screen pins only once its end is in view */
@@ -202,6 +204,51 @@
   const sizes=new ResizeObserver(pin);
   sizes.observe(about);sizes.observe(frame);
   pin();
+ }
+
+ /* Scroll plays the services scene: the two headlines start together around closed
+    brackets, split apart, and the pills grow out of the gap while guide lines open. */
+ function splitScene(stage,frame){
+  const [lead,tail]=stage.querySelectorAll('.svc-side'),cloud=stage.querySelector('.svc-cloud');
+  const brackets=stage.querySelectorAll('.svc-bracket'),pills=[...stage.querySelectorAll('.svc a')];
+  const more=stage.querySelector('.work-more'),lines=document.createElement('div');
+  if(!lead||!tail||!cloud)return null;
+  lines.className='svc-lines';lines.setAttribute('aria-hidden','true');
+  lines.innerHTML='<i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b>';
+  stage.querySelector('.svc-back')?.after(lines);
+  stage.classList.add('scrub');
+  const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3);
+  /* how far a headline moves so its words stop just beside the closed brackets */
+  const BESIDE=85,join=(side,fromRight)=>{
+   const range=document.createRange();range.selectNodeContents(side);
+   const words=Math.max(0,...[...range.getClientRects()].map(r=>r.width)),middle=stage.clientWidth/2;
+   return fromRight?middle+BESIDE-(side.offsetLeft+side.offsetWidth-words):middle-BESIDE-(side.offsetLeft+words);
+  };
+  return()=>{
+   const box=frame.getBoundingClientRect(),field=frame.parentElement;
+   const hold=parseFloat(getComputedStyle(field,'::after').height)||1;
+   /* a window that fits the screen plays while pinned; a taller one plays as it arrives */
+   const p=box.height<=innerHeight
+    ?clamp(1-(field.getBoundingClientRect().bottom-box.bottom)/hold)
+    :clamp((innerHeight*.7-box.top)/(box.height*.6));
+   const split=ease(p/.4),narrow=innerWidth<=900;
+   const gapY=narrow?cloud.offsetHeight/2:parseFloat(getComputedStyle(lead).fontSize)*.55;
+   const drift=narrow?0:Math.min(250,stage.offsetHeight*.31)*split;
+   const inward=1-split;
+   const rtl=getComputedStyle(stage).direction==='rtl';
+   lead.style.transform=`translate(${narrow?0:join(lead,rtl)*inward}px,${(narrow?gapY:-gapY)*inward-drift}px)`;
+   tail.style.transform=`translate(${narrow?0:join(tail,!rtl)*inward}px,${(narrow?-gapY:gapY)*inward+drift}px)`;
+   brackets.forEach((b,i)=>{b.style.translate=`${(i?-1:1)*(cloud.offsetWidth/2-b.offsetWidth)*inward}px 0`});
+   pills.forEach((pill,i)=>{
+    const q=ease((p-.18-((i*5)%pills.length)/pills.length*.5)/.2);
+    pill.style.opacity=q;
+    pill.style.transform=`scale(${.25+.75*q})`;
+    pill.style.filter=q<1?`blur(${(1-q)*10}px)`:'';
+    pill.style.pointerEvents=q>.6?'':'none';
+   });
+   lines.style.setProperty('--open',split);
+   if(more)more.style.opacity=ease((p-.75)/.2);
+  };
  }
 
  /* a repeating patch of brand-yellow squares, each a slightly different shade */
