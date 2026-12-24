@@ -318,3 +318,5 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .quote-field .flow{background:var(--paper);border-radius:26px 26px 0 0}
 .quote-field .rise-title{color:#fff;font-size:clamp(44px,7.4vw,132px);text-shadow:0 2px 6px #000c,0 0 36px #000a}
 .quote-field .flow{margin-inline:clamp(10px,3vw,48px);border-radius:26px;box-shadow:0 30px 70px -30px #000c}
+/* the logo's colour line under "Our services"; its yellow third is navy so it shows on yellow */
+.rise-field:not(.quote-field) .rise-title::after{content:"";display:block;width:clamp(120px,14vw,220px);height:6px;margin:18px auto 0;background:linear-gradient(90deg,var(--cyan) 33.3%,var(--magenta) 33.3% 66.6%,var(--navy) 66.6%)}
