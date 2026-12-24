@@ -285,7 +285,7 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 /* ---------- services scene played by the scroll ---------- */
 .rise-field{--hold:1300px}
 .stage.scrub :is(.svc-bracket,.svc-side,.work-more){transition:none}
-.stage.scrub .svc-bracket{opacity:1}
+.stage.scrub .svc-bracket{opacity:1;font-size:clamp(46px,4.4vw,84px)}
 .stage.scrub .svc a{transition:background-color .3s,color .3s;transition-delay:0s}
 .svc-lines{position:absolute;inset:0;z-index:-1;--x:calc(16% - 12% * var(--open,0));--y:calc(38% - 24% * var(--open,0));pointer-events:none}
 .svc-lines i{position:absolute;background:rgba(255,255,255,.14)}

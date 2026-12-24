@@ -224,6 +224,8 @@
    const words=Math.max(0,...[...range.getClientRects()].map(r=>r.width)),middle=stage.clientWidth/2;
    return fromRight?middle+BESIDE-(side.offsetLeft+side.offsetWidth-words):middle-BESIDE-(side.offsetLeft+words);
   };
+  /* where an element sits inside the stage, ignoring its own movement */
+  const spot=el=>{let x=0,y=0;for(let n=el;n&&n!==stage;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{x,y}};
   return()=>{
    const box=frame.getBoundingClientRect(),field=frame.parentElement;
    const hold=parseFloat(getComputedStyle(field,'::after').height)||1;
@@ -233,12 +235,19 @@
     :clamp((innerHeight*.7-box.top)/(box.height*.6));
    const split=ease(p/.4),narrow=innerWidth<=900;
    const gapY=narrow?cloud.offsetHeight/2:parseFloat(getComputedStyle(lead).fontSize)*.55;
-   const drift=narrow?0:Math.min(250,stage.offsetHeight*.31)*split;
+   const drift=narrow?0:cloud.offsetHeight*.52*split;
    const inward=1-split;
    const rtl=getComputedStyle(stage).direction==='rtl';
    lead.style.transform=`translate(${narrow?0:join(lead,rtl)*inward}px,${(narrow?gapY:-gapY)*inward-drift}px)`;
    tail.style.transform=`translate(${narrow?0:join(tail,!rtl)*inward}px,${(narrow?-gapY:gapY)*inward+drift}px)`;
-   brackets.forEach((b,i)=>{b.style.translate=`${(i?-1:1)*(cloud.offsetWidth/2-b.offsetWidth)*inward}px 0`});
+   /* closed in the middle at first, then "(" goes to the first pill and ")" to the last */
+   brackets.forEach((b,i)=>{
+    const own=spot(b),pill=spot(pills[i?pills.length-1:0]);
+    const startX=stage.clientWidth/2+(i?18:-18-b.offsetWidth),startY=cloud.offsetTop+(cloud.offsetHeight-b.offsetHeight)/2;
+    const endX=Math.max(4,i?pill.x+pills[pills.length-1].offsetWidth+8:pill.x-b.offsetWidth-8);
+    const endY=pill.y+(pills[i?pills.length-1:0].offsetHeight-b.offsetHeight)/2;
+    b.style.translate=`${startX+(endX-startX)*split-own.x}px ${startY+(endY-startY)*split-own.y}px`;
+   });
    pills.forEach((pill,i)=>{
     const q=ease((p-.18-((i*5)%pills.length)/pills.length*.5)/.2);
     pill.style.opacity=q;
