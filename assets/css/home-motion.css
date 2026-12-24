@@ -464,3 +464,5 @@ html[lang^="ur"] .home .sec-badge{letter-spacing:0}
 @media (max-width:600px){.home .dark.deck .deck-rows>div{grid-template-columns:4ch minmax(0,1fr);gap:6px 14px}.home .dark.deck .deck-rows dt{grid-column:2;grid-row:2}.home .dark.deck .deck-industries li{min-height:150px;padding:14px;font-size:17px}.home .dark.deck .deck-industries .tile-text{font-size:12px}}
 /* each list stays on screen for a while, complete, before the next screen covers it */
 .home .dark.deck :is(.proof-portfolio,.proof-values){margin-bottom:70vh}
+/* the process cards swing wider than the page; keep that from scrolling it sideways */
+.home .proof-process{overflow-x:clip}

@@ -661,7 +661,7 @@
  if(!reduced.matches){
   const unit=v=>Math.max(0,Math.min(1,v)),screens=[],blocks=[];
   /* shades of the section's own colour on the dark screens, greys on the white one */
-  const shade=n=>['#ffffff','#000000','#c77fb0'][n%3];
+  const shade=n=>['#ffffff','#000000','#9aa4ae'][n%3];
   const decor={
    ribbons:()=>[[4,11,62,0],[17,7,38,1],[27,4,24,0],[68,5,30,1],[76,8,46,0],[87,12,70,1]]
     .map(([y,h,w,end],n)=>`<i style="top:${y}%;height:${h}%;width:${w}%;${end?'right:0;--from:1':'left:0;--from:-1'};--c:${shade(n)};--wait:${n*.09}"></i>`),
@@ -724,7 +724,10 @@
     const about=urdu?['سائٹ برانڈنگ، ماڈلز اور لانچ ایونٹس','مینو، سائن بورڈ اور پیکجنگ','عوامی مہمات اور سڑک کے نشانات','دکان کی برانڈنگ اور ڈسپلے','ایونٹس، ٹرافیاں اور تمغے','لیبل، پرچار اور آؤٹ ڈور اشتہارات','نمائشی اسٹال اور ڈسپلے','شو روم برانڈنگ اور ایونٹس','رہنما نشانات اور پرنٹ','پیکجنگ اور تشہیری مواد','ڈبے، ڈسپلے اور کیٹلاگ','اسٹور سجاوٹ اور مہمات','سائٹ سائن ایج اور ہورڈنگز','تہوار کی سجاوٹ اور اشتہارات','اندرونی سائن ایج اور تحائف','اسٹیج، اسکرین اور روشنی']
      :['Site branding, scale models and launch events','Menus, signboards and food packaging','Public campaigns and roadside signs','Shopfront branding and displays','Events, trophies and medals','Labels, promotions and outdoor ads','Exhibition stands and product displays','Showroom branding and events','Wayfinding signs and printed material','Packaging and promotional material','Boxes, displays and catalogues','Store décor and campaigns','Site signage and hoardings','Festive décor and advertising','Interior signs and guest gifts','Stages, screens and lighting'];
     tiles.classList.add('deck-industries');
-    [...tiles.children].forEach((li,i)=>{if(about[i])li.append(line('tile-text',about[i]))});
+    /* site.js redraws this list after us, so the lines are put back whenever it does */
+    const describe=()=>[...tiles.children].forEach((li,i)=>{if(about[i]&&!li.querySelector('.tile-text'))li.append(line('tile-text',about[i]))});
+    new MutationObserver(describe).observe(tiles,{childList:true,subtree:true});
+    describe();
    }
    blocks.push(...[...rowsBox.children].filter(e=>!e.classList.contains('deck-mark')));
   }
