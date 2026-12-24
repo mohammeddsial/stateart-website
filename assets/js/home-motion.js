@@ -179,10 +179,15 @@
    frame=document.createElement('div');
    field.className='rise-field';title.className='rise-title';frame.className='rise-window';
    title.textContent=document.documentElement.lang.startsWith('ur')?'ہماری خدمات':'Our services';
+   field.style.setProperty('--some',`url(${tileArt(52,98,54,true)})`);
    field.style.setProperty('--tiles',`url(${tileArt()})`);
    frame.innerHTML='<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
    stageBox.before(field);
    frame.append(stageBox);
+   for(const name of ['some','all']){
+    const layer=document.createElement('span');
+    layer.className=`rise-boxes ${name}`;layer.setAttribute('aria-hidden','true');field.append(layer);
+   }
    field.append(title,frame);
    wrap.classList.add('rise');
   }
@@ -191,6 +196,10 @@
    queued=false;
    if(frame.getBoundingClientRect().top<innerHeight*.35)stageBox.classList.add('open');
    if(scrub){
+    /* plain yellow first; a few boxes surface with one scroll and the rest with the next */
+    const field=frame.parentElement,past=-field.getBoundingClientRect().top;
+    for(const [name,from] of [['--few',0],['--full',200]])
+     field.style.setProperty(name,Math.max(0,Math.min(1,(past-from)/280)).toFixed(3));
     scrub();
     /* inset and rounded while it moves over the yellow, full screen once it is in place */
     const off=frame.getBoundingClientRect().top-Math.min(0,innerHeight-frame.offsetHeight);
@@ -267,14 +276,13 @@
  }
 
  /* a repeating patch of brand-yellow squares, each a slightly different shade */
- function tileArt(hue=52,sat=98,light=54,checks=false){
+ function tileArt(hue=52,sat=98,light=54,sparse=false){
   const COUNT=8,SIZE=110,canvas=document.createElement('canvas'),ink=canvas.getContext('2d');
   canvas.width=canvas.height=COUNT*SIZE;
   for(let y=0;y<COUNT;y++)for(let x=0;x<COUNT;x++){
    const shade=(x*37+y*61+x*y*13)%9;
-   /* a scatter of black boxes among the colour */
-   ink.fillStyle=checks&&(x*3+y*5+x*y)%7===0?'#0b0b0e':`hsl(${hue+shade%3} ${sat}% ${light+shade*1.6}%)`;
-   ink.fillRect(x*SIZE,y*SIZE,SIZE,SIZE);
+   ink.fillStyle=`hsl(${hue+shade%3} ${sat}% ${light+shade*1.6}%)`;
+   if(!sparse||(x*5+y*3+x*y)%5===0)ink.fillRect(x*SIZE,y*SIZE,SIZE,SIZE);
   }
   return canvas.toDataURL();
  }
@@ -410,15 +418,46 @@
     estimator rising over it as a window. */
  const agencyWrap=document.querySelector('.reveal-wrap');
  if(flow&&agencyWrap&&!reduced.matches){
-  const field=document.createElement('div'),title=document.createElement('h2'),tabs=document.createElement('div');
+  const field=document.createElement('div'),title=document.createElement('h2');
   const held=flow.parentElement.classList.contains('hold')?flow.parentElement:flow;
-  field.className='rise-field quote-field';title.className='rise-title';tabs.className='quote-tabs';
+  field.className='rise-field quote-field';title.className='rise-title';
   title.textContent=document.documentElement.lang.startsWith('ur')?'ہمارا تخمینہ کار':'Our Quote Estimator';
-  tabs.setAttribute('aria-hidden','true');tabs.innerHTML='<i></i><i></i><i></i>';
-  field.style.setProperty('--tiles',`url(${tileArt(196,100,47,true)})`);
-  held.before(tabs);
-  field.append(title,tabs,held);
+  /* plain cyan first; the background and heading stay put while the estimator slides over */
+  const back=document.createElement('div');
+  back.className='quote-back';back.setAttribute('aria-hidden','true');/* 7 hairlines down make 8 columns (fewer show on small screens), each starting at its own moment; rows follow across */
+  back.innerHTML=Array.from({length:7},(_,i)=>`<i style="--n:${i+1};--wait:${((i*5)%7)/7*.35}"></i>`).join('')
+   +Array.from({length:30},(_,i)=>`<b style="--n:${i+1};--wait:${.3+i*.01}"></b>`).join('');
+  const lines=()=>{
+   /* white lines grow downwards, then black lines draw across, closing the boxes */
+   field.style.setProperty('--draw',Math.max(0,Math.min(1,-field.getBoundingClientRect().top/480)).toFixed(3));
+  };
+  addEventListener('scroll',lines,{passive:true});
+  field.append(back,title,held);lines();
   agencyWrap.after(field);
+ }
+
+ /* Before the service films: a gradient of the three brand colours, circles that
+    surface with the scroll, then the heading. */
+ const slides=document.querySelector('.home .svc-full');
+ if(slides&&!reduced.matches){
+  const band=document.createElement('div'),screen=document.createElement('div'),title=document.createElement('h2');
+  band.className='top-field';screen.className='top-screen';title.className='rise-title';
+  title.textContent=document.documentElement.lang.startsWith('ur')?'ہماری مہارت':'What We Do Best';
+  /* see-through circles open from a dot as the page scrolls, three or four at a time */
+  /* left %, top %, size vmin */
+  const groups=[[[50,50,30],[14,22,26],[84,74,30]],
+   [[50,50,52],[82,18,20],[18,78,22],[93,48,12]],
+   [[50,50,76],[7,52,18],[68,88,16],[34,10,11]],
+   [[50,50,100],[96,90,28],[4,92,20],[66,8,9]]];
+  screen.innerHTML=groups.flatMap((group,g)=>group.map(([x,y,size],i)=>`<i class="${(g+i)%2?'':'ring'}" aria-hidden="true" style="left:${x}%;top:${y}%;width:${size}vmin;--c:var(--${['cyan','magenta','yellow'][(g+i)%3]});--wait:${g*.22+i*.02}"></i>`)).join('');
+  screen.append(title);band.append(screen);slides.before(band);
+  const surface=()=>{
+   const show=Math.max(0,Math.min(1,-band.getBoundingClientRect().top/700));
+   band.style.setProperty('--show',show.toFixed(3));
+   /* how far the first film has risen over the pinned screen */
+   band.style.setProperty('--cover',Math.max(0,Math.min(1,1-slides.getBoundingClientRect().top/innerHeight)).toFixed(3));
+  };
+  addEventListener('scroll',surface,{passive:true});surface();
  }
 
  /* "Our process": the steps become cards that ride an arc as the page scrolls. */
@@ -427,6 +466,9 @@
   const pane=document.createElement('div'),cards=[...process.querySelectorAll('.proof-steps li')];
   pane.className='arc-pane';
   pane.append(...process.children);
+  /* loading line in the logo colours: fills while the cards are turning */
+  const load=document.createElement('div');
+  load.className='arc-load';load.setAttribute('aria-hidden','true');pane.append(load);
   process.append(pane);
   process.classList.add('arc');
   process.style.setProperty('--n',cards.length);
@@ -441,6 +483,7 @@
    const step=Math.floor(k),f=Math.max(0,Math.min(1,(k-step-REST)/(1-REST*2)));
    const at=step+f*f*(3-2*f);
    pane.style.setProperty('--p',at.toFixed(3));
+   pane.style.setProperty('--done',(k/Math.max(1,cards.length-1)).toFixed(3));
    pane.style.setProperty('--tint',TINTS[Math.round(at)%TINTS.length]);
   };
   const queueTurn=()=>{if(!waiting){waiting=true;requestAnimationFrame(turn)}};
@@ -475,6 +518,24 @@
   addEventListener('scroll',queueSettle,{passive:true});
   addEventListener('resize',queueSettle);
   settle();
+ }
+
+ /* Service slides: the whole slide opens its service; its copy sinks and fades as the
+    next one rises over it. */
+ const panels=[...document.querySelectorAll('.home .svc-slide')];
+ panels.forEach(panel=>panel.addEventListener('click',event=>{
+  if(!event.target.closest('a'))panel.querySelector('a')?.click();
+ }));
+ if(panels.length&&!reduced.matches){
+  const sink=()=>panels.forEach((panel,i)=>{
+   const next=panels[i+1],copy=panel.querySelector('.svc-slide-copy');
+   if(!next||!copy)return;
+   const q=Math.max(0,Math.min(1,1-next.getBoundingClientRect().top/innerHeight));
+   copy.style.transform=`translateY(${(q*180).toFixed(1)}px)`;
+   copy.style.opacity=Math.max(0,1-q*1.5).toFixed(3);
+  });
+  addEventListener('scroll',sink,{passive:true});
+  sink();
  }
 
  /* Service slides: each video plays only while its slide is on screen. */

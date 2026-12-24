@@ -310,13 +310,47 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 /* ---------- the estimator rises over a cyan field ---------- */
 .quote-field::after{display:none}
 .quote-field .rise-title{margin-bottom:34vh}
-.quote-tabs{position:relative;z-index:1;display:flex;justify-content:space-between;height:24px;margin:0 2vw}
-.quote-tabs i{width:36%;border-radius:22px 22px 0 0;background:#ffe600}
-.quote-tabs i:nth-child(2){width:30%;height:12px;margin-top:12px;background:#ec008c}
-.quote-tabs i:nth-child(3){background:var(--navy)}
 .quote-field>.hold,.quote-field>.flow{position:relative;z-index:1}
 .quote-field .flow{background:var(--paper);border-radius:26px 26px 0 0}
-.quote-field .rise-title{color:#fff;font-size:clamp(44px,7.4vw,132px);text-shadow:0 2px 6px #000c,0 0 36px #000a}
 .quote-field .flow{margin-inline:clamp(10px,3vw,48px);border-radius:26px;box-shadow:0 30px 70px -30px #000c}
-/* the logo's colour line under "Our services"; its yellow third is navy so it shows on yellow */
-.rise-field:not(.quote-field) .rise-title::after{content:"";display:block;width:clamp(120px,14vw,220px);height:6px;margin:18px auto 0;background:linear-gradient(90deg,var(--cyan) 33.3%,var(--magenta) 33.3% 66.6%,var(--navy) 66.6%)}
+/* the logo's colour line under each field heading */
+.home .rise-title::after{content:"";display:block;width:clamp(120px,14vw,220px);height:6px;margin:18px auto 0;background:linear-gradient(90deg,var(--cyan) 33.3%,var(--magenta) 33.3% 66.6%,var(--yellow) 66.6%)}
+/* the services field starts flat yellow; its boxes fade in over two scrolls before the window rises */
+.rise-field:not(.quote-field){background:#fee637}
+.rise-boxes{position:absolute;inset:0;background:var(--tiles) center top/880px 880px;opacity:var(--full,0);background-position:center calc((1 - var(--full,0))*160px);pointer-events:none}
+.rise-boxes.some{background-image:var(--some);opacity:var(--few,0);background-position:center calc((1 - var(--few,0))*160px)}
+.rise-field:not(.quote-field) .rise-window{margin-top:calc(70vh + 340px)}
+/* the quote field: flat cyan, black and white check lines, pinned while the estimator slides over */
+.quote-field{background:var(--cyan)}
+.quote-back{position:sticky;top:0;height:100vh;margin-bottom:-100vh;pointer-events:none}
+.quote-back{overflow:hidden;container-type:size}
+.quote-back i,.quote-back b{position:absolute}
+.quote-back i{top:0;bottom:0;left:calc(var(--n)*100cqw/var(--cols,8));width:1px;background:#8edcfa;transform-origin:top;transform:scaleY(clamp(0,(var(--draw,0) - var(--wait))*1.7,1))}
+.quote-back b{left:0;right:0;top:calc(var(--n)*100cqw/var(--cols,8));height:1px;background:#0092c9;transform-origin:left;transform:scaleX(clamp(0,(var(--draw,0) - var(--wait))*3.4,1))}
+.quote-field .rise-title{margin-bottom:calc(70vh + 340px)}
+.top-field{position:relative;z-index:1;height:calc(100vh + 900px)}
+.top-screen{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#8edcfa,#f7a8d6 52%,#fff07a)}
+.top-screen i{position:absolute;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,transparent);translate:-50% -50%;scale:clamp(0,(var(--show,0) - var(--wait))*3.4,1);opacity:clamp(0,(var(--show,0) - var(--wait))*4,1)}
+.top-screen i.ring{background:none;border:3px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.top-field .rise-title{position:relative;top:0;margin:0;opacity:clamp(0,(var(--show,0) - .5)*2.5,1);transform:translateY(calc((1 - clamp(0,(var(--show,0) - .5)*2.5,1))*48px))}
+/* process loading line, in the space under the cards */
+.arc-load{position:absolute;z-index:3;left:50%;bottom:clamp(28px,7vh,80px);width:min(420px,64vw);height:8px;translate:-50% 0;border-radius:99px;overflow:hidden;background:#ffffff26}
+.arc-load::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00aeef 33.3%,var(--magenta) 33.3% 66.6%,var(--yellow) 66.6%);clip-path:inset(0 calc((1 - var(--done,0)) * 100%) 0 0)}
+.home .svc-slide{cursor:pointer;margin-bottom:45vh}
+.home .svc-full::after{content:"";display:block}
+/* field headings use the theme's own heading type */
+.home .rise-title{font-family:'Inter Tight',Arial,sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em;font-size:clamp(44px,5.56vw,80px)}
+/* service drawings on the campaign cards */
+.home .pack-ico svg{width:64px;height:64px}
+/* capabilities and values: heading above and tiles across the full width on narrower screens */
+@media (min-width:701px) and (max-width:1399px){
+ .home .proof-feature.proof-portfolio,.home .proof-feature.proof-values{grid-template-columns:1fr}
+ .home .proof-portfolio .proof-feature-head,.home .proof-values .proof-feature-head{position:static;grid-column:auto}
+ .home .pop.proof-metrics,.home .pop.proof-principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1000px) and (max-width:1399px){.home .pop.proof-metrics,.home .pop.proof-principles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1000px){.quote-back{--cols:6}}
+@media (max-width:600px){.quote-back{--cols:5}}
+/* the circle screen stays put while the films rise over it, its heading drifting down behind them */
+.top-field{height:calc(200vh + 900px);margin-bottom:-100vh}
+.home .top-field .rise-title{translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
