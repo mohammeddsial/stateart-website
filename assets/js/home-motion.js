@@ -614,4 +614,35 @@
 
  /* Services: "( )" opens and the service pills fly in one by one. */
  document.querySelectorAll('.home .services .svc li').forEach((li,i)=>li.style.setProperty('--i',i));
+ /* Every section heading reads the same way: badge, heading, one line of description. */
+ const urdu=document.documentElement.lang.startsWith('ur');
+ const line=(cls,text)=>{const p=document.createElement('p');p.className=cls;p.textContent=text;return p;};
+ /* heading, [badge, description] in English, then in Urdu */
+ [
+  ['.home .reveal-wrap .rise-field .rise-title',['What we offer','Print, signage, events and fit-outs, handled by one team.'],['ہماری پیشکش','پرنٹ، سائن ایج، ایونٹس اور فٹ آؤٹ، ایک ہی ٹیم کے ساتھ۔']],
+  ['.home .quote-field .rise-title',['Instant pricing','Choose a service, add the details and see a sample estimate.'],['فوری قیمت','سروس چنیں، تفصیل لکھیں اور نمونہ تخمینہ دیکھیں۔']],
+  ['.home .top-field .rise-title',['Our work','Services we design, make and install.'],['ہمارا کام','وہ خدمات جو ہم ڈیزائن، تیار اور نصب کرتے ہیں۔']],
+  ['.home .case-field .rise-title',['Proof','Campaigns we have taken from design to delivery.'],['ثبوت','مہمات جو ہم نے ڈیزائن سے ڈیلیوری تک مکمل کیں۔']],
+  ['.home .dark.screen>h2',['Our method','Every step planned, approved and checked.'],['ہمارا طریقہ','ہر مرحلہ منصوبہ بندی، منظوری اور جانچ کے ساتھ۔']],
+  ['.home .dark-kicker',['Clients','Brands and organisations across many sectors.'],['ہمارے کلائنٹس','مختلف شعبوں کے برانڈز اور ادارے۔']],
+  ['.home .plans h2',['Solutions','Pick the kind of work and see what is included.'],['حل','کام کی قسم چنیں اور دیکھیں کہ اس میں کیا شامل ہے۔']],
+  ['.home .faq-h',['FAQs','Short answers before you get in touch.'],['سوالات','رابطے سے پہلے مختصر جوابات۔']],
+  ['.home .cta h2',['Contact','Tell us what you need and we will prepare a quote.'],['رابطہ','اپنی ضرورت بتائیں، ہم کوٹیشن تیار کریں گے۔']]
+ ].forEach(([where,en,ur])=>{
+  const title=document.querySelector(where);
+  if(!title)return;
+  const [badge,desc]=urdu?ur:en;
+  if(title.classList.contains('rise-title')){
+   /* the pinned headings keep their place: a box takes over the heading's position */
+   const box=document.createElement('div');
+   box.className='rise-title';
+   title.className='rise-name';
+   title.replaceWith(box);
+   box.append(line('sec-badge',badge),title,line('sec-desc',desc));
+   return;
+  }
+  title.before(line('sec-badge',badge));
+  title.after(line('sec-desc',desc));
+ });
+ document.querySelectorAll('.home :is(.proof-eyebrow,.intro-kicker)').forEach(el=>el.classList.add('sec-badge'));
 })();
