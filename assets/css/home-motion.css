@@ -361,3 +361,16 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .home .svc-slide>.svc-fill{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);aspect-ratio:auto;border-radius:0;object-fit:cover;filter:blur(36px) brightness(.6)}
 /* the heading is already on the gradient as it arrives; only the circles wait for the scroll */
 .home .top-field .rise-title{opacity:1;transform:none}
+/* services field: yellow boxes on an 8-column grid, pinned to the screen; fewer columns on phones */
+.rise-squares{display:block;position:sticky;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden;container-type:size;pointer-events:none}
+.rise-squares i{position:absolute;left:calc(var(--x) * 100cqw / var(--cols,8));top:calc(var(--y) * 100cqw / var(--cols,8));width:calc(100cqw / var(--cols,8));aspect-ratio:1;background:color-mix(in srgb,var(--c) 45%,transparent);opacity:clamp(0,(var(--show,0) - var(--wait))*4,1);translate:0 calc((1 - clamp(0,(var(--show,0) - var(--wait))*4,1)) * 70px)}
+@media (max-width:600px){.rise-squares i{--cols:5}}
+.home .rise-field .rise-title{translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
+/* pale enough for the yellow third of the colour line to read */
+.home .rise-field:not(.quote-field){background:#fff7cc}
+/* the estimator sheet fills the screen; its inset and corners come from the script while it moves */
+.home .quote-field .flow{margin-inline:0;border-radius:0;min-height:100vh;box-sizing:border-box}
+/* pale cyan, so the cyan third of the colour line reads; the hairlines follow */
+.home .quote-field{background:#d9f3fd}
+.home .quote-back i{background:#fff}
+.home .quote-back b{background:#8edcfa}

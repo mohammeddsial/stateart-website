@@ -179,8 +179,8 @@
    frame=document.createElement('div');
    field.className='rise-field';title.className='rise-title';frame.className='rise-window';
    title.textContent=document.documentElement.lang.startsWith('ur')?'ہماری خدمات':'Our services';
-   field.style.setProperty('--some',`url(${tileArt(52,98,54,true)})`);
-   field.style.setProperty('--tiles',`url(${tileArt()})`);
+   field.style.setProperty('--some',`url(${tileArt(52,100,83,true)})`);
+   field.style.setProperty('--tiles',`url(${tileArt(52,100,83)})`);
    frame.innerHTML='<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
    stageBox.before(field);
    frame.append(stageBox);
@@ -188,6 +188,13 @@
     const layer=document.createElement('span');
     layer.className=`rise-boxes ${name}`;layer.setAttribute('aria-hidden','true');field.append(layer);
    }
+   /* see-through boxes in shades of yellow, arriving a few at a time */
+   const boxes=document.createElement('span');
+   boxes.className='rise-squares';boxes.setAttribute('aria-hidden','true');
+   /* column, row */
+   boxes.innerHTML=[[[1,1],[6,0],[0,4]],[[2,5],[7,2],[4,0],[3,4]],[[0,1],[6,4],[2,2],[7,6]],[[1,3],[5,1],[3,0],[4,5]]]
+    .flatMap((group,g)=>group.map(([x,y],i)=>`<i style="--x:${x};--y:${y};--c:${['#ffe600','#ffd000','#fff066'][(g+i)%3]};--wait:${g*.22+i*.02}"></i>`)).join('');
+   field.append(boxes);
    field.append(title,frame);
    wrap.classList.add('rise');
   }
@@ -200,6 +207,9 @@
     const field=frame.parentElement,past=-field.getBoundingClientRect().top;
     for(const [name,from] of [['--few',0],['--full',200]])
      field.style.setProperty(name,Math.max(0,Math.min(1,(past-from)/280)).toFixed(3));
+    /* boxes follow the scroll; the heading sinks as the black screen rises over it */
+    field.style.setProperty('--show',Math.max(0,Math.min(1,past/440)).toFixed(3));
+    field.style.setProperty('--cover',Math.max(0,Math.min(1,1-frame.getBoundingClientRect().top/innerHeight)).toFixed(3));
     scrub();
     /* inset and rounded while it moves over the yellow, full screen once it is in place */
     const off=frame.getBoundingClientRect().top-Math.min(0,innerHeight-frame.offsetHeight);
@@ -430,6 +440,11 @@
   const lines=()=>{
    /* white lines grow downwards, then black lines draw across, closing the boxes */
    field.style.setProperty('--draw',Math.max(0,Math.min(1,-field.getBoundingClientRect().top/480)).toFixed(3));
+   /* the heading sinks as the estimator rises over it */
+   field.style.setProperty('--cover',Math.max(0,Math.min(1,1-held.getBoundingClientRect().top/innerHeight)).toFixed(3));
+   /* inset and rounded while it travels, edge to edge once it stops */
+   const gap=Math.min(innerWidth*.03,Math.max(0,held.getBoundingClientRect().top)*.16);
+   flow.style.clipPath=gap>.5?`inset(0 ${gap.toFixed(1)}px round ${(gap*.6).toFixed(1)}px)`:'';
   };
   addEventListener('scroll',lines,{passive:true});
   field.append(back,title,held);lines();
