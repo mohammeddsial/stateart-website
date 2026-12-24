@@ -736,7 +736,11 @@
    const h=document.createElement('h2');h.className='deck-title';h.textContent=title;
    const intro=screen('bubbles',[line('sec-badge',badge),h,line('sec-desc',desc)]);
    intro.classList.add('light');
-   clients.before(intro.mark,intro);
+   // A wrapper of its own, so the pinned screen lets go after the client section
+   // and does not stay on top of everything further down the page.
+   const hold=document.createElement('div');hold.className='deck-hold';
+   clients.before(hold);
+   hold.append(intro.mark,intro,clients);
    clients.classList.add('over-intro');
   }
   /* every dark block sticks once its end is on screen, so the next one can cover it */

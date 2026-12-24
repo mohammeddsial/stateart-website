@@ -99,7 +99,8 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	static function ( $tag, $handle ) {
-		if ( 'stateart-tracking' !== $handle ) {
+		// wp-i18n runs an inline line straight away and Contact Form 7 needs it, so neither may be delayed.
+		if ( ! in_array( $handle, array( 'stateart-tracking', 'wp-hooks', 'wp-i18n' ), true ) ) {
 			return $tag;
 		}
 		foreach ( array( 'data-no-optimize', 'data-no-defer' ) as $attribute ) {
