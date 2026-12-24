@@ -306,3 +306,13 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
  .stage.scrub .svc-side{width:13ch;justify-self:start;position:relative;z-index:1}
  .stage.scrub .svc-side.end{justify-self:end}
 }
+
+/* ---------- the estimator rises over a cyan field ---------- */
+.quote-field::after{display:none}
+.quote-field .rise-title{margin-bottom:34vh}
+.quote-tabs{position:relative;z-index:1;display:flex;justify-content:space-between;height:24px;margin:0 2vw}
+.quote-tabs i{width:36%;border-radius:22px 22px 0 0;background:#ffe600}
+.quote-tabs i:nth-child(2){width:30%;height:12px;margin-top:12px;background:#ec008c}
+.quote-tabs i:nth-child(3){background:var(--navy)}
+.quote-field>.hold,.quote-field>.flow{position:relative;z-index:1}
+.quote-field .flow{background:var(--paper);border-radius:26px 26px 0 0}

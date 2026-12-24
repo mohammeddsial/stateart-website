@@ -261,12 +261,12 @@
  }
 
  /* a repeating patch of brand-yellow squares, each a slightly different shade */
- function tileArt(){
+ function tileArt(hue=52,sat=98,light=54){
   const COUNT=8,SIZE=110,canvas=document.createElement('canvas'),ink=canvas.getContext('2d');
   canvas.width=canvas.height=COUNT*SIZE;
   for(let y=0;y<COUNT;y++)for(let x=0;x<COUNT;x++){
    const shade=(x*37+y*61+x*y*13)%9;
-   ink.fillStyle=`hsl(${52+shade%3} 98% ${54+shade*1.6}%)`;
+   ink.fillStyle=`hsl(${hue+shade%3} ${sat}% ${light+shade*1.6}%)`;
    ink.fillRect(x*SIZE,y*SIZE,SIZE,SIZE);
   }
   return canvas.toDataURL();
@@ -397,6 +397,21 @@
     guided.scrollWithPage(box,hold);
    }
   });
+ }
+
+ /* The estimator follows the services screen: a cyan tiled field, its heading, and the
+    estimator rising over it as a window. */
+ const agencyWrap=document.querySelector('.reveal-wrap');
+ if(flow&&agencyWrap&&!reduced.matches){
+  const field=document.createElement('div'),title=document.createElement('h2'),tabs=document.createElement('div');
+  const held=flow.parentElement.classList.contains('hold')?flow.parentElement:flow;
+  field.className='rise-field quote-field';title.className='rise-title';tabs.className='quote-tabs';
+  title.textContent=document.documentElement.lang.startsWith('ur')?'آسان کوٹیشن':'Our Quote Easy';
+  tabs.setAttribute('aria-hidden','true');tabs.innerHTML='<i></i><i></i><i></i>';
+  field.style.setProperty('--tiles',`url(${tileArt(196,100,47)})`);
+  held.before(tabs);
+  field.append(title,tabs,held);
+  agencyWrap.after(field);
  }
 
  /* "Our process": the steps become cards that ride an arc as the page scrolls. */
