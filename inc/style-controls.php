@@ -205,12 +205,4 @@ function stateart_style_switcher_html( array $palettes, $customize_url ) {
 		. 'box.addEventListener("click",function(e){var b=e.target.closest("button");if(b)use(b.dataset.palette)});var s=sessionStorage.getItem(key);if(s){use(s);box.open=true}})();</script>';
 }
 
-add_action(
-	'wp_footer',
-	function () {
-		if ( is_customize_preview() || ( ! current_user_can( 'edit_theme_options' ) && 'local' !== wp_get_environment_type() ) ) {
-			return;
-		}
-		echo stateart_style_switcher_html( stateart_style_palettes(), admin_url( 'customize.php?autofocus[panel]=stateart_style' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from fixed palettes, escaped link.
-	}
-);
+// The floating "Try colours" button is switched off for everyone; palettes are still chosen in the Customizer.
