@@ -71,7 +71,7 @@ $s['guide'] = array(
 	'quote_checklist'  => array( 'Send a map pin for each proposed site, or mark the route and the direction of travel.', 'Include the campaign dates, budget and any artwork you already have.' ),
 	'quote_note'       => 'Tell us whether you need a booking or already have a site. For a digital ad, include the clip length and preferred hours.',
 	'office'           => array(
-		'phone'   => '0311 7778601',
+		'phone'   => '0328 6132802',
 		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 		'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 	),

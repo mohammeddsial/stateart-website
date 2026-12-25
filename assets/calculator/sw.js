@@ -1,5 +1,5 @@
 const cachePrefix = self.registration.scope.endsWith('/urdu/estimator/') ? 'stateart-estimator-ur-v' : 'stateart-estimator-v';
-const cacheName = cachePrefix + '24';
+const cacheName = cachePrefix + '25';
 const files = ['./','tracking.js','app.js','app.css','wordmark.svg','services.js','print-catalog.js','print-products.js','print-products.css','manifest.webmanifest','stateart-wordmark-white.svg',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/favicon.svg','icons/apple-touch-icon.png'];

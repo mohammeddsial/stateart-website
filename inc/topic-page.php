@@ -115,6 +115,6 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <section class="cta pad" id="contact"><h2 class="fill">Request a quote</h2>
 <p><?php echo esc_html( $topic['brief'] ?? 'Share your measurements, quantity, location and deadline.' ); ?></p>
 <a class="cta-btn" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Stateart ↗</a>
-<a class="u" href="tel:+923117778601">0311 7778601</a></section>
+<a class="u" href="tel:+923286132802">0328 6132802</a></section>
 </main>
 <?php get_footer(); ?>

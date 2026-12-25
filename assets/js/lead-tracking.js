@@ -57,9 +57,9 @@
     if (!link || bridge) return;
     try {
       const url = new URL(link.href,location.href);
-      if (url.protocol!=='https:' || !((url.hostname==='wa.me' && /^\/923117778601\/?$/.test(url.pathname)) ||
+      if (url.protocol!=='https:' || !((url.hostname==='wa.me' && /^\/(?:923286132802|923117778601)\/?$/.test(url.pathname)) ||
           (['api.whatsapp.com','web.whatsapp.com'].includes(url.hostname) && /^\/send\/?$/.test(url.pathname) &&
-           url.searchParams.get('phone')?.replace(/\D/g,'')==='923117778601'))) return;
+           /^(?:923286132802|923117778601)$/.test(url.searchParams.get('phone')?.replace(/\D/g,''))))) return;
       const text=(url.searchParams.get('text') || 'Hi').replace(/\s*\[SA:[a-z_]+\]$/i,'').trim();
       url.searchParams.set('text',(text || 'Hi')+' [SA:'+attribution+']');
       link.href=url.href;
@@ -197,12 +197,12 @@
       if (url.protocol === 'tel:') {
         const digits = url.pathname.split(';')[0].replace(/\D/g, '').replace(/^(?:0092|0)/, '92');
         if (!digits) return;
-        const destination = digits === '923314214942' ? 'printing_press' : digits === '923117778601' ? 'office' : 'other';
+        const destination = digits === '923314214942' ? 'printing_press' : ['923286132802', '923117778601'].includes(digits) ? 'office' : 'other';
         track('call_click', 'phone', surface, destination);
       } else if (['http:', 'https:'].includes(url.protocol) && (
-        (url.hostname === 'wa.me' && /^\/923117778601\/?$/.test(url.pathname)) ||
+        (url.hostname === 'wa.me' && /^\/(?:923286132802|923117778601)\/?$/.test(url.pathname)) ||
         (['api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname) &&
-         /^\/send\/?$/.test(url.pathname) && url.searchParams.get('phone')?.replace(/\D/g, '') === '923117778601'))) {
+         /^\/send\/?$/.test(url.pathname) && /^(?:923286132802|923117778601)$/.test(url.searchParams.get('phone')?.replace(/\D/g, ''))))) {
         track('whatsapp_click', 'whatsapp', surface, 'office');
       }
     } catch {}

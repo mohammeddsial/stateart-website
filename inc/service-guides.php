@@ -30,9 +30,9 @@ function stateart_service_enrich( $service ) {
 	if ( ! empty( $guide['cover'] ) ) {
 		$service['cover'] = stateart_asset( 'img/studies/' . $guide['cover'] . '.webp' );
 	}
-	$service['phone'] = '+923117778601';
+	$service['phone'] = '+923286132802';
 	$guide['office']  = array(
-		'phone'   => '0311 7778601',
+		'phone'   => '0328 6132802',
 		'address' => 'Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore',
 		'hours'   => 'Monday to Friday, 10 am to 7 pm. We take an hour for lunch and pause for Friday prayers.',
 	);

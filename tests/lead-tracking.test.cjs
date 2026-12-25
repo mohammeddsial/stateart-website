@@ -106,10 +106,11 @@ async function workerTest(prefix) {
 {
  for(const [query,referrer,expected] of [['?utm_source=ig','','instagram'],['?utm_source=facebook&utm_medium=cpc','','facebook_ads'],['?msclkid=private','','bing_ads'],['','https://www.google.com.pk/','google'],['','https://bing.com/','bing'],['','https://fakeinstagram.com/','website']]){
   const storage={getItem(){return this.value},setItem(k,v){this.value=v}};
-  const links=[{href:'https://wa.me/923117778601?text=Hi%20%5BSA%3Awebsite%5D'},{href:'https://wa.me/1234567'}];
+  const links=[{href:'https://wa.me/923117778601?text=Hi%20%5BSA%3Awebsite%5D'},{href:'https://wa.me/1234567'},{href:'https://wa.me/923286132802?text=Hi'}];
   const site=setup('stateart.pk','/',false,false,{query,referrer,links,storage});
   assert.equal(new URL(links[0].href).searchParams.get('text'),'Hi [SA:'+expected+']');
   assert.equal(links[1].href,'https://wa.me/1234567');
+  assert.equal(new URL(links[2].href).searchParams.get('text'),'Hi [SA:'+expected+']');
   const next=setup('stateart.pk','/contact/',false,false,{referrer:'https://stateart.pk/',storage});
   next.click(links[0].href);
   assert.equal(next.events[0][2].sa_enquiry_source,expected);

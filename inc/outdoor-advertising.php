@@ -9,7 +9,7 @@ function stateart_outdoor_service( $service ) {
 	$service['lead'] = 'Stateart plans out-of-home (OOH) advertising in Lahore. We book billboard space and digital screen airtime, then adapt the artwork for each site. Our in-house team prints and installs pole signs, streamers and vehicle graphics.';
 	$service['cover'] = stateart_asset( 'img/studies/oz-developers-4.webp' );
 	$service['items'] = array( 'Billboard space booking', 'Digital screen airtime', 'Pole signs and streamers', 'Vehicle and fleet graphics', 'Retail and event displays', 'Outdoor campaign design, printing and installation' );
-	$service['phone'] = '+923117778601';
+	$service['phone'] = '+923286132802';
 	$service['faq'] = array(
 		array( 'Can I book time on an existing digital screen?', 'Yes. Stateart books ad slots on digital billboards and SMD screens. Send the location, dates and clip length. We check availability, daily hours and plays per hour before booking.' ),
 		array( 'How do I plan an outdoor campaign for a Lahore store opening?', 'Mark the entrance and the last turn on a map. For a store in Gulberg, use a billboard or screen on the approach to introduce the offer, then consider a permitted directional sign near the turn. Check visibility from the correct lane before booking.' ),
