@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>واٹس ایپ سے کوٹیشن تک</title>
+<meta name="claude:search" content="Urdu flow chart of how a WhatsApp enquiry to Stateart becomes a quotation. Each step shows who acts (automatic, customer or team), the exact chat message, and where the Smart Estimator link fits. Vertical flowchart with chat bubbles in navy, cyan, magenta and yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1730);--ink:light-dark(#17294f,#eef3ff);--bub:light-dark(#eef1f7,#1c2a4d);--line:light-dark(#17294f,#8fa6d8);--auto:#00aeef;--cust:#ffd400;--team:light-dark(#d1007a,#ff5cb3);--teamink:light-dark(#fff,#17294f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2.15 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;overflow-x:clip}
+header{background:#17294f;color:#fff;padding:20px max(5vw,16px) 28px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.9;margin:0}
+header p{margin:0;max-width:60ch}
+.key{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.who{display:inline-block;padding:0 14px;border-radius:99px;font-size:14px;line-height:2.3;font-weight:700}
+.a{background:var(--auto);color:#0d1730}.c{background:var(--cust);color:#0d1730}.t{background:var(--team);color:var(--teamink)}header .t{background:#ff5cb3;color:#17294f}
+main{max-width:900px;margin:auto;padding:28px max(4vw,16px) 40px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;padding:18px 20px;border:2px solid var(--line);border-radius:16px;position:relative;margin-bottom:44px}
+li:not(:last-child)::after{content:"";position:absolute;right:50%;bottom:-32px;border:11px solid transparent;border-top:16px solid var(--line);transform:translateX(50%)}
+li:not(:last-child)::before{content:"";position:absolute;right:50%;top:100%;height:18px;border-right:2px solid var(--line)}
+li.team{border-color:var(--team);border-width:3px}
+h2{font-size:20px;margin:4px 0;line-height:2}li p{margin:0}
+.b{direction:ltr;text-align:left;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bub);border-radius:14px;padding:12px 14px;white-space:pre-line;overflow-wrap:anywhere}
+code{direction:ltr;unicode-bidi:isolate;font:600 16px Inter,system-ui;background:var(--bub);padding:2px 8px;border-radius:6px}
+section{border-top:2px solid var(--line);padding-top:16px;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+a{color:inherit}
+@media(max-width:620px){li,.two{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style></head><body>
+<header><a href="reports.html" style="color:#fff">تمام رپورٹس</a><h1>واٹس ایپ سے کوٹیشن تک: ٹیم کو کہاں کام کرنا ہے</h1>
+<p>ٹیم کے صرف تین کام ہیں: گروپ کی لسٹ بھیجنا، ایسٹیمیٹر کا لنک بھیجنا، اور آخر میں قیمت کنفرم کرنا۔</p>
+<div class="key"><span class="who a">خود بخود</span><span class="who c">گاہک</span><span class="who t">ہماری ٹیم</span></div></header>
+<main><ol id="f"></ol>
+<section class="two"><div><h2>پہلے (0311 والا نظام)</h2><p>گاہک بٹن دبا کر ایک ایک چیز چنتا تھا، اور ہر جواب خود بخود آتا تھا۔ یہ واٹس ایپ کے API سے چلتا تھا، جو ابھی بند ہے۔</p></div>
+<div><h2>اب (0328 والا نظام)</h2><p>گاہک نمبر لکھتا ہے اور ٹیم شارٹ کٹ سے جواب دیتی ہے۔ ایک ایک کر کے چننے کا کام اب ایسٹیمیٹر کے اندر ہوتا ہے۔</p></div></section>
+<p>یہ مثال کی چیٹ ہے، اصلی گاہک کی نہیں۔ ایسٹیمیٹر: <a href="https://stateart.pk/estimator/" dir="ltr">stateart.pk/estimator</a></p>
+</main>
+<script>{
+const s=[
+['c','گاہک میسج کرتا ہے','ویب سائٹ، فیس بک یا انسٹاگرام کے لنک سے 0328 پر آتا ہے۔','Hi [SA:instagram]'],
+['a','ویلکم میسج خود جاتا ہے','صرف نئے گاہک کو، یا جس نے 14 دن سے بات نہ کی ہو، اور جس کا نمبر فون میں محفوظ نہ ہو۔','Assalam o Alaikum! Welcome to Stateart Pakistan.\n\nPlease reply with a number:\n1. Print & packaging\n2. Signs & screens\n…\n7. Media & campaigns\n0. All services'],
+['c','گاہک گروپ کا نمبر بھیجتا ہے','مثال: سائن بورڈ کے لیے 2۔','2'],
+['t','ٹیم اسی گروپ کی لسٹ بھیجتی ہے','چیٹ میں <code>/2</code> لکھیں، تیار جواب چنیں، بھیج دیں۔ گاہک 0 لکھے تو <code>/all</code>۔','Signs & screens\nPlease reply with your service number:\n\n21 Signage\n22 3D sign boards\n23 SMD screens\n24 Lights'],
+['c','گاہک سروس کا نمبر بھیجتا ہے','اب ٹیم کو پتا ہے کہ گاہک کو کیا چاہیے۔','22'],
+['t','ٹیم ایسٹیمیٹر کا لنک بھیجتی ہے','چیٹ میں <code>/est</code> لکھیں اور بھیج دیں۔','Thank you! You can estimate your quotation here: https://stateart.pk/estimator/\n\nChoose your service, enter the size and quantity, then tap Request order.'],
+['c','گاہک ایسٹیمیٹر میں خود چنتا ہے','سائز اور میٹریل ڈالتے ہی اندازاً قیمت نظر آتی ہے۔ وہ ای میل لکھ کر Request order دباتا ہے، پھر کھلنے والے فارم میں نام اور فون نمبر لکھ کر بھیج دیتا ہے۔ سائز فارم میں پہلے سے لکھا ہوتا ہے۔','3D sign boards\nWidth 10 ft · Height 3 ft · Quantity 1\nRaised acrylic\nSample estimate · Rs 66,000\n\nRequest order →'],
+['a','درخواست ای میل پر آ جاتی ہے','ہماری ای میل stateartpakistan@gmail.com پر تفصیل آتی ہے، اور گاہک کو بھی تصدیق کی ای میل جاتی ہے۔','New project brief'],
+['t','ٹیم قیمت کنفرم کرتی ہے','تفصیل دیکھ کر حتمی کوٹیشن اسی واٹس ایپ چیٹ یا ای میل پر بھیج دیں۔ ایسٹیمیٹر کی قیمت صرف اندازہ ہے۔','Your final quotation is ready.']];
+const n={a:'خود بخود',c:'گاہک',t:'ہماری ٹیم'};
+document.getElementById('f').innerHTML=s.map(([w,h,p,b])=>`<li class="${w=='t'?'team':''}"><div><span class="who ${w}">${n[w]}</span><h2>${h}</h2><p>${p}</p></div><div class="b">${b.replace(/&/g,'&amp;')}</div></li>`).join('');
+}</script></body></html>
