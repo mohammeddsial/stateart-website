@@ -256,6 +256,8 @@ foreach ( array_keys( stateart_defaults()['solutions']['tabs'] ) as $g ) : if ( 
   </div>
 </section>
 
+<?php stateart_events_section(); ?>
+
 <!-- FAQ and service pages (SEO and AI answers) -->
 <?php $stateart_faq = stateart_home_faq(); if ( $stateart_faq ) : ?>
 <section class="cs-row pad faq home-faq" id="faq">

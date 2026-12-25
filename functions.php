@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.25.12' );
+define( 'STATEART_VERSION', '1.25.13' );
 
 require get_template_directory() . '/inc/calculator.php';
 require_once get_template_directory() . '/inc/client-reviews.php';
@@ -23,6 +23,7 @@ require get_template_directory() . '/inc/email.php';
 require get_template_directory() . '/inc/brief.php';
 require get_template_directory() . '/inc/cf7.php';
 require get_template_directory() . '/inc/ticker.php';
+require get_template_directory() . '/inc/events.php';
 require get_template_directory() . '/inc/structure.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/seo.php';

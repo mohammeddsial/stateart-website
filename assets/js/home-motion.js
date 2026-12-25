@@ -436,11 +436,11 @@
  /* The estimator follows the services screen: a cyan tiled field, its heading, and the
     estimator rising over it as a window. */
  const agencyWrap=document.querySelector('.reveal-wrap');
- if(flow&&agencyWrap&&!reduced.matches){
+ /* a cyan tiled field: its heading stays put while the panel rises over it */
+ const cyanScreen=(panel,held,en,ur)=>{
   const field=document.createElement('div'),title=document.createElement('h2');
-  const held=flow.parentElement.classList.contains('hold')?flow.parentElement:flow;
-  field.className='rise-field quote-field';title.className='rise-title';
-  title.textContent=document.documentElement.lang.startsWith('ur')?'تخمینہ کار':'Quote Estimator';
+    field.className='rise-field quote-field';title.className='rise-title';
+  title.textContent=document.documentElement.lang.startsWith('ur')?ur:en;
   /* plain cyan first; the background and heading stay put while the estimator slides over */
   const back=document.createElement('div');
   back.className='quote-back';back.setAttribute('aria-hidden','true');/* 7 hairlines down make 8 columns (fewer show on small screens), each starting at its own moment; rows follow across */
@@ -453,11 +453,27 @@
    field.style.setProperty('--cover',Math.max(0,Math.min(1,1-held.getBoundingClientRect().top/innerHeight)).toFixed(3));
    /* inset and rounded while it travels, edge to edge once it stops */
    const gap=Math.min(innerWidth*.03,Math.max(0,held.getBoundingClientRect().top)*.16);
-   flow.style.clipPath=gap>.5?`inset(0 ${gap.toFixed(1)}px round ${(gap*.6).toFixed(1)}px)`:'';
+   panel.style.clipPath=gap>.5?`inset(0 ${gap.toFixed(1)}px round ${(gap*.6).toFixed(1)}px)`:'';
   };
   addEventListener('scroll',lines,{passive:true});
   field.append(back,title,held);lines();
-  agencyWrap.after(field);
+  return field;
+ };
+ if(flow&&agencyWrap&&!reduced.matches){
+  const held=flow.parentElement.classList.contains('hold')?flow.parentElement:flow;
+  agencyWrap.after(cyanScreen(flow,held,'Quote Estimator','تخمینہ کار'));
+ }
+ /* the questions get the same screen as the estimator */
+ const faq=document.querySelector('.home #faq');
+ if(faq&&!reduced.matches){
+  const mark=document.createComment('faq');
+  faq.before(mark);
+  const field=cyanScreen(faq,faq,'FAQs','سوالات'),back=field.querySelector('.quote-back');
+  /* many diagonal crosses: one set runs down from the top left, the other rises from the bottom, right side first */
+  back.classList.add('cross');
+  back.innerHTML=[0,22,44,66,88,110].map((x,i)=>`<i style="--x:${x}%;--wait:${i*.07}"></i>`).join('')
+   +[100,78,56,34,12,-10].map((x,i)=>`<i class="up" style="--x:${x}%;--wait:${.04+i*.07}"></i>`).join('');
+  mark.replaceWith(field);
  }
 
  /* Before the service films: a gradient of the three brand colours, circles that

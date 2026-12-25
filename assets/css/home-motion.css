@@ -473,3 +473,7 @@ html[lang^="ur"] .home .sec-badge{letter-spacing:0}
 
 /* Rows slide in from the side; keep that off-screen part from widening the page. */
 .home .dark.deck .deck-rows,.home .dark.deck .deck-cols{overflow-x:clip}
+/* FAQs on the estimator's cyan screen */
+.home .quote-field>.home-faq{position:relative;z-index:1;background:var(--paper);border-top:0;min-height:100vh;box-sizing:border-box;padding-top:120px}
+.home .quote-back.cross i{--s:clamp(0,(var(--draw,0) - var(--wait))*1.8,1);--a:-45deg;--from:-1;left:var(--x);right:auto;top:calc(50% - 80vmax);bottom:auto;width:clamp(10px,1.8vw,30px);height:160vmax;margin-top:0;background:#fff;transform-origin:50% 50%;transform:rotate(var(--a)) translateY(calc(var(--from)*(1 - var(--s))*50%)) scaleY(var(--s))}
+.home .quote-back.cross i.up{--a:45deg;--from:1;background:#8edcfa}
