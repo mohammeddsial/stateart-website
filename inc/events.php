@@ -75,7 +75,7 @@ function stateart_events_list( array $events ) {
 	echo '<ul class="ev-list">';
 	foreach ( $events as $e ) {
 		$place = $e['venue'] ? $e['venue'] : $e['city'];
-		echo '<li class="ev-item" data-end="' . esc_attr( $e['end_date'] ) . '">';
+		echo '<li class="ev-item" data-start="' . esc_attr( $e['start_date'] ) . '" data-end="' . esc_attr( $e['end_date'] ) . '">';
 		echo '<span class="ev-date">' . esc_html( stateart_events_dates( $e['start_date'], $e['end_date'] ) ) . '</span>';
 		echo '<div><h3>' . esc_html( $e['title'] ) . '</h3><p>' . esc_html( $place ) . '</p></div>';
 		if ( $e['source_url'] ) {
@@ -149,5 +149,6 @@ add_action(
 	'stateart_events_daily',
 	function () {
 		do_action( 'litespeed_purge_url', home_url( '/' ) );
+		do_action( 'litespeed_purge_url', home_url( '/urdu/' ) );
 	}
 );

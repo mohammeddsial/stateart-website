@@ -124,6 +124,7 @@ function stateart_seo_page() {
 	if ( is_page( 'faq' ) ) {
 		return array(
 			'type'  => 'faq',
+			'crumb' => 'FAQ',
 			'title' => wp_get_document_title(),
 			'desc'  => 'Compare printing and 3D sign board costs in Lahore, plan billboard campaigns, and find out what to send for a custom packaging or exhibition stall quote.',
 			'url'   => get_permalink(),
@@ -141,6 +142,8 @@ function stateart_seo_page() {
 		return array(
 			'type'  => 'page',
 			'topic' => $topic,
+			'slug'  => $p->post_name,
+			'crumb' => $p->post_title,
 			'title' => wp_get_document_title(),
 			'desc'  => stateart_seo_cut( has_excerpt( $p ) ? get_the_excerpt( $p ) : ( $summary ? $summary : ( trim( wp_strip_all_tags( $p->post_content ) ) ? $p->post_content : $desc ) ) ),
 			'url'   => get_permalink( $p ),
@@ -288,7 +291,15 @@ function stateart_schema( $p ) {
 	}
 	$phone = trim( (string) stateart_mod( 'seo_phone' ) );
 	if ( $phone ) {
-		$business['telephone'] = $phone;
+		$business['telephone']    = $phone;
+		$business['contactPoint'] = array(
+			'@type'             => 'ContactPoint',
+			'contactType'       => 'sales',
+			'telephone'         => $phone,
+			'email'             => stateart_mod( 'email' ),
+			'areaServed'        => 'PK',
+			'availableLanguage' => array( 'en', 'ur' ),
+		);
 	}
 	$hours = trim( (string) stateart_mod( 'seo_hours' ) );
 	if ( $hours ) {
@@ -351,6 +362,11 @@ function stateart_schema( $p ) {
 		if ( ! empty( $topic['faq'] ) || ( 'area' === $p['type'] && ! empty( $p['area']['faq'] ) ) ) {
 			$page['hasPart'] = array( '@id' => $p['url'] . '#faq' );
 		}
+		$kinds = array( 'about' => 'AboutPage', 'contact' => 'ContactPage' );
+		if ( isset( $kinds[ $p['slug'] ?? '' ] ) ) {
+			$page['@type']      = array( 'WebPage', $kinds[ $p['slug'] ] );
+			$page['mainEntity'] = array( '@id' => $org );
+		}
 		if ( 'faq' === $p['type'] ) {
 			$page['@type'] = 'FAQPage';
 			$page['mainEntity'] = array();
@@ -394,6 +410,17 @@ function stateart_schema( $p ) {
 			$items[] = array( '@type' => 'ListItem', 'position' => 3, 'name' => $topic['breadcrumb_label'], 'item' => $p['url'] );
 		}
 		$graph[] = array( '@type' => 'BreadcrumbList', '@id' => $p['url'] . '#breadcrumb', 'itemListElement' => $items );
+	}
+
+	if ( ! empty( $p['crumb'] ) && empty( $topic['breadcrumb_label'] ) ) {
+		$graph[] = array(
+			'@type'           => 'BreadcrumbList',
+			'@id'             => $p['url'] . '#breadcrumb',
+			'itemListElement' => array(
+				array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $home ),
+				array( '@type' => 'ListItem', 'position' => 2, 'name' => $p['crumb'], 'item' => $p['url'] ),
+			),
+		);
 	}
 
 	if ( 'service' === $p['type'] ) {
