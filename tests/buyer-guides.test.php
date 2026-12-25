@@ -15,7 +15,9 @@ require get_template_directory() . '/inc/journal.php';
 require get_template_directory() . '/inc/localize.php';
 require get_template_directory() . '/inc/page-editor.php';
 require get_template_directory() . '/inc/visual-editor/model.php';
-$slugs = array( 'smd-screen-size-for-events-lahore', 'flex-printing-square-feet-cost-lahore', 'shop-signage-site-survey-lahore', 'business-card-printing-prices-lahore' );
+$slugs = array( 'smd-screen-size-for-events-lahore', 'flex-printing-square-feet-cost-lahore', 'shop-signage-site-survey-lahore', 'business-card-printing-prices-lahore', 'smd-screen-rental-lahore-checklist', 'exhibition-stall-planning-lahore', 'flex-banner-design-checklist-lahore' );
+// These show photographs of finished work, so they carry no mockup credit.
+$photo_guides = array( 'smd-screen-rental-lahore-checklist', 'exhibition-stall-planning-lahore', 'flex-banner-design-checklist-lahore' );
 $seeds = stateart_journal_seeds();
 foreach ( $slugs as $slug ) {
 	list( $title, $excerpt ) = $seeds[ $slug ];
@@ -24,7 +26,7 @@ foreach ( $slugs as $slug ) {
 	guide_assert( ! str_contains( $body, '{{' ) && ! preg_match( '~<script|<style|<h1| style=~i', $body ), $slug . ' HTML' );
 	guide_assert( substr_count( $body, '<figure>' ) === 1 && substr_count( $body, '<h2>' ) >= 3, $slug . ' structure' );
 	guide_assert( str_contains( $body, 'https://example.test/services/' ) && str_contains( $body, 'https://example.test/contact/' ), $slug . ' links' );
-	guide_assert( str_contains( $body, 'https://example.test/case-studies/' ) && str_contains( $body, 'AI mockup' ), $slug . ' credit' );
+	guide_assert( str_contains( $body, 'https://example.test/case-studies/' ) && str_contains( $body, 'AI mockup' ) !== in_array( $slug, $photo_guides, true ), $slug . ' credit' );
 	guide_assert( stateart_ur_text( $title ) !== $title && stateart_ur_text( $excerpt ) !== $excerpt, $slug . ' index translation' );
 	$main = '<main><article><h1>' . $title . '</h1><div class="jr-body pad">' . $body . '</div></article></main>';
 	$preview = '<meta name="description" content="' . $excerpt . '"><meta property="og:description" content="' . $excerpt . '"><meta name="twitter:description" content="' . $excerpt . '">';
@@ -44,4 +46,4 @@ foreach ( $slugs as $slug ) {
 }
 $untouched = '<div class="jr-body pad"><p>A different article.</p><details lang="ur"><summary>Urdu</summary></details></div>';
 guide_assert( $untouched === stateart_ur_guide_body( $untouched ), 'Unrelated post changed.' );
-echo "PASS 4 bilingual guide seeds, image and text controls, language links, layout and unrelated articles.\n";
+echo "PASS 7 bilingual guide seeds, image and text controls, language links, layout and unrelated articles.\n";

@@ -7,7 +7,7 @@ function home_url( $path = '' ) { return 'https://example.test' . $path; }
 function esc_url( $url ) { return htmlspecialchars( $url ); }
 function esc_html( $value ) { return htmlspecialchars( $value ); }
 function stateart_page( $path ) {
-    if ( $path === ( $GLOBALS['missing'] ?? '' ) ) {
+    if ( in_array( $path, $GLOBALS['missing'] ?? array(), true ) ) {
         return null;
     }
     return (object) array( 'path' => $path, 'post_password' => $path === ( $GLOBALS['locked'] ?? '' ) ? 'private' : '' );
@@ -32,7 +32,9 @@ foreach ( $topics as $slug => $topic ) {
     }
 }
 $sources = array_merge( array( 'about', 'branding', 'events-stages', 'exhibition-stands', 'billboard-advertising', 'smd-screens', 'retail-branding' ), array_diff( $destinations, array( $hub ) ) );
-$incoming = array_fill_keys( $destinations, 0 );
+$sources[] = $hub;
+// The agency page is a service of its own, outside the media planning group.
+$incoming = array_fill_keys( array_merge( $destinations, array( 'advertising-agency' ) ), 0 );
 foreach ( $sources as $source ) {
     ob_start();
     stateart_campaign_links( $source );
@@ -47,7 +49,7 @@ foreach ( $sources as $source ) {
     }
 }
 campaign_check( min( $incoming ) >= 2, 'Every campaign service needs multiple incoming links.' );
-$missing = 'services/media-planning';
+$missing = array( 'services/media-planning', 'services/advertising-agency' );
 $locked = 'services/digital-marketing';
 ob_start();
 stateart_campaign_links( 'about' );

@@ -2,7 +2,7 @@
   const video = document.querySelector('#hero-media .hero-video[data-stateart-reel]');
   if (!video) return;
   const phone = matchMedia('(orientation: portrait)');
-  const desktopPoster = video.getAttribute('poster');
+  const desktopPoster = video.dataset.poster || video.getAttribute('poster');
   const sources = video.querySelectorAll('source');
   const canvas = document.createElement('canvas');
   canvas.width = 32;

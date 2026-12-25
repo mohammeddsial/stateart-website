@@ -25,7 +25,8 @@
   ],
   "coca-cola": [
     "events-stages",
-    "festive-decor"
+    "festive-decor",
+    "advertising-agency"
   ],
   "cresco": [
     "corporate-gifts",
@@ -73,7 +74,8 @@
     "lights"
   ],
   "gsk": [
-    "exhibition-stands"
+    "exhibition-stands",
+    "advertising-agency"
   ],
   "h2o-water": [
     "branding",
@@ -97,7 +99,9 @@
     "events-stages"
   ],
   "hush-puppies": [
-    "signage"
+    "signage",
+    "advertising-agency",
+    "digital-marketing"
   ],
   "hydro-water": [
     "exhibition-stands",
@@ -174,7 +178,9 @@
   "oz-developers": [
     "outdoor-advertising",
     "architectural-models",
-    "events-stages"
+    "events-stages",
+    "advertising-agency",
+    "digital-marketing"
   ],
   "park-and-drink": [
     "signage"
@@ -266,7 +272,8 @@
     "events-stages"
   ],
   "netpac": [
-    "events-stages"
+    "events-stages",
+    "advertising-agency"
   ],
   "made-com": [
     "signage"
@@ -284,6 +291,7 @@
     "medals"
   ],
   "punjab-government": [
-    "custom-calligraphy"
+    "custom-calligraphy",
+    "advertising-agency"
   ]
 }

@@ -18,7 +18,7 @@ $row = function ( $h, $html, $cls = 'cs-row pad' ) {
 	if ( '' === trim( wp_strip_all_tags( $html ) ) ) {
 		return;
 	}
-	echo '<section class="' . esc_attr( $cls ) . '"><h3 class="rv">' . esc_html( $h ) . '</h3><div class="cs-body">' . $html . '</div></section>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	echo '<section class="' . esc_attr( $cls ) . '"><h2 class="cs-h rv">' . esc_html( $h ) . '</h2><div class="cs-body">' . $html . '</div></section>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 };
 $p   = function ( $text ) {
 	return $text ? '<p class="rv">' . esc_html( $text ) . '</p>' : '';

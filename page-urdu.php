@@ -39,6 +39,9 @@ $sa_faq      = array(
 $sa_seeds    = array(
 	'3d-sign-board-price-lahore'    => 'لاہور میں 3D سائن بورڈ کی قیمت کیسے طے ہوتی ہے',
 	'how-to-choose-shop-sign-board' => 'دکان کا سائن بورڈ کیسے چنیں',
+	'flex-banner-design-checklist-lahore' => 'فلیکس بینر کا ڈیزائن چھپائی کے لیے کیسے تیار کریں',
+	'smd-screen-rental-lahore-checklist' => 'ایس ایم ڈی اسکرین کرائے پر لینے سے پہلے کیا دیکھیں',
+	'exhibition-stall-planning-lahore' => 'نمائش کے اسٹال کی منصوبہ بندی کیسے کریں',
 );
 $sa_phone    = trim( (string) stateart_mod( 'seo_phone' ) );
 ?>

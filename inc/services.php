@@ -98,6 +98,11 @@ function stateart_services() {
     foreach($all as $slug=>$service){
         $gallery=[];
         foreach($service['gallery']??[] as $shot){
+            // Site photographs chosen for a page stay as photographs.
+            if ( ! empty( $shot['real'] ) ) {
+                $gallery[] = $shot;
+                continue;
+            }
             if (($shot['client'] ?? '') === 'Toppy' && empty($shot['artwork'])) continue;
             $src=$shot['src'];
             if (isset($punjab_views[$src])) {
@@ -707,9 +712,16 @@ function stateart_service_gallery( $s ) {
 			continue;
 		}
 		$small = $base . $g['src'] . '-s.webp';
-        if(isset($g['artwork'])) $small=$big=stateart_asset('img/studies/'.$g['artwork'].'.webp');
+        $small_w = 640;
+        if(isset($g['artwork'])) {
+            $small = $big = stateart_asset('img/studies/'.$g['artwork'].'.webp');
+            if ( file_exists( get_template_directory() . '/assets/img/studies/' . $g['artwork'] . '-800.webp' ) ) {
+                $small   = stateart_asset( 'img/studies/' . $g['artwork'] . '-800.webp' );
+                $small_w = 800;
+            }
+        }
 		$o   .= '<li class="svc-shot"><a href="' . esc_url( $big ) . '" data-lb="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Open photo: %s', 'stateart' ), $alt ) ) . '">';
-		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' 640w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+		$o   .= '<img src="' . esc_url( $small ) . '" srcset="' . esc_url( $small ) . ' ' . $small_w . 'w, ' . esc_url( $big ) . ' 1400w" sizes="(max-width:700px) 50vw, 33vw" width="' . (int) $g['w'] . '" height="' . (int) $g['h'] . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 		$o .= '</a>' . $more . '</li>';
 	}
 	$o .= '</ul>';

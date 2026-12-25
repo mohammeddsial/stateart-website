@@ -747,7 +747,26 @@
         "A click can open a chat without sending a message. Count a received message as an enquiry and track quotes and confirmed orders separately."
       ]
     ],
-    "breadcrumb_label": "Digital marketing"
+    "breadcrumb_label": "Digital marketing",
+    "gallery_title": "Our website on phone and desktop",
+    "gallery": [
+      {
+        "src": "digital-marketing/01",
+        "concept": false,
+        "video": false,
+        "w": 1536,
+        "h": 1024,
+        "alt": "Stateart signage page in English and Urdu beside the Smart Estimator, on three phone screens"
+      },
+      {
+        "src": "digital-marketing/02",
+        "concept": false,
+        "video": false,
+        "w": 1280,
+        "h": 860,
+        "alt": "Smart Estimator on a desktop screen with SMD screens selected"
+      }
+    ]
   },
   "video-production": {
     "parent": "media-planning",

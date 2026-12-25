@@ -1086,5 +1086,97 @@
         ]
       }
     }
+  },
+  "advertising-agency": {
+    "campaign-example": {
+      "en": {
+        "heading": "How one campaign used five formats",
+        "items": [
+          [
+            "The message",
+            "OZ Developers was introducing Shahid Afridi as its ambassador and had to keep the Lahore Sky building in view. Each piece carries the same portrait style and project logos."
+          ],
+          [
+            "Before the event",
+            "The wide welcome banner has room for the portrait, the name and the building. On the two posters, the portraits meet at the shared edge so they read as a pair."
+          ],
+          [
+            "At the event",
+            "The photo wall repeats the project logos around a framed portrait, ready for guest pictures. A separate backdrop named the signing ceremony behind the speakers’ desk."
+          ],
+          [
+            "On the road",
+            "For the OZ Champions Trophy, the roadside panel puts the guest, the time and the venue in large type because drivers have only a moment to read it."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ایک مہم کے لیے پانچ چیزیں",
+        "items": [
+          [
+            "پیغام",
+            "او زیڈ ڈیولپرز شاہد آفریدی کو اپنا سفیر متعارف کروا رہے تھے اور ساتھ ہی لاہور اسکائی کی عمارت بھی دکھانی تھی۔ ہر چیز پر تصویر کا انداز اور منصوبوں کے لوگو ایک جیسے ہیں۔"
+          ],
+          [
+            "تقریب سے پہلے",
+            "چوڑے استقبالیہ بینر پر تصویر، نام اور عمارت تینوں کے لیے جگہ ہے۔ دونوں پوسٹروں میں تصویریں درمیانی کنارے پر ملتی ہیں، اس لیے وہ ایک جوڑی لگتے ہیں۔"
+          ],
+          [
+            "تقریب میں",
+            "مہمانوں کی تصویروں کے لیے فوٹو وال پر درمیان میں تصویر اور اردگرد منصوبوں کے لوگو ہیں۔ مقررین کی ڈیسک کے پیچھے دستخطی تقریب کا الگ بیک ڈراپ تھا۔"
+          ],
+          [
+            "سڑک پر",
+            "او زیڈ چیمپئنز ٹرافی کے بورڈ پر مہمان کا نام، وقت اور مقام بڑے حروف میں ہیں، کیونکہ گاڑی چلانے والے کے پاس پڑھنے کے لیے چند لمحے ہوتے ہیں۔"
+          ]
+        ]
+      }
+    }
+  },
+  "digital-marketing": {
+    "own-website": {
+      "en": {
+        "heading": "Our own website as a working example",
+        "items": [
+          [
+            "One address, two languages",
+            "stateart.pk runs in English and Urdu. Each service page has a matching Urdu page, and the link in the header takes you to the same topic in the other language."
+          ],
+          [
+            "A tool that starts the enquiry",
+            "The Smart Estimator covers 38 services. A visitor chooses a product, enters the size or quantity and sends those details with the order request, so our team does not have to ask for them again."
+          ],
+          [
+            "Pages that answer a question",
+            "Our guides start with what customers ask us, such as how to work out the area of a flex banner. Each guide links to the service it explains."
+          ],
+          [
+            "Figures we check",
+            "We use Google Search Console to see which searches show our pages and Google Analytics to see which pages lead to an enquiry. We can set up the same reports for your site."
+          ]
+        ]
+      },
+      "ur": {
+        "heading": "ہماری اپنی ویب سائٹ، ایک عملی مثال",
+        "items": [
+          [
+            "ایک پتا، دو زبانیں",
+            "stateart.pk انگریزی اور اردو دونوں میں ہے۔ ہر سروس کا اردو صفحہ موجود ہے، اور اوپر دیا گیا لنک اسی موضوع کو دوسری زبان میں کھولتا ہے۔"
+          ],
+          [
+            "درخواست آسان بنانے والا ٹول",
+            "اسمارٹ ایسٹیمیٹر میں 38 خدمات شامل ہیں۔ گاہک چیز چنتا ہے، سائز یا تعداد لکھتا ہے اور یہی تفصیل آرڈر کی درخواست کے ساتھ بھیج دیتا ہے۔ ہماری ٹیم کو دوبارہ پوچھنا نہیں پڑتا۔"
+          ],
+          [
+            "سوال کا جواب دینے والے صفحے",
+            "ہماری گائیڈیں انہی سوالوں سے شروع ہوتی ہیں جو گاہک پوچھتے ہیں، مثلاً فلیکس بینر کا رقبہ کیسے نکالیں۔ ہر گائیڈ متعلقہ سروس کے صفحے تک لے جاتی ہے۔"
+          ],
+          [
+            "اعداد جو ہم دیکھتے ہیں",
+            "گوگل سرچ کنسول سے پتا چلتا ہے کہ کن تلاشوں میں ہمارے صفحے آئے، اور گوگل اینالیٹکس سے یہ کہ کن صفحوں سے رابطہ ہوا۔ آپ کی سائٹ کے لیے بھی یہی رپورٹیں بنا سکتے ہیں۔"
+          ]
+        ]
+      }
+    }
   }
 }

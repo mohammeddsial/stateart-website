@@ -5,7 +5,7 @@
   --app-gutter:40px; --app-ease:cubic-bezier(.65,0,.35,1);
 }
 body {color:var(--ink);background:var(--paper);letter-spacing:-.005em}
-body:not(:lang(ur)),html[lang="ur-Latn"] body {font-family:"Inter Tight",Arial,sans-serif}
+body:not(:lang(ur)),html[lang="ur-Latn"] body {font-family:"Inter Tight","Inter Tight Fallback",Arial,sans-serif}
 .sa-wrap {width:calc(100% - 2 * var(--app-gutter));margin-inline:auto}
 header.sa-head {background:white;color:var(--ink);border:0}
 .sa-head .sa-wrap {display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:32px;padding-block:20px}

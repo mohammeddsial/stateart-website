@@ -2602,40 +2602,58 @@
   ],
   "gallery": [
    {
-    "src": "studies/punjab-government-1",
-    "artwork": "punjab-government-1",
-    "case": "punjab-government",
-    "client": "Punjab Government",
-    "concept": true,
+    "src": "outdoor-advertising/10", "real": true,
+    "case": "oz-developers",
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false,
     "video": false,
-    "w": 1536,
-    "h": 1024,
-    "alt": "A roadside panel in Gulberg uses one short message for passing traffic."
+    "w": 1280,
+    "h": 720,
+    "alt": "Printed Lahore Sky welcome banner with Shahid Afridi and the building"
    },
    {
-    "src": "studies/gsk-1",
-    "artwork": "gsk-1",
-    "case": "gsk",
-    "client": "GSK",
-    "concept": true,
+    "src": "outdoor-advertising/12", "real": true,
+    "case": "oz-developers",
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false,
     "video": false,
-    "w": 1536,
-    "h": 1024,
-    "alt": "A retail stand displays two product ranges to shoppers coming from either end of the aisle."
+    "w": 1280,
+    "h": 720,
+    "alt": "Two Shahid Afridi ambassador posters for OZ Developers standing side by side"
    },
    {
-    "src": "studies/netpac-1",
-    "artwork": "netpac-1",
-    "case": "netpac",
-    "client": "Netpac",
-    "concept": true,
+    "src": "events-stages/13", "real": true,
+    "case": "oz-developers",
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false,
     "video": false,
-    "w": 1536,
-    "h": 1024,
-    "alt": "A roadshow stage brings the event name and partner logos into the same camera frame."
+    "w": 1280,
+    "h": 720,
+    "alt": "Lahore Sky photo wall with partner logos and a portrait in the middle"
+   },
+   {
+    "src": "events-stages/12", "real": true,
+    "case": "oz-developers",
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false,
+    "video": false,
+    "w": 1280,
+    "h": 720,
+    "alt": "Signing ceremony backdrop behind the speakers’ desk"
+   },
+   {
+    "src": "outdoor-advertising/09", "real": true,
+    "case": "oz-developers",
+    "client": "OZ Developers (Lahore Sky)",
+    "concept": false,
+    "video": false,
+    "w": 960,
+    "h": 1280,
+    "alt": "Roadside panel at night announcing Shahid Afridi at the OZ Champions Trophy"
    }
   ],
-  "group": "agency"
+  "group": "agency",
+  "gallery_title": "One campaign, photographed on site"
  },
  {
   "slug": "creative-campaigns",

@@ -60,7 +60,7 @@ function stateart_portfolio_story( $slug ) {
     };
     ?>
     <section class="cs-row pad cs-campaign-note">
-        <h3 class="rv"><?php echo esc_html( $notes[0][ (int) $urdu ] ); ?></h3>
+        <h2 class="cs-h rv"><?php echo esc_html( $notes[0][ (int) $urdu ] ); ?></h2>
         <div class="cs-body">
             <?php $render( (int) $urdu ); ?>
             <?php if ( ! $urdu ) : ?>

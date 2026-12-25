@@ -60,7 +60,7 @@ foreach ( $items as $item ):
 $url=stateart_asset('img/studies/'.$item[0]);
 ?>
 <article>
-<a href="<?= esc_url($url) ?>"><img loading="lazy" src="<?= esc_url($url) ?>" alt="<?= esc_attr($study['name'].': '.$item[2].( false !== stripos( $item[1], 'mockup' ) ? ' (AI mockup)' : ( false !== stripos( $item[1], 'concept' ) ? ' (concept study)' : '' ) )) ?>"></a>
+<a href="<?= esc_url($url) ?>"><?= stateart_card_img( $url, $study['name'].': '.$item[2].( false !== stripos( $item[1], 'mockup' ) ? ' (AI mockup)' : ( false !== stripos( $item[1], 'concept' ) ? ' (concept study)' : '' ) ) ) ?></a>
 <div><small><?= esc_html($item[1]) ?></small><h2><?= esc_html($item[2]) ?></h2>
 <?php $sa_lead = (string) ( stateart_current_case()['lead'] ?? '' ); ?>
 <?php if ( trim( $item[3] ) !== trim( $sa_lead ) ) : ?><p><b><?= esc_html__( 'Design idea', 'stateart' ) ?></b><?= esc_html($item[3]) ?></p><?php endif; ?>

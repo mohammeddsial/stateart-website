@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the setup again (it only adds what is missing). */
-define( 'STATEART_JOURNAL_VER', '2' );
+define( 'STATEART_JOURNAL_VER', '3' );
 
 /** Area pages by slug, from assets/data/areas.json. */
 function stateart_areas() {
@@ -53,6 +53,18 @@ function stateart_journal_seeds() {
 		'business-card-printing-prices-lahore' => array(
 			'Business Card Printing Prices in Lahore',
 			'Compare business card printing prices in Lahore for one name or a whole team. Check card stock, sides, finish and quantity before you order.',
+		),
+		'smd-screen-rental-lahore-checklist' => array(
+			'SMD Screen Rental in Lahore: Booking Checklist',
+			'Renting an SMD screen in Lahore? Check the screen size, hours, operator, power and dismantling before you compare quotes and pay an advance.',
+		),
+		'exhibition-stall-planning-lahore' => array(
+			'How to Plan an Exhibition Stall in Lahore',
+			'Plan an exhibition stall in Lahore from the organiser’s floor plan. Check open sides, visitor space, wall text, setup timing and what a quote covers.',
+		),
+		'flex-banner-design-checklist-lahore' => array(
+			'How to Prepare a Flex Banner Design for Print',
+			'Check a flex banner design before printing: frame size, letter height, photo quality, file type and eyelets. A short checklist for Lahore shops.',
 		),
 	);
 }
@@ -141,6 +153,14 @@ function stateart_journal_seed_post( $slug, $title, $excerpt ) {
 	}
 	update_option( 'stateart_made_post_' . $slug, 1, false );
 }
+
+/* Older guides link to the former calculator address. Point them straight at the estimator. */
+add_filter(
+	'the_content',
+	function ( $html ) {
+		return str_replace( '/calculator/?tab=', '/estimator/?tab=', $html );
+	}
+);
 
 /** Address of the blog list, or '' when there is none. */
 function stateart_blog_url() {
