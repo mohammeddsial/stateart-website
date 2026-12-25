@@ -45,6 +45,25 @@ add_filter( 'redirect_canonical', static function ( $url ) {
 	return stateart_is_urdu() ? false : $url;
 }, 100 );
 
+/** Address with the closing slash for a public route that WordPress does not redirect itself, or ''. */
+function stateart_slash_target( $path ) {
+	return preg_match( '~^/(?:urdu(?:/[a-z0-9-]+){0,2}|(?:services|case-studies)(?:/[a-z0-9-]+)?)$~D', $path ) ? $path . '/' : '';
+}
+
+// One address per page: /urdu/contact and /services/signage used to answer 200 beside the slashed address.
+add_action( 'template_redirect', static function () {
+	if ( is_404() || is_preview() || ! get_option( 'permalink_structure' ) || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+		return;
+	}
+	$target = stateart_slash_target( stateart_public_path() );
+	if ( '' === $target ) {
+		return;
+	}
+	$query = wp_unslash( $_SERVER['QUERY_STRING'] ?? '' );
+	wp_safe_redirect( home_url( $target ) . ( '' !== $query ? '?' . $query : '' ), 301 );
+	exit;
+}, 2 );
+
 add_action( 'template_redirect', static function () {
 	if ( ! stateart_is_urdu() || is_404() ) {
 		return;
