@@ -166,6 +166,73 @@
     "breadcrumb_label": "Flex & panaflex printing"
   },
   "3d-sign-boards": {
+    "gallery_title": "Toppy signs, from fitting to night lighting",
+    "gallery": [
+      {
+        "src": "signage/08",
+        "w": 720,
+        "h": 1280,
+        "client": "Toppy",
+        "alt": "Toppy 3D sign with lit white letters and a pizza mascot above the restaurant entrance at dusk",
+        "case": "toppy"
+      },
+      {
+        "src": "signage/28",
+        "w": 960,
+        "h": 1280,
+        "client": "Toppy",
+        "alt": "White raised Toppy letters on a red building front at night"
+      },
+      {
+        "src": "signage/09",
+        "w": 720,
+        "h": 1280,
+        "client": "Toppy",
+        "alt": "Two fitters on scaffolding finishing the round Toppy counter sign"
+      },
+      {
+        "src": "signage/31",
+        "w": 961,
+        "h": 1280,
+        "client": "Toppy",
+        "alt": "Four-storey Toppy building with a raised sign at the top and lettering on each floor"
+      },
+      {
+        "src": "signage/10",
+        "w": 1280,
+        "h": 720,
+        "client": "Toppy",
+        "alt": "Toppy counter sign above the open kitchen"
+      },
+      {
+        "src": "signage/25",
+        "w": 960,
+        "h": 1280,
+        "client": "Toppy",
+        "alt": "Red Toppy sign with a border of light bulbs after dark"
+      }
+    ],
+    "maker": [
+      "Who makes and fits your 3D sign board?",
+      [
+        [
+          "Design",
+          "Our designers place the letters on a photo of your shop, so you can check the size and position before anything is made."
+        ],
+        [
+          "Measuring and making",
+          "We confirm the final measurements and fixing points on site. The letters are then made at our production unit in Lahore."
+        ],
+        [
+          "Installation",
+          "Our team fits the sign, wires it and tests the lights with you. We work across Lahore and in other cities."
+        ],
+        [
+          "Since 2006",
+          "Stateart has worked with more than 3,000 clients. Send your shop photo and we call you back within 120 minutes during working hours."
+        ]
+      ]
+    ],
     "parent": "signage",
     "title": "3D sign boards in Lahore",
     "cover": "toppy-2",
@@ -227,6 +294,18 @@
     ],
     "faq_title": "Questions about 3D sign board prices",
     "faq": [
+      [
+        "What is a 3D sign board?",
+        "A 3D sign board has letters or a logo that stand out from the wall or panel. The letters can be acrylic, metal, foam or wood, with or without LED lighting."
+      ],
+      [
+        "How much does a 3D sign board cost in Lahore?",
+        "The price depends on the letter height, number of letters, material, lighting and how hard the wall is to reach. We send a written quote that lists the letters, panel, lights and installation separately."
+      ],
+      [
+        "What should I send to get a 3D sign board price?",
+        "Send a straight-on photo of the shop, the width and height available, your logo and the address. Tell us if the sign should light up at night."
+      ],
       [
         "Does the square foot rate include raised letters?",
         "Ask for separate prices for the backing panel and the letters. A 12 × 3 ft panel covers 36 sq ft. The cost of the letters depends on their height, depth, material and lighting."

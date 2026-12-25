@@ -620,7 +620,7 @@ function stateart_service_gallery( $s ) {
 	if ( $videos ) {
 		$counts[] = sprintf( _n( '%d video', '%d videos', $videos, 'stateart' ), $videos );
 	}
-	$o    = '<section class="svc-work pad" id="work" aria-labelledby="work-h"><div class="svc-work-head"><h2 id="work-h" class="rv">' . esc_html__( 'Our work', 'stateart' ) . '</h2><p class="rv">' . esc_html( implode( ' · ', $counts ) ) . '</p></div><ul class="svc-grid">';
+	$o    = '<section class="svc-work pad" id="work" aria-labelledby="work-h"><div class="svc-work-head"><h2 id="work-h" class="rv">' . esc_html( $s['gallery_title'] ?? __( 'Our work', 'stateart' ) ) . '</h2><p class="rv">' . esc_html( implode( ' · ', $counts ) ) . '</p></div><ul class="svc-grid">';
 	foreach ( $s['gallery'] as $i => $g ) {
 		/* translators: 1: service name, 2: photo number */
 		$alt = sprintf( __( '%1$s project by Stateart, photo %2$d', 'stateart' ), $s['name'], $i + 1 );
@@ -755,7 +755,7 @@ add_action(
 	'wp_footer',
 	function () {
 		$case = function_exists( 'stateart_current_case' ) ? stateart_current_case() : null;
-		if ( ! stateart_current_service() && empty( $case['gallery'] ) ) {
+		if ( ! stateart_current_service() && empty( $case['gallery'] ) && empty( stateart_topic()['gallery'] ) ) {
 			return;
 		}
 		?>

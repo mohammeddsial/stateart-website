@@ -172,21 +172,24 @@
     "w": 720,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Toppy 3D sign with lit white letters and a pizza mascot above the restaurant entrance at dusk"
    },
    {
     "src": "signage/09",
     "w": 720,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Two fitters on scaffolding finishing the round Toppy counter sign"
    },
    {
     "src": "signage/10",
     "w": 1280,
     "h": 720,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Toppy counter sign above the open kitchen"
    },
    {
     "src": "signage/11",
@@ -242,7 +245,8 @@
     "w": 1400,
     "h": 1050,
     "client": "CBD Punjab",
-    "concept": false
+    "concept": false,
+    "alt": "CBD Punjab direction sign being fitted from a crane"
    },
    {
     "src": "signage/20",
@@ -257,14 +261,16 @@
     "w": 1280,
     "h": 960,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Red cladding being fitted to the front of the Toppy building"
    },
    {
     "src": "signage/22",
     "w": 960,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Vertical red Toppy sign on a rooftop at night"
    },
    {
     "src": "signage/23",
@@ -286,28 +292,32 @@
     "w": 960,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Red Toppy sign with a border of light bulbs after dark"
    },
    {
     "src": "signage/26",
     "w": 960,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Lit Toppy rooftop letters seen from across the road at night"
    },
    {
     "src": "signage/27",
     "w": 960,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Vertical red Toppy sign close up at dusk"
    },
    {
     "src": "signage/28",
     "w": 960,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "White raised Toppy letters on a red building front at night"
    },
    {
     "src": "signage/29",
@@ -328,7 +338,8 @@
     "w": 961,
     "h": 1280,
     "client": "Toppy",
-    "concept": false
+    "concept": false,
+    "alt": "Four-storey Toppy building with a raised sign at the top and lettering on each floor"
    },
    {
     "src": "signage/32",

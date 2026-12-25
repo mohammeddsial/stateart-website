@@ -7,7 +7,7 @@
     "lead": "Stateart works from Main Canal Road in Gulberg-II. If your shop, restaurant or office is in Gulberg, you can sit down with the project desk, look at the artwork together and talk through the site.",
     "needs_title": "What Gulberg businesses usually need",
     "needs": [
-      ["Shopfronts that read from a moving car", "On the main roads, people see a sign for a few seconds from an angle. Large letters, strong contrast and a short name do more than extra text.", "signage"],
+      ["Shopfronts that read from a moving car", "On the main roads, people see a sign for a few seconds from an angle. Large letters, strong contrast and a short name do more than extra text.", "3d-sign-boards"],
       ["Reception and floor signs for offices", "In a shared commercial building, visitors look for the board at the entrance, then the floor, then your door. We design the three as one set.", "signage"],
       ["Restaurant and café interiors", "Menu boards, wall graphics and lit logos that match the sign outside, planned alongside the fit-out.", "interiors-fit-outs"],
       ["Stationery, menus and brochures", "Design and print for launches, meetings and everyday use, so the paper matches the sign.", "printing"]
@@ -38,7 +38,7 @@
     "lead": "Commercial blocks in DHA tend to have rows of similar frontages, so a sign has two jobs: follow the block's rules and still be the one people remember. We start with the permitted size, then design inside it.",
     "needs_title": "What we make for DHA shops, clinics and offices",
     "needs": [
-      ["3D letters on a uniform fascia", "When every shop has the same panel height, the letter shape, finish and glow set you apart. We show front-lit and halo-lit versions on a photo of your own frontage.", "signage"],
+      ["3D letters on a uniform fascia", "When every shop has the same panel height, the letter shape, finish and glow set you apart. We show front-lit and halo-lit versions on a photo of your own frontage.", "3d-sign-boards"],
       ["Clinic, salon and school signs", "A clear name, the service and the floor. Visitors arriving for an appointment need directions more than slogans.", "signage"],
       ["Home and sales office branding", "Reception logos, wall graphics, project boards and scale models for property and design businesses.", "architectural-models"],
       ["Launch print and gift sets", "Invitations, brochures, packaging and corporate gifts made to match your brand.", "corporate-gifts"]
@@ -73,7 +73,7 @@
     "needs_title": "What we make for Bahria Town",
     "needs": [
       ["Roadside lightboxes", "One offer, one picture and one number. A lit panel keeps working through the evening, when families are out.", "outdoor-advertising"],
-      ["Shop and restaurant signs", "3D letters and lit fascias for ground-floor shops, with a smaller version for the plaza's shared board.", "signage"],
+      ["Shop and restaurant signs", "3D letters and lit fascias for ground-floor shops, with a smaller version for the plaza's shared board.", "3d-sign-boards"],
       ["School and campus boards", "The school name, the campus name and the admissions message, in that order of size.", "outdoor-advertising"],
       ["Property launches", "Scale models, stages, backdrops and site boards for developers and dealers.", "events-stages"]
     ],
@@ -106,7 +106,7 @@
     "lead": "Johar Town mixes busy markets, academies, hospitals and the Lahore Expo Centre. Some customers need a board that lasts for years. Others need a stand that has to be ready on one fixed morning. We plan the two very differently.",
     "needs_title": "What we make for Johar Town",
     "needs": [
-      ["Market and shop boards", "Where signs sit side by side, a plain background and large letters often stand out more than another busy panel.", "signage"],
+      ["Market and shop boards", "Where signs sit side by side, a plain background and large letters often stand out more than another busy panel.", "3d-sign-boards"],
       ["Exhibition stands for Expo Centre", "Stand design, printed walls, counters and lit logos, built around the organiser's stand plan and move-in time.", "exhibition-stands"],
       ["Academy and clinic signs", "Entrance boards, directional signs and room plates that help a first-time visitor find the right floor.", "signage"],
       ["Flyers, brochures and standees", "Print for admissions, openings and events, with the same artwork sized for each format.", "printing"]
@@ -140,7 +140,7 @@
     "lead": "Model Town is mostly homes, with schools, clinics and offices along its main roads and the shops of Model Town Link Road at its edge. A board here usually has to be read from a passing car, so size and contrast matter more than detail.",
     "needs_title": "What we make for Model Town",
     "needs": [
-      ["Shop boards on the main roads", "Large letters and a plain background that a driver can read at a glance, lit for the evening rush.", "signage"],
+      ["Shop boards on the main roads", "Large letters and a plain background that a driver can read at a glance, lit for the evening rush.", "3d-sign-boards"],
       ["School and clinic signs", "Entrance boards, building names and directional signs so parents and patients find the right gate.", "signage"],
       ["Office and home-office branding", "Reception logos, name plates and wall graphics for offices in converted houses.", "branding"],
       ["Print for openings and admissions", "Flyers, brochures, banners and standees, with one design sized for every format.", "printing"]
@@ -216,7 +216,7 @@
     "lead": "Allama Iqbal Town has some of Lahore's busiest market streets, with shop signs side by side. A new board has to be noticed among its neighbours and stay readable after dark.",
     "needs_title": "What we make for Allama Iqbal Town",
     "needs": [
-      ["Market shop boards", "Bold letters, strong contrast and even lighting so your name holds up next to busy neighbours.", "signage"],
+      ["Market shop boards", "Bold letters, strong contrast and even lighting so your name holds up next to busy neighbours.", "3d-sign-boards"],
       ["Lightboxes and offer panels", "Changeable printed faces for deals and new arrivals, without replacing the whole sign.", "signage"],
       ["Sale banners and window graphics", "Large-format print for openings, sales and seasonal offers.", "printing"],
       ["Festive and Ramadan decor", "Lights and decorations for shopfronts and market entrances.", "festive-decor"]
