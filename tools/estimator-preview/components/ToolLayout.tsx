@@ -54,7 +54,7 @@ export function ToolFooter({copy,urdu=false,order,onShare,disabled=false}:Footer
     </footer>
     <nav className="tool-actions" aria-label={urdu?'اسٹیٹ آرٹ سے رابطہ':'Contact Stateart'}>
       <div>
-        <a className="tool-action" href="tel:+923117778601">
+        <a className="tool-action" href="tel:+923286132802">
           <Phone size={17} aria-hidden="true"/><span data-t="call">{copy?.call??'Call'}</span>
         </a>
         <button className="tool-action" type="button" id="share" onClick={onShare} disabled={disabled}>

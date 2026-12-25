@@ -76,13 +76,13 @@ function edited_nodes( $id, $data, $main, $edits ) {
 
 
 $defaults = json_decode( file_get_contents( $theme . '/assets/data/defaults.json' ), true, 512, JSON_THROW_ON_ERROR );
-$location = array( 'office' => $defaults['contact']['office'], 'seo_city' => 'Lahore', 'seo_phone' => '+92 311 7778601' );
+$location = array( 'office' => $defaults['contact']['office'], 'seo_city' => 'Lahore', 'seo_phone' => '+92 328 6132802' );
 $press = array( 'type' => 'press' ) + stateart_press_details();
 $graph = array_column( stateart_schema( $press )['@graph'], null, '@id' );
 $office = $graph[ home_url( '/#organization' ) ];
 $unit = $graph[ $press['url'] . '#press' ];
 check_search( in_array( 'LocalBusiness', $office['@type'], true ) && '54660' === $office['address']['postalCode'], 'Gulberg office address' );
-check_search( '923117778601' === preg_replace( '/[^0-9]/', '', $office['telephone'] ), 'Gulberg office phone' );
+check_search( '923286132802' === preg_replace( '/[^0-9]/', '', $office['telephone'] ), 'Gulberg office phone' );
 check_search( '54000' === $unit['address']['postalCode'] && '+923314214942' === $unit['telephone'] && $press['map'] === $unit['hasMap'], 'Royal Park details' );
 $location['office'] = "پلاٹ نمبر ۹۰، سویٹ بی ۷، پہلی منزل\nمین کینال روڈ، گلبرگ ۲، لاہور";
 $graph = array_column( stateart_schema( $press )['@graph'], null, '@id' );

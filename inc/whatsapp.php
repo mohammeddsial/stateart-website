@@ -12,7 +12,7 @@ add_action( 'parse_request', static function() {
 	if ( ! preg_match( '~^/wa/([a-z_]+)/?$~D', (string) $path, $match )
 		|| ! in_array( $match[1], stateart_wa_sources(), true )
 		|| ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) return;
-	$url = 'https://wa.me/923117778601?text=' . rawurlencode( 'Hi [SA:' . $match[1] . ']' );
+	$url = 'https://wa.me/' . stateart_wa_number() . '?text=' . rawurlencode( 'Hi [SA:' . $match[1] . ']' );
 	$script = '/assets/js/lead-tracking.js';
 	status_header( 200 );
 	nocache_headers();
@@ -198,7 +198,7 @@ function stateart_wa_reply( $from, $message ) {
 	$back = array( 'menu' => $ur ? 'مرکزی مینیو' : 'Main menu' );
 	$team = array( 'team' => $ur ? 'ٹیم سے بات کریں' : 'Talk to our team' );
 	if ( 'team' === $choice ) {
-		return stateart_wa_text( $ur ? 'اپنا سوال اسی چیٹ میں لکھیں یا 0311 7778601 پر کال کریں۔' : 'Leave your question in this chat for our team or call 0311 7778601. Type MENU to return.' );
+		return stateart_wa_text( $ur ? 'اپنا سوال اسی چیٹ میں لکھیں یا 0328 6132802 پر کال کریں۔' : 'Leave your question in this chat for our team or call 0328 6132802. Type MENU to return.' );
 	}
 	if ( 'portfolio' === $choice ) {
 		return stateart_wa_text( ( $ur ? 'ہمارے پراجیکٹس' : 'Explore our work' ) . "\n" . home_url( '/case-studies/' ) . "\nMENU" );

@@ -18,7 +18,7 @@
   <div class="foot-contact">
     <address><?php echo stateart_br( stateart_mod( 'office' ) ); ?></address>
     <div class="foot-addr">
-      <a class="u" href="https://wa.me/923117778601?text=Hi%20%5BSA%3Awebsite%5D"><?php echo stateart_is_urdu() ? 'واٹس ایپ بزنس' : 'WhatsApp Business'; ?>: <bdi dir="ltr">0311 7778601</bdi></a><br>
+      <a class="u" href="https://wa.me/<?php echo esc_attr( stateart_wa_number() ); ?>?text=Hi%20%5BSA%3Awebsite%5D"><?php echo stateart_is_urdu() ? 'واٹس ایپ' : 'WhatsApp'; ?>: <bdi dir="ltr"><?php echo esc_html( preg_replace( '/^92(\d{3})(\d+)$/', '0$1 $2', stateart_wa_number() ) ); ?></bdi></a><br>
       <a class="u" dir="ltr" href="mailto:<?php echo esc_attr( stateart_mod( 'email' ) ); ?>"><?php echo esc_html( stateart_mod( 'email' ) ); ?></a>
     </div>
     <address class="end"><?php echo stateart_br( stateart_mod( 'production' ) ); ?></address>

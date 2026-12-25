@@ -20,14 +20,19 @@ ob_start();
 stateart_whatsapp_link( 'nav-whatsapp', 'WhatsApp Stateart' );
 check_mobile( '' === ob_get_clean(), 'Empty number must hide the link' );
 
-$mods['sa_person_whatsapp'] = '+92 311 7778601';
+foreach ( array( '+92 328 6132802' => '923286132802', '+92 311 7778601' => '923117778601' ) as $setting => $digits ) {
+$mods['sa_person_whatsapp'] = $setting;
+check_mobile( $digits === stateart_wa_number(), 'Wrong WhatsApp number' );
 foreach ( array( 'nav-whatsapp', 'cp-btn cp-wa' ) as $class ) {
 	ob_start();
 	stateart_whatsapp_link( $class, 'WhatsApp Stateart' );
 	$link = ob_get_clean();
-	check_mobile( str_contains( $link, 'href="https://wa.me/923117778601?text=A%20%26%20B%3F%20%5BSA%3Awebsite%5D"' ), 'Unexpected WhatsApp number or message' );
+	check_mobile( str_contains( $link, 'href="https://wa.me/' . $digits . '?text=A%20%26%20B%3F%20%5BSA%3Awebsite%5D"' ), 'Unexpected WhatsApp number or message' );
 	check_mobile( str_contains( $link, 'aria-label="WhatsApp Stateart"' ) && str_contains( $link, 'rel="noopener"' ), 'Unnamed or unsafe link' );
 }
+}
+$mods['sa_person_whatsapp'] = '';
+check_mobile( '923286132802' === stateart_wa_number(), 'Missing fallback WhatsApp number' );
 ob_start();
 stateart_brief_button();
 $button = ob_get_clean();
