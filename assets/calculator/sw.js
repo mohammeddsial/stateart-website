@@ -8,7 +8,7 @@ self.addEventListener('install', event => event.waitUntil(
 ));
 self.addEventListener('activate', event => event.waitUntil(Promise.all([
   self.clients.claim(),
-  ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(version => caches.delete(cachePrefix + version))
+  ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(version => caches.delete(cachePrefix + version))
 ])));
 self.addEventListener('fetch', event => {
   const request = event.request;
