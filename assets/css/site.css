@@ -1002,6 +1002,9 @@ body .nav.sa-scrolled,body.home .nav.show-logo {
 .social a:hover,.social a:focus-visible{background:var(--cyan);border-color:var(--cyan);color:var(--paper)}
 .social svg{width:18px;height:18px}
 .foot-social{margin:0}
+.foot-badge{margin-top:32px}
+.foot-badge a{display:inline-block}
+.foot-badge img{display:block;width:auto;height:64px;max-width:100%}
 /* Keep the seven social icons together on narrow screens. */
 @media (max-width:440px){
  .social:has(>li:nth-child(7):last-child){display:grid;grid-template-columns:repeat(7,minmax(0,44px));gap:clamp(4px,(100% - 308px)/6,10px)}

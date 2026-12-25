@@ -27,6 +27,10 @@ jobs:
           ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts
       - name: Upload theme
         run: |
-          rsync -az --delete --exclude '.git*' --exclude '.github' --exclude 'vercel.json' \
+          # Files this deploy replaces or removes are kept on the server, outside the public folder.
+          BACKUP="/home/$USER/theme-backups/$(date +%Y%m%d-%H%M%S)"
+          ssh -p "$PORT" -i ~/.ssh/id_ed25519 "$USER@$HOST" "mkdir -p '$BACKUP'"
+          rsync -az --delete --exclude '.git*' --exclude '.github' --exclude 'vercel.json' --exclude '/tests' --exclude '/tools' \
+            --itemize-changes --backup --backup-dir="$BACKUP" \
             -e "ssh -p $PORT -i ~/.ssh/id_ed25519" ./ "$USER@$HOST:$TARGET"
           echo "Theme deployed to https://stateart.pk"
