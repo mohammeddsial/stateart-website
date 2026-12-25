@@ -25,6 +25,8 @@ jobs:
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts
+      - name: Build the static error pages
+        run: php tools/build-errors.php errors
       - name: Upload theme
         run: |
           # Files this deploy replaces or removes are kept on the server, outside the public folder.
