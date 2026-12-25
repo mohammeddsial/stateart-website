@@ -241,8 +241,8 @@ function stateart_render_urdu( $html, $path, $origin, $assets ) {
 		$html = str_replace( '</head>', '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . $font . '"><link rel="stylesheet" href="' . $css . '"></head>', $html );
 		$html = str_replace( 'href="/urdu/estimator/" lang="ur" dir="rtl">اردو</a>', 'href="/estimator/" lang="en" dir="ltr">English</a>', $html );
 	}
-	// Existing English pages retain their expandable Urdu stories. The Urdu
-	// variant displays those translations in-place without duplicating them.
+	// The page source carries expandable Urdu stories. The Urdu page
+	// displays those translations in-place without duplicating them.
 	$html = preg_replace( '~<details\b[^>]*lang=["\']ur["\'][^>]*>.*?</details>~is', '', $html );
 	$html = preg_replace_callback( '~<!--.*?-->|<(script|style)\b[^>]*>.*?</\1>|<(?:[^<>"\']++|"[^"]*"|\'[^\']*\')++>|[^<]+~is', static function ( $match ) use ( $origin ) {
 		return stateart_ur_markup( $match[0], $origin );

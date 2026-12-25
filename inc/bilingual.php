@@ -74,6 +74,23 @@ add_action( 'template_redirect', static function () {
 	} );
 }, 3 );
 
+/**
+ * English pages carry their Urdu copy in <details lang="ur">. The /urdu/ page is where readers find it,
+ * so the English page leaves it out. The markup stays in the source because the guides build their Urdu page from it.
+ */
+function stateart_without_urdu_copy( $html ) {
+	$clean = preg_replace( '~\s*<details\b[^>]*\blang=["\']ur["\'][^>]*>.*?</details>~is', '', $html );
+	return is_string( $clean ) ? $clean : $html;
+}
+
+// Outside the page editor buffer (5), so saved edits keep their positions, and inside the schema one (2).
+add_action( 'template_redirect', static function () {
+	if ( ! stateart_is_urdu() && ! is_404() ) {
+		ob_start( 'stateart_without_urdu_copy' );
+	}
+}, 4 );
+add_filter( 'the_content_feed', 'stateart_without_urdu_copy' );
+
 add_action( 'wp_head', static function () {
 	if ( is_404() || is_search() || is_feed() || is_preview() ) {
 		return;
