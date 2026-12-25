@@ -14,14 +14,14 @@ $stateart_phone = trim( (string) stateart_mod( 'seo_phone' ) );
 <main id="main">
 <?php stateart_page_hero( get_the_title( get_queried_object_id() ), __( 'us about your project', 'stateart' ), stateart_mod( 'brief_thanks' ) ); ?>
 <section class="cs-row pad contact-info">
-  <h3 class="rv"><?php esc_html_e( 'Start a project', 'stateart' ); ?></h3>
+  <h2 class="cs-h rv"><?php esc_html_e( 'Start a project', 'stateart' ); ?></h2>
   <div class="cs-body rv">
     <p><?php esc_html_e( 'Tell us what you need, the quantity or size, the city and your deadline.', 'stateart' ); ?></p>
     <p class="contact-btns"><button class="cta-btn small" data-brief><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button> <?php stateart_booking_link( 'u' ); ?></p>
   </div>
 </section>
 <section class="cs-row pad contact-info">
-  <h3 class="rv"><?php esc_html_e( 'Visit or write', 'stateart' ); ?></h3>
+  <h2 class="cs-h rv"><?php esc_html_e( 'Visit or write', 'stateart' ); ?></h2>
   <div class="cs-body rv contact-grid">
     <div><p class="foot-h"><?php esc_html_e( 'Office', 'stateart' ); ?></p><address><?php echo stateart_br( stateart_mod( 'office' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></address></div>
     <div><p class="foot-h"><?php esc_html_e( 'Production', 'stateart' ); ?></p><address><?php echo stateart_br( preg_replace( '/^\s*Production:\s*/i', '', (string) stateart_mod( 'production' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></address></div>

@@ -39,6 +39,7 @@ function stateart_topic_links( $parent ) {
 function stateart_campaign_links( $source ) {
     $links = array(
         'about' => array(
+            'advertising-agency' => 'See how our advertising agency works',
             'media-planning' => 'Plan a media campaign',
             'digital-marketing' => 'Explore digital marketing services',
         ),
@@ -56,6 +57,7 @@ function stateart_campaign_links( $source ) {
         ),
         'billboard-advertising' => array(
             'media-planning' => 'Plan billboard and screen bookings',
+            'advertising-agency' => 'Plan the full campaign with our agency',
         ),
         'smd-screens' => array(
             'video-production' => 'Produce a video for your screen',
@@ -64,6 +66,7 @@ function stateart_campaign_links( $source ) {
         'retail-branding' => array(
             'brand-activations' => 'Plan an in-store product trial',
             'public-relations' => 'Plan PR for a store opening',
+            'digital-marketing' => 'Bring nearby shoppers in with online ads',
         ),
         'tvc-production' => array(
             'digital-marketing' => 'Run your commercial online',
@@ -73,9 +76,15 @@ function stateart_campaign_links( $source ) {
         ),
         'digital-marketing' => array(
             'tvc-production' => 'Produce a digital commercial',
+            'advertising-agency' => 'Plan the full campaign with our agency',
         ),
         'brand-activations' => array(
             'public-relations' => 'Brief influencers for your launch',
+            'advertising-agency' => 'Plan the full campaign with our agency',
+        ),
+        'media-planning' => array(
+            'advertising-agency' => 'Plan the full campaign with our agency',
+            'digital-marketing' => 'Add search and social ads to your plan',
         ),
         'public-relations' => array(
             'video-production' => 'Film a product launch',
@@ -87,6 +96,21 @@ function stateart_campaign_links( $source ) {
             continue;
         }
         echo '<li><a class="u" href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( $label ) . ' ↗</a></li>';
+    }
+}
+
+/** Published guides that answer the next question on a service page. */
+function stateart_topic_guides( $slug ) {
+    $guides = array(
+        'smd-screens' => array( 'smd-screen-rental-lahore-checklist', 'smd-screen-size-for-events-lahore' ),
+        'exhibition-stall-fabrication' => array( 'exhibition-stall-planning-lahore' ),
+        'flex-printing' => array( 'flex-banner-design-checklist-lahore', 'flex-printing-square-feet-cost-lahore' ),
+    );
+    foreach ( $guides[ $slug ] ?? array() as $name ) {
+        $post = get_page_by_path( $name, OBJECT, 'post' );
+        if ( $post && 'publish' === $post->post_status && ! $post->post_password ) {
+            echo '<li><a class="u" href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( $post->post_title ) . ' ↗</a></li>';
+        }
     }
 }
 add_filter( 'template_include', function ( $file ) {

@@ -18,7 +18,7 @@ function stateart_case_service_links( $project ) {
 	}
 	// Topic pages have their own registry. Link back only while the page is public.
 	foreach ( stateart_topics() as $slug => $topic ) {
-		if ( ( $topic['project'][0] ?? '' ) !== $project['slug'] ) {
+		if ( ( $topic['project'][0] ?? '' ) !== $project['slug'] && ! in_array( $slug, $keys, true ) ) {
 			continue;
 		}
 		$page = stateart_page( 'services/' . $slug );

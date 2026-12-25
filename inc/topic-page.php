@@ -29,7 +29,7 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 <?php if ( $calc_tab ) : ?>
 <style>
 
-.service-intro .calc-jump{position:absolute;z-index:3;right:var(--pad);top:52%;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 20px;background:#FFE600;color:var(--navy,#451638);border:2px solid var(--paper,#FFF8EF);border-radius:40px;box-shadow:0 6px 24px #4516383d;font:600 17px/1.15 'Inter Tight',Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+.service-intro .calc-jump{position:absolute;z-index:3;inset-inline-end:var(--pad);top:52%;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 20px;background:#FFE600;color:var(--navy,#451638);border:2px solid var(--paper,#FFF8EF);border-radius:40px;box-shadow:0 6px 24px #4516383d;font:600 17px/1.15 'Inter Tight','Inter Tight Fallback',Arial,sans-serif;letter-spacing:0;white-space:nowrap}
 .calc-jump::before{content:"";position:absolute;inset:-2px;border:3px solid #FFE600;border-radius:inherit;opacity:0;pointer-events:none}
 .calc-jump:hover{background:#FFF08A}
 .calc-jump:focus-visible{outline:3px solid var(--navy,#451638);outline-offset:4px}
@@ -123,6 +123,7 @@ echo stateart_service_gallery( // phpcs:ignore WordPress.Security.EscapeOutput
 <li><a class="u" href="<?php echo esc_url( home_url( '/services/' . $topic['related'][0] . '/' ) ); ?>"><?php echo esc_html( $topic['related'][1] ); ?> ↗</a></li>
 <?php endif; ?>
 <?php stateart_campaign_links( get_queried_object()->post_name ); ?>
+<?php stateart_topic_guides( get_queried_object()->post_name ); ?>
 <?php if ( 'signage' === $parent ) : ?>
 <li><a class="u" href="<?php echo esc_url( home_url( '/3d-sign-board-price-lahore/' ) ); ?>">3D sign board pricing guide ↗</a></li>
 <?php endif; ?>

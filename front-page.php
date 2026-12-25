@@ -30,6 +30,7 @@ get_header();
       <source media="(orientation: portrait)" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-mobile-540.mp4" type="video/mp4">
       <source src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/video/Stateart-Hero21-r5-desktop.mp4" type="video/mp4">
     </video>
+    <script data-no-defer="1" data-no-optimize="1">(v=>{v.dataset.poster=v.poster;if(matchMedia('(orientation: portrait)').matches)v.poster=v.dataset.mobilePoster})(document.currentScript.previousElementSibling)</script>
     <script data-no-defer="1" data-no-optimize="1" defer src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/hero-reel-r5.js"></script>
 <?php else : for ( $i = 1; $i <= 8; $i++ ) : $src = stateart_mod( "hero_img_$i" ); if ( $src ) : ?>
     <img src="<?php echo esc_url( $src ); ?>" alt="">

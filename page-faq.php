@@ -5,7 +5,7 @@ $groups = stateart_faq_groups();
 ?>
 <main id="main" class="faq-directory">
   <?php stateart_page_hero( 'Frequently asked', 'questions', 'Planning a project in Lahore or elsewhere in Pakistan? Find out what affects printing, signage and outdoor advertising costs, and what to send for a quote.' ); ?>
-  <div class="faq-search pad" role="search" aria-label="FAQs" hidden>
+  <div class="faq-search pad" role="search" aria-label="FAQs">
     <div class="faq-field">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input id="faq-query" type="search" aria-label="Search questions and answers" placeholder="Search questions and answers" autocomplete="off" aria-controls="faq-results">
@@ -13,6 +13,7 @@ $groups = stateart_faq_groups();
     </div>
     <p role="status" aria-live="polite"></p>
   </div>
+  <noscript><style>.faq-search{display:none}</style></noscript>
   <div class="faq-layout pad">
     <nav aria-label="FAQ categories" class="faq-categories">
       <p>Browse by service</p>

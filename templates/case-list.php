@@ -44,6 +44,7 @@ $stateart_industries = stateart_portfolio_groups( $stateart_cards, $stateart_fil
   </div>
 </section>
 <section class="work list-work" id="work" aria-label="<?php esc_attr_e( 'Case studies', 'stateart' ); ?>">
+  <h2 class="vh"><?php esc_html_e( 'Projects', 'stateart' ); ?></h2>
   <div class="grid">
 <?php foreach ( $stateart_cards as $i => $c ) : ?>
     <a class="card <?= esc_attr( $c['size'] ) ?>" href="<?= esc_url( $c['url'] ) ?>" data-project="<?= esc_attr( $c['slug'] ) ?>" data-industry="<?= esc_attr( $c['industry'] ) ?>" data-group="<?= esc_attr( $c['keys'] ) ?>"<?= $i >= $stateart_per ? ' hidden' : '' ?>>

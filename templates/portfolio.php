@@ -15,7 +15,7 @@ get_header();
 	stateart_page_hero( $stateart_dup ? '' : $stateart_name, $stateart_dup ? ucfirst( (string) $project['headline'] ) : $project['headline'], $project['lead'] );
 	if ( ! empty( $project['intro'] ) ) :
 		?>
-	<section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Introduction', 'stateart' ); ?></h3><div class="cs-body"><p class="rv"><?php echo esc_html( $project['intro'] ); ?></p></div></section>
+	<section class="cs-row pad"><h2 class="cs-h rv"><?php esc_html_e( 'Introduction', 'stateart' ); ?></h2><div class="cs-body"><p class="rv"><?php echo esc_html( $project['intro'] ); ?></p></div></section>
 	<?php endif; ?>
 	<?php
     require_once get_template_directory() . '/inc/portfolio-notes.php';

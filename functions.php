@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.25.17' );
+define( 'STATEART_VERSION', '1.26.0' );
 
 require get_template_directory() . '/inc/calculator.php';
 require_once get_template_directory() . '/inc/client-reviews.php';
@@ -77,8 +77,7 @@ add_action(
 		$uri = get_template_directory_uri() . '/assets';
 		wp_enqueue_script( 'stateart-tracking', $uri . '/js/lead-tracking.js', array(), filemtime( get_template_directory() . '/assets/js/lead-tracking.js' ), true );
 		wp_enqueue_script( 'stateart-glass', $uri . '/js/sa-glass.js', array(), filemtime( get_template_directory() . '/assets/js/sa-glass.js' ), true );
-		wp_enqueue_style( 'stateart-fonts', 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Jost:wght@300;400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-		wp_enqueue_style( 'stateart', $uri . '/css/site.css', array( 'stateart-fonts' ), filemtime( get_template_directory() . '/assets/css/site.css' ) );
+		wp_enqueue_style( 'stateart', $uri . '/css/site.css', array(), filemtime( get_template_directory() . '/assets/css/site.css' ) );
 		if ( is_front_page() || is_page( 'about' ) || is_page_template( 'page-about.php' ) ) {
 			$deps = array();
 			if ( is_front_page() ) {
@@ -114,6 +113,32 @@ add_filter(
 	},
 	30,
 	2
+);
+
+/* The text face is needed at once on English pages. Urdu pages ask for theirs in inc/journal.php. */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! stateart_is_urdu() ) {
+			echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( get_template_directory_uri() . '/assets/fonts/inter-tight-latin-v1.woff2' ) . '">' . "\n";
+		}
+	},
+	1
+);
+
+/* The hero poster is the largest thing on the home page: ask for the right one before the scripts arrive. */
+add_action(
+	'wp_head',
+	function () {
+		$dir = '/assets/video/Stateart-Hero21-r5-';
+		if ( ! is_front_page() || stateart_mod( 'hero_video' ) || ! is_file( get_template_directory() . $dir . 'desktop.mp4' ) ) {
+			return;
+		}
+		foreach ( array( 'portrait' => 'mobile', 'landscape' => 'desktop' ) as $side => $file ) {
+			echo '<link rel="preload" as="image" fetchpriority="high" media="(orientation: ' . esc_attr( $side ) . ')" href="' . esc_url( get_template_directory_uri() . $dir . $file . '.webp' ) . '">' . "\n";
+		}
+	},
+	1
 );
 
 add_action(

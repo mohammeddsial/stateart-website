@@ -339,7 +339,7 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .home .svc-slide{cursor:pointer;margin-bottom:45vh}
 .home .svc-full::after{content:"";display:block}
 /* field headings use the theme's own heading type */
-.home .rise-title{font-family:'Inter Tight',Arial,sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em;font-size:clamp(44px,5.56vw,80px)}
+.home .rise-title{font-family:'Inter Tight','Inter Tight Fallback',Arial,sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em;font-size:clamp(44px,5.56vw,80px)}
 /* service drawings on the campaign cards */
 .home .pack-ico svg{width:64px;height:64px}
 /* capabilities and values: heading above and tiles across the full width on narrower screens */
@@ -388,7 +388,7 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .home .case-field .rise-title{position:relative;top:auto;margin:0;opacity:1;translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
 .home .case-field+.work{position:relative;z-index:2;background:var(--paper)}
 /* badge, heading, description on every section */
-.home .sec-badge{display:table;margin:0 0 18px;padding:7px 16px;border:1px solid currentColor;border-radius:99px;font-family:'Inter Tight',Arial,sans-serif;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:inherit}
+.home .sec-badge{display:table;margin:0 0 18px;padding:7px 16px;border:1px solid currentColor;border-radius:99px;font-family:'Inter Tight','Inter Tight Fallback',Arial,sans-serif;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:inherit}
 .home .sec-desc{margin:18px 0 26px;max-width:52ch;font-size:clamp(16px,1.4vw,20px);font-weight:400;line-height:1.5;letter-spacing:0}
 .home div.rise-title::after{content:none}
 .home .rise-title .rise-name{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
@@ -415,7 +415,7 @@ html[lang^="ur"] .home .sec-badge{letter-spacing:0}
 .home .dark.deck .proof-rows>:is(.proof-portfolio,.proof-values)>*{width:100%}
 .deck-text{position:relative;z-index:1;padding:0 var(--pad);text-align:center;translate:0 calc(var(--cover,0) * 180px);scale:calc(1 - var(--cover,0) * .12)}
 .home .deck-text>*{margin-inline:auto}
-.home .deck-title{margin-block:0;font-family:'Inter Tight',Arial,sans-serif;font-weight:500;font-size:clamp(46px,7vw,140px);line-height:1;letter-spacing:-.025em;white-space:pre-line;text-wrap:balance;color:inherit}
+.home .deck-title{margin-block:0;font-family:'Inter Tight','Inter Tight Fallback',Arial,sans-serif;font-weight:500;font-size:clamp(46px,7vw,140px);line-height:1;letter-spacing:-.025em;white-space:pre-line;text-wrap:balance;color:inherit}
 .home .deck-title::after{content:"";display:block;width:clamp(200px,26vw,500px);height:clamp(9px,.9vw,16px);margin:.3em auto 0;background:linear-gradient(90deg,var(--cyan) 33.3%,var(--magenta) 33.3% 66.6%,var(--yellow) 66.6%)}
 .deck-art{position:absolute;inset:0;pointer-events:none}
 .deck-art i,.deck-art b{position:absolute;--t:clamp(0,(var(--show,0) - var(--wait))*2.4,1)}
@@ -442,7 +442,7 @@ html[lang^="ur"] .home .sec-badge{letter-spacing:0}
 .deck-art.bubbles i{aspect-ratio:1;border-radius:50%;translate:-50% -50%;scale:var(--t);opacity:var(--t);background:color-mix(in srgb,var(--c) 16%,transparent)}
 .deck-art.lines i,.deck-art.lines b{background:#ffffff1c}
 /* capabilities: a short heading, then four wide rows */
-.home .dark.deck .deck-sub{margin:0 0 28px;font-family:'Inter Tight',Arial,sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,56px);line-height:1.1;letter-spacing:-.02em;color:var(--paper)}
+.home .dark.deck .deck-sub{margin:0 0 28px;font-family:'Inter Tight','Inter Tight Fallback',Arial,sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,56px);line-height:1.1;letter-spacing:-.02em;color:var(--paper)}
 .home .dark.deck .deck-rows{display:block;margin:0;border-top:1px solid #ffffff30}
 .home .dark.deck .deck-rows>div{display:grid;grid-template-columns:5ch minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(20px,3.2vh,38px) 0;border:0;border-bottom:1px solid #ffffff30;counter-increment:row;opacity:var(--r,1);translate:calc((1 - var(--r,1)) * 80px) 0}
 .home .dark.deck .deck-rows{counter-reset:row}
