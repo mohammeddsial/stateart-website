@@ -30,7 +30,7 @@ function stateart_outdoor_graph( $graph, $p ) {
 		if ( in_array( 'Organization', $type, true ) ) {
 			$node['telephone'] = $service['phone'];
 			$node['openingHours'] = 'Mo-Fr 10:00-19:00';
-			$node['sameAs'] = array( 'https://www.facebook.com/stateartpk/', 'https://www.linkedin.com/company/stateartpk/', 'https://www.tiktok.com/@stateartpk', 'https://x.com/stateartpk' );
+			$node['sameAs'] = array( 'https://www.facebook.com/stateartpk/', 'https://www.linkedin.com/company/stateartpk/', 'https://www.tiktok.com/@stateartpakistan', 'https://x.com/stateartpk' );
 		} elseif ( in_array( 'WebPage', $type, true ) ) {
 			$node['mainEntity'] = array( '@id' => $p['url'] . '#service' );
 			$node['hasPart'] = array( '@id' => $p['url'] . '#faq' );
