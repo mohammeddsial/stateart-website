@@ -144,28 +144,32 @@
     "w": 780,
     "h": 1280,
     "client": "",
-    "concept": false
+    "concept": false,
+    "alt": "Tall pylon sign being clad in panels from scaffolding"
    },
    {
     "src": "signage/03",
     "w": 720,
     "h": 1280,
     "client": "",
-    "concept": false
+    "concept": false,
+    "alt": "Crane lifting the steel frame of a pylon sign into place"
    },
    {
     "src": "signage/04",
     "w": 676,
     "h": 1200,
     "client": "",
-    "concept": false
+    "concept": false,
+    "alt": "Over Dose raised letters lit from behind on an outside wall"
    },
    {
     "src": "signage/05",
     "w": 720,
     "h": 1280,
     "client": "",
-    "concept": false
+    "concept": false,
+    "alt": "White lit МЕТОД letters hanging from a shop ceiling"
    },
    {
     "src": "signage/08",
