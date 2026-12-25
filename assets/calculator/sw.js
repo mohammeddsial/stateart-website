@@ -1,5 +1,5 @@
 const cachePrefix = self.registration.scope.endsWith('/urdu/estimator/') ? 'stateart-estimator-ur-v' : 'stateart-estimator-v';
-const cacheName = cachePrefix + '25';
+const cacheName = cachePrefix + '26';
 const files = ['./','tracking.js','app.js','app.css','wordmark.svg','services.js','print-catalog.js','print-products.js','print-products.css','manifest.webmanifest','stateart-wordmark-white.svg',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/favicon.svg','icons/apple-touch-icon.png'];
@@ -8,7 +8,7 @@ self.addEventListener('install', event => event.waitUntil(
 ));
 self.addEventListener('activate', event => event.waitUntil(Promise.all([
   self.clients.claim(),
-  ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(version => caches.delete(cachePrefix + version))
+  ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25].map(version => caches.delete(cachePrefix + version))
 ])));
 self.addEventListener('fetch', event => {
   const request = event.request;

@@ -1,4 +1,4 @@
-import {createSamplePricing,labels,type Choices,type Locale} from './sample';
+import {createSamplePricing,firstMaterial,labels,type Choices,type Locale} from './sample';
 
 type Unit='unit'|'sq_ft'|'sq_m';
 type Rate={unit:Unit;rate:number};
@@ -7,6 +7,21 @@ type Job={spec:Record<string,string>;designs:number;copies:number};
 type Row={copies:number;quantity:number;total:number;unit:number};
 const money=(n:number)=>'Rs '+n.toLocaleString('en-PK',{maximumFractionDigits:2});
 const validMoney=(n:number)=>Number.isFinite(n)&&n>0&&n<=99999999999.99&&Number(n.toFixed(2))===n;
+
+// The built-in examples for these are far from the Lahore market, so show no amount
+// until Stateart publishes a rate.
+const withoutSample=['smd','3d-sign-boards','packaging','exhibition-stands','exhibition-stall-fabrication','printing'];
+
+// Rates can be split by type, for example flex:star. Once a service has any type rate,
+// a type without one is priced on request rather than borrowing another type's rate.
+export function pickRate(rates:Record<string,Rate>|undefined,slug:string,type:string|undefined,lit:boolean){
+  const own=(key:string)=>rates&&Object.hasOwn(rates,key)?rates[key]:undefined;
+  const types=Object.keys(rates??{}).filter(key=>key.startsWith(slug+':'));
+  if(!types.length)return {row:own(slug),request:false};
+  const priced=lit&&types.some(key=>key.endsWith('-lit'));
+  const row=own(slug+':'+type+(priced?'-lit':''));
+  return {row,request:!row};
+}
 
 // Planners return either a count or an area in the selected display units.
 // Normalize measurement noise before multiplying the published rate in paisa.
@@ -75,11 +90,16 @@ export function createPricing(options:(id:string)=>Choices,locale:()=>Locale){
     window.setInterval(()=>{if(!document.hidden&&Date.now()-checked>240000)void reload()},300000);
   }
 
-  function measured(...args:Parameters<typeof samples.measured>){
+  function measured(...args:[...Required<Parameters<typeof samples.measured>>,string?]|Parameters<typeof samples.measured>){
     if(checking)return {display:labels(locale())('Checking prices…','Rate dekh rahe hain…','قیمت معلوم کر رہے ہیں…'),summary:''};
-    const [slug,unit,quantity]=args;
-    const row=(demo||list.mode==='live')?list.rates?.[slug]:null;
-    if(!row)return samples.measured(...args);
+    const [slug,unit,quantity,,,fields,type]=args;
+    const {row,request}=pickRate(demo||list.mode==='live'?list.rates:undefined,slug,
+      type??(options(slug).material||firstMaterial(slug)),fields?.lighting==='1');
+    if(request||!row&&withoutSample.includes(slug)){
+      const text=labels(locale())('Price on request','Qeemat darkhwast par','قیمت درخواست پر');
+      return {display:text,summary:text};
+    }
+    if(!row)return samples.measured(...args.slice(0,6) as Parameters<typeof samples.measured>);
     const total=serviceTotal(row,unit,quantity);
     if(total===null)return null;
     const t=labels(locale());
