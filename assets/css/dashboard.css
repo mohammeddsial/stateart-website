@@ -1,0 +1,118 @@
+/* Stateart dashboard (wp-admin). Colours and type follow assets/css/site.css. */
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url("../fonts/inter-tight-latin-v1.woff2") format("woff2")}
+.toplevel_page_stateart-dashboard,.toplevel_page_stateart-dashboard #wpwrap{background:#fff8ef}
+.toplevel_page_stateart-dashboard #wpcontent{padding-left:0}
+.toplevel_page_stateart-dashboard #wpfooter{display:none}
+.toplevel_page_stateart-dashboard #wpbody-content{padding-bottom:0}
+.sa-dash{--navy:#451638;--ink-2:#592d4d;--mute:#76566b;--line:#dfcdc9;--paper:#fff8ef;--soft:#f6ede6;--cyan:#00aeef;--data:#0086b8;--magenta:#ec008c;--yellow:#ffe600;--io:cubic-bezier(.65,0,.35,1);
+  margin:0;padding:32px 40px 72px;max-width:1680px;box-sizing:border-box;color:var(--navy);background:var(--paper);font:16px/1.4 "Inter Tight",Arial,sans-serif;letter-spacing:-.005em}
+.sa-dash *{box-sizing:border-box;min-width:0}
+.sa-dash h1,.sa-dash h2,.sa-dash h3,.sa-dash p{margin:0;padding:0;color:inherit;font-family:inherit}
+.sa-dash h1{font-size:clamp(44px,5.2vw,80px);font-weight:400;line-height:1;letter-spacing:-.035em;margin-top:40px}
+.sa-dash h1 span{color:var(--mute)}
+.sa-dash h2{font-size:clamp(28px,2.7vw,42px);font-weight:400;line-height:1.05;letter-spacing:-.03em}
+.sa-dash h3{font-size:17px;font-weight:500;line-height:1.3}
+.sa-dash a{color:inherit}
+.sa-dash :focus-visible{outline:2px solid var(--magenta);outline-offset:3px;box-shadow:none}
+.sad-logo{display:block;width:132px;height:auto}
+.sad-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sad-live{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.sad-live i{width:9px;height:9px;border-radius:50%;background:var(--cyan);animation:sad-pulse 2.4s var(--io) infinite}
+.sad-live.off i{background:var(--mute);animation:none}
+@keyframes sad-pulse{50%{box-shadow:0 0 0 7px rgba(0,174,239,.16)}}
+.sad-bar{position:sticky;top:32px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px;padding:12px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.sad-ranges{display:flex;gap:24px;flex-wrap:wrap}
+.sa-dash button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sad-ranges button{padding:8px 0 6px;border-bottom:2px solid transparent;color:var(--mute)}
+.sad-ranges button:hover{color:var(--navy)}
+.sad-ranges button[aria-pressed=true]{color:var(--navy);font-weight:500;border-color:var(--magenta)}
+.sa-dash .sad-refresh{background:var(--navy);color:var(--paper);padding:11px 22px;border-radius:2px;transition:background .3s}
+.sa-dash .sad-refresh:hover{background:var(--magenta)}
+.sa-dash .sad-refresh:disabled{opacity:.6;cursor:default}
+#sad-body{transition:opacity .25s}
+#sad-body[aria-busy=true]{opacity:.55}
+
+.sad-section{padding-top:56px}
+.sad-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:20px}
+.sad-title p{flex-basis:100%;order:3;color:var(--mute);font-size:15px}
+.sad-link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .35s var(--io)}
+.sad-link:hover{background-size:0 1px;background-position:100% 100%;color:var(--navy)}
+
+.sad-tiles{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-block:1px solid var(--line)}
+.sad-tile{display:block;padding:22px 18px 20px;text-decoration:none;border-right:1px solid var(--line);transition:background .25s}
+.sad-tile:first-child{padding-left:0}
+.sad-tile:last-child{border-right:0}
+a.sad-tile:hover{background:var(--soft);box-shadow:inset 0 -3px var(--cyan)}
+a.sad-tile:first-child:hover{padding-left:0}
+.sad-tile b{display:block;font-size:clamp(34px,3.3vw,54px);font-weight:400;line-height:1.05;letter-spacing:-.04em}
+.sad-tile span{display:block;margin-top:6px;font-size:15px}
+.sad-tile small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
+.sad-tile.hot{background:var(--navy);color:var(--paper);padding-left:18px}
+.sad-tile.hot small{color:#e3cfd9}
+.sad-first .sad-tiles{border-top:0}
+
+.sad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-top:36px}
+.sad-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sad-card>h3{padding-bottom:12px}
+.sad-card>h3 small{font-weight:400;font-size:14px;color:var(--mute);margin-left:8px}
+.sad-wide{grid-column:1/-1}
+
+.sad-bars{list-style:none;margin:0;padding:0}
+.sad-bars li{position:relative;margin:0;padding:9px 0 11px;font-size:15px;line-height:1.35}
+.sad-bars div{display:flex;justify-content:space-between;gap:16px}
+.sad-bars div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sad-bars div b{font-weight:500;font-variant-numeric:tabular-nums}
+.sad-bars i{display:block;height:6px;margin-top:6px;border-radius:0 4px 4px 0;background:var(--data);min-width:2px;transform-origin:0 0;animation:sad-grow .7s var(--io)}
+@keyframes sad-grow{from{transform:scaleX(0)}}
+
+.sad-chart{position:relative}
+.sad-chart svg{display:block;width:100%;height:200px;overflow:visible;touch-action:pan-y}
+.sad-chart svg:focus-visible{outline-offset:6px}
+.sad-chart text{font:12px "Inter Tight",Arial,sans-serif;fill:var(--mute)}
+.sad-chart .grid{stroke:var(--line);stroke-width:1}
+.sad-chart .line{fill:none;stroke:var(--data);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sad-chart .area{fill:var(--data);opacity:.1}
+.sad-chart .dot{fill:var(--data);stroke:var(--paper);stroke-width:2}
+.sad-chart .hair{stroke:var(--mute);stroke-width:1}
+.sad-tip{position:absolute;top:0;pointer-events:none;background:var(--navy);color:var(--paper);padding:7px 11px;border-radius:2px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translateX(-50%)}
+.sad-tip b{display:block;font-size:17px;font-weight:500}
+.sad-data{margin-top:8px;font-size:14px;color:var(--mute)}
+.sad-data summary{cursor:pointer;width:max-content}
+.sad-data div{max-height:220px;overflow:auto}
+
+.sad-scroll{overflow-x:auto}
+.sa-dash table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.sa-dash th{font-weight:400;font-size:13px;color:var(--mute);text-align:right;padding:0 0 9px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sa-dash td{text-align:right;padding:12px 0 12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.sa-dash tr>:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+.sa-dash td small{display:block;color:var(--mute);font-size:13px}
+.sa-dash tbody tr:hover td{background:var(--soft)}
+
+.sad-recent a{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
+.sad-recent a:first-of-type{border-top:1px solid var(--line)}
+.sad-recent a:hover{background:var(--soft)}
+.sad-recent b{display:block;font-weight:500}
+.sad-recent small{color:var(--mute);font-size:13px}
+.sad-tag{justify-self:start;font-size:13px;padding:4px 9px;border-radius:2px;background:var(--soft);border:1px solid var(--line)}
+.sa-dash .sad-note{padding:18px 20px;background:var(--soft);border-left:3px solid var(--yellow);font-size:15px;margin-bottom:20px}
+.sa-dash .sad-empty{color:var(--mute);font-size:15px;padding:10px 0}
+
+@media(max-width:1200px){
+  .sad-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sad-tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sad-tile,.sad-tile:first-child{padding-left:16px;border-right:0;border-left:1px solid var(--line);margin-left:-1px;border-bottom:1px solid var(--line);margin-bottom:-1px}
+  .sad-tiles{overflow:hidden}
+  .sad-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:782px){
+  .sa-dash{padding:24px 18px 56px}
+  .sad-bar{top:46px}
+  .sad-ranges{gap:18px}
+  .sad-tiles,.sad-tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sad-grid,.sad-grid.three{grid-template-columns:minmax(0,1fr);gap:36px}
+  .sad-recent a{grid-template-columns:minmax(0,1fr) auto}
+  .sad-recent .sad-tag{grid-column:1/-1}
+  .sad-section{padding-top:44px}
+}
+@media(prefers-reduced-motion:reduce){.sa-dash *{animation:none!important;transition:none!important}}
+.sa-dash .notice{margin:0 0 24px}

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.26.1' );
+define( 'STATEART_VERSION', '1.27.0' );
 
 require get_template_directory() . '/inc/calculator.php';
 require_once get_template_directory() . '/inc/client-reviews.php';
@@ -35,6 +35,7 @@ require get_template_directory() . '/inc/mcp.php';
 require get_template_directory() . '/inc/markdown.php';
 require get_template_directory() . '/inc/page-editor.php';
 require get_template_directory() . '/inc/editor-sync.php';
+require get_template_directory() . '/inc/dashboard.php';
 require get_template_directory() . '/inc/printing-pilot/pilot.php';
 require get_template_directory() . '/inc/visual-editor/editor.php';
 
