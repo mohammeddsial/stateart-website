@@ -59,6 +59,28 @@ $heading = explode( ' in Lahore', $topic['title'] )[0];
 </aside>
 <div class="calc-details">
 <?php endif; ?>
+<?php if ( ! empty( $topic['gallery'] ) ) : ?>
+<?php
+echo stateart_service_gallery( // phpcs:ignore WordPress.Security.EscapeOutput
+	array(
+		'slug'          => get_queried_object()->post_name,
+		'name'          => $topic['breadcrumb_label'] ?? $topic['title'],
+		'gallery'       => $topic['gallery'],
+		'gallery_title' => $topic['gallery_title'],
+	)
+);
+?>
+<?php endif; ?>
+<?php if ( ! empty( $topic['maker'] ) ) : ?>
+<section class="cs-row pad service-guide" id="makers">
+<h2><?php echo esc_html( $topic['maker'][0] ); ?></h2>
+<div class="cs-body"><ul class="sv-list">
+<?php foreach ( $topic['maker'][1] as $detail ) : ?>
+<li><strong><?php echo esc_html( $detail[0] ); ?></strong><br><?php echo esc_html( $detail[1] ); ?></li>
+<?php endforeach; ?>
+</ul></div>
+</section>
+<?php endif; ?>
 <?php if ( ! empty( $topic['project'] ) ) : ?>
 <section class="cs-row pad service-guide">
 <h2>Project reference</h2>
