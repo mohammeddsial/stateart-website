@@ -254,6 +254,10 @@ function stateart_fields() {
 function stateart_mod( $key ) {
 	$f = stateart_fields();
 	$v = get_theme_mod( 'sa_' . $key, isset( $f[ $key ] ) ? $f[ $key ][3] : '' );
+	// The TikTok account was renamed; a saved profile list may still hold the old address.
+	if ( 'seo_social' === $key ) {
+		$v = preg_replace( '#tiktok\.com/@stateartpk\b#', 'tiktok.com/@stateartpakistan', (string) $v );
+	}
 	// A value saved before the copy changed, still equal to an old default, follows the new default.
 	$legacy = array(
 		'intro_title' => array( 'Unlock the potential of your brand. We build brands people trust.' ),
