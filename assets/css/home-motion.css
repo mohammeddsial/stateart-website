@@ -384,6 +384,9 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
    rises over the one before while its picture follows more slowly (parallax). */
 .home .svc-cards .svc-slide{margin-bottom:30vh;margin-bottom:30svh;min-height:0}
 .home .svc-cards .svc-slide:last-child{margin-bottom:0}
+/* the still under each film shows only on phones; elsewhere the film's own poster is enough */
+.home .svc-slide>.svc-still{display:none}
+@media (max-width:900px){.home .svc-cards .svc-slide>.svc-still{display:block}}
 .home .svc-cards::after{height:30vh;height:30svh}
 .home .svc-cards .svc-slide-copy>*{animation:none}
 .home .svc-cards .svc-slide>:is(img,video):not(.svc-fill){transform:translateY(calc(var(--lift,0) * -45%))}
