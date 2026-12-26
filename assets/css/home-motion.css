@@ -387,12 +387,6 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .home .svc-cards::after{height:30vh;height:30svh}
 .home .svc-cards .svc-slide-copy>*{animation:none}
 .home .svc-cards .svc-slide>:is(img,video):not(.svc-fill){transform:translateY(calc(var(--lift,0) * -45%))}
-@supports (animation-timeline:view()){
- @media (prefers-reduced-motion:no-preference){
-  .home .svc-cards .svc-slide>:is(img,video):not(.svc-fill){animation:slide-lift linear both;animation-timeline:--slide;animation-range:entry}
- }
-}
-@keyframes slide-lift{from{transform:translateY(-45%)}to{transform:none}}
 /* case studies: heading screen in pale magenta, ribbons in magenta shades */
 .case-field{position:relative;height:calc(200vh + 600px);margin-bottom:-100vh;background:#fde8f3}
 .case-screen{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fde8f3}

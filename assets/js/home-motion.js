@@ -603,11 +603,11 @@
    const k=Math.max(64/w,36/h);
    brush.drawImage(source,(64-w*k)/2,(36-h*k)/2,w*k,h*k);
   };
-  const paint=()=>draw(media,media.videoWidth,media.videoHeight);
+  /* a phone keeps the blur of the still: repainting it from the film is heavy, and Safari can hand back an empty frame */
+  const paint=()=>{if(!phone.matches)draw(media,media.videoWidth,media.videoHeight)};
   media.addEventListener('loadeddata',paint);
-  /* repainting a full-screen blur four times a second is too much for a phone */
-  media.addEventListener('timeupdate',()=>{if(!phone.matches)paint()});
-  media.addEventListener('still',({detail})=>{if(media.readyState<2)draw(detail,detail.naturalWidth,detail.naturalHeight)});
+  media.addEventListener('timeupdate',paint);
+  media.addEventListener('still',({detail})=>{if(phone.matches||media.readyState<2)draw(detail,detail.naturalWidth,detail.naturalHeight)});
  });
  if(panels.length&&!reduced.matches){
   const stack=panels[0].parentElement,clamp=v=>Math.max(0,Math.min(1,v));
@@ -629,21 +629,20 @@
   };
   addEventListener('scroll',open,{passive:true});
   addEventListener('resize',open);
-  /* phones: each card slides over the one before and its picture follows more slowly. The
-     browser runs that from CSS; this only stands in where scroll timelines are missing. */
-  const scripted=!CSS.supports('animation-timeline:view()');
+  /* phones: each card slides over the one before and its picture follows more slowly. Only
+     the picture is scripted; a CSS scroll timeline leaves films drawn out of place in Safari. */
   let queued=false;
   const lift=()=>{
    queued=false;
    if(!phone.matches)return;
    panels.forEach(panel=>panel.style.setProperty('--lift',clamp(panel.getBoundingClientRect().top/innerHeight).toFixed(3)));
   };
-  if(scripted)addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(lift)}},{passive:true});
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(lift)}},{passive:true});
   const arrange=()=>{
    stack.classList.toggle('svc-dot',!phone.matches);
    stack.classList.toggle('svc-cards',phone.matches);
    if(phone.matches)panels.forEach(panel=>[panel,panel.querySelector('.svc-slide-copy')].forEach(part=>part?.removeAttribute('style')));
-   if(scripted)lift();
+   lift();
    open();
   };
   phone.addEventListener('change',arrange);
