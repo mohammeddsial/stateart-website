@@ -29,7 +29,7 @@ assert.equal(normal.quotes[0].total,5025);
  for(const width of [390,1440]){
   const p=await b.newPage({viewport:{width,height:844},isMobile:width<500,serviceWorkers:'block'});
   p.setDefaultTimeout(14000);
-  const errors=[];let offline=false,fail=false,slow=false,seen=0;
+  const errors=[];let list=published,offline=false,fail=false,slow=false,seen=0;
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -37,7 +37,7 @@ assert.equal(normal.quotes[0].total,5025);
    if(u.pathname.endsWith('/estimator/'))return route.fulfill({contentType:'text/html; charset=utf-8',body:u.pathname.startsWith('/urdu/')?ur:en});
    if(u.pathname.startsWith('/wp-json/')){
     assert(!req.headers().referer&&!req.headers().cookie&&!u.href.includes('private'));
-    if(u.pathname.endsWith('/quotation-rates'))return offline?route.abort():route.fulfill({json:published});
+    if(u.pathname.endsWith('/quotation-rates'))return offline?route.abort():route.fulfill({json:list});
     assert(u.pathname.endsWith('/print-estimate'));
     assert.deepEqual([...u.searchParams.keys()].sort(),['copies','designs','product','spec']);
     const fields=JSON.parse(u.searchParams.get('spec'));
@@ -55,6 +55,7 @@ assert.equal(normal.quotes[0].total,5025);
    }
    return route.abort();
   });
+  const request=lang=>lang==='ur'?'قیمت درخواست پر':'on request';
   const amount=(selector,part)=>p.waitForFunction(([s,v])=>document.querySelector(s)?.textContent.includes(v),[selector,part]);
   const select=async id=>{await p.selectOption('#service',id,{force:true});};
   for(const lang of ['en','ur']){
@@ -93,6 +94,33 @@ assert.equal(normal.quotes[0].total,5025);
    await p.fill('#fW','3');await p.fill('#fH','2');await p.fill('#fQ','2');
    await amount('#fCost','868.2');
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   // Types replace the general rate. A type without a rate is never priced from another type.
+   list={mode:'live',printProducts:[],rates:{flex:{unit:'sq_ft',rate:72.35},'flex:star':{unit:'sq_ft',rate:55},
+     'smd:indoor-2.5':{unit:'sq_ft',rate:22000},'smd:outdoor-10':{unit:'sq_ft',rate:8500},
+     '3d-sign-boards':{unit:'sq_ft',rate:4000},'3d-sign-boards:standard':{unit:'sq_ft',rate:3750},'3d-sign-boards:standard-lit':{unit:'sq_ft',rate:6250}}};
+   await p.evaluate(()=>window.dispatchEvent(new Event('online')));
+   await p.click('#fT [data-k=star]');await amount('#fCost','660');
+   await p.click('#fT [data-k=backlit]');await amount('#fCost',request(lang));
+   assert(!/Rs/.test(await p.innerText('#fCost')));
+   await select('smd');
+   await p.click('#sM [data-k=indoor]');await p.fill('#sW','3.2');await p.fill('#sH','1.44');await amount('#sCost','1,091,');
+   await p.selectOption('#sP','4');await amount('#sCost',request(lang));
+   await p.click('#sM [data-k=rental]');await amount('#sCost',request(lang));
+   await p.click('#sM [data-k=outdoor]');await amount('#sCost',request(lang));
+   await p.selectOption('#sP','10');await amount('#sCost','Rs');
+   await select('3d-sign-boards');
+   await p.fill('#projectFields [name=width]','10');await p.fill('#projectFields [name=height]','2');
+   await amount('#estimateCost','75,000');
+   await p.selectOption('#projectFields [name=lighting]','1');await amount('#estimateCost','125,000');
+   await p.selectOption('#materialChoice','premium');await amount('#estimateCost',request(lang));
+   list={mode:'off',rates:{},printProducts:[]};
+   await p.evaluate(()=>window.dispatchEvent(new Event('online')));
+   await select('smd');await amount('#sCost',request(lang));
+   await select('packaging');await amount('#estimateCost',request(lang));
+   await select('printing');await p.selectOption('#printProduct','letterhead');
+   assert(!/Rs/.test(await p.innerText('.pp-headline')));
+   list=published;await p.evaluate(()=>window.dispatchEvent(new Event('online')));
+   await select('flex');await p.click('#fT [data-k=normal]');await amount('#fCost','868.2');
    offline=true;await p.evaluate(()=>window.dispatchEvent(new Event('online')));
    await amount('#fCost',lang==='ur'?'نمونہ':'Sample');
    offline=false;await p.evaluate(()=>window.dispatchEvent(new Event('online')));

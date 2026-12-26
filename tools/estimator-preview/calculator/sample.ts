@@ -4,6 +4,7 @@ import {calculateQuote,defaults} from '../lib/calculateQuote';
 
 const catalog=card as Card;
 const service=(id:string)=>catalog.services.find(s=>s.id===id)!;
+export const firstMaterial=(id:string)=>service(id)?.materials[0]?.id;
 const round=(value:number)=>Math.round((value+Number.EPSILON)*100)/100;
 const money=(n:number)=>'Rs '+n.toLocaleString('en-PK',{maximumFractionDigits:2});
 type Job={copies:number;designs:number;spec:Record<string,string>};
@@ -83,16 +84,12 @@ export function createSamplePricing(options:(slug:string)=>Choices,locale:()=>Lo
         cheaperCopies=result.nudge.quantity;
       }
     }else{
-      // Only a per-item example is available for the remaining print formats.
-      base=quantity*20;
-      extras=0;
+      // One flat amount cannot stand for a flyer, a pad of 100 sheets and a notebook.
+      return null;
     }
     extras+=addonCost(s,choice,quantity,0);
     const result=sampleBreakdown(base,extras,locale());
-    const note=sheet?t('Per design','Har design','فی ڈیزائن')+' · '+usage:
-      t('Flat sample rate per item. Stock and finishing require review.',
-        'Har item ka misali rate. Kaghaz aur finishing ki tasdeeq baqi hai.',
-        'فی عدد نمونہ ریٹ۔ کاغذ اور فنشنگ کی قیمت کی تصدیق باقی ہے۔');
+    const note=t('Per design','Har design','فی ڈیزائن')+' · '+usage;
     return result?{...result,copies,quantity,unit:round(result.total/quantity),note,cheaperCopies}:null;
   }
   return {measured,print};

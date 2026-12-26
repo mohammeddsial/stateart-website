@@ -140,6 +140,32 @@ $options['stateart_quote_prices']['live'] = array(
 check_print( array( 'flex' => array( 'unit' => 'sq_ft', 'rate' => 72.35 ) ) === (array) stateart_rate_data()['rates'], 'Only valid customer fields can leave WordPress' );
 $options['stateart_quote_prices']['live'] = stateart_rate_examples();
 check_print( 26 === count( (array) stateart_rate_data()['rates'] ), 'All published units must pass validation' );
+// Types: optional rows under a service, exported empty and never required.
+$csv_rates = static function ( $lines ) {
+	$file = fopen( 'php://temp', 'w+' );
+	foreach ( $lines as $line ) fputcsv( $file, $line, ',', '"', '' );
+	rewind( $file );
+	return stateart_rate_parse_csv( $file );
+};
+$template = stateart_rate_csv( stateart_rate_examples() );
+check_print( stateart_rate_examples() == $csv_rates( $template ), 'Template with empty types must import' );
+$old = array_values( array_filter( $template, static fn( $row ) => ! str_contains( $row[0], ':' ) ) );
+check_print( 27 === count( $old ) && 26 === count( $csv_rates( $old ) ), 'The original 26-row file must still import' );
+$tree = $template;
+foreach ( $tree as &$row ) if ( 'flex:star' === $row[0] ) $row[2] = '55';
+unset( $row );
+$parsed = $csv_rates( $tree );
+check_print( 55.0 === $parsed['flex:star']['rate'] && ! isset( $parsed['flex:normal'] ), 'Only priced types are stored' );
+check_print( 55.0 === array_column( stateart_rate_csv( $parsed ), 2, 0 )['flex:star'], 'Export keeps type rates' );
+foreach ( array( array( 'flex:gold', 'sq_ft', '5' ), array( 'flex:star', 'sq_m', '5' ), array( 'flex:star', 'sq_ft', '-5' ), array( 'flex:star', 'sq_ft', '' ) ) as $bad_row ) {
+	check_print( false === $csv_rates( array_merge( $template, array( $bad_row ) ) ), 'Reject unknown, repeated or invalid types' );
+}
+$empty_service = $template;
+foreach ( $empty_service as &$row ) if ( 'flex' === $row[0] ) $row[2] = '';
+unset( $row );
+check_print( false === $csv_rates( $empty_service ), 'A service needs a general rate' );
+$options['stateart_quote_prices'] = array( 'live' => $parsed );
+check_print( 27 === count( (array) stateart_rate_data()['rates'] ), 'Published types reach the estimator' );
 unset( $options['stateart_quote_prices'] );
 check_print( 'quotation-rates' === $print_hooks['litespeed_control_set_nocache'] && 'no-cache' === $rates_response->headers['X-LiteSpeed-Cache-Control'], 'Skip server-side rate cache' );
 $route = $routes['stateart/v1/print-estimate'];

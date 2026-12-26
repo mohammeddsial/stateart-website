@@ -149,7 +149,7 @@ seg('fUnit',u=>{const k=toFt[fUnitPrev]/toFt[u];['fW','fH'].forEach(i=>{const v=
 function calcF(){
  const u=segVal('fUnit'),w=num('fW')*toFt[u],h=num('fH')*toFt[u],q=Math.max(1,Math.round(num('fQ'))||1);
  const each=w*h,tot=each*q;
- const price=pricing.measured('flex','sq ft',tot,q,fType==='vinyl'?'vinyl':'flex');
+ const price=pricing.measured('flex','sq ft',tot,q,fType==='vinyl'?'vinyl':'flex',{},fType);
  $('fTot').innerHTML=fmt(tot)+'<small>'+calcLabel('sq ft')+'</small>';
  $('fSub').textContent=calcNumber(q+' × '+fmt(each))+' '+calcLabel('sq ft')+'  ('+calcNumber(fmt(w)+' × '+fmt(h))+' '+calcLabel('ft')+')';
  $('fEach').textContent=fmt(each);
@@ -196,7 +196,7 @@ function calcS(){
  $('sSub').textContent=calcNumber(cols+' × '+rows+(q>1?' × '+q:'')+' = '+(cols*rows*q))+' '+t('cabs')+(q>1?' ('+q+' '+calcLabel('screens')+')':'')+' · '+calcNumber(cw+'×'+ch)+' '+calcLabel('mm');
  $('sRes').textContent=fmt(px,0)+' × '+fmt(py,0);
  const a=aw*ah/1e6*q;$('sArea').textContent=fmt(a)+' '+calcLabel('m²');$('sAreaFt').textContent=fmt(a*M2FT,0)+' '+calcLabel('sq ft')+' · ';
- const price=pricing.measured('smd','m²',a,q,sModel==='outdoor'?'premium':'standard');
+ const price=pricing.measured('smd','m²',a,q,sModel==='outdoor'?'premium':'standard',{},sModel==='rental'?'rental':sModel+'-'+p);
  $('sCost').hidden=!price;
  $('sCost').textContent=price?.display || '';
  $('sRatio').textContent=ratio(aw,ah);

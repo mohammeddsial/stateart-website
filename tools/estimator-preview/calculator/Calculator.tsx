@@ -262,10 +262,10 @@ function Calculator(){
   const pane=id==='flex'||id==='smd'?id:'project';
   return <>
     {!embedded && <ToolHeader calculator urdu={urdu}>
-      <a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'} lang={urdu?'en':'ur'} dir={urdu?'ltr':'rtl'}><span>{urdu?'English':'اردو'}</span></a>
+      <a id="calcLocale" href={urdu?'/estimator/':'/urdu/estimator/'} lang={urdu?'en':'ur'} dir={urdu?'ltr':'rtl'}><span>{urdu?'English':'اردو'}</span></a>
       <button id="lang" type="button" hidden={urdu}>Roman Urdu</button>
     </ToolHeader>}
-    {embedded && <div hidden><a id="calcLocale" href={urdu?'/calculator/':'/urdu/calculator/'}>Language</a><button id="lang"/></div>}
+    {embedded && <div hidden><a id="calcLocale" href={urdu?'/estimator/':'/urdu/estimator/'}>Language</a><button id="lang"/></div>}
     <main id="calculator" className="sa-wrap" data-pane={pane}>
       {!embedded && <ToolIntro calculator urdu={urdu}>
         <h1>{urdu?selection.title:<>Stateart Smart <span>Estimator</span></>}</h1>
