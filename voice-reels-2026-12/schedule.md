@@ -24,3 +24,10 @@ X captions: Urdu from x-captions.md, English from the "X" block in captions-en.m
 | 16 | Sat 2 Jan 2027 | 7:00 PM | Urdu | d13-sculptures-voice.mp4 | captions.md, d13 |
 | 17 | Sun 3 Jan 2027 | 11:00 AM | Urdu | d14-howwework-voice.mp4 | captions.md, d14 |
 | 18 | Sun 3 Jan 2027 | 7:00 PM | English | d14-howwework-en.mp4 | captions-en.md, d14 |
+
+Extra: New Year events in Lahore (owner approved 26 Dec)
+
+| Date | Time (PKT) | Language | File | Caption source |
+|---|---|---|---|---|
+| Mon 28 Dec 2026 | 2:00 PM | Urdu | ev-lahore-voice.mp4 | captions-events.md, Urdu |
+| Tue 29 Dec 2026 | 2:00 PM | English | ev-lahore-en.mp4 | captions-events.md, English |
