@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "src": "^/sw\\.js$", "headers": { "Cache-Control": "no-store" }, "dest": "/retire-sw.js" },
+    { "src": "^/(?:index\\.html)?$", "status": 307, "headers": { "Location": "/estimator/", "Cache-Control": "no-store" } },
+    { "src": "^/urdu/?$", "status": 307, "headers": { "Location": "/urdu/estimator/", "Cache-Control": "no-store" } },
+    { "src": "^/((?:urdu/)?estimator)$", "status": 308, "headers": { "Location": "/$1/" } },
+    { "src": "^/((?:urdu/)?estimator/.*)$", "headers": { "X-Robots-Tag": "noindex" }, "dest": "https://stateart.pk/$1" },
+    { "src": "^/(wp-json/stateart/v1/(?:quotation-rates|print-estimate|quote-chat))/?$", "headers": { "Cache-Control": "no-store" }, "dest": "https://stateart.pk/$1" },
+    { "src": "^/((?:urdu/)?contact/?)$", "status": 307, "headers": { "Location": "https://stateart.pk/$1" } },
+    { "handle": "filesystem" },
+    { "src": "^/(.*)$", "status": 307, "headers": { "Location": "https://stateart.pk/$1" } }
+  ]
+}
