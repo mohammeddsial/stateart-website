@@ -103,7 +103,10 @@ function stateart_campaign_links( $source ) {
 function stateart_topic_guides( $slug ) {
     $guides = array(
         'smd-screens' => array( 'smd-screen-rental-lahore-checklist', 'smd-screen-size-for-events-lahore' ),
-        'exhibition-stall-fabrication' => array( 'exhibition-stall-planning-lahore' ),
+        'exhibition-stall-fabrication' => array( 'exhibition-stall-planning-lahore', 'exhibition-stall-cost-lahore' ),
+        'billboard-advertising' => array( 'billboard-advertising-rates-lahore' ),
+        'retail-branding' => array( 'shopfront-makeover-gulberg-mm-alam-road' ),
+        'brand-activations' => array( 'corporate-event-staging-dha-cantt' ),
         'flex-printing' => array( 'flex-banner-design-checklist-lahore', 'flex-printing-square-feet-cost-lahore' ),
     );
     foreach ( $guides[ $slug ] ?? array() as $name ) {

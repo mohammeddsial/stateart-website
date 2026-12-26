@@ -6,6 +6,8 @@ function add_action( ...$args ) {}
 function get_template_directory() { return dirname( __DIR__ ); }
 function get_template_directory_uri() { return 'https://example.test/wp-content/themes/stateart'; }
 function home_url( $path = '' ) { return 'https://example.test' . $path; }
+define( 'OBJECT', 'OBJECT' );
+function get_page_by_path( ...$args ) { return null; }
 function guide_assert( $condition, $why ) {
 	if ( ! $condition ) {
 		throw new RuntimeException( $why );
@@ -15,12 +17,16 @@ require get_template_directory() . '/inc/journal.php';
 require get_template_directory() . '/inc/localize.php';
 require get_template_directory() . '/inc/page-editor.php';
 require get_template_directory() . '/inc/visual-editor/model.php';
-$slugs = array( 'smd-screen-size-for-events-lahore', 'flex-printing-square-feet-cost-lahore', 'shop-signage-site-survey-lahore', 'business-card-printing-prices-lahore', 'smd-screen-rental-lahore-checklist', 'exhibition-stall-planning-lahore', 'flex-banner-design-checklist-lahore' );
+$slugs = array( 'smd-screen-size-for-events-lahore', 'flex-printing-square-feet-cost-lahore', 'shop-signage-site-survey-lahore', 'business-card-printing-prices-lahore', 'smd-screen-rental-lahore-checklist', 'exhibition-stall-planning-lahore', 'flex-banner-design-checklist-lahore', 'ramadan-decor-lighting-lahore', 'exhibition-stall-cost-lahore', 'billboard-advertising-rates-lahore', 'architectural-scale-models-lahore', 'shopfront-makeover-gulberg-mm-alam-road', 'corporate-event-staging-dha-cantt', 'printing-packaging-mcleod-road-royal-park' );
 // These show photographs of finished work, so they carry no mockup credit.
-$photo_guides = array( 'smd-screen-rental-lahore-checklist', 'exhibition-stall-planning-lahore', 'flex-banner-design-checklist-lahore' );
+$photo_guides = array( 'smd-screen-rental-lahore-checklist', 'exhibition-stall-planning-lahore', 'flex-banner-design-checklist-lahore', 'ramadan-decor-lighting-lahore', 'exhibition-stall-cost-lahore', 'billboard-advertising-rates-lahore', 'architectural-scale-models-lahore' );
 $seeds = stateart_journal_seeds();
 foreach ( $slugs as $slug ) {
 	list( $title, $excerpt ) = $seeds[ $slug ];
+	if ( isset( $seeds[ $slug ][2] ) ) {
+		$day = gmdate( 'D H:i', strtotime( $seeds[ $slug ][2] . ' UTC' ) );
+		guide_assert( in_array( $day, array( 'Tue 05:00', 'Wed 05:00' ), true ), $slug . ' publishing time' );
+	}
 	$body = stateart_journal_seed_html( get_template_directory() . '/assets/data/posts/' . $slug . '.html' );
 	guide_assert( mb_strlen( $excerpt ) <= 155 && mb_strlen( $title ) <= 55, $slug . ' metadata' );
 	guide_assert( ! str_contains( $body, '{{' ) && ! preg_match( '~<script|<style|<h1| style=~i', $body ), $slug . ' HTML' );
@@ -46,4 +52,4 @@ foreach ( $slugs as $slug ) {
 }
 $untouched = '<div class="jr-body pad"><p>A different article.</p><details lang="ur"><summary>Urdu</summary></details></div>';
 guide_assert( $untouched === stateart_ur_guide_body( $untouched ), 'Unrelated post changed.' );
-echo "PASS 7 bilingual guide seeds, image and text controls, language links, layout and unrelated articles.\n";
+echo 'PASS ' . count( $slugs ) . " bilingual guide seeds, image and text controls, language links, layout and unrelated articles.\n";

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the setup again (it only adds what is missing). */
-define( 'STATEART_JOURNAL_VER', '3' );
+define( 'STATEART_JOURNAL_VER', '4' );
 
 /** Area pages by slug, from assets/data/areas.json. */
 function stateart_areas() {
@@ -27,7 +27,7 @@ function stateart_areas() {
 	return $areas;
 }
 
-/** First posts: slug => title, excerpt. The text is in assets/data/posts/<slug>.html. */
+/** First posts: slug => title, excerpt and, for a scheduled post, its UTC publishing time. The text is in assets/data/posts/<slug>.html. */
 function stateart_journal_seeds() {
 	return array(
 		'3d-sign-board-price-lahore'    => array(
@@ -66,6 +66,42 @@ function stateart_journal_seeds() {
 			'How to Prepare a Flex Banner Design for Print',
 			'Check a flex banner design before printing: frame size, letter height, photo quality, file type and eyelets. A short checklist for Lahore shops.',
 		),
+		// 05:00 UTC is 10:00 in Lahore.
+		'ramadan-decor-lighting-lahore' => array(
+			'Ramadan Decor in Lahore: What to Order and When',
+			'Plan Ramadan 2027 decor in Lahore: order dates, what each feature needs, a running-power sum and how to reuse the display for Eid.',
+			'2026-12-29 05:00:00',
+		),
+		'exhibition-stall-cost-lahore' => array(
+			'Exhibition Stall Cost in Lahore: Budget Guide',
+			'What an exhibition stall costs in Lahore: base estimates for 3 × 3 m and 6 × 3 m stalls, extras to ask about and the 2027 Expo Centre dates.',
+			'2026-12-30 05:00:00',
+		),
+		'billboard-advertising-rates-lahore' => array(
+			'Billboard Rates in Lahore: 2027 Guide',
+			'Published monthly billboard and LED screen rates in Lahore, what printing adds and how to compare two sites before you book in 2027.',
+			'2027-01-05 05:00:00',
+		),
+		'architectural-scale-models-lahore' => array(
+			'Architectural Models in Lahore: Choosing a Scale',
+			'Choose the scale, base size and lighting for a property model in Lahore, with worked sizes and lessons from the Lahore Sky stand.',
+			'2027-01-12 05:00:00',
+		),
+		'shopfront-makeover-gulberg-mm-alam-road' => array(
+			'Gulberg and MM Alam Road Shopfront Makeovers',
+			'Plan a shopfront makeover in Gulberg or on MM Alam Road: what to change first, plaza and PHA checks and a night-fitting plan.',
+			'2027-01-19 05:00:00',
+		),
+		'corporate-event-staging-dha-cantt' => array(
+			'Corporate Event Staging in DHA and Cantt, Lahore',
+			'Plan a corporate event or brand activation in DHA or Lahore Cantt: venue access, stage and text sizes, sampling numbers and a setup timeline.',
+			'2027-01-20 05:00:00',
+		),
+		'printing-packaging-mcleod-road-royal-park' => array(
+			'Printing Near McLeod Road and Royal Park: A Guide',
+			'Getting print or packaging done near McLeod Road or Royal Park, Lahore: what to carry, how to compare quotes and how to approve a proof.',
+			'2027-02-02 05:00:00',
+		),
 	);
 }
 
@@ -101,7 +137,7 @@ function stateart_journal_setup() {
 	stateart_ensure_page( 'urdu', 'لاہور میں سائن بورڈ اور پرنٹنگ', 0, 'page-urdu.php' );
 
 	foreach ( stateart_journal_seeds() as $slug => $seed ) {
-		stateart_journal_seed_post( $slug, $seed[0], $seed[1] );
+		stateart_journal_seed_post( $slug, $seed[0], $seed[1], $seed[2] ?? '' );
 	}
 }
 
@@ -124,18 +160,20 @@ function stateart_journal_seed_html( $file ) {
 	);
 }
 
-/** Adds one starter post, once. */
-function stateart_journal_seed_post( $slug, $title, $excerpt ) {
+/** Adds one starter post, once. With a UTC time in the future, WordPress publishes it at that time. */
+function stateart_journal_seed_post( $slug, $title, $excerpt, $date_gmt = '' ) {
 	$file = get_template_directory() . '/assets/data/posts/' . $slug . '.html';
 	if ( get_page_by_path( $slug, OBJECT, 'post' ) || get_option( 'stateart_made_post_' . $slug ) || ! is_readable( $file ) ) {
 		return;
 	}
 	$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'fields' => 'ID' ) );
+	$later  = $date_gmt && strtotime( $date_gmt . ' UTC' ) > time();
+	$dates  = $date_gmt ? array( 'post_date_gmt' => $date_gmt, 'post_date' => get_date_from_gmt( $date_gmt ) ) : array();
 	$id     = wp_insert_post(
 		wp_slash(
-			array(
+			$dates + array(
 				'post_type'      => 'post',
-				'post_status'    => 'publish',
+				'post_status'    => $later ? 'future' : 'publish',
 				'post_title'     => $title,
 				'post_name'      => $slug,
 				'post_excerpt'   => $excerpt,
@@ -152,7 +190,44 @@ function stateart_journal_seed_post( $slug, $title, $excerpt ) {
 		return;
 	}
 	update_option( 'stateart_made_post_' . $slug, 1, false );
+	if ( $later ) {
+		$queue        = (array) get_option( 'stateart_scheduled_posts', array() );
+		$queue[ $id ] = strtotime( $date_gmt . ' UTC' );
+		update_option( 'stateart_scheduled_posts', $queue );
+	}
 }
+
+/* WordPress can miss a publishing time on a quiet site. The next visit then publishes the post. Dates the owner changes are kept. */
+add_action(
+	'init',
+	function () {
+		$queue = (array) get_option( 'stateart_scheduled_posts', array() );
+		$due   = array_filter(
+			$queue,
+			function ( $time ) {
+				return $time <= time();
+			}
+		);
+		if ( ! $due ) {
+			return;
+		}
+		update_option( 'stateart_scheduled_posts', array_diff_key( $queue, $due ) );
+		foreach ( array_keys( $due ) as $id ) {
+			check_and_publish_future_post( $id );
+		}
+	},
+	60
+);
+
+/* Lists, the sitemap and the Urdu copy change when a scheduled post goes live, so the page cache starts again. */
+add_action(
+	'future_to_publish',
+	function ( $post ) {
+		if ( 'post' === $post->post_type ) {
+			do_action( 'litespeed_purge_all' );
+		}
+	}
+);
 
 /* Older guides link to the former calculator address. Point them straight at the estimator. */
 add_filter(

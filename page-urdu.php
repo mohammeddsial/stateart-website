@@ -42,6 +42,13 @@ $sa_seeds    = array(
 	'flex-banner-design-checklist-lahore' => 'فلیکس بینر کا ڈیزائن چھپائی کے لیے کیسے تیار کریں',
 	'smd-screen-rental-lahore-checklist' => 'ایس ایم ڈی اسکرین کرائے پر لینے سے پہلے کیا دیکھیں',
 	'exhibition-stall-planning-lahore' => 'نمائش کے اسٹال کی منصوبہ بندی کیسے کریں',
+	'ramadan-decor-lighting-lahore' => 'لاہور میں رمضان کی سجاوٹ: کیا اور کب آرڈر کریں؟',
+	'exhibition-stall-cost-lahore' => 'لاہور میں نمائش کے اسٹال کا خرچ: بجٹ کی گائیڈ',
+	'billboard-advertising-rates-lahore' => 'لاہور میں بل بورڈ کے ریٹ: 2027 کی گائیڈ',
+	'architectural-scale-models-lahore' => 'لاہور میں عمارت کا ماڈل: صحیح اسکیل کیسے چنیں؟',
+	'shopfront-makeover-gulberg-mm-alam-road' => 'گلبرگ اور ایم ایم عالم روڈ پر دکان کا نیا انداز',
+	'corporate-event-staging-dha-cantt' => 'ڈی ایچ اے اور کینٹ لاہور میں کارپوریٹ تقریب کا اسٹیج',
+	'printing-packaging-mcleod-road-royal-park' => 'میکلوڈ روڈ اور رائل پارک کے قریب پرنٹنگ کی گائیڈ',
 );
 $sa_phone    = trim( (string) stateart_mod( 'seo_phone' ) );
 ?>
