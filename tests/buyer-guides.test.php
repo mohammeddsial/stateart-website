@@ -6,6 +6,8 @@ function add_action( ...$args ) {}
 function get_template_directory() { return dirname( __DIR__ ); }
 function get_template_directory_uri() { return 'https://example.test/wp-content/themes/stateart'; }
 function home_url( $path = '' ) { return 'https://example.test' . $path; }
+define( 'OBJECT', 'OBJECT' );
+function get_page_by_path( ...$args ) { return null; }
 function guide_assert( $condition, $why ) {
 	if ( ! $condition ) {
 		throw new RuntimeException( $why );
