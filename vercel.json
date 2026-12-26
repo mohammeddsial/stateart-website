@@ -1,67 +1,9 @@
 {
-  "routes": [
-    {
-      "src": "^/\\.well-known/mcp/server-card\\.json$",
-      "headers": {
-        "Access-Control-Allow-Origin": "*"
-      },
-      "continue": true
-    },
-    {
-      "src": "^/(?:[a-z0-9-]+/)*[a-z0-9-]*$",
-      "headers": {
-        "Vary": "Accept"
-      },
-      "continue": true
-    },
-    {
-      "src": "^/$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown; ?q=0.*"
-        }
-      ],
-      "headers": {
-        "Content-Type": "text/markdown; charset=utf-8",
-        "Vary": "Accept",
-        "X-Robots-Tag": "noindex"
-      },
-      "dest": "/index.md"
-    },
-    {
-      "src": "^/((?:[a-z0-9-]+/)*[a-z0-9-]+)/?$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown; ?q=0.*"
-        }
-      ],
-      "headers": {
-        "Content-Type": "text/markdown; charset=utf-8",
-        "Vary": "Accept",
-        "X-Robots-Tag": "noindex"
-      },
-      "dest": "/$1/index.md"
-    },
-    {
-      "handle": "filesystem"
-    }
+  "redirects": [
+    { "source": "/case-studies/:slug(almasraf|creative-design|digital-marketing|media-planning|pakistan-army-gujranwala-cantt|pr-services|prow|rta|tv-production|wasl){/}?", "destination": "https://stateart.pk/case-studies/", "permanent": false },
+    { "source": "/urdu/case-studies/pakistan-army-gujranwala-cantt{/}?", "destination": "https://stateart.pk/urdu/case-studies/", "permanent": false },
+    { "source": "/:page(glass-preview/?|style-guide\\.html|index\\.html)", "destination": "https://stateart.pk/", "permanent": false },
+    { "source": "/", "destination": "https://stateart.pk/", "permanent": false },
+    { "source": "/:path((?!assets/|img/).*)", "destination": "https://stateart.pk/:path", "permanent": false }
   ]
 }
