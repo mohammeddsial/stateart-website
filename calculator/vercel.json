@@ -1,4 +1,10 @@
 {
+  "functions": {
+    "api/live.js": {
+      "includeFiles": "fallback/**",
+      "maxDuration": 45
+    }
+  },
   "routes": [
     {
       "src": "^/sw\\.js$",
@@ -32,21 +38,11 @@
     },
     {
       "src": "^/((?:urdu/)?estimator/.*)$",
-      "headers": {
-        "X-Robots-Tag": "noindex",
-        "x-vercel-enable-rewrite-caching": "1",
-        "Vercel-CDN-Cache-Control": "public, s-maxage=300, stale-while-revalidate=604800, stale-if-error=604800"
-      },
-      "dest": "https://stateart.pk/$1"
+      "dest": "/api/live?file=$1"
     },
     {
-      "src": "^/(wp-json/stateart/v1/quotation-rates)/?$",
-      "headers": {
-        "Cache-Control": "no-store",
-        "x-vercel-enable-rewrite-caching": "1",
-        "Vercel-CDN-Cache-Control": "public, s-maxage=60, stale-while-revalidate=86400, stale-if-error=86400"
-      },
-      "dest": "https://stateart.pk/$1"
+      "src": "^/wp-json/stateart/v1/quotation-rates/?$",
+      "dest": "/api/live?file=rates"
     },
     {
       "src": "^/(wp-json/stateart/v1/(?:print-estimate|quote-chat))/?$",
