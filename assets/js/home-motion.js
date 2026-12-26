@@ -689,6 +689,9 @@
     const still=new Image();
     still.onload=()=>film.dispatchEvent(new CustomEvent('still',{detail:still}));
     film.poster=still.src=film.dataset.poster;
+    /* Safari drops the still as soon as play is asked for, even with nothing loaded; keep one behind the film */
+    still.className='svc-still';still.alt='';
+    film.before(still);
    });
   });
   stills.observe(panels[0].parentElement);
