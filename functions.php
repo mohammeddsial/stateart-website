@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STATEART_VERSION', '1.29.0' );
+define( 'STATEART_VERSION', '1.29.1' );
 
 require get_template_directory() . '/inc/calculator.php';
 require_once get_template_directory() . '/inc/client-reviews.php';

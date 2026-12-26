@@ -75,6 +75,8 @@
 .ur-end h2{font-size:clamp(28px,3.4vw,50px);font-weight:600;line-height:2;margin:0}
 
 @media (max-width:760px){
+  .jr-body table{font-size:15px}
+  .jr-body th,.jr-body td{min-width:68px;padding-right:12px}
  .jr-item,.jr-item:first-child,.ar-needs>div,.ar-index article,.ar-work{grid-template-columns:minmax(0,1fr)}
  .jr-item{gap:20px}
  .journal .cs-row{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:44px;padding-bottom:44px}
