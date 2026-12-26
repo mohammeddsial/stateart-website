@@ -150,7 +150,7 @@ foreach ( $slides as $n => $slide ) :
 	$video = '.mp4' === substr( $src, -4 ); ?>
   <article class="svc-slide<?php echo $slide[4] && $slide[4][1] ? ' tall' : ''; ?>">
 <?php if ( $video ) : ?>
-    <video src="<?php echo esc_url( $src ); ?>#t=0.1" data-poster="<?php echo esc_url( substr( $src, 0, -4 ) . '.webp' ); ?>" data-lite="<?php echo esc_url( substr( $src, 0, -4 ) . '-lite.mp4' ); ?>#t=0.1" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video src="<?php echo esc_url( $src ); ?>" data-poster="<?php echo esc_url( substr( $src, 0, -4 ) . '.webp' ); ?>" data-lite="<?php echo esc_url( substr( $src, 0, -4 ) . '-lite.mp4' ); ?>" muted loop playsinline preload="none" aria-hidden="true"></video>
 <?php else : ?>
     <img src="<?php echo esc_url( $src ); ?>" alt="" loading="lazy" data-no-lazy="1">
 <?php endif; ?>
