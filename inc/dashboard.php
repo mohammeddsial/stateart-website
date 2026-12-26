@@ -31,6 +31,7 @@ add_action( 'admin_enqueue_scripts', static function ( $hook ) {
 			array(
 				'site'   => esc_url_raw( rest_url( 'stateart/v1/dashboard' ) ),
 				'google' => esc_url_raw( rest_url( 'stateart/v1/dashboard/google' ) ),
+				'words'  => esc_url_raw( rest_url( 'stateart/v1/dashboard/keywords' ) ),
 				'nonce'  => wp_create_nonce( 'wp_rest' ),
 			),
 			JSON_HEX_TAG | JSON_HEX_AMP
@@ -87,6 +88,15 @@ add_action( 'rest_api_init', static function () {
 		'permission_callback' => $allowed,
 		'callback'            => static function ( $request ) {
 			return stateart_dash_response( stateart_dash_site( $request['days'] ) );
+		},
+	) );
+	register_rest_route( 'stateart/v1', '/dashboard/keywords', array(
+		'methods'             => 'POST',
+		'permission_callback' => $allowed,
+		'args'                => array( 'keywords' => array( 'required' => true, 'type' => 'string', 'maxLength' => 4000 ) ),
+		'callback'            => static function ( $request ) {
+			update_option( 'stateart_dash_keywords', stateart_dash_clean_keywords( $request['keywords'] ), false );
+			return stateart_dash_response( array( 'keywords' => stateart_dash_keywords() ) );
 		},
 	) );
 	register_rest_route( 'stateart/v1', '/dashboard/google', array(
@@ -263,6 +273,11 @@ function stateart_dash_google( $days, $force = false ) {
 	}
 	$saved['connected'] = class_exists( '\Google\Site_Kit\Plugin' );
 	$saved['now']       = $saved['connected'] ? stateart_dash_realtime() : null;
+	$saved['seo']       = array(
+		'ranks'  => isset( $saved['search']['ranks'] ) ? stateart_dash_ranks( $saved['search']['ranks'], $saved['search']['earlier'] ) : null,
+		'health' => get_option( 'stateart_dash_health', null ),
+	);
+	unset( $saved['search']['ranks'], $saved['search']['earlier'] ); // Up to 2,000 rows the page does not need.
 	return $saved;
 }
 
@@ -431,9 +446,21 @@ function stateart_dash_search( $days ) {
 	$dates = $ask( 'date', $today->modify( '-' . ( 2 * $days + 5 ) . ' days' )->format( 'Y-m-d' ), $today->format( 'Y-m-d' ), 1000 );
 	$end   = $dates ? max( array_column( $dates, 0 ) ) : $today->format( 'Y-m-d' );
 	$start = ( new DateTimeImmutable( $end ) )->modify( '-' . ( $days - 1 ) . ' days' )->format( 'Y-m-d' );
+	$before  = array(
+		( new DateTimeImmutable( $start ) )->modify( '-' . $days . ' days' )->format( 'Y-m-d' ),
+		( new DateTimeImmutable( $start ) )->modify( '-1 day' )->format( 'Y-m-d' ),
+	);
+	$queries = $ask( 'query', $start, $end, 2000 );
+	$earlier = array_column( $ask( 'query', $before[0], $before[1], 2000 ), 3, 0 );
+	$ranks   = array();
+	foreach ( $queries as $row ) {
+		$ranks[] = array( $row[0], $row[1], $row[2], round( $row[3], 1 ), isset( $earlier[ $row[0] ] ) ? round( $earlier[ $row[0] ], 1 ) : null );
+	}
 	return stateart_dash_search_shape( $dates, $end, $days ) + array(
-		'queries' => $ask( 'query', $start, $end, 10 ),
+		'queries' => array_slice( $queries, 0, 10 ),
 		'pages'   => $ask( 'page', $start, $end, 8 ),
+		'ranks'   => $ranks,
+		'earlier' => count( $earlier ),
 	);
 }
 
@@ -459,10 +486,149 @@ function stateart_dash_search_shape( $dates, $end, $days ) {
 	return array( 'end' => $end, 'totals' => $totals, 'daily' => $daily );
 }
 
+/* ---------- SEO: rankings and site health ---------- */
+
+/** Searches Stateart wants to be found for. Edited on the dashboard. */
+function stateart_dash_keywords() {
+	$saved = get_option( 'stateart_dash_keywords' );
+	return is_array( $saved ) ? $saved : array(
+		'sign board lahore', '3d sign board price in lahore', 'printing press lahore', 'printing lahore', 'flex printing lahore',
+		'outdoor advertising lahore', 'advertising agency lahore', 'smd screen lahore', 'exhibition stall lahore', 'trophy shop lahore',
+	);
+}
+
+function stateart_dash_clean_keywords( $text ) {
+	$words = array();
+	foreach ( preg_split( '/[\r\n]+/', (string) $text ) as $line ) {
+		$line = mb_substr( stateart_dash_plain_query( sanitize_text_field( $line ) ), 0, 100 );
+		if ( '' !== $line ) {
+			$words[ $line ] = $line;
+		}
+	}
+	return array_slice( array_values( $words ), 0, 30 );
+}
+
+function stateart_dash_plain_query( $query ) {
+	return trim( preg_replace( '/\s+/u', ' ', mb_strtolower( $query ) ) );
+}
+
+/** Rankings from Search Console rows: query, clicks, impressions, position, earlier position. */
+function stateart_dash_ranks( $rows, $earlier ) {
+	$groups = array( 'Top 3' => 0, 'Positions 4 to 10' => 0, 'Positions 11 to 20' => 0, 'Below 20' => 0 );
+	$found  = array();
+	$close  = array();
+	foreach ( $rows as $row ) {
+		$place = $row[3];
+		$group = $place <= 3 ? 'Top 3' : ( $place <= 10 ? 'Positions 4 to 10' : ( $place <= 20 ? 'Positions 11 to 20' : 'Below 20' ) );
+		$groups[ $group ]++;
+		$found[ stateart_dash_plain_query( $row[0] ) ] = $row;
+		if ( $place > 3 && $place <= 20 ) {
+			$close[] = $row;
+		}
+	}
+	usort( $close, static function ( $a, $b ) {
+		return array( $b[2], $a[3] ) <=> array( $a[2], $b[3] );
+	} );
+	$targets = array();
+	foreach ( stateart_dash_keywords() as $word ) {
+		$row       = $found[ $word ] ?? null;
+		$targets[] = array( $word, $row[1] ?? 0, $row[2] ?? 0, $row[3] ?? null, $row[4] ?? null );
+	}
+	return array( 'total' => count( $rows ), 'groups' => $groups, 'targets' => $targets, 'close' => array_slice( $close, 0, 10 ), 'earlier' => (int) $earlier );
+}
+
+/**
+ * Once a day: sitemap, index status of the main pages and Google's own page test.
+ * Each part is saved on its own, so a slow or failed one does not lose the others.
+ */
+function stateart_dash_health() {
+	try {
+		list( $property, $client ) = stateart_dash_module( 'search-console', 'propertyID' );
+	} catch ( \Throwable $e ) {
+		return;
+	}
+	if ( function_exists( 'set_time_limit' ) ) {
+		set_time_limit( 240 );
+	}
+	$parts = array(
+		'sitemap' => static function () use ( $property, $client ) {
+			return stateart_dash_sitemap( $property, $client );
+		},
+		'index'   => static function () use ( $property, $client ) {
+			return stateart_dash_index( $property, $client );
+		},
+		'speed'   => static function () use ( $client ) {
+			return stateart_dash_speed( $client );
+		},
+	);
+	foreach ( $parts as $part => $load ) {
+		try {
+			$data = $load();
+		} catch ( \Throwable $e ) {
+			error_log( 'Stateart dashboard: ' . $part . ' ' . get_class( $e ) . ' ' . (int) $e->getCode() );
+			continue;
+		}
+		$saved          = (array) get_option( 'stateart_dash_health', array() );
+		$saved[ $part ] = array( 'at' => time(), 'data' => $data );
+		update_option( 'stateart_dash_health', $saved, false );
+	}
+}
+
+function stateart_dash_sitemap( $property, $client ) {
+	$api  = new \Google\Site_Kit_Dependencies\Google\Service\SearchConsole( $client );
+	$maps = array();
+	foreach ( $api->sitemaps->listSitemaps( $property )->getSitemap() ?? array() as $map ) {
+		$maps[] = array(
+			'path'     => $map->getPath(),
+			'read'     => (string) $map->getLastDownloaded(),
+			'pending'  => (bool) $map->getIsPending(),
+			'errors'   => (int) $map->getErrors(),
+			'warnings' => (int) $map->getWarnings(),
+		);
+	}
+	return $maps;
+}
+
+function stateart_dash_index( $property, $client ) {
+	$api   = new \Google\Site_Kit_Dependencies\Google\Service\SearchConsole( $client );
+	$pages = array();
+	foreach ( array( '/', '/services/', '/services/printing/', '/services/signage/', '/services/outdoor-advertising/', '/case-studies/', '/printing-press/', '/calculator/', '/about/', '/contact/', '/urdu/' ) as $path ) {
+		$request = new \Google\Site_Kit_Dependencies\Google\Service\SearchConsole\InspectUrlIndexRequest();
+		$request->setSiteUrl( $property );
+		$request->setInspectionUrl( home_url( $path ) );
+		$status  = $api->urlInspection_index->inspect( $request )->getInspectionResult()->getIndexStatusResult();
+		$pages[] = array(
+			'path'    => $path,
+			'indexed' => 'PASS' === $status->getVerdict(),
+			'state'   => (string) $status->getCoverageState(),
+			'crawled' => (string) $status->getLastCrawlTime(),
+		);
+	}
+	return $pages;
+}
+
+function stateart_dash_speed( $client ) {
+	$api    = new \Google\Site_Kit_Dependencies\Google\Service\PagespeedInsights( $client );
+	$result = $api->pagespeedapi->runpagespeed( home_url( '/' ), array( 'strategy' => 'mobile', 'category' => array( 'PERFORMANCE', 'SEO', 'ACCESSIBILITY', 'BEST_PRACTICES' ) ) )->getLighthouseResult();
+	$groups = $result->getCategories();
+	$score  = static function ( $group ) {
+		return $group && null !== $group->getScore() ? (int) round( 100 * $group->getScore() ) : null;
+	};
+	return array(
+		'speed'         => $score( $groups->getPerformance() ),
+		'seo'           => $score( $groups->getSeo() ),
+		'accessibility' => $score( $groups->getAccessibility() ),
+		'practices'     => $score( $groups->getBestPractices() ),
+	);
+}
+
 /* Keep the main period warm even when nobody has the page open. */
 add_action( 'init', static function () {
 	if ( ! wp_next_scheduled( 'stateart_dash_refresh' ) ) {
 		wp_schedule_event( time() + 5 * MINUTE_IN_SECONDS, 'hourly', 'stateart_dash_refresh' );
+	}
+	if ( ! wp_next_scheduled( 'stateart_dash_health' ) ) {
+		wp_schedule_event( time() + MINUTE_IN_SECONDS, 'daily', 'stateart_dash_health' );
 	}
 } );
 add_action( 'stateart_dash_refresh', static function () {
@@ -470,6 +636,8 @@ add_action( 'stateart_dash_refresh', static function () {
 		stateart_dash_google( 28, true );
 	}
 } );
+add_action( 'stateart_dash_health', 'stateart_dash_health' );
 add_action( 'switch_theme', static function () {
+	wp_clear_scheduled_hook( 'stateart_dash_health' );
 	wp_clear_scheduled_hook( 'stateart_dash_refresh' );
 } );

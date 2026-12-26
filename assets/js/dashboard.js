@@ -183,13 +183,71 @@
         card('What people searched', null, data.queries.length ? rows(data.queries, 'Search') : empty('No searches reported yet.')), card('Pages found on Google', null, data.pages.length ? rows(data.pages, 'Page') : empty('No pages reported yet.'))));
   }
 
+  // Rank: a smaller number is better, so moving up is a drop in the number.
+  function place(row) {
+    if (row[3] == null) return el('span', { class: 'sad-dim' }, 'Not seen yet');
+    const moved = row[4] == null ? 0 : Math.round((row[4] - row[3]) * 10) / 10;
+    return el('span', {}, el('b', { class: row[3] <= 10 ? 'sad-page1' : null }, row[3].toFixed(1)), moved ? el('small', {}, `${moved > 0 ? '▲ up' : '▼ down'} ${Math.abs(moved).toFixed(1)}`) : null);
+  }
+  function editor(targets) {
+    const box = el('textarea', { rows: 8, maxlength: 4000, dir: 'auto', 'aria-label': 'Target searches, one on each line' });
+    box.value = targets.map(row => row[0]).join('\n');
+    const note = el('small', { role: 'status' }, 'One search on each line, up to 30.');
+    const save = el('button', { type: 'submit', class: 'sad-refresh' }, 'Save');
+    const form = el('form', {}, box, el('div', { class: 'sad-form' }, save, note));
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      save.disabled = true;
+      try {
+        const response = await fetch(config.words, { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': config.nonce, 'Content-Type': 'application/json' }, body: JSON.stringify({ keywords: box.value }) });
+        if (!response.ok) throw new Error('failed');
+        note.textContent = 'Saved.';
+        editing.open = false;
+        editing.dataset.done = 1;
+        update();
+      } catch (error) {
+        note.textContent = 'Could not save. Please try again.';
+        save.disabled = false;
+      }
+    });
+    const editing = el('details', { class: 'sad-data', 'data-edit': 1 }, el('summary', {}, 'Change these searches'), form);
+    return editing;
+  }
+  function seo() {
+    const data = google && google.seo, ranks = data && data.ranks, health = data && data.health || {}, open = link('Open Site Kit', site.links.sitekit);
+    if (!ranks) return section('SEO & rankings', open, null, waiting('search'));
+    const speed = health.speed && health.speed.data, index = health.index && health.index.data, maps = health.sitemap && health.sitemap.data;
+    const front = ranks.groups['Top 3'] + ranks.groups['Positions 4 to 10'];
+    const score = value => value == null ? '—' : value + '/100';
+    const grade = value => value == null ? 'Checked once a day' : value >= 90 ? 'Good' : value >= 50 ? 'Needs work' : 'Poor';
+    const checked = part => health[part] ? 'Checked ' + moment(health[part].at) : 'First check runs within a day';
+    const good = index && index.filter(row => row.indexed).length;
+    return section('SEO & rankings', open, `Average place in Google Search over ${days} days to ${day(google.search.end)}. Google hides rare searches, so totals can be higher.`,
+      tiles([
+        { value: number(ranks.total), label: 'Searches that show Stateart' }, { value: number(front), label: 'On Google page 1', note: 'Average position 10 or better' },
+        { value: score(speed && speed.speed), label: 'Phone speed', note: grade(speed && speed.speed) }, { value: score(speed && speed.seo), label: 'Google SEO check', note: grade(speed && speed.seo) }]),
+      el('div', { class: 'sad-grid' },
+        el('div', { class: 'sad-card' }, el('h3', {}, 'Target searches', el('small', {}, 'Google position')), ranks.targets.length ? table(['Search', 'Position', 'Shown', 'Clicks'], ranks.targets.map(row => [el('bdi', {}, row[0]), place(row), number(row[2]), number(row[1])])) : empty('No target searches yet.'), editor(ranks.targets)),
+        card('Close to the top', 'Positions 4 to 20, most shown first', ranks.close.length ? table(['Search', 'Position', 'Shown', 'Clicks'], ranks.close.map(row => [el('bdi', {}, row[0]), place(row), number(row[2]), number(row[1])])) : empty('Nothing here yet.')),
+        card('Where Stateart ranks', 'Number of searches', bars(Object.entries(ranks.groups).map(([label, value]) => ({ label, value })))),
+        el('div', { class: 'sad-card' }, el('h3', {}, 'Site health', el('small', {}, checked('index'))), el('ul', { class: 'sad-checks' },
+          line(index ? good === index.length : null, 'Main pages on Google', index ? `${good} of ${index.length}` : 'Waiting', index && index.filter(row => !row.indexed).map(row => (row.path === '/' ? 'Home page' : row.path) + ': ' + (row.state || 'Unknown')).join(' · ')),
+          line(maps ? maps.length > 0 && !maps.some(map => map.errors) : null, 'Sitemap', maps ? (maps.length ? (maps.some(map => map.errors) ? 'Has errors' : maps.every(map => map.pending) ? 'Being read' : 'Read by Google') : 'Not submitted') : 'Waiting', maps && maps.length && maps[0].read ? 'Last read ' + moment(Date.parse(maps[0].read) / 1000) : null),
+          line(speed ? speed.accessibility >= 90 : null, 'Accessibility', score(speed && speed.accessibility)),
+          line(speed ? speed.practices >= 90 : null, 'Good web practice', score(speed && speed.practices))))));
+  }
+  function line(good, label, value, note) {
+    return el('li', {}, el('i', { class: good == null ? '' : good ? 'good' : 'bad', 'aria-hidden': 'true' }, good == null ? '…' : good ? '✓' : '!'), el('span', {}, label, note && el('small', {}, note)), el('b', {}, value));
+  }
+
   function draw() {
     if (!site) return;
     // Redraw only when a figure changed, so open tables and scrolling are left alone.
     const next = JSON.stringify([days, site.desk, site.marketing, google && { ...google, at: 0 }]);
-    if (next !== drawn) {
+    // Never redraw over a list the owner is typing in.
+    if (next !== drawn && !body.querySelector('[data-edit][open]')) {
       const open = [...body.querySelectorAll('details')].map(node => node.open), place = window.scrollY;
-      body.replaceChildren(top(), desk(), marketing(), analytics(), search());
+      body.replaceChildren(top(), desk(), marketing(), analytics(), search(), seo());
       body.querySelectorAll('details').forEach((node, i) => { node.open = !!open[i]; });
       window.scrollTo(0, place);
       drawn = next;

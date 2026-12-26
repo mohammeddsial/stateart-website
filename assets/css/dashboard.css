@@ -116,3 +116,16 @@ a.sad-tile:first-child:hover{padding-left:0}
 }
 @media(prefers-reduced-motion:reduce){.sa-dash *{animation:none!important;transition:none!important}}
 .sa-dash .notice{margin:0 0 24px}
+
+.sa-dash td b{font-weight:400}
+.sa-dash td b.sad-page1{font-weight:600;border-bottom:2px solid var(--cyan)}
+.sad-dim{color:var(--mute);white-space:nowrap}
+.sa-dash textarea{width:100%;margin-top:12px;padding:12px 14px;font:inherit;font-size:15px;color:inherit;background:var(--paper);border:1px solid var(--mute);border-radius:2px}
+.sad-data .sad-form{display:flex;align-items:center;gap:16px;max-height:none;overflow:visible;margin-top:10px}
+.sad-checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sad-checks li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.sad-checks i{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:13px;font-weight:600;background:var(--soft)}
+.sad-checks i.good{background:#0b6b45;color:#fff}
+.sad-checks i.bad{background:var(--yellow);color:var(--navy)}
+.sad-checks b{font-weight:500}
+.sad-checks small{display:block;color:var(--mute);font-size:13px}
