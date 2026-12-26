@@ -380,6 +380,13 @@ dialog.lift[open]{display:flex;flex-direction:column;animation:none}
 .home .svc-full.svc-dot .svc-slide:last-child{margin-bottom:0}
 .home .svc-full.svc-dot::after{height:90vh}
 .home .svc-full.svc-dot .svc-slide-copy>*{animation:none}
+/* phones: sticky cards the browser moves by itself, so a fast flick cannot outrun them. Each card
+   rises over the one before while its picture follows more slowly (parallax). */
+.home .svc-cards .svc-slide{margin-bottom:30vh;margin-bottom:30svh;min-height:0}
+.home .svc-cards .svc-slide:last-child{margin-bottom:0}
+.home .svc-cards::after{height:30vh;height:30svh}
+.home .svc-cards .svc-slide-copy>*{animation:none}
+.home .svc-cards .svc-slide>:is(img,video):not(.svc-fill){transform:translateY(calc(var(--lift,0) * -45%))}
 /* case studies: heading screen in pale magenta, ribbons in magenta shades */
 .case-field{position:relative;height:calc(200vh + 600px);margin-bottom:-100vh;background:#fde8f3}
 .case-screen{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fde8f3}

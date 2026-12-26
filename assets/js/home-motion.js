@@ -582,6 +582,8 @@
  /* Service slides: the whole slide opens its service. Each film opens from a dot over
     the one before, then its copy appears and it holds; the copy sinks as the next opens. */
  const panels=[...document.querySelectorAll('.home .svc-slide')];
+ /* phones scroll faster than a script can follow, so there the slides are plain sticky cards */
+ const phone=matchMedia('(max-width:900px), (hover:none) and (pointer:coarse) and (max-height:500px)');
  panels.forEach(panel=>panel.addEventListener('click',event=>{
   if(!event.target.closest('a'))panel.querySelector('a')?.click();
  }));
@@ -596,19 +598,21 @@
   if(!film)return;
   fill.width=64;fill.height=36;
   const brush=fill.getContext('2d');
-  const paint=()=>{
-   const w=media.videoWidth,h=media.videoHeight;
+  const draw=(source,w,h)=>{
    if(!w||!brush)return;
    const k=Math.max(64/w,36/h);
-   brush.drawImage(media,(64-w*k)/2,(36-h*k)/2,w*k,h*k);
+   brush.drawImage(source,(64-w*k)/2,(36-h*k)/2,w*k,h*k);
   };
+  /* a phone keeps the blur of the still: repainting it from the film is heavy, and Safari can hand back an empty frame */
+  const paint=()=>{if(!phone.matches)draw(media,media.videoWidth,media.videoHeight)};
   media.addEventListener('loadeddata',paint);
   media.addEventListener('timeupdate',paint);
+  media.addEventListener('still',({detail})=>{if(phone.matches||media.readyState<2)draw(detail,detail.naturalWidth,detail.naturalHeight)});
  });
  if(panels.length&&!reduced.matches){
   const stack=panels[0].parentElement,clamp=v=>Math.max(0,Math.min(1,v));
-  stack.classList.add('svc-dot');
   const open=()=>{
+   if(phone.matches)return;
    const top=stack.getBoundingClientRect().top,h=panels[0].offsetHeight;
    const step=h+parseFloat(getComputedStyle(panels[0]).marginBottom);
    const reach=Math.hypot(panels[0].offsetWidth,h)/2;
@@ -625,16 +629,76 @@
   };
   addEventListener('scroll',open,{passive:true});
   addEventListener('resize',open);
-  open();
+  /* phones: each card slides over the one before and its picture follows more slowly. Only
+     the picture is scripted; a CSS scroll timeline leaves films drawn out of place in Safari. */
+  let queued=false;
+  const lift=()=>{
+   queued=false;
+   if(!phone.matches)return;
+   panels.forEach(panel=>panel.style.setProperty('--lift',clamp(panel.getBoundingClientRect().top/innerHeight).toFixed(3)));
+  };
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(lift)}},{passive:true});
+  const arrange=()=>{
+   stack.classList.toggle('svc-dot',!phone.matches);
+   stack.classList.toggle('svc-cards',phone.matches);
+   if(phone.matches)panels.forEach(panel=>[panel,panel.querySelector('.svc-slide-copy')].forEach(part=>part?.removeAttribute('style')));
+   lift();
+   open();
+  };
+  phone.addEventListener('change',arrange);
+  arrange();
  }
 
  /* Service slides: each video plays only while its slide is on screen. */
  const films=document.querySelectorAll('.svc-slide>video');
  if(films.length&&!reduced.matches){
-  const watch=new IntersectionObserver(seen=>seen.forEach(({target,isIntersecting})=>{
-   if(isIntersecting)target.play().catch(()=>{});else target.pause();
-  }),{threshold:.35});
-  films.forEach(film=>watch.observe(film));
+  /* a phone gets the lighter, silent copy of each film */
+  if(phone.matches)films.forEach(film=>{if(film.dataset.lite)film.src=film.dataset.lite});
+  const shown=new Set();
+  /* on a phone only the top card's film runs: the pinned cards under it are still "on screen" */
+  const run=()=>{
+   const top=phone.matches?panels.filter(panel=>shown.has(panel)).pop():null;
+   films.forEach(film=>{
+    const on=phone.matches?film.parentElement===top:shown.has(film.parentElement);
+    if(on)film.play().catch(()=>{});else film.pause();
+   });
+  };
+  const watch=new IntersectionObserver(seen=>{
+   seen.forEach(({target,isIntersecting})=>shown[isIntersecting?'add':'delete'](target));
+   run();
+  },{threshold:.35});
+  panels.forEach(panel=>watch.observe(panel));
+  phone.addEventListener('change',run);
+  /* a phone saving power refuses to start a film until the screen is touched */
+  addEventListener('touchend',()=>{if(phone.matches&&shown.size)run()},{passive:true});
+ }
+
+ /* Stills are fetched well before the slides arrive, so a slide is never an empty black
+    screen. On a phone the film itself also starts loading one or two screens early. */
+ if(panels.length){
+  const early=(margin,ready)=>{
+   const io=new IntersectionObserver(seen=>seen.forEach(({target,isIntersecting})=>{
+    if(isIntersecting){io.unobserve(target);ready(target)}
+   }),{rootMargin:margin});
+   return io;
+  };
+  const stills=early('300% 0px',()=>{
+   panels.forEach(panel=>panel.querySelectorAll('img[loading=lazy]').forEach(img=>{img.loading='eager'}));
+   films.forEach(film=>{
+    if(!film.dataset.poster||film.poster)return;
+    const still=new Image();
+    still.onload=()=>film.dispatchEvent(new CustomEvent('still',{detail:still}));
+    film.poster=still.src=film.dataset.poster;
+   });
+  });
+  stills.observe(panels[0].parentElement);
+  if(!reduced.matches){
+   const buffer=early('150% 0px',panel=>{
+    const film=panel.querySelector(':scope>video');
+    if(film&&phone.matches&&film.preload==='none')film.preload='auto';
+   });
+   panels.forEach(panel=>buffer.observe(panel));
+  }
  }
 
  /* Services: "( )" opens and the service pills fly in one by one. */
