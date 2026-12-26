@@ -228,7 +228,7 @@
         { value: score(speed && speed.speed), label: 'Phone speed', note: grade(speed && speed.speed) }, { value: score(speed && speed.seo), label: 'Google SEO check', note: grade(speed && speed.seo) }]),
       el('div', { class: 'sad-grid' },
         el('div', { class: 'sad-card' }, el('h3', {}, 'Target searches', el('small', {}, 'Google position')), ranks.targets.length ? table(['Search', 'Position', 'Shown', 'Clicks'], ranks.targets.map(row => [el('bdi', {}, row[0]), place(row), number(row[2]), number(row[1])])) : empty('No target searches yet.'), editor(ranks.targets)),
-        card('Close to the top', 'Positions 4 to 20, most shown first', ranks.close.length ? table(['Search', 'Position', 'Shown', 'Clicks'], ranks.close.map(row => [el('bdi', {}, row[0]), place(row), number(row[2]), number(row[1])])) : empty('Nothing here yet.')),
+        card('Close to the top', 'Just outside the top 3, up to position 20, most shown first', ranks.close.length ? table(['Search', 'Position', 'Shown', 'Clicks'], ranks.close.map(row => [el('bdi', {}, row[0]), place(row), number(row[2]), number(row[1])])) : empty('Nothing here yet.')),
         card('Where Stateart ranks', 'Number of searches', bars(Object.entries(ranks.groups).map(([label, value]) => ({ label, value })))),
         el('div', { class: 'sad-card' }, el('h3', {}, 'Site health', el('small', {}, checked('index'))), el('ul', { class: 'sad-checks' },
           line(index ? good === index.length : null, 'Main pages on Google', index ? `${good} of ${index.length}` : 'Waiting', index && index.filter(row => !row.indexed).map(row => (row.path === '/' ? 'Home page' : row.path) + ': ' + (row.state || 'Unknown')).join(' · ')),
@@ -252,7 +252,7 @@
       window.scrollTo(0, place);
       drawn = next;
     }
-    status.textContent = `Updated ${clock(site.at)} PKT` + (google && google.at ? ` · Google figures ${clock(google.at)}` : '');
+    status.textContent = `Updated ${clock(site.at)} PKT` + (google && google.at ? ` · Google figures ${clock(google.at)}, renewed hourly` : '');
     status.parentNode.classList.remove('off');
   }
   async function get(url, force) {

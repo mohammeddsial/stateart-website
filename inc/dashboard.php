@@ -60,7 +60,7 @@ function stateart_dash_screen() {
 					<button type="button" data-days="<?php echo (int) $days; ?>" aria-pressed="<?php echo 28 === $days ? 'true' : 'false'; ?>">Last <?php echo (int) $days; ?> days</button>
 				<?php endforeach; ?>
 			</div>
-			<button type="button" class="sad-refresh" id="sad-refresh">Update now</button>
+			<button type="button" class="sad-refresh" id="sad-refresh" title="Desk figures update at once, Google figures at most every 5 minutes, site health at most every 15 minutes.">Update now</button>
 		</div>
 		<div id="sad-body" aria-busy="true"></div>
 		<noscript><p>Turn on JavaScript to see the dashboard.</p></noscript>
@@ -104,6 +104,9 @@ add_action( 'rest_api_init', static function () {
 		'args'                => $args,
 		'permission_callback' => $allowed,
 		'callback'            => static function ( $request ) {
+			if ( $request['force'] ) {
+				stateart_dash_health_soon();
+			}
 			return stateart_dash_response( stateart_dash_google( $request['days'], $request['force'] ) );
 		},
 	) );
@@ -611,15 +614,27 @@ function stateart_dash_speed( $client ) {
 	$api    = new \Google\Site_Kit_Dependencies\Google\Service\PagespeedInsights( $client );
 	$result = $api->pagespeedapi->runpagespeed( home_url( '/' ), array( 'strategy' => 'mobile', 'category' => array( 'PERFORMANCE', 'SEO', 'ACCESSIBILITY', 'BEST_PRACTICES' ) ) )->getLighthouseResult();
 	$groups = $result->getCategories();
-	$score  = static function ( $group ) {
+	// Google's library keeps this one under its dashed name, where the getter does not look.
+	$dashed    = $groups instanceof \ArrayAccess ? ( $groups['best-practices'] ?? null ) : null;
+	$practices = is_array( $dashed ) ? ( $dashed['score'] ?? null ) : ( is_object( $dashed ) ? ( $dashed->score ?? null ) : null );
+	$score     = static function ( $group ) {
 		return $group && null !== $group->getScore() ? (int) round( 100 * $group->getScore() ) : null;
 	};
 	return array(
 		'speed'         => $score( $groups->getPerformance() ),
 		'seo'           => $score( $groups->getSeo() ),
 		'accessibility' => $score( $groups->getAccessibility() ),
-		'practices'     => $score( $groups->getBestPractices() ),
+		'practices'     => $score( $groups->getBestPractices() ) ?? ( is_numeric( $practices ) ? (int) round( 100 * $practices ) : null ),
 	);
+}
+
+/* "Update now" also renews the site health in the background, at most every 15 minutes. */
+function stateart_dash_health_soon() {
+	$saved = (array) get_option( 'stateart_dash_health', array() );
+	if ( class_exists( '\Google\Site_Kit\Plugin' ) && time() - (int) ( $saved['speed']['at'] ?? 0 ) > 15 * MINUTE_IN_SECONDS && ! get_transient( 'stateart_dash_health_wait' ) ) {
+		set_transient( 'stateart_dash_health_wait', 1, 15 * MINUTE_IN_SECONDS );
+		wp_schedule_single_event( time(), 'stateart_dash_health' );
+	}
 }
 
 /* Keep the main period warm even when nobody has the page open. */
