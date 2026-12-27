@@ -21,12 +21,12 @@ check( '<head></head>' === stateart_style_inject( '<head></head>', '' ), 'no emp
 function lum( $h ) { $v = array(); foreach ( str_split( substr( $h, 1 ), 2 ) as $x ) { $c = hexdec( $x ) / 255; $v[] = $c <= .03928 ? $c / 12.92 : pow( ( $c + .055 ) / 1.055, 2.4 ); } return .2126 * $v[0] + .7152 * $v[1] + .0722 * $v[2]; }
 function ratio( $a, $b ) { $x = lum( $a ); $y = lum( $b ); return ( max( $x, $y ) + .05 ) / ( min( $x, $y ) + .05 ); }
 $palettes = stateart_style_palettes();
-check( array( 'current', 'original', 'emerald', 'charcoal', 'terracotta', 'butter', 'butter-ink', 'butter-sky', 'butter-magenta', 'butter-olive', 'custom' ) === array_keys( $palettes ), 'eleven palettes' );
+check( array( 'current', 'original', 'emerald', 'charcoal', 'terracotta', 'butter', 'butter-ink', 'butter-sky', 'butter-magenta', 'butter-olive', 'butter-oat', 'custom' ) === array_keys( $palettes ), 'twelve palettes' );
 foreach ( $palettes as $slug => $palette ) {
 	$c = $palette['colors'];
 	check( ratio( $c['navy'], $c['paper'] ) >= 7, "$slug headings readable" );
 	check( ratio( $c['mute'], $c['paper'] ) >= 4.5, "$slug muted text readable" );
-	check( ratio( 'butter-magenta' === $slug ? '#ffffff' : $c['navy'], $c['yellow'] ) >= 4.5, "$slug button text readable" );
+	check( ratio( in_array( $slug, array( 'butter-magenta', 'butter-oat' ), true ) ? '#ffffff' : $c['navy'], $c['yellow'] ) >= 4.5, "$slug button text readable" );
 	check( ratio( $c['mute'], $c['soft'] ) >= 4.5 || ! str_starts_with( $slug, 'butter' ), "$slug muted text readable on soft" );
 	check( '' !== stateart_style_sections( $slug ), "$slug sections" );
 }
