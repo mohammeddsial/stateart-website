@@ -32,7 +32,7 @@
   padding-inline: 10px 30px;
   scroll-margin-block: 110px;
 }
-#project .pp-picker select { border-color: #93b3cc; color: var(--navy); }
+#project .pp-picker select { border-color: color-mix(in srgb,var(--navy) 35%,transparent); color: var(--navy); }
 #project [dir=rtl] .pp-picker select,
 [dir=rtl] #project :is(.pp-picker,.pp-panel) select { background-position: left 10px center; }
 #project #printFields input { padding-inline: 10px; }
@@ -110,7 +110,7 @@
 .pp-table caption { text-align: start; font-weight: 700; margin-block-end: 4px; }
 .pp-table th, .pp-table td { padding: 6px; text-align: end; }
 .pp-table th:first-child { text-align: start; }
-.pp-table thead th { font-size: .8125rem; font-weight: 500; color: #dbe6fd; vertical-align: bottom; }
+.pp-table thead th { font-size: .8125rem; font-weight: 500; color: var(--line); vertical-align: bottom; }
 .pp-table tbody :is(th,td) { border-block-start: 1px solid #ffffff40; }
 .pp-table tbody td { direction: ltr; text-align: right; }
 [dir=rtl] .pp-table tbody td { text-align: left; }
