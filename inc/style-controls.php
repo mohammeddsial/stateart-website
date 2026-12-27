@@ -104,7 +104,7 @@ function stateart_style_palettes( $brand = '' ) {
 		'current'    => $make( 'Aubergine and ivory (current)', '#451638', '#451638', '#fff8ef', '#f6ede6', '#ffe600', '#592d4d', '#784f6b', '#76566b', '#dfcdc9' ),
 		'original'   => $make( 'Original navy and white', '#1a2a5e', '#0f1a36', '#ffffff', '#f6f6f6', '#ffe600', '#18244a', '#26335e', '#5d6784', '#e6e6e6' ),
 		'emerald'    => $make( 'Emerald and mint', '#0f3d33', '#0f3d33', '#f5faf7', '#e8f1ec', '#ffd447', '#1b5546', '#2f7260', '#56706a', '#cbddd5' ),
-		'charcoal'   => $make( 'Charcoal and amber', '#1f2328', '#1f2328', '#faf8f4', '#f0ece4', '#ffb000', '#343a42', '#4b535d', '#676d74', '#ddd7cc' ),
+		'charcoal'   => $make( 'Charcoal and amber', '#1f2328', '#1f2328', '#faf8f4', '#f0ece4', '#ffb000', '#343a42', '#4b535d', '#5f656c', '#ddd7cc' ),
 		'terracotta' => $make( 'Terracotta and cream', '#5a2218', '#5a2218', '#fff6f0', '#f7e9e0', '#ffc933', '#743024', '#95493a', '#855f55', '#e6d0c6' ),
 		// Built on Buttery White #FFFCEB. Their section backgrounds are in stateart_style_sections().
 		'butter'         => $make( 'Buttery White 1: All butter', '#1f2328', '#1f2328', '#fffceb', '#fff6cf', '#ffb000', '#343a42', '#4b535d', '#5f6266', '#e8dcae' ),
@@ -153,7 +153,7 @@ function stateart_style_sections( $slug, $brand = '', $accent = '' ) {
 		. '.home .rise-field:not(.quote-field),.events{background:var(--strong)}'
 		. '.rise-squares i,.events .ev-strips i{background:color-mix(in srgb,#fff 38%,transparent)}'
 		. '.home .quote-field,.case-field,.case-screen,.cta,.home .clients.over-intro{background:var(--soft)}'
-		. '.home .quote-back.cross i.up{background:var(--strong)}'
+		. '.home .quote-back.cross i.up,.home .quote-back b{background:var(--strong)}'
 		. '.case-screen i{background:color-mix(in srgb,var(--strong) 70%,transparent)}'
 		. '.case-screen i:nth-child(even){background:color-mix(in srgb,var(--strong) 40%,transparent)}'
 		. '.top-screen{background:linear-gradient(135deg,var(--paper),var(--soft) 52%,var(--strong))}'
@@ -166,8 +166,8 @@ function stateart_style_sections( $slug, $brand = '', $accent = '' ) {
 
 	if ( 'butter' === $slug ) {
 		// Services, How we work and the footer turn light, so their text turns dark.
-		$css .= '.services.stage,.dark,.foot{--paper:#1f2328;--line:#4b4a40;--mute:#5a5848;--yellow:#7a4e00}'
-			. '.services.stage{--ink:#fffceb;color:var(--paper)}.dark{--ink:#fffceb;--ink-2:#fff6cf;--ink-3:#ffefb0}.foot{--ink:#ffefb0}'
+		$css .= '.services.stage,.dark,.foot,.cs-next{--paper:#1f2328;--line:#4b4a40;--mute:#5a5848;--yellow:#7a4e00}'
+			. '.services.stage{--ink:#fffceb;color:var(--paper)}.dark{--ink:#fffceb;--ink-2:#fff6cf;--ink-3:#ffefb0}.foot,.cs-next{--ink:#ffefb0}'
 			. '.services.stage .svc-back{display:none}'
 			. '.stage .svc a{background:#1f2328;color:#fffceb}'
 			. '.stage .svc:hover a,.stage .svc.trail a{background:#4b4a40;color:#fffceb}'
@@ -182,9 +182,10 @@ function stateart_style_sections( $slug, $brand = '', $accent = '' ) {
 	if ( $dark_accent ) {
 		// The accent is dark here: white text on it, and a pale pink accent on dark backgrounds.
 		$css .= ':is(.btn,.submit,.cta-dot,.view-all,.cs-more-btn):not(:hover),.svc-tag,.cp-btn:hover,.tour-steps li.on button::before,'
-			. '.social a:is(:hover,:focus-visible),#nav .nav-brief .arrow-circle{color:#fff}'
+			. '.sa-intro :is(.primary,.install-tool button):not(:hover),.res .hl,.res .hl span,.social a:is(:hover,:focus-visible),.nav-brief:hover .arrow-circle{color:#fff}'
+			. ':root{--on-accent:#fff}#calculator .pp-table button[aria-pressed=true]{color:#fff!important}'
 			. '.arc .proof-steps li:nth-child(even)::before{color:#fff}'
-			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.tour-tip{--yellow:var(--strong)}'
+			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.cs-next,.tour-tip{--yellow:var(--strong)}'
 			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}';
 	}
 	if ( 'butter' !== $slug && ! $dark_accent ) {
@@ -280,6 +281,13 @@ function stateart_style_current() {
 		$mods[ $key ] = get_theme_mod( "sa_style_$key", '' );
 	}
 	return stateart_style_css( $mods );
+}
+
+/** Main colour in use, for the browser's address bar on phones. */
+function stateart_style_main_color() {
+	$picked   = sanitize_hex_color( get_theme_mod( 'sa_style_navy', '' ) );
+	$palettes = stateart_style_palettes( get_theme_mod( 'sa_style_brand', '' ) );
+	return $picked ? $picked : ( $palettes[ get_theme_mod( 'sa_style_palette', 'current' ) ] ?? $palettes['current'] )['colors']['navy'];
 }
 
 add_action(

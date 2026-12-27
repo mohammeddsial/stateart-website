@@ -58,6 +58,7 @@ foreach ( array( '#1f6f9f', '#ec008c', '#ffe600', '#00ff00', '#7f1d1d', '#808080
 }
 $css = stateart_style_css( array( 'palette' => 'custom', 'brand' => '#ec008c', 'yellow' => '#7f1d1d' ) );
 check( str_contains( $css, 'color:#fff' ) && str_contains( $css, '--yellow:var(--strong)' ), 'dark button colour gets white text' );
+check( ! str_contains( $css, '#nav .nav-brief .arrow-circle' ), 'menu arrow keeps its colour until hovered' );
 check( ! str_contains( stateart_style_css( array( 'palette' => 'custom', 'brand' => 'zz}' ) ), 'zz}' ), 'bad main colour ignored' );
 echo "PASS style controls\n";
 

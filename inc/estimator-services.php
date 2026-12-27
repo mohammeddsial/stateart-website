@@ -42,7 +42,11 @@ function stateart_estimator_data() {
 function stateart_estimator_html( $html ) {
 	$charset = '<meta charset="utf-8">';
 	$html = str_replace( $charset, $charset . stateart_estimator_data(), $html );
-	return function_exists( 'stateart_style_current' ) ? stateart_style_inject( $html, stateart_style_current() ) : $html;
+	if ( ! function_exists( 'stateart_style_current' ) ) {
+		return $html;
+	}
+	$html = str_replace( 'name="theme-color" content="#451638"', 'name="theme-color" content="' . stateart_style_main_color() . '"', $html );
+	return stateart_style_inject( $html, stateart_style_current() );
 }
 
 // Refresh both ends of the quotation flow on publication, edits, moves and removal.
