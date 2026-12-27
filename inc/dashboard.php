@@ -15,6 +15,7 @@ const STATEART_DASH_EVENTS = array( 'whatsapp_click', 'call_click', 'quotation_s
 
 add_action( 'admin_menu', static function () {
 	add_menu_page( 'Stateart Dashboard', 'Stateart Dashboard', 'manage_options', 'stateart-dashboard', 'stateart_dash_screen', 'dashicons-chart-area', 2 );
+	remove_menu_page( 'stateart-dashboard' ); // The page stays; WordPress's own Dashboard link opens it.
 	add_submenu_page( 'index.php', 'WordPress Home', 'WordPress Home', 'manage_options', 'index.php?view=wordpress' );
 } );
 
@@ -24,6 +25,17 @@ add_action( 'load-index.php', static function () {
 		wp_safe_redirect( admin_url( 'admin.php?page=stateart-dashboard' ) );
 		exit;
 	}
+} );
+
+/* Without its own link, the page needs its title set and the Dashboard link marked as current. */
+add_action( 'load-toplevel_page_stateart-dashboard', static function () {
+	$GLOBALS['title'] = 'Stateart Dashboard';
+	add_filter( 'parent_file', static function () {
+		return 'index.php';
+	} );
+	add_filter( 'submenu_file', static function () {
+		return 'index.php';
+	} );
 } );
 
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
