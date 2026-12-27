@@ -21,12 +21,14 @@ check( '<head></head>' === stateart_style_inject( '<head></head>', '' ), 'no emp
 function lum( $h ) { $v = array(); foreach ( str_split( substr( $h, 1 ), 2 ) as $x ) { $c = hexdec( $x ) / 255; $v[] = $c <= .03928 ? $c / 12.92 : pow( ( $c + .055 ) / 1.055, 2.4 ); } return .2126 * $v[0] + .7152 * $v[1] + .0722 * $v[2]; }
 function ratio( $a, $b ) { $x = lum( $a ); $y = lum( $b ); return ( max( $x, $y ) + .05 ) / ( min( $x, $y ) + .05 ); }
 $palettes = stateart_style_palettes();
-check( array( 'current', 'original', 'emerald', 'charcoal', 'terracotta' ) === array_keys( $palettes ), 'five palettes' );
+check( array( 'current', 'original', 'emerald', 'charcoal', 'terracotta', 'butter', 'butter-ink', 'butter-sky', 'butter-magenta', 'butter-olive' ) === array_keys( $palettes ), 'ten palettes' );
 foreach ( $palettes as $slug => $palette ) {
 	$c = $palette['colors'];
 	check( ratio( $c['navy'], $c['paper'] ) >= 7, "$slug headings readable" );
 	check( ratio( $c['mute'], $c['paper'] ) >= 4.5, "$slug muted text readable" );
-	check( ratio( $c['navy'], $c['yellow'] ) >= 4.5, "$slug button text readable" );
+	check( ratio( 'butter-magenta' === $slug ? '#ffffff' : $c['navy'], $c['yellow'] ) >= 4.5, "$slug button text readable" );
+	check( ratio( $c['mute'], $c['soft'] ) >= 4.5 || ! str_starts_with( $slug, 'butter' ), "$slug muted text readable on soft" );
+	check( str_starts_with( $slug, 'butter' ) === ( '' !== stateart_style_sections( $slug ) ), "$slug sections" );
 }
 check( '' === stateart_style_css( array( 'palette' => 'current' ) ), 'current palette prints nothing' );
 check( '' === stateart_style_css( array( 'palette' => 'nope' ) ), 'unknown palette ignored' );
@@ -39,6 +41,9 @@ foreach ( array_keys( $palettes ) as $slug ) { check( str_contains( $bar, 'data-
 check( str_contains( $bar, '"--navy":"#0f3d33"' ) && str_contains( $bar, 'data-palette=""' ), 'colours and reset' );
 check( str_contains( $bar, 'a=1&amp;b=2' ), 'link escaped' );
 check( str_contains( stateart_style_css( array( 'palette' => 'emerald' ) ), '--panel:#e8f1ec;--tint:#e8f1ec' ), 'estimator panels follow' );
+$css = stateart_style_css( array( 'palette' => 'butter-sky' ) );
+check( str_contains( $css, '--paper:#fffceb' ) && str_contains( $css, '--strong:#bde6f6' ), 'butter palette colours its sections' );
+check( ! str_contains( stateart_style_css( array( 'palette' => 'charcoal' ) ), '--strong' ), 'older palettes unchanged' );
 echo "PASS style controls\n";
 
 
