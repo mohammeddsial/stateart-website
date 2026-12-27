@@ -28,7 +28,7 @@ foreach ( $palettes as $slug => $palette ) {
 	check( ratio( $c['mute'], $c['paper'] ) >= 4.5, "$slug muted text readable" );
 	check( ratio( 'butter-magenta' === $slug ? '#ffffff' : $c['navy'], $c['yellow'] ) >= 4.5, "$slug button text readable" );
 	check( ratio( $c['mute'], $c['soft'] ) >= 4.5 || ! str_starts_with( $slug, 'butter' ), "$slug muted text readable on soft" );
-	check( str_starts_with( $slug, 'butter' ) === ( '' !== stateart_style_sections( $slug ) ), "$slug sections" );
+	check( in_array( $slug, array( 'current', 'charcoal' ), true ) === ( '' === stateart_style_sections( $slug ) ), "$slug sections" );
 }
 check( '' === stateart_style_css( array( 'palette' => 'current' ) ), 'current palette prints nothing' );
 check( '' === stateart_style_css( array( 'palette' => 'nope' ) ), 'unknown palette ignored' );
@@ -43,7 +43,7 @@ check( str_contains( $bar, 'a=1&amp;b=2' ), 'link escaped' );
 check( str_contains( stateart_style_css( array( 'palette' => 'emerald' ) ), '--panel:#e8f1ec;--tint:#e8f1ec' ), 'estimator panels follow' );
 $css = stateart_style_css( array( 'palette' => 'butter-sky' ) );
 check( str_contains( $css, '--paper:#fffceb' ) && str_contains( $css, '--strong:#bde6f6' ), 'butter palette colours its sections' );
-check( ! str_contains( stateart_style_css( array( 'palette' => 'charcoal' ) ), '--strong' ), 'older palettes unchanged' );
+check( ! str_contains( stateart_style_css( array( 'palette' => 'charcoal' ) ), '--strong' ), 'the live palette keeps its section colours' );
 echo "PASS style controls\n";
 
 

@@ -47,9 +47,15 @@ function stateart_style_palettes() {
 	);
 }
 
-/** Section backgrounds for the Buttery White palettes; the theme fixes these colours in its stylesheets. */
+/**
+ * Section backgrounds that follow a palette; the stylesheets fix these colours.
+ * "current" and "charcoal" are left out on purpose: they keep the shipped section colours.
+ */
 function stateart_style_sections( $slug ) {
 	$strong = array(
+		'original'       => '#d3dcf5',
+		'emerald'        => '#bfe3d3',
+		'terracotta'     => '#f4cfbc',
 		'butter'         => '#ffefb0',
 		'butter-ink'     => '#ffe9a3',
 		'butter-sky'     => '#bde6f6',
@@ -96,7 +102,10 @@ function stateart_style_sections( $slug ) {
 			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.tour-tip{--yellow:#f8c9dd}'
 			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}';
 	}
-	// The logo's colour line keeps its amber third.
+	if ( ! in_array( $slug, array( 'butter', 'butter-magenta' ), true ) ) {
+		return $css;
+	}
+	// These two change the accent, so the logo's colour line gets its amber third back.
 	return $css . ':is(.rise-title,.rise-name,.deck-title,.events h2,.arc-load,.cp-photo,.bd-mark)::after,.faq-categories p::before,'
 		. '.brand-bar i,.nav-cmy i{--yellow:#ffb000}';
 }
