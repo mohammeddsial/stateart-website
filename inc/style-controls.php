@@ -38,7 +38,67 @@ function stateart_style_palettes() {
 		'emerald'    => $make( 'Emerald and mint', '#0f3d33', '#0f3d33', '#f5faf7', '#e8f1ec', '#ffd447', '#1b5546', '#2f7260', '#56706a', '#cbddd5' ),
 		'charcoal'   => $make( 'Charcoal and amber', '#1f2328', '#1f2328', '#faf8f4', '#f0ece4', '#ffb000', '#343a42', '#4b535d', '#676d74', '#ddd7cc' ),
 		'terracotta' => $make( 'Terracotta and cream', '#5a2218', '#5a2218', '#fff6f0', '#f7e9e0', '#ffc933', '#743024', '#95493a', '#855f55', '#e6d0c6' ),
+		// Built on Buttery White #FFFCEB. Their section backgrounds are in stateart_style_sections().
+		'butter'         => $make( 'Buttery White 1: All butter', '#1f2328', '#1f2328', '#fffceb', '#fff6cf', '#ffb000', '#343a42', '#4b535d', '#5f6266', '#e8dcae' ),
+		'butter-ink'     => $make( 'Buttery White 2: Butter and ink', '#1f2328', '#1f2328', '#fffceb', '#f5efd8', '#ffb000', '#343a42', '#4b535d', '#5f6266', '#e0d8ba' ),
+		'butter-sky'     => $make( 'Buttery White 3: Butter and sky', '#0c3149', '#0c3149', '#fffceb', '#e4f4fa', '#ffb000', '#174a6a', '#2a6488', '#4d6472', '#c6dde6' ),
+		'butter-magenta' => $make( 'Buttery White 4: Butter and magenta', '#47102f', '#47102f', '#fffceb', '#fce8f0', '#d1007a', '#661c46', '#87305f', '#77505f', '#ecc9d7' ),
+		'butter-olive'   => $make( 'Buttery White 5: Butter and olive', '#2b3520', '#2b3520', '#fffceb', '#f0f1d8', '#ffb000', '#3f4d30', '#586943', '#5d6550', '#d5d9b4' ),
 	);
+}
+
+/** Section backgrounds for the Buttery White palettes; the theme fixes these colours in its stylesheets. */
+function stateart_style_sections( $slug ) {
+	$strong = array(
+		'butter'         => '#ffefb0',
+		'butter-ink'     => '#ffe9a3',
+		'butter-sky'     => '#bde6f6',
+		'butter-magenta' => '#f8c9dd',
+		'butter-olive'   => '#dce3ae',
+	);
+	if ( ! isset( $strong[ $slug ] ) ) {
+		return '';
+	}
+	$css = ":root{--strong:{$strong[$slug]}}"
+		. '.home .rise-field:not(.quote-field),.events{background:var(--strong)}'
+		. '.rise-squares i,.events .ev-strips i{background:color-mix(in srgb,#fff 38%,transparent)}'
+		. '.home .quote-field,.case-field,.case-screen,.cta,.home .clients.over-intro{background:var(--soft)}'
+		. '.home .quote-back.cross i.up{background:var(--strong)}'
+		. '.case-screen i{background:color-mix(in srgb,var(--strong) 70%,transparent)}'
+		. '.case-screen i:nth-child(even){background:color-mix(in srgb,var(--strong) 40%,transparent)}'
+		. '.top-screen{background:linear-gradient(135deg,var(--paper),var(--soft) 52%,var(--strong))}'
+		. '.rise-boxes{display:none}.cta{border-image:linear-gradient(var(--soft),var(--soft)) fill 0//0 100vmax}'
+		. '.rise-window>i:nth-child(1){background:color-mix(in srgb,var(--cyan) 45%,#fff)}'
+		. '.rise-window>i:nth-child(2){background:#ffb000}'
+		. '.rise-window>i:nth-child(3){background:color-mix(in srgb,var(--magenta) 45%,#fff)}'
+		. '.services.stage,.svc-full{background:var(--ink)}'
+		. '.services.stage .svc-back{opacity:.16}';
+
+	if ( 'butter' === $slug ) {
+		// Services, How we work and the footer turn light, so their text turns dark.
+		$css .= '.services.stage,.dark,.foot{--paper:#1f2328;--line:#4b4a40;--mute:#5a5848;--yellow:#7a4e00}'
+			. '.services.stage{--ink:#fffceb;color:var(--paper)}.dark{--ink:#fffceb;--ink-2:#fff6cf;--ink-3:#ffefb0}.foot{--ink:#ffefb0}'
+			. '.services.stage .svc-back{display:none}'
+			. '.stage .svc a{background:#1f2328;color:#fffceb}'
+			. '.stage .svc:hover a,.stage .svc.trail a{background:#4b4a40;color:#fffceb}'
+			. '.stage .svc a:hover,.stage .svc a.on{background:#ffb000;color:#1f2328}'
+			. '.svc-lines i{background:#1f232826}.svc-lines b{background:#1f2328}'
+			. '.dark .deck-rows,.dark .deck-rows>div,.dark .deck-cols,.dark .deck-cols li{border-color:#1f232830!important}'
+			. '.deck-art.lines i,.deck-art.lines b{background:#1f23281c}'
+			. ':is(.stage,.dark,.foot) :is(.btn,.view-all):not(:hover){background-color:#ffb000;color:#1f2328}'
+			. '.stage .view-all:hover{background-color:#1f2328;color:#fffceb}'
+			. '.svc-full{background:#1f2328}';
+	}
+	if ( 'butter-magenta' === $slug ) {
+		// The accent is dark here: white text on it, and a pale pink accent on dark backgrounds.
+		$css .= ':is(.btn,.submit,.cta-dot,.view-all,.cs-more-btn):not(:hover),.svc-tag,.cp-btn:hover,.tour-steps li.on button::before,'
+			. '.social a:is(:hover,:focus-visible),#nav .nav-brief .arrow-circle{color:#fff}'
+			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.tour-tip{--yellow:#f8c9dd}'
+			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}';
+	}
+	// The logo's colour line keeps its amber third.
+	return $css . ':is(.rise-title,.rise-name,.deck-title,.events h2,.arc-load,.cp-photo,.bd-mark)::after,.faq-categories p::before,'
+		. '.brand-bar i,.nav-cmy i{--yellow:#ffb000}';
 }
 
 function stateart_style_levels() {
@@ -73,7 +133,8 @@ function stateart_style_css( array $mods ) {
 	if ( preg_match( '/--soft:(#[0-9a-f]+)/i', $vars, $soft ) ) {
 		$vars .= ";--panel:{$soft[1]};--tint:{$soft[1]}";
 	}
-	$css = $vars ? ":root{{$vars}}" : '';
+	$css  = $vars ? ":root{{$vars}}" : '';
+	$css .= stateart_style_sections( $mods['palette'] ?? '' );
 
 	foreach ( array_keys( stateart_style_levels() ) as $tag ) {
 		// The unused id lifts specificity above the theme's class rules.
@@ -186,23 +247,37 @@ add_action(
 
 /** Floating panel to try palettes on any page. Saves nothing on the server. */
 function stateart_style_switcher_html( array $palettes, $customize_url ) {
-	$sets    = array();
-	$buttons = '';
+	$sets     = array();
+	$sections = array();
+	$buttons  = '';
 	foreach ( $palettes as $slug => $palette ) {
 		foreach ( $palette['colors'] as $name => $color ) {
 			$sets[ $slug ][ "--$name" ] = $color;
 		}
+		$sections[ $slug ] = stateart_style_sections( $slug );
 		$c        = $palette['colors'];
 		$buttons .= '<button type="button" data-palette="' . $slug . '"><i style="background:linear-gradient(90deg,' . $c['navy'] . ' 50%,' . $c['paper'] . ' 50% 75%,' . $c['yellow'] . ' 75%)"></i>' . htmlspecialchars( $palette['label'] ) . '</button>';
 	}
 	return '<details id="sa-try" dir="ltr" lang="en"><summary>Try colours</summary><p>Only you see this. Nothing is saved.</p>' . $buttons
 		. '<button type="button" data-palette="">Reset</button><a href="' . htmlspecialchars( $customize_url ) . '">Save one for everyone</a></details>'
-		. '<style>#sa-try{position:fixed;left:12px;bottom:12px;z-index:9000;max-width:270px;background:#fff;color:#111;border:1px solid #ccc;border-radius:10px;padding:10px 14px;font:14px/1.4 Arial,sans-serif;box-shadow:0 6px 24px #0003}'
+		. '<style>#sa-try{position:fixed;left:12px;bottom:12px;z-index:9000;max-width:290px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;color:#111;border:1px solid #ccc;border-radius:10px;padding:10px 14px;font:14px/1.4 Arial,sans-serif;box-shadow:0 6px 24px #0003}'
 		. '#sa-try summary{cursor:pointer;font-weight:700}#sa-try p{margin:8px 0;font-size:12px}#sa-try button{display:flex;gap:8px;align-items:center;width:100%;margin:4px 0;padding:7px 8px;background:#fff;color:#111;border:1px solid #ddd;border-radius:6px;cursor:pointer;font:inherit;text-align:left}'
 		. '#sa-try button[aria-pressed="true"]{border:2px solid #111}#sa-try i{width:36px;height:16px;border:1px solid #0002;flex:none}#sa-try a{display:block;margin-top:8px;color:#111;text-decoration:underline}</style>'
-		. '<script>(function(){var sets=' . json_encode( $sets ) . ',box=document.getElementById("sa-try"),root=document.documentElement.style,key="saTryPalette";'
-		. 'function use(n){Object.keys(sets.current).forEach(function(v){n&&sets[n]?root.setProperty(v,sets[n][v]):root.removeProperty(v)});box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",!!n&&b.dataset.palette===n)});n?sessionStorage.setItem(key,n):sessionStorage.removeItem(key)}'
+		. '<script>(function(){var sets=' . json_encode( $sets ) . ',css=' . json_encode( $sections ) . ',saved=document.getElementById("stateart-style"),own=saved?saved.textContent:"",extra=document.head.appendChild(document.createElement("style")),box=document.getElementById("sa-try"),root=document.documentElement.style,key="saTryPalette";'
+		. 'function use(n){Object.keys(sets.current).forEach(function(v){n&&sets[n]?root.setProperty(v,sets[n][v]):root.removeProperty(v)});'
+		// A tried palette replaces the saved palette's section backgrounds, and the pinned "How we work" screens follow.
+		. 'if(saved){var t=own;n&&Object.keys(css).forEach(function(k){if(css[k])t=t.replace(css[k],"")});saved.textContent=t}extra.textContent=n&&css[n]||"";'
+		. 'var deck=document.querySelector(".dark.deck");if(deck)deck.style.setProperty("--deck",getComputedStyle(deck).backgroundColor);box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",!!n&&b.dataset.palette===n)});n?sessionStorage.setItem(key,n):sessionStorage.removeItem(key)}'
 		. 'box.addEventListener("click",function(e){var b=e.target.closest("button");if(b)use(b.dataset.palette)});var s=sessionStorage.getItem(key);if(s){use(s);box.open=true}})();</script>';
 }
 
-// The floating "Try colours" button is switched off for everyone; palettes are still chosen in the Customizer.
+// Shown to signed-in administrators, and to everyone on a local copy of the site.
+add_action(
+	'wp_footer',
+	function () {
+		if ( is_customize_preview() || ( ! current_user_can( 'edit_theme_options' ) && 'local' !== wp_get_environment_type() ) ) {
+			return;
+		}
+		echo stateart_style_switcher_html( stateart_style_palettes(), admin_url( 'customize.php?autofocus[panel]=stateart_style' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from fixed palettes, escaped link.
+	}
+);
