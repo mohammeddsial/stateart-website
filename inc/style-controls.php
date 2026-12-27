@@ -48,11 +48,13 @@ function stateart_style_palettes() {
 }
 
 /**
- * Section backgrounds that follow a palette; the stylesheets fix these colours.
- * "current" and "charcoal" are left out on purpose: they keep the shipped section colours.
+ * Section colours that follow a palette; the stylesheets fix these.
+ * Logo colours and photos stay the same in every palette.
  */
 function stateart_style_sections( $slug ) {
 	$strong = array(
+		'current'        => '#f3d9ea',
+		'charcoal'       => '#f7dfae',
 		'original'       => '#d3dcf5',
 		'emerald'        => '#bfe3d3',
 		'terracotta'     => '#f4cfbc',
@@ -65,7 +67,14 @@ function stateart_style_sections( $slug ) {
 	if ( ! isset( $strong[ $slug ] ) ) {
 		return '';
 	}
-	$css = ":root{--strong:{$strong[$slug]}}"
+	// --dk, --dk-3 and --ac are read at the root, so sections that turn light keep the palette's own dark and accent.
+	$css = ":root{--strong:{$strong[$slug]};--dk:var(--ink);--dk-3:var(--ink-3);--ac:var(--yellow)}"
+		. '.hero,.svc-slide,.tour-tip,.tour-tip::before{background-color:var(--dk)}'
+		. '.rise-title,.ev-screen,.deck-screen.light{color:var(--dk)}'
+		. '.arc .proof-steps::before{--tint:var(--ac)}'
+		. '.arc .proof-steps li:nth-child(odd)::before{background:var(--dk-3);color:#fff}'
+		. '.arc .proof-steps li:nth-child(even)::before{background:var(--ac);color:var(--dk)}'
+		. '.pop>:nth-child(n){--tile:var(--strong)}'
 		. '.home .rise-field:not(.quote-field),.events{background:var(--strong)}'
 		. '.rise-squares i,.events .ev-strips i{background:color-mix(in srgb,#fff 38%,transparent)}'
 		. '.home .quote-field,.case-field,.case-screen,.cta,.home .clients.over-intro{background:var(--soft)}'
@@ -99,6 +108,7 @@ function stateart_style_sections( $slug ) {
 		// The accent is dark here: white text on it, and a pale pink accent on dark backgrounds.
 		$css .= ':is(.btn,.submit,.cta-dot,.view-all,.cs-more-btn):not(:hover),.svc-tag,.cp-btn:hover,.tour-steps li.on button::before,'
 			. '.social a:is(:hover,:focus-visible),#nav .nav-brief .arrow-circle{color:#fff}'
+			. '.arc .proof-steps li:nth-child(even)::before{color:#fff}'
 			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.tour-tip{--yellow:#f8c9dd}'
 			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}';
 	}
