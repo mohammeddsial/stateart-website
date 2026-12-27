@@ -15,6 +15,15 @@ const STATEART_DASH_EVENTS = array( 'whatsapp_click', 'call_click', 'quotation_s
 
 add_action( 'admin_menu', static function () {
 	add_menu_page( 'Stateart Dashboard', 'Stateart Dashboard', 'manage_options', 'stateart-dashboard', 'stateart_dash_screen', 'dashicons-chart-area', 2 );
+	add_submenu_page( 'index.php', 'WordPress Home', 'WordPress Home', 'manage_options', 'index.php?view=wordpress' );
+} );
+
+/* wp-admin opens on the Stateart Dashboard. index.php?view=wordpress still shows WordPress's own home. */
+add_action( 'load-index.php', static function () {
+	if ( ! $_GET && 'GET' === $_SERVER['REQUEST_METHOD'] && current_user_can( 'manage_options' ) ) {
+		wp_safe_redirect( admin_url( 'admin.php?page=stateart-dashboard' ) );
+		exit;
+	}
 } );
 
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
