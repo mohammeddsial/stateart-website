@@ -112,6 +112,8 @@ function stateart_style_palettes( $brand = '' ) {
 		'butter-sky'     => $make( 'Buttery White 3: Butter and sky', '#0c3149', '#0c3149', '#fffceb', '#e4f4fa', '#ffb000', '#174a6a', '#2a6488', '#4d6472', '#c6dde6' ),
 		'butter-magenta' => $make( 'Buttery White 4: Butter and magenta', '#47102f', '#47102f', '#fffceb', '#fce8f0', '#d1007a', '#661c46', '#87305f', '#77505f', '#ecc9d7' ),
 		'butter-olive'   => $make( 'Buttery White 5: Butter and olive', '#2b3520', '#2b3520', '#fffceb', '#f0f1d8', '#ffb000', '#3f4d30', '#586943', '#5d6550', '#d5d9b4' ),
+		// Sahil's colour study: cream, oat, espresso, olive buttons, honey highlights, soft clay blocks.
+		'butter-oat'     => $make( 'Buttery White 6: Olive, honey and clay', '#26251e', '#26251e', '#fffceb', '#eae4d2', '#414f34', '#3a382e', '#414f34', '#58564a', '#d8d1bb' ),
 		'custom'         => $make( 'My own colour', $own[900], $own[900], '#fffceb', $own[100], '#ffb000', $own[800], $own[700], $own[700], $own[200] ),
 	);
 }
@@ -132,8 +134,9 @@ function stateart_style_sections( $slug, $brand = '', $accent = '' ) {
 		'butter-sky'     => '#bde6f6',
 		'butter-magenta' => '#f8c9dd',
 		'butter-olive'   => '#dce3ae',
+		'butter-oat'     => '#e7b4a1',
 	);
-	$dark_accent = 'butter-magenta' === $slug;
+	$dark_accent = in_array( $slug, array( 'butter-magenta', 'butter-oat' ), true );
 	if ( 'custom' === $slug ) {
 		$own              = stateart_style_scale( sanitize_hex_color( $brand ) ?: STATEART_STYLE_BRAND );
 		$strong['custom'] = $own[200];
@@ -180,20 +183,30 @@ function stateart_style_sections( $slug, $brand = '', $accent = '' ) {
 			. '.svc-full{background:#1f2328}';
 	}
 	if ( $dark_accent ) {
-		// The accent is dark here: white text on it, and a pale pink accent on dark backgrounds.
+		// The accent is dark here: white text on it, and a pale accent on dark backgrounds.
 		$css .= ':is(.btn,.submit,.cta-dot,.view-all,.cs-more-btn):not(:hover),.svc-tag,.cp-btn:hover,.tour-steps li.on button::before,'
 			. '.sa-intro :is(.primary,.install-tool button):not(:hover),.res .hl,.res .hl span,.social a:is(:hover,:focus-visible),.nav-brief:hover .arrow-circle{color:#fff}'
 			. ':root{--on-accent:#fff}#calculator .pp-table button[aria-pressed=true]{color:#fff!important}'
 			. '.arc .proof-steps li:nth-child(even)::before{color:#fff}'
 			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.cs-next,.tour-tip{--yellow:var(--strong)}'
-			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}';
+			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}'
+			// These two are set outside the rules above: the ticker's own items and the Projects button.
+			. '.ticker{--lime:var(--yellow)}.home .work .work-more a.view-all:not(:hover){color:#fff}';
 	}
 	if ( 'butter' !== $slug && ! $dark_accent ) {
 		return $css;
 	}
-	// These two change the accent, so the logo's colour line gets its amber third back.
+	$amber = '#ffb000';
+	if ( 'butter-oat' === $slug ) {
+		// Honey is this palette's highlight: on dark backgrounds, in the hero window and the colour line.
+		$amber = '#f2cb68';
+		// The shade over the hero pictures is navy in the stylesheet.
+		$css  .= '.hero-media::after{background:linear-gradient(180deg,color-mix(in srgb,var(--dk) 55%,transparent),color-mix(in srgb,var(--dk) 12%,transparent) 38%,color-mix(in srgb,var(--dk) 12%,transparent) 62%,color-mix(in srgb,var(--dk) 60%,transparent))}';
+		$css  .= '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.cs-next,.tour-tip{--yellow:#f2cb68}.rise-window>i:nth-child(2){background:#f2cb68}';
+	}
+	// These change the accent, so the logo's colour line gets its amber third back.
 	return $css . ':is(.rise-title,.rise-name,.deck-title,.events h2,.arc-load,.cp-photo,.bd-mark)::after,.faq-categories p::before,'
-		. '.brand-bar i,.nav-cmy i{--yellow:#ffb000}';
+		. '.brand-bar i,.nav-cmy i{--yellow:' . $amber . '}';
 }
 
 function stateart_style_levels() {
