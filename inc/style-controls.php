@@ -6,6 +6,8 @@
  * @package stateart
  */
 
+const STATEART_STYLE_BRAND = '#1f6f9f';
+
 function stateart_style_palette() {
 	return array(
 		'navy'    => array( 'Primary (headings, buttons)', '#451638' ),
@@ -21,8 +23,74 @@ function stateart_style_palette() {
 	);
 }
 
-/** Ready-made palettes. "current" is the design as shipped. */
-function stateart_style_palettes() {
+/** WCAG contrast between two six-digit hex colours. */
+function stateart_style_contrast( $a, $b ) {
+	$light = array();
+	foreach ( array( $a, $b ) as $hex ) {
+		$rgb = array();
+		foreach ( str_split( substr( $hex, 1 ), 2 ) as $part ) {
+			$v     = hexdec( $part ) / 255;
+			$rgb[] = $v <= .04045 ? $v / 12.92 : pow( ( $v + .055 ) / 1.055, 2.4 );
+		}
+		$light[] = .2126 * $rgb[0] + .7152 * $rgb[1] + .0722 * $rgb[2];
+	}
+	return ( max( $light ) + .05 ) / ( min( $light ) + .05 );
+}
+
+/**
+ * Eleven shades of one colour, 50 (lightest) to 950 (darkest), at even steps to the eye.
+ * Works in OKLCH: the hue stays, the lightness is set per step, and the strength is lowered until the screen can show it.
+ */
+function stateart_style_scale( $hex ) {
+	if ( 4 === strlen( $hex ) ) {
+		$hex = '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3];
+	}
+	$c = array();
+	foreach ( str_split( substr( $hex, 1 ), 2 ) as $part ) {
+		$v   = hexdec( $part ) / 255;
+		$c[] = $v <= .04045 ? $v / 12.92 : pow( ( $v + .055 ) / 1.055, 2.4 );
+	}
+	$l = pow( .4122214708 * $c[0] + .5363325363 * $c[1] + .0514459929 * $c[2], 1 / 3 );
+	$m = pow( .2119034982 * $c[0] + .6806995451 * $c[1] + .1073969566 * $c[2], 1 / 3 );
+	$s = pow( .0883024619 * $c[0] + .2817188376 * $c[1] + .6299787005 * $c[2], 1 / 3 );
+	$a = 1.9779984951 * $l - 2.4285922050 * $m + .4505937099 * $s;
+	$b = .0259040371 * $l + .7827717662 * $m - .8086757660 * $s;
+
+	// Step => lightness, share of the colour's strength.
+	$steps = array(
+		50 => array( .975, .12 ), 100 => array( .95, .22 ), 200 => array( .895, .45 ), 300 => array( .82, .7 ), 400 => array( .72, .9 ),
+		500 => array( .63, 1 ), 600 => array( .53, 1 ), 700 => array( .45, .9 ), 800 => array( .37, .75 ), 900 => array( .3, .62 ), 950 => array( .22, .5 ),
+	);
+	$scale = array();
+	foreach ( $steps as $step => $row ) {
+		for ( $k = $row[1]; ; $k -= .02 ) {
+			$k   = max( 0, $k );
+			$l   = pow( $row[0] + .3963377774 * $a * $k + .2158037573 * $b * $k, 3 );
+			$m   = pow( $row[0] - .1055613458 * $a * $k - .0638541728 * $b * $k, 3 );
+			$s   = pow( $row[0] - .0894841775 * $a * $k - 1.2914855480 * $b * $k, 3 );
+			$rgb = array(
+				4.0767416621 * $l - 3.3077115913 * $m + .2309699292 * $s,
+				-1.2684380046 * $l + 2.6097574011 * $m - .3413193965 * $s,
+				-.0041960863 * $l - .7034186147 * $m + 1.7076147010 * $s,
+			);
+			if ( ! $k || ( min( $rgb ) >= -.0005 && max( $rgb ) <= 1.0005 ) ) {
+				break;
+			}
+		}
+		$out = '#';
+		foreach ( $rgb as $v ) {
+			$v    = min( 1, max( 0, $v ) );
+			$v    = $v <= .0031308 ? 12.92 * $v : 1.055 * pow( $v, 1 / 2.4 ) - .055;
+			$out .= sprintf( '%02x', (int) round( $v * 255 ) );
+		}
+		$scale[ $step ] = $out;
+	}
+	return $scale;
+}
+
+/** Ready-made palettes. "current" is the design as shipped; "custom" is built from one main colour. */
+function stateart_style_palettes( $brand = '' ) {
+	$own  = stateart_style_scale( sanitize_hex_color( $brand ) ?: STATEART_STYLE_BRAND );
 	$make = function ( $label, $navy, $ink, $paper, $soft, $yellow, $ink2, $ink3, $mute, $line ) {
 		return array(
 			'label'  => $label,
@@ -44,15 +112,18 @@ function stateart_style_palettes() {
 		'butter-sky'     => $make( 'Buttery White 3: Butter and sky', '#0c3149', '#0c3149', '#fffceb', '#e4f4fa', '#ffb000', '#174a6a', '#2a6488', '#4d6472', '#c6dde6' ),
 		'butter-magenta' => $make( 'Buttery White 4: Butter and magenta', '#47102f', '#47102f', '#fffceb', '#fce8f0', '#d1007a', '#661c46', '#87305f', '#77505f', '#ecc9d7' ),
 		'butter-olive'   => $make( 'Buttery White 5: Butter and olive', '#2b3520', '#2b3520', '#fffceb', '#f0f1d8', '#ffb000', '#3f4d30', '#586943', '#5d6550', '#d5d9b4' ),
+		'custom'         => $make( 'My own colour', $own[900], $own[900], '#fffceb', $own[100], '#ffb000', $own[800], $own[700], $own[700], $own[200] ),
 	);
 }
 
 /**
- * Section backgrounds that follow a palette; the stylesheets fix these colours.
- * "current" and "charcoal" are left out on purpose: they keep the shipped section colours.
+ * Section colours that follow a palette; the stylesheets fix these.
+ * Logo colours and photos stay the same in every palette.
  */
-function stateart_style_sections( $slug ) {
+function stateart_style_sections( $slug, $brand = '', $accent = '' ) {
 	$strong = array(
+		'current'        => '#f3d9ea',
+		'charcoal'       => '#f7dfae',
 		'original'       => '#d3dcf5',
 		'emerald'        => '#bfe3d3',
 		'terracotta'     => '#f4cfbc',
@@ -62,10 +133,23 @@ function stateart_style_sections( $slug ) {
 		'butter-magenta' => '#f8c9dd',
 		'butter-olive'   => '#dce3ae',
 	);
+	$dark_accent = 'butter-magenta' === $slug;
+	if ( 'custom' === $slug ) {
+		$own              = stateart_style_scale( sanitize_hex_color( $brand ) ?: STATEART_STYLE_BRAND );
+		$strong['custom'] = $own[200];
+		$dark_accent      = $accent && stateart_style_contrast( $own[900], $accent ) < stateart_style_contrast( '#ffffff', $accent );
+	}
 	if ( ! isset( $strong[ $slug ] ) ) {
 		return '';
 	}
-	$css = ":root{--strong:{$strong[$slug]}}"
+	// --dk, --dk-3 and --ac are read at the root, so sections that turn light keep the palette's own dark and accent.
+	$css = ":root{--strong:{$strong[$slug]};--dk:var(--ink);--dk-3:var(--ink-3);--ac:var(--yellow)}"
+		. '.hero,.svc-slide,.tour-tip,.tour-tip::before{background-color:var(--dk)}'
+		. '.rise-title,.ev-screen,.deck-screen.light{color:var(--dk)}'
+		. '.arc .proof-steps::before{--tint:var(--ac)}'
+		. '.arc .proof-steps li:nth-child(odd)::before{background:var(--dk-3);color:#fff}'
+		. '.arc .proof-steps li:nth-child(even)::before{background:var(--ac);color:var(--dk)}'
+		. '.pop>:nth-child(n){--tile:var(--strong)}'
 		. '.home .rise-field:not(.quote-field),.events{background:var(--strong)}'
 		. '.rise-squares i,.events .ev-strips i{background:color-mix(in srgb,#fff 38%,transparent)}'
 		. '.home .quote-field,.case-field,.case-screen,.cta,.home .clients.over-intro{background:var(--soft)}'
@@ -95,14 +179,15 @@ function stateart_style_sections( $slug ) {
 			. '.stage .view-all:hover{background-color:#1f2328;color:#fffceb}'
 			. '.svc-full{background:#1f2328}';
 	}
-	if ( 'butter-magenta' === $slug ) {
+	if ( $dark_accent ) {
 		// The accent is dark here: white text on it, and a pale pink accent on dark backgrounds.
 		$css .= ':is(.btn,.submit,.cta-dot,.view-all,.cs-more-btn):not(:hover),.svc-tag,.cp-btn:hover,.tour-steps li.on button::before,'
 			. '.social a:is(:hover,:focus-visible),#nav .nav-brief .arrow-circle{color:#fff}'
-			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.tour-tip{--yellow:#f8c9dd}'
+			. '.arc .proof-steps li:nth-child(even)::before{color:#fff}'
+			. '.hero,.ticker,.menu,.stage,.svc-full,.dark,.foot,.book,.tour-tip{--yellow:var(--strong)}'
 			. ':is(.stage,.dark,.foot,.book) :is(.btn,.view-all):not(:hover),.foot .social a:is(:hover,:focus-visible){color:var(--ink)}';
 	}
-	if ( ! in_array( $slug, array( 'butter', 'butter-magenta' ), true ) ) {
+	if ( 'butter' !== $slug && ! $dark_accent ) {
 		return $css;
 	}
 	// These two change the accent, so the logo's colour line gets its amber third back.
@@ -125,9 +210,14 @@ function stateart_style_size( $value ) {
 	return $size >= 10 && $size <= 160 ? $size : 0;
 }
 
+function stateart_style_hex6( $value ) {
+	$hex = (string) sanitize_hex_color( $value );
+	return 4 === strlen( $hex ) ? '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3] : $hex;
+}
+
 /** Build the override CSS from saved values keyed like "navy" or "h1_color". */
 function stateart_style_css( array $mods ) {
-	$palettes = stateart_style_palettes();
+	$palettes = stateart_style_palettes( $mods['brand'] ?? '' );
 	$current  = $palettes['current']['colors'];
 	$chosen   = $palettes[ $mods['palette'] ?? '' ]['colors'] ?? $current;
 	$vars     = '';
@@ -143,7 +233,7 @@ function stateart_style_css( array $mods ) {
 		$vars .= ";--panel:{$soft[1]};--tint:{$soft[1]}";
 	}
 	$css  = $vars ? ":root{{$vars}}" : '';
-	$css .= stateart_style_sections( $mods['palette'] ?? '' );
+	$css .= stateart_style_sections( $mods['palette'] ?? '', $mods['brand'] ?? '', stateart_style_hex6( $mods['yellow'] ?? '' ) );
 
 	foreach ( array_keys( stateart_style_levels() ) as $tag ) {
 		// The unused id lifts specificity above the theme's class rules.
@@ -182,7 +272,7 @@ function stateart_style_inject( $html, $css ) {
 
 function stateart_style_current() {
 	$mods = array();
-	$keys = array_merge( array( 'palette' ), array_keys( stateart_style_palette() ) );
+	$keys = array_merge( array( 'palette', 'brand' ), array_keys( stateart_style_palette() ) );
 	foreach ( array_keys( stateart_style_levels() ) as $tag ) {
 		array_push( $keys, "{$tag}_color", "{$tag}_bg", "{$tag}_size", "{$tag}_size_mobile" );
 	}
@@ -229,6 +319,7 @@ add_action(
 			)
 		);
 		$wp_customize->add_control( 'sa_style_palette', array( 'label' => 'Choose a palette', 'section' => 'sa_style_palette', 'type' => 'radio', 'choices' => $choices ) );
+		stateart_style_color_control( $wp_customize, 'brand', 'Main colour for "My own colour"', 'sa_style_palette' );
 		$wp_customize->add_section( 'sa_style_colors', array( 'title' => 'Fine-tune single colours', 'description' => 'A colour picked here replaces that colour of the palette. Clear it to use the palette again.', 'panel' => 'stateart_style' ) );
 		foreach ( stateart_style_palette() as $name => $row ) {
 			stateart_style_color_control( $wp_customize, $name, $row[0], 'sa_style_colors' );
@@ -255,7 +346,7 @@ add_action(
 );
 
 /** Floating panel to try palettes on any page. Saves nothing on the server. */
-function stateart_style_switcher_html( array $palettes, $customize_url ) {
+function stateart_style_switcher_html( array $palettes, $customize_url, $brand = '' ) {
 	$sets     = array();
 	$sections = array();
 	$buttons  = '';
@@ -263,7 +354,7 @@ function stateart_style_switcher_html( array $palettes, $customize_url ) {
 		foreach ( $palette['colors'] as $name => $color ) {
 			$sets[ $slug ][ "--$name" ] = $color;
 		}
-		$sections[ $slug ] = stateart_style_sections( $slug );
+		$sections[ $slug ] = stateart_style_sections( $slug, $brand );
 		$c        = $palette['colors'];
 		$buttons .= '<button type="button" data-palette="' . $slug . '"><i style="background:linear-gradient(90deg,' . $c['navy'] . ' 50%,' . $c['paper'] . ' 50% 75%,' . $c['yellow'] . ' 75%)"></i>' . htmlspecialchars( $palette['label'] ) . '</button>';
 	}
@@ -287,6 +378,7 @@ add_action(
 		if ( is_customize_preview() || ( ! current_user_can( 'edit_theme_options' ) && 'local' !== wp_get_environment_type() ) ) {
 			return;
 		}
-		echo stateart_style_switcher_html( stateart_style_palettes(), admin_url( 'customize.php?autofocus[panel]=stateart_style' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from fixed palettes, escaped link.
+		$brand = get_theme_mod( 'sa_style_brand', '' );
+		echo stateart_style_switcher_html( stateart_style_palettes( $brand ), admin_url( 'customize.php?autofocus[panel]=stateart_style' ), $brand ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from fixed palettes, escaped link.
 	}
 );
