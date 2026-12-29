@@ -18,7 +18,7 @@ $sa_more = get_posts( array( 'numberposts' => 3, 'post__not_in' => array( get_th
   </header>
   <div class="jr-body pad"><?php the_content(); ?></div>
 </article>
-<?php if ( in_array( get_post_field( 'post_name' ), array( '3d-sign-board-price-lahore', 'how-to-choose-shop-sign-board', 'shop-signage-site-survey-lahore' ), true ) ) : ?>
+<?php if ( in_array( get_post_field( 'post_name' ), array( '3d-sign-board-price-lahore', 'how-to-choose-shop-sign-board', 'shop-signage-site-survey-lahore', 'shop-sign-safety-approval-lahore' ), true ) ) : ?>
 <section class="cs-row pad"><h2 class="jr-h">Get your sign made</h2><div class="cs-body"><ul class="sv-list">
 <li><a class="u" href="<?php echo esc_url( stateart_service_url( '3d-sign-boards' ) ); ?>">3D sign board makers in Lahore</a></li>
 <li><a class="u" href="<?php echo esc_url( stateart_service_url( 'signage' ) ); ?>">Shop sign boards in Lahore</a></li>

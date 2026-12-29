@@ -84,7 +84,27 @@
     "lead": "Stateart designs, makes and installs shop signboards and wayfinding signs in Lahore. For a first quote, send the width and height, a photo from the street and whether the sign needs to light up.",
     "anchors": true,
     "cover": "toppy-2",
-    "process_title": "From site measurements to sign installation"
+    "process_title": "From site measurements to sign installation",
+    "problems_title": "Common sign board problems and how we handle them",
+    "problems": [
+      [
+        "The finished sign does not match the picture",
+        "We show the design on a photo of your own site. You approve the design and material before anything is made."
+      ],
+      [
+        "New charges appear on fitting day",
+        "Ask who pays for removing the old board, transport and electrical work. Our quote lists each one as its own line."
+      ],
+      [
+        "Part of the sign goes dark",
+        "The cause is often a power supply, a loose joint or one LED module. Before you order, ask how those parts will be reached for repair. We test the lighting when we install the sign and state any warranty in the quote."
+      ],
+      [
+        "The board has to come down or be made smaller",
+        "Size rules change from one area to the next. Ask your plaza and the local authority first, and send us their limits so the drawing fits them. Our guide also covers wind and wiring checks.",
+        "shop-sign-safety-approval-lahore"
+      ]
+    ]
   },
   "printing": {
     "comparison_title": "Choose the print process and finish",
@@ -174,7 +194,27 @@
     "lead": "Stateart prints business stationery, brochures and large-format displays in Lahore. A small run of changing names suits digital printing, while a larger repeat run is worth comparing on offset.",
     "anchors": true,
     "cover": "metco-1",
-    "process_title": "From print file to delivery"
+    "process_title": "From print file to delivery",
+    "problems_title": "Common printing problems and how we handle them",
+    "problems": [
+      [
+        "The colour looks different from my phone",
+        "A phone makes colour with light and a press makes it with ink, so the two never match exactly. For colour-critical jobs we print a proof, and you compare it in daylight before the full run."
+      ],
+      [
+        "My logo printed with soft edges",
+        "The file was probably a small picture from a chat app. Our pre-press team checks image quality before printing and tells you if a better file is needed.",
+        "logo-file-for-printing-lahore"
+      ],
+      [
+        "There was a spelling mistake in the finished print",
+        "Read names, phone numbers and dates aloud from the proof, in Urdu and English. Nothing is printed until you approve it."
+      ],
+      [
+        "The final bill was higher than the first price",
+        "A low rate can leave out design, proof or delivery. We show artwork, proof and delivery as separate lines so you can compare quotes fairly."
+      ]
+    ]
   },
   "packaging": {
     "comparison_title": "Choose a box around the product",
@@ -629,7 +669,26 @@
       ]
     ],
     "anchors": true,
-    "cover": "changan-the-next-leap-1"
+    "cover": "changan-the-next-leap-1",
+    "problems_title": "Common event problems and how to prevent them",
+    "problems": [
+      [
+        "The stage is not ready when guests arrive",
+        "Late access to the hall is a common cause. Send us the venue’s entry time early. Our crew builds and tests everything a day ahead where possible."
+      ],
+      [
+        "The power fails during the programme",
+        "Ask the venue in writing who supplies the generator, what load it can carry and how long the changeover takes. Send us the answer so screens, sound and lighting are planned for it."
+      ],
+      [
+        "The slides look wrong on the big screen",
+        "Ask for the screen’s pixel size before you make the slides. Play every video and slide on the actual screen before the doors open."
+      ],
+      [
+        "Something breaks and nobody is there to fix it",
+        "Agree who stays at the venue and save their phone number. Our crew stays on site through the event, then clears the hall."
+      ]
+    ]
   },
   "architectural-models": {
     "seo_title": "Architectural Scale Model Makers in Lahore | Stateart",

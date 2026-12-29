@@ -45,6 +45,12 @@ function stateart_service_enrich( $service ) {
 	return $service;
 }
 
+/** Address of a published guide, or '' while it is missing, scheduled or private. */
+function stateart_problem_guide_url( $slug ) {
+	$post = $slug ? get_page_by_path( $slug, OBJECT, 'post' ) : null;
+	return $post && 'publish' === $post->post_status && ! $post->post_password ? get_permalink( $post ) : '';
+}
+
 /** Render text guidance using the theme's existing responsive service rows. */
 function stateart_service_guide_html( $service ) {
 	$guide = $service['guide'] ?? null;
@@ -57,6 +63,12 @@ function stateart_service_guide_html( $service ) {
   <h2 id="service-options-title"><?php echo esc_html( $guide['comparison_title'] ); ?></h2>
   <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['options'] as $option ) : ?><li><strong><?php echo esc_html( $option[0] ); ?></strong><br><?php echo esc_html( $option[1] ); ?><?php if ( ! empty( $option[2] ) ) : ?><br><a class="u" href="<?php echo esc_url( stateart_service_url( $option[2] ) ); ?>"><?php echo esc_html( stateart_topics()[ $option[2] ]['title'] ); ?> ↗</a><?php endif; ?></li><?php endforeach; ?></ul></div>
 </section>
+<?php if ( ! empty( $guide['problems'] ) ) : ?>
+<section class="cs-row pad service-guide" id="problems" aria-labelledby="service-problems-title">
+  <h2 id="service-problems-title"><?php echo esc_html( $guide['problems_title'] ); ?></h2>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['problems'] as $problem ) : ?><li><strong><?php echo esc_html( $problem[0] ); ?></strong><br><?php echo esc_html( $problem[1] ); ?><?php $guide_url = stateart_problem_guide_url( $problem[2] ?? '' ); if ( $guide_url ) : ?><br><a class="u" href="<?php echo esc_url( $guide_url ); ?>"><?php esc_html_e( 'Read the full guide', 'stateart' ); ?> ↗</a><?php endif; ?></li><?php endforeach; ?></ul></div>
+</section>
+<?php endif; ?>
 <?php stateart_agency_guides( $service['slug'] ); ?>
 <?php stateart_service_type_sections( $service['slug'] ); ?>
 <section class="cs-row pad service-guide" aria-labelledby="service-cost-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="pricing"<?php endif; ?>>

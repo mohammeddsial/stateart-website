@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the setup again (it only adds what is missing). */
-define( 'STATEART_JOURNAL_VER', '4' );
+define( 'STATEART_JOURNAL_VER', '5' );
 
 /** Area pages by slug, from assets/data/areas.json. */
 function stateart_areas() {
@@ -65,6 +65,14 @@ function stateart_journal_seeds() {
 		'flex-banner-design-checklist-lahore' => array(
 			'How to Prepare a Flex Banner Design for Print',
 			'Check a flex banner design before printing: frame size, letter height, photo quality, file type and eyelets. A short checklist for Lahore shops.',
+		),
+		'logo-file-for-printing-lahore' => array(
+			'Which Logo File Should You Send to a Printer?',
+			'AI, EPS, SVG, PDF, PNG or JPG? Check your logo file in a minute, see which one suits signs and cards, and what to do with only a WhatsApp picture.',
+		),
+		'shop-sign-safety-approval-lahore' => array(
+			'Shop Sign Safety and Approval in Lahore',
+			'Who approves a shop sign in Lahore, what the DHA rules say on size and wiring, and how to check your board for wind and electrical risk.',
 		),
 		// 05:00 UTC is 10:00 in Lahore.
 		'ramadan-decor-lighting-lahore' => array(
