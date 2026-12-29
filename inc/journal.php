@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the setup again (it only adds what is missing). */
-define( 'STATEART_JOURNAL_VER', '5' );
+define( 'STATEART_JOURNAL_VER', '6' );
 
 /** Area pages by slug, from assets/data/areas.json. */
 function stateart_areas() {
@@ -73,6 +73,18 @@ function stateart_journal_seeds() {
 		'shop-sign-safety-approval-lahore' => array(
 			'Shop Sign Safety and Approval in Lahore',
 			'Who approves a shop sign in Lahore, what the DHA rules say on size and wiring, and how to check your board for wind and electrical risk.',
+		),
+		'questions-before-paying-advance-lahore' => array(
+			'7 Questions Before You Pay an Advance in Lahore',
+			'Paying an advance for a sign, print job, event or fit-out? Get these seven answers in writing first, with a message you can copy and a payment plan.',
+		),
+		'billboard-proof-photos-lahore' => array(
+			'How to Check Your Billboard Really Went Up',
+			'Paid for a billboard in Lahore? See which photos to ask for and when, how to spot an old photo, and what to do if the sheet is missing or torn.',
+		),
+		'event-day-checklist-lahore' => array(
+			'Event Checklist: One Week Before to the Last Guest',
+			'A simple event checklist for Lahore: generator questions, screen and sound tests, what to do two hours before guests, and a plan if something fails.',
 		),
 		// 05:00 UTC is 10:00 in Lahore.
 		'ramadan-decor-lighting-lahore' => array(
