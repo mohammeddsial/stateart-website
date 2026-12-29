@@ -107,7 +107,7 @@ function stateart_topic_guides( $slug ) {
         'billboard-advertising' => array( 'billboard-advertising-rates-lahore' ),
         'retail-branding' => array( 'shopfront-makeover-gulberg-mm-alam-road' ),
         'brand-activations' => array( 'corporate-event-staging-dha-cantt' ),
-        'flex-printing' => array( 'flex-banner-design-checklist-lahore', 'flex-printing-square-feet-cost-lahore' ),
+        'flex-printing' => array( 'flex-banner-design-checklist-lahore', 'logo-file-for-printing-lahore', 'flex-printing-square-feet-cost-lahore' ),
     );
     foreach ( $guides[ $slug ] ?? array() as $name ) {
         $post = get_page_by_path( $name, OBJECT, 'post' );
