@@ -50,7 +50,10 @@ get_header();
 <section class="cs-row pad faq" id="faq"><h2 class="faq-h rv"><?php echo esc_html( $s['faq_title'] ?? __( 'Questions', 'stateart' ) ); ?></h2><div class="cs-body"><?php echo stateart_faq_html( $s['faq'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></section>
 <?php echo stateart_journal_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <section class="cs-row pad"><h3 class="rv"><?php esc_html_e( 'Other services', 'stateart' ); ?></h3><div class="cs-body rv"><?php echo stateart_service_links( $s['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><p class="sv-more"><?php if ( 'outdoor-advertising' === $s['slug'] ) : ?><a class="u" href="<?php echo esc_url( stateart_services_url() ); ?>">All services</a> &nbsp; <?php endif; ?><a class="u" href="<?php echo esc_url( stateart_cases_url() ); ?>"><?php esc_html_e( 'See our case studies', 'stateart' ); ?></a></p></div></section>
-<?php stateart_cta_section(); ?>
+<?php
+$quote_button = $s['guide']['quote_button'] ?? null;
+stateart_cta_section( $quote_button, $quote_button ? $s['name'] : '' );
+?>
 </main>
 <?php
 get_footer();

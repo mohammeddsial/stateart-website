@@ -77,7 +77,7 @@ function stateart_service_guide_html( $service ) {
 </section>
 <section class="cs-row pad service-guide" aria-labelledby="service-quote-title"<?php if ( ! empty( $guide['anchors'] ) ) : ?> id="quote"<?php endif; ?>>
   <h2 id="service-quote-title"><?php echo esc_html( $guide['quote_title'] ?? __( 'What to send for a quote', 'stateart' ) ); ?></h2>
-  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['quote_checklist'] as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?><li><?php echo esc_html( $guide['quote_note'] ); ?></li><li><button class="u" type="button" data-brief data-service="<?php echo esc_attr( $service['name'] ); ?>"><?php esc_html_e( 'Send your project brief', 'stateart' ); ?> ↗</button></li>
+  <div class="cs-body"><ul class="sv-list"><?php foreach ( $guide['quote_checklist'] as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?><li><?php echo esc_html( $guide['quote_note'] ); ?></li><li><button class="u" type="button" data-brief data-service="<?php echo esc_attr( $service['name'] ); ?>"><?php echo esc_html( $guide['quote_button'] ?? __( 'Send your project brief', 'stateart' ) ); ?> ↗</button></li>
     <?php if ( 'printing' === $service['slug'] ) : ?>
     <li><?php echo stateart_press_link(); ?><br>For print proofs and collection, contact Office F14 in City Tower.</li>
     <?php endif; ?>

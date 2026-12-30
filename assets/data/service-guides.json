@@ -253,6 +253,7 @@
       "Preferred box style, quantity, insert or protection needs and how the product will be shipped.",
       "Logo or artwork, desired finish, delivery location and launch date."
     ],
+    "quote_button": "Get a Custom Box Quote",
     "quote_note": "Before the full order, you approve the dieline and a fit sample made around your real product. We check that it fits, closes properly and that the artwork clears every fold. The quote states the sample cost, minimum quantity and lead time for your box.",
     "projects": [
       [
@@ -264,6 +265,11 @@
         "paccora",
         "Paccora presentation boxes",
         "Presentation boxes, from printed panels to the finished pack."
+      ],
+      [
+        "my-home-store-boxes",
+        "MY home STORE custom rigid boxes",
+        "See how the rigid boxes were designed for the MY home STORE range."
       ],
       [
         "wrx-premier-mark",
@@ -724,19 +730,26 @@
     ],
     "quote_checklist": [
       "Send a dimensioned site plan, elevations and the revision date of the drawing set.",
-      "Mark the maximum base size and the narrowest doorway on the delivery route."
+      "Share your preferred scale or maximum base size, and mark the narrowest doorway on the delivery route.",
+      "Include the project city and the date you need the model on display."
     ],
+    "quote_button": "Get a Scale Model Quote",
     "quote_note": "If a road or phase may change later, identify it before the base layout is fixed.",
     "projects": [
       [
         "sparco-tower",
-        "Sparco Tower",
+        "Sparco Tower architectural model",
         "Compare two viewpoints of the tower to see which details stand out at eye level."
       ],
       [
         "commercial-boulevard-model",
-        "Commercial Boulevard",
+        "Commercial Boulevard scale model",
         "Follow the stepped tower down to the surrounding lower buildings."
+      ],
+      [
+        "oz-developers",
+        "Lahore Sky illuminated scale model",
+        "See how OZ Developers used an illuminated model as the centrepiece of its Lahore Sky exhibition stand."
       ]
     ],
     "faq": [

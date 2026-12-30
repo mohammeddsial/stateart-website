@@ -564,11 +564,12 @@ add_filter(
 );
 
 /** The "Got a project in mind?" block, shared by the home page and inner pages. */
-function stateart_cta_section() {
+function stateart_cta_section( $label = null, $service = '' ) {
+	$label = $label ?? stateart_mod( 'cta_button' );
 	?>
 <section class="cta pad" id="contact">
   <h2 class="fill"><?php echo stateart_br( stateart_mod( 'cta_title' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
-  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( stateart_mod( 'cta_button' ) ); ?>"><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( stateart_mod( 'cta_button' ) ); ?></button>
+  <button class="cta-btn" data-brief data-cursor="<?php echo esc_attr( $label ); ?>"<?php if ( '' !== $service ) : ?> data-service="<?php echo esc_attr( $service ); ?>"<?php endif; ?>><span class="cta-dot" aria-hidden="true">✎</span><?php echo esc_html( $label ); ?></button>
 </section>
 	<?php
 }
