@@ -58,6 +58,42 @@ assert.equal(normal.quotes[0].total,5025);
   const request=lang=>lang==='ur'?'قیمت درخواست پر':'on request';
   const amount=(selector,part)=>p.waitForFunction(([s,v])=>document.querySelector(s)?.textContent.includes(v),[selector,part]);
   const select=async id=>{await p.selectOption('#service',id,{force:true});};
+  if(process.env.DESK_DOCUMENTS){
+   const [preview,rates]=JSON.parse(execFileSync('php',['tests/quote-review.php'],{cwd:root,encoding:'utf8'}));
+   const manual=JSON.parse(php(String.raw`
+namespace Stateart\Desk;
+define('ABSPATH', __DIR__);
+function wp_unslash($s){return $s;}
+function sanitize_text_field($s){return trim(strip_tags($s));}
+function input($k){return $_POST[$k]??'';}
+require getenv('DESK_DOCUMENTS');
+$_POST=['item_desc'=>['15-inch brass shield with laser-printed logo and name'],'item_unit'=>['piece'],
+'item_qty'=>['1'],'item_rate'=>[getenv('TEST_UNIT_PRICE')?:'101'],'tax_rate'=>(string) GST_RATE,'delivery'=>'Delivery separate'];
+echo json_encode(read_quote());`));
+   await p.addInitScript(data=>{if(location.search.includes('preview'))window.stateartSampleRates=data},preview);
+   const cost=p.locator('#estimateCost');
+   for(const mode of ['private','preview','published']){
+    if(mode==='published')list=rates;
+    await p.goto(host+'/estimator/?tab=trophies&mode='+mode);
+    await p.waitForSelector('[data-pricing=ready]');
+    await p.fill('[name=per]','1');
+    await p.selectOption('[name=rateType]','brass-15');
+    const result=await cost.innerText();
+    if(mode==='private'){assert.match(result,/on request/);continue;}
+    const amounts=(result.match(/Rs [\d,]+/g)||[]).map(x=>Number(x.slice(3).replaceAll(',','')));
+    assert.deepEqual(amounts,[manual.price-manual.tax,manual.tax,manual.price]);
+    assert.match(result,/Delivery and extras quoted separately/);
+    console.log(width,mode,result);
+    await p.fill('[name=per]','2');
+    assert.ok((await cost.innerText()).includes('Rs '+(manual.items[0].amount*2).toLocaleString('en-PK')));
+   }
+   await p.goto(host+'/estimator/?tab=medals');
+   await p.waitForSelector('[data-pricing=ready]');
+   await p.fill('[name=per]','1');
+   await p.selectOption('[name=rateType]','custom-test-award');
+   assert.ok((await cost.innerText()).includes('Rs '+(manual.items[0].amount+1).toLocaleString('en-PK')));
+   list=published;
+  }
   for(const lang of ['en','ur']){
    const url=host+(lang==='ur'?'/urdu':'')+'/estimator/?tab=printing&product=flyer';
    await p.goto(url);

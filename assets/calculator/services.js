@@ -148,6 +148,9 @@ const calcLabels = {
   "Stateart confirms the final price after reviewing your brief.": "تفصیلات کا جائزہ لے کر اسٹیٹ آرٹ حتمی قیمت بتائے گا۔",
   "Normal flex": "عام فلیکس",
   "Frontlit banners and outdoor boards": "بینر اور بیرونی بورڈ",
+  "Product type": "مصنوعات کی قسم",
+  "Standard": "عام",
+  "15-inch brass shield with laser-printed logo and name": "15 انچ کی پیتل کی شیلڈ، لیزر پرنٹ شدہ لوگو اور نام",
   "Star flex": "اسٹار فلیکس",
   "Thicker, lasts longer outdoors": "زیادہ موٹا اور باہر دیرپا",
   "Backlit flex": "بیک لِٹ فلیکس",
@@ -442,6 +445,31 @@ function createServicePlanner(pricing, extraServices = []) {
   function update() {
     if (printProducts?.active()) return printProducts.update();
     const spec = catalog[selected];
+    // Keep the selection stable across rate refreshes and language changes.
+    const variants = pricing.variants?.(selected) || {};
+    if (selected === 'trophies') variants['brass-15'] = calcLabel('15-inch brass shield with laser-printed logo and name');
+    let variant = form.elements.namedItem('rateType');
+    if (Object.keys(variants).length || variant) {
+      if (!variant) {
+        const wrap = document.createElement('label');
+        wrap.className = 'f full';
+        const caption = document.createElement('span');
+        caption.textContent = calcLabel('Product type');
+        variant = document.createElement('select');
+        variant.name = 'rateType';
+        wrap.append(caption,variant);
+        form.prepend(wrap);
+      }
+      const previous = variant.value || drafts.get(selected)?.rateType || '';
+      const signature = JSON.stringify(variants);
+      if (variant.dataset.options !== signature) {
+        variant.dataset.options = signature;
+        variant.replaceChildren(new Option(calcLabel('Standard'),''));
+        for (const [id,name] of Object.entries(variants)) variant.add(new Option(name,id));
+        if (previous && !Object.hasOwn(variants,previous)) variant.add(new Option(calcLabel('Price on request'),previous));
+        variant.value = previous;
+      }
+    }
     const values = Object.fromEntries(new FormData(form));
     drafts.set(selected,{...values,unit,original:drafts.get(selected)?.original || {}});
     const result = byId('projectResult');
@@ -465,6 +493,7 @@ function createServicePlanner(pricing, extraServices = []) {
     if (selected === 'corporate-gifts' && gifts.size) {
       lines.push(calcLabel('Products per set')+': ' + giftProducts.filter(p=>gifts.has(p)).map(p=>summaryLabel(p)).join(', '));
     }
+    if (values.rateType) lines.push(calcLabel('Product type') + ': ' + variant.selectedOptions[0].text);
     for (const field of spec.fields) {
       let value = values[field.name];
       if (!value) continue;

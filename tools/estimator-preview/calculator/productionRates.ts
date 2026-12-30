@@ -2,7 +2,7 @@ import {createSamplePricing,firstMaterial,labels,type Choices,type Locale} from 
 
 type Unit='unit'|'sq_ft'|'sq_m';
 type Rate={unit:Unit;rate:number};
-type PriceList={mode?:string;rates?:Record<string,Rate>;printProducts?:string[]};
+type PriceList={types?:Record<string,string>;mode?:string;rates?:Record<string,Rate>;printProducts?:string[]};
 type Job={spec:Record<string,string>;designs:number;copies:number};
 type Row={copies:number;quantity:number;total:number;unit:number};
 const money=(n:number)=>'Rs '+n.toLocaleString('en-PK',{maximumFractionDigits:2});
@@ -16,7 +16,7 @@ const withoutSample=['smd','3d-sign-boards','packaging','exhibition-stands','exh
 // a type without one is priced on request rather than borrowing another type's rate.
 export function pickRate(rates:Record<string,Rate>|undefined,slug:string,type:string|undefined,lit:boolean){
   const own=(key:string)=>rates&&Object.hasOwn(rates,key)?rates[key]:undefined;
-  const types=Object.keys(rates??{}).filter(key=>key.startsWith(slug+':'));
+  const types=Object.keys(rates??{}).filter(key=>key.startsWith(slug+':')&&!key.startsWith(slug+':custom-')&&key!=='trophies:brass-15');
   if(!types.length)return {row:own(slug),request:false};
   const priced=lit&&types.some(key=>key.endsWith('-lit'));
   const row=own(slug+':'+type+(priced?'-lit':''));
@@ -90,10 +90,22 @@ export function createPricing(options:(id:string)=>Choices,locale:()=>Locale){
     window.setInterval(()=>{if(!document.hidden&&Date.now()-checked>240000)void reload()},300000);
   }
 
+  function variants(slug:string){
+    const result:Record<string,string>={};
+    for(const [key,label] of Object.entries(list.types??{})){
+      if(key.startsWith(slug+':custom-')&&list.rates?.[key]&&typeof label==='string')result[key.slice(slug.length+1)]=label;
+    }
+    return result;
+  }
+
   function measured(...args:[...Required<Parameters<typeof samples.measured>>,string?]|Parameters<typeof samples.measured>){
     if(checking)return {display:labels(locale())('Checking prices…','Rate dekh rahe hain…','قیمت معلوم کر رہے ہیں…'),summary:''};
     const [slug,unit,quantity,,,fields,type]=args;
-    const {row,request}=pickRate(demo||list.mode==='live'?list.rates:undefined,slug,
+    const variant=fields?.rateType;
+    const shield=slug==='trophies'&&variant==='brass-15';
+    const exact=variant&&(shield||Object.hasOwn(variants(slug),variant))?list.rates?.[slug+':'+variant]:undefined;
+    const customTrophy=slug==='trophies'&&!variant&&!!(fields?.finish?.trim()||fields?.engraving?.trim());
+    const {row,request}=variant||customTrophy?{row:exact,request:!exact}:pickRate(demo||list.mode==='live'?list.rates:undefined,slug,
       type??(options(slug).material||firstMaterial(slug)),fields?.lighting==='1');
     if(request||!row&&withoutSample.includes(slug)){
       const text=labels(locale())('Price on request','Qeemat darkhwast par','قیمت درخواست پر');
@@ -105,6 +117,13 @@ export function createPricing(options:(id:string)=>Choices,locale:()=>Locale){
     const t=labels(locale());
     const title=demo?t('Sample estimate','Misali andaza','نمونہ تخمینہ'):
       t('Stateart base estimate','Stateart ka bunyadi andaza','اسٹیٹ آرٹ کا بنیادی تخمینہ');
+    if(variant||slug==='trophies'){
+      const subtotal=Math.round(total);
+      const gst=Math.round(subtotal*16/100);
+      const amount=title+' · '+money(subtotal)+' + GST 16% '+money(gst)+' · '+t('Total','Kul','کل')+' '+money(subtotal+gst);
+      const detail=t('Delivery and extras quoted separately.','Delivery aur izafi kaam alag hain.','ترسیل اور اضافی کام کی قیمت الگ ہوگی۔');
+      return {total:subtotal+gst,detail,title,amount,display:amount+'\n'+detail,summary:demo?'':amount+' · '+detail};
+    }
     const detail=t('Extras and material changes quoted separately.','Izafi kaam aur material ki tabdeeli alag hain.','اضافی کام اور مواد کی تبدیلی کی قیمت الگ ہوگی۔');
     const amount=title+' · '+money(total);
     // A private draft must never accompany the customer's order or share.
@@ -130,5 +149,5 @@ export function createPricing(options:(id:string)=>Choices,locale:()=>Locale){
     return rows.map(({copies,quantity,total,unit})=>({copies,quantity,total,unit,title,detail:'',note,
       summary:title+' · '+money(total)+' · '+note}));
   }
-  return {connect,measured,print:samples.print,hasProfile,lookup,checking:()=>checking};
+  return {connect,variants,measured,print:samples.print,hasProfile,lookup,checking:()=>checking};
 }

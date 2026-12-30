@@ -2,6 +2,8 @@
 /** PKR rates per service and per type, with a private draft and explicit publication. */
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/quote-review.php';
+
 function stateart_rate_examples() {
 	$values = array(
 		'sq_ft' => array(
@@ -36,8 +38,10 @@ function stateart_rate_examples() {
  */
 function stateart_rate_types() {
 	static $rows;
-	if ( null !== $rows ) return $rows;
+	$custom = get_option( 'stateart_quote_prices', array() )['types'] ?? array();
+	if ( null !== $rows ) return $rows + $custom;
 	$tree = array(
+		'trophies' => array( 'unit', array( 'brass-15' => '15-inch brass shield with laser-printed logo and name' ) ),
 		'flex' => array( 'sq_ft', array(
 			'normal' => 'Normal flex', 'star' => 'Star flex', 'backlit' => 'Backlit flex',
 			'vinyl' => 'Vinyl sticker', 'oneway' => 'One-way vision', 'panaflex' => 'Panaflex sign board, with frame and light',
@@ -72,7 +76,7 @@ function stateart_rate_types() {
 			$rows[ $slug . ':' . $type ] = array( 'unit' => $group[0], 'label' => $label );
 		}
 	}
-	return $rows;
+	return $rows + $custom;
 }
 
 /** Every row in display order: each service followed by its types. */
@@ -101,8 +105,12 @@ function stateart_rate_csv( $rows ) {
 
 function stateart_rate_data( $preview = false ) {
 	$saved = get_option( 'stateart_quote_prices', array() );
+	$labels = array();
+	foreach ( $saved['types'] ?? array() as $key => $type ) {
+		if ( isset( $saved[ $preview ? 'draft' : 'live' ][ $key ] ) ) $labels[ $key ] = $type['label'];
+	}
 	if ( $preview ) {
-		return array( 'mode' => 'sample', 'rates' => $saved['draft'] ?? stateart_rate_examples() );
+		return array( 'mode' => 'sample', 'types' => (object) $labels, 'rates' => $saved['draft'] ?? stateart_rate_examples() );
 	}
 	// Expose only customer rates. Never return draft rows or print cost profiles.
 	$rates = array();
@@ -118,7 +126,7 @@ function stateart_rate_data( $preview = false ) {
 		$id = $profile['product'] ?? null;
 		if ( is_string( $id ) && isset( stateart_print_catalog()['products'][ $id ] ) ) $products[ $id ] = true;
 	}
-	return array( 'mode' => $rates ? 'live' : 'off', 'rates' => (object) $rates, 'printProducts' => array_keys( $products ) );
+	return array( 'types' => (object) $labels, 'mode' => $rates ? 'live' : 'off', 'rates' => (object) $rates, 'printProducts' => array_keys( $products ) );
 }
 
 add_action( 'rest_api_init', static function () {
@@ -180,7 +188,9 @@ add_action( 'admin_post_stateart_prices', static function () {
 	}
 	$revision = hash( 'sha256', wp_json_encode( $data ) );
 	if ( ! hash_equals( $revision, (string) ( $_POST['revision'] ?? '' ) ) ) wp_die( 'The rates have changed. Reload this page before continuing.' );
-	if ( 'upload' === $action ) {
+	if ( 'review' === $action ) {
+		$data = stateart_review_apply( $data );
+	} elseif ( 'upload' === $action ) {
 		$file = $_FILES['prices'] ?? array();
 		if ( ! isset( $file['error'] ) || UPLOAD_ERR_OK !== $file['error'] || $file['size'] > 65536
 			|| ! is_uploaded_file( $file['tmp_name'] ) || 'csv' !== strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) ) {
@@ -234,6 +244,7 @@ function stateart_rate_screen() {
 	<?php if ( isset( $_GET['updated'] ) ) : ?><div class="notice notice-success"><p>Rates saved. Check the Published column to see what customers can use.</p></div><?php endif; ?>
 	<div class="notice notice-info inline"><p><strong><?php echo empty( $data['live'] ) ? 'Public rates are off.' : 'Published rates are active.'; ?></strong>
 	 Sample values are for testing. Editing or uploading a CSV updates the draft only. Only use customer-facing prices, never internal costs.</p></div>
+	<?php stateart_review_panel( $data, $form ); ?>
 	<h2>1. Import or edit</h2>
 	<?php $form(); ?>
 	<button name="operation" value="example" class="button">Download sample CSV</button>
