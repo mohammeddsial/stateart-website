@@ -10,13 +10,17 @@
 get_header();
 $stateart_email    = stateart_mod( 'email' );
 $stateart_own_text = '' !== trim( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+$stateart_order_terms = is_page( 'quotation-terms' );
+$stateart_lead = $stateart_order_terms
+	? 'What to check before you approve your order and pay the advance.'
+	: sprintf( /* translators: %s: date */ __( 'Last updated %s', 'stateart' ), get_the_modified_date( 'j F Y', get_queried_object_id() ) );
 ?>
 <main id="main">
-<?php stateart_page_hero( get_the_title( get_queried_object_id() ), '', sprintf( /* translators: %s: date */ __( 'Last updated %s', 'stateart' ), get_the_modified_date( 'j F Y', get_queried_object_id() ) ) ); ?>
+<?php stateart_page_hero( get_the_title( get_queried_object_id() ), '', $stateart_lead ); ?>
 <?php if ( $stateart_own_text ) : ?>
 	<?php stateart_page_body(); ?>
 <?php else : ?>
-	<?php foreach ( stateart_terms_sections() as $stateart_heading => $stateart_paragraphs ) : ?>
+	<?php foreach ( $stateart_order_terms ? stateart_quotation_terms_sections() : stateart_terms_sections() as $stateart_heading => $stateart_paragraphs ) : ?>
 <section class="cs-row pad terms-row">
   <h2><?php echo esc_html( $stateart_heading ); ?></h2>
   <div class="page-content">

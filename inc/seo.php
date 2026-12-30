@@ -52,6 +52,7 @@ function stateart_page_summary( $page ) {
 		'case-studies' => 'Explore Stateart print, signage, branding and event projects. Design concepts are labelled separately from completed client work.',
 		'reviews' => 'Worked with Stateart in Lahore? Tell us what went well and what we could improve in a public review on Clutch or Trustpilot.',
 		'terms' => 'Terms for using the Stateart website: quotes and prices, project images, copyright, the details you send us and how to contact our Lahore office.',
+		'quotation-terms' => 'Check how to approve a Stateart quotation, confirm artwork, pay the advance and agree on delivery dates and transport charges.',
 	);
 	return $summaries[ $page ] ?? '';
 }

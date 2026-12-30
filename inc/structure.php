@@ -489,6 +489,12 @@ function stateart_footer_column( $location, $title ) {
 	if ( 'footer_company' === $location && stateart_reviews_ready() && ! in_array( home_url( '/reviews/' ), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( home_url( '/reviews/' ) ) . '">' . ( stateart_is_urdu() ? 'اپنی رائے دیں' : 'Leave a review' ) . '</a></li>';
 	}
+	if ( 'footer_company' === $location ) {
+		$quotation_terms = stateart_page_url( 'quotation-terms', '' );
+		if ( $quotation_terms && ! in_array( $quotation_terms, array_column( $tree, 'url' ), true ) ) {
+			echo '<li><a class="u" href="' . esc_url( $quotation_terms ) . '">' . esc_html__( 'Quotation terms', 'stateart' ) . '</a></li>';
+		}
+	}
 	if ( 'footer_company' === $location && stateart_terms_url() && ! in_array( stateart_terms_url(), array_column( $tree, 'url' ), true ) ) {
 		echo '<li><a class="u" href="' . esc_url( stateart_terms_url() ) . '">' . esc_html__( 'Terms', 'stateart' ) . '</a></li>';
 	}

@@ -27,6 +27,39 @@ function stateart_terms_url() {
 	return stateart_page_url( 'terms', '' );
 }
 
+// Keep order terms separate from the existing website terms of use.
+add_action( 'init', static function () {
+	if ( ! get_option( 'permalink_structure' ) || get_option( 'stateart_quotation_terms_created' ) ) {
+		return;
+	}
+	if ( add_option( 'stateart_quotation_terms_created', 1 ) && ! stateart_ensure_page( 'quotation-terms', 'Quotation terms', 0, 'page-terms.php' ) ) {
+		delete_option( 'stateart_quotation_terms_created' );
+	}
+}, 50 );
+
+function stateart_quotation_terms_sections() {
+	return array(
+		'Your written quotation' => array(
+			'Check the quantity, dimensions, materials, finish and total price before you approve. Your written quotation or agreement sets the terms for your order.',
+		),
+		'Design and artwork' => array(
+			'Send your logo and the exact wording you want printed. A reference photo or sketch helps us understand the design you have in mind. Check names, spelling, sizes and logo placement on the proof before production.',
+		),
+		'How to approve' => array(
+			'Write “Approved” on the quotation, sign it and send a photo to the WhatsApp number on your quote. If we have offered several designs or quantities, tell us which ones you have chosen.',
+		),
+		'Payment schedule' => array(
+			'Our usual payment schedule is 50% in advance and 50% on delivery. Some orders, including individual custom pieces, may require full payment in advance. Check the payment schedule on your quotation.',
+		),
+		'Delivery and transport' => array(
+			'Your quotation gives the delivery period and tells you when it starts. Please confirm the delivery address and any event deadline before approval. For out-of-city orders, check whether freight is included. If your quote lists delivery separately, you pay that charge in addition to the quoted total.',
+		),
+		'Changes to your order' => array(
+			'If the design, quantity or delivery address changes, send us your quotation reference and the new details. Ask us to confirm any change to the price or delivery date in writing.',
+		),
+	);
+}
+
 /** Sections of the terms page: heading => paragraphs. */
 function stateart_terms_sections() {
 	return array(
