@@ -10,6 +10,8 @@
       ["Shopfronts that read from a moving car", "On the main roads, people see a sign for a few seconds from an angle. Large letters, strong contrast and a short name do more than extra text.", "3d-sign-boards"],
       ["Reception and floor signs for offices", "In a shared commercial building, visitors look for the board at the entrance, then the floor, then your door. We design the three as one set.", "signage"],
       ["Restaurant and café interiors", "Menu boards, wall graphics and lit logos that match the sign outside, planned alongside the fit-out.", "interiors-fit-outs"],
+      ["Office branding and stationery", "Coordinate the reception logo, business cards and presentation folders so the same identity carries across the office and printed materials.", "branding"],
+      ["Roadside signs and outdoor displays", "For a campaign panel, send the proposed site, viewing distance and display dates so we can advise on format and installation.", "outdoor-advertising"],
       ["Stationery, menus and brochures", "Design and print for launches, meetings and everyday use, so the paper matches the sign.", "printing"]
     ],
     "site_title": "Before you put up a sign in Gulberg",
@@ -19,9 +21,12 @@
       "Tell us when work is allowed. Busy frontages are often easier to fit early, late or on a closed day.",
       "Send one photo from across the road as well as one from close up. It shows trees, poles and neighbouring signs that could hide yours."
     ],
-    "work_title": "Our work in Gulberg",
+    "work_title": "Gulberg signage and related office branding projects",
+    "work_note": "The Punjab Government panel was installed in Gulberg. The other projects show comparable branding and printing work.",
     "work": [
-      ["punjab-government", "punjab-government-1.webp", "Punjab Government", "A 50-year anniversary panel on a Gulberg street, designed to read above passing traffic."]
+      ["punjab-government", "punjab-government-1.webp", "Punjab Government roadside signage", "A 50-year anniversary panel on a Gulberg street, designed to read above passing traffic."],
+      ["getgroup", "getgroup-1.webp", "GetGroup office branding concept", "See how the same identity carries from a business card and folder to a reception wall."],
+      ["metco", "metco-1.webp", "Metco catalogue and print", "See how a consistent layout ties together catalogue covers and other print materials."]
     ],
     "faq": [
       ["Can I visit your office in Gulberg?", "Yes. We are at Plot No. 90, Suite B-7, 1st Floor, Main Canal Road, Gulberg-II, Lahore. Send a brief first so the right person has your photos and sizes ready when you arrive."],
@@ -108,6 +113,7 @@
     "needs": [
       ["Market and shop boards", "Where signs sit side by side, a plain background and large letters often stand out more than another busy panel.", "3d-sign-boards"],
       ["Exhibition stands for Expo Centre", "Stand design, printed walls, counters and lit logos, built around the organiser's stand plan and move-in time.", "exhibition-stands"],
+      ["Stage backdrops and event signage", "Share the venue plan and stage dimensions so we can coordinate the backdrop, entry signs and sponsor graphics.", "events-stages"],
       ["Academy and clinic signs", "Entrance boards, directional signs and room plates that help a first-time visitor find the right floor.", "signage"],
       ["Flyers, brochures and standees", "Print for admissions, openings and events, with the same artwork sized for each format.", "printing"]
     ],
@@ -118,12 +124,12 @@
       "Count the open sides of your stand. A corner stand and a stand between two neighbours need different layouts.",
       "Order print with the stand. Brochures and giveaways are easy to forget until the last two days."
     ],
-    "work_title": "Related work from our portfolio",
-    "work_note": "We chose these for the type of work, not for their location.",
+    "work_title": "Exhibition, shopfront and print case studies",
+    "work_note": "These portfolio examples show the types of work available for Johar Town projects.",
     "work": [
-      ["toppy", "toppy-1.webp", "Toppy", "A red restaurant frontage that holds its shape as the light fades."],
-      ["miraas", "miraas-2.webp", "Miraas", "Warm lit lettering against a dark restaurant fascia."],
-      ["kfc", "kfc-1.webp", "KFC", "A tall lit drive-thru sign that drivers can pick out at night."]
+      ["gsk", "gsk-1.webp", "GSK exhibition stand", "Two product displays share one stand, with distinct branding visible from the aisle."],
+      ["toppy", "toppy-1.webp", "Toppy restaurant shopfront", "The red shopfront and illuminated signs help guests find the entrance."],
+      ["oneair", "oneair-1.webp", "OneAir printed desk stationery", "A calendar, memo pad and desk organiser designed as one printed set."]
     ],
     "faq": [
       ["Do you build exhibition stands for Lahore Expo Centre?", "Yes, we design and build exhibition stands. Send the event name, stand size, open sides and the organiser's manual, along with the move-in date."],
@@ -218,7 +224,9 @@
     "needs": [
       ["Market shop boards", "Bold letters, strong contrast and even lighting so your name holds up next to busy neighbours.", "3d-sign-boards"],
       ["Lightboxes and offer panels", "Changeable printed faces for deals and new arrivals, without replacing the whole sign.", "signage"],
-      ["Sale banners and window graphics", "Large-format print for openings, sales and seasonal offers.", "printing"],
+      ["Flex banners for sales and openings", "Choose the banner size around the mounting space and use a short offer that customers can read from the street.", "flex-printing"],
+      ["Window graphics and retail branding", "Use the window for opening hours, featured products and offers while keeping the main shop sign easy to read.", "retail-branding"],
+      ["Menus, flyers and shop printing", "Print takeaway menus, offer leaflets and counter cards to match your shop signage.", "printing"],
       ["Festive and Ramadan decor", "Lights and decorations for shopfronts and market entrances.", "festive-decor"]
     ],
     "site_title": "Before you put up a sign in Allama Iqbal Town",
@@ -228,12 +236,12 @@
       "Decide which parts change often. A printed insert costs less to update than a whole board.",
       "Plan night installation if the street is too busy in the day."
     ],
-    "work_title": "Related work from our portfolio",
-    "work_note": "We chose these for the type of work, not for their location.",
+    "work_title": "Shopfront and counter signage case studies",
+    "work_note": "These portfolio examples show sign formats that suit Allama Iqbal Town shops.",
     "work": [
-      ["make-up-shake-up", "make-up-shake-up-1.webp", "Make Up Shake Up", "A yellow sign above a cosmetics shop."],
-      ["gold-arena-jewellers", "gold-arena-jewellers-1.webp", "Gold Arena Jewellers", "Illuminated lettering above a jewellery store."],
-      ["munchie-chicken", "munchie-chicken-1.webp", "Munchie Chicken", "An illuminated sign at the order counter."]
+      ["make-up-shake-up", "make-up-shake-up-1.webp", "Make Up Shake Up shop sign", "The yellow fascia carries the shop name while the window shows product details."],
+      ["gold-arena-jewellers", "gold-arena-jewellers-1.webp", "Gold Arena Jewellers signage concept", "The illuminated lettering gives the shop name a clear position above the bright display window."],
+      ["munchie-chicken", "munchie-chicken-1.webp", "Munchie Chicken counter sign", "The illuminated sign sits below the serving window at the point where customers place orders."]
     ],
     "faq": [
       ["Do you install signs in Allama Iqbal Town markets?", "Yes. Send the market and shop name with a photo and measurements, and we arrange a survey."],
