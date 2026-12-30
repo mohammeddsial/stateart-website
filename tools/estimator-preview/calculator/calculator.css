@@ -62,6 +62,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .service-picker span {display:block; font-size:13px; margin-bottom:6px}
 html:not(.embedded) .tabs, .embedded .service-picker, [hidden] {display:none!important}
 #projectFields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px}
+#projectFields .f[hidden], #projectFields.paan-box ~ .production-options {display:none}
 #projectFields .f {display:flex; flex-direction:column; justify-content:flex-end}
 #projectFields input:is([type=text],[type=date]), #clientEmail {
   font:inherit; font-size:16px; color:var(--ink); background:white; min-height:48px;

@@ -24,6 +24,19 @@ function stateart_review_key( $description ) {
 	return '';
 }
 
+// A box run has its own unit price. Never infer a quantity break or an area rate.
+function stateart_paan_rate_key( $description, $scope, $quantity ) {
+	$line = stateart_review_normalize( $description );
+	if ( ! preg_match( '/\bpa+nn? box(?:es)?\b/', $line . ' ' . stateart_review_normalize( $scope ) )
+		|| ! is_numeric( $quantity ) || ! in_array( (float) $quantity, array( 1000.0, 5000.0 ), true ) ) return '';
+	$line = trim( preg_replace( '/\bpa+nn? box(?:es)?\b/', '', $line ) );
+	if ( ! preg_match( '/^(300|350) ?(?:gram|gsm) art card (?:with )?(?:4|four) colou?r print(?:ing)?(.*)$/', $line, $match ) ) return '';
+	$finish = trim( $match[2] );
+	if ( '300' === $match[1] && '' !== $finish ) return '';
+	if ( '350' === $match[1] && ! preg_match( '/^(?:with )?lamination spot uv (?:and )?emboss(?:ing|ed) logo$/', $finish ) ) return '';
+	return 'packaging:paan-' . $match[1] . '-' . (int) $quantity;
+}
+
 // Replacing a project's snapshot also removes deleted lines and superseded prices.
 function stateart_review_project( $id, $quotes ) {
 	if ( ! is_array( $quotes ) || ! $quotes || (int) $id < 1 ) return;
@@ -37,7 +50,8 @@ function stateart_review_project( $id, $quotes ) {
 	$data = get_option( 'stateart_quote_prices', array() );
 	foreach ( is_array( $items ) && $items ? $items : array( array() ) as $i => $item ) {
 		$desc = is_string( $item['desc'] ?? null ) ? $item['desc'] : '';
-		$key = stateart_review_key( $desc );
+		$scope = is_string( $quote['scope'] ?? null ) ? $quote['scope'] : '';
+		$key = stateart_paan_rate_key( $desc, $scope, $item['qty'] ?? 0 ) ?: stateart_review_key( $desc );
 		$raw_unit = is_string( $item['unit'] ?? null ) ? strtolower( trim( $item['unit'] ) ) : '';
 		$unit = $units[ $raw_unit ] ?? '';
 		$rate = $item['rate'] ?? '';

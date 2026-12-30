@@ -117,6 +117,13 @@ const calcLabels = {
   "Each selection adds one item. Increase the count for extra pieces.": "ہر انتخاب سے ایک شے شامل ہوتی ہے۔ اضافی اشیا کے لیے تعداد بڑھائیں۔",
   "Items per set": "ہر سیٹ میں اشیا",
   "Products and logo": "مصنوعات اور لوگو",
+  "Custom Box": "کسٹم ڈبہ",
+  "Paan Box": "پان کا ڈبہ",
+  "Art card and finish": "آرٹ کارڈ اور فنشنگ",
+  "300 GSM · Four-colour print": "300 جی ایس ایم · چار رنگوں کی پرنٹنگ",
+  "350 GSM · Four-colour print, lamination, spot UV and embossed logo": "350 جی ایس ایم · چار رنگوں کی پرنٹنگ، لیمینیشن، اسپاٹ یو وی اور ابھرا ہوا لوگو",
+  "Boxes": "ڈبے",
+  "Other quantities and sizes are quoted separately.": "دوسری تعداد اور سائز کی قیمت علیحدہ دی جائے گی۔",
   "Packaging design": "پیکیجنگ ڈیزائن",
   "Box surface area": "ڈبے کی سطح کا رقبہ",
   "Length": "لمبائی",
@@ -403,6 +410,7 @@ function createServicePlanner(pricing, extraServices = []) {
     selected = slug;
     const saved = drafts.get(slug) || {};
     unit = saved.unit || spec.unit;
+    form.classList.remove('paan-box');
     form.replaceChildren();
     byId('projectTitle').textContent = titleFor(spec);
     byId('measure').hidden = !spec.unit;
@@ -442,19 +450,53 @@ function createServicePlanner(pricing, extraServices = []) {
     update();
   }
 
+  function boxFields(active) {
+    form.classList.toggle('paan-box',active);
+    byId('measure').hidden = active;
+    for (const name of ['length','width','height','qty']) {
+      const field = form.elements.namedItem(name);
+      field.disabled = active;
+      field.closest('label').hidden = active;
+    }
+    if (!form.elements.namedItem('boxStock')) {
+      const saved = drafts.get('packaging') || {};
+      for (const [name,title,choices] of [
+        ['boxStock','Art card and finish',[[300,'300 GSM · Four-colour print'],[350,'350 GSM · Four-colour print, lamination, spot UV and embossed logo']]],
+        ['boxQty','Quantity',[[1000,'1,000'],[5000,'5,000']]]
+      ]) {
+        const wrap = document.createElement('label');
+        wrap.className = 'f full';
+        const caption = document.createElement('span');
+        caption.textContent = calcLabel(title);
+        const select = document.createElement('select');
+        select.name = name;
+        for (const [id,text] of choices) select.add(new Option(calcLabel(text),String(id)));
+        if (saved[name]) select.value = saved[name];
+        wrap.append(caption,select);
+        form.append(wrap);
+      }
+    }
+    for (const name of ['boxStock','boxQty']) {
+      const field = form.elements.namedItem(name);
+      field.disabled = !active;
+      field.closest('label').hidden = !active;
+    }
+  }
+
   function update() {
     if (printProducts?.active()) return printProducts.update();
     const spec = catalog[selected];
     // Keep the selection stable across rate refreshes and language changes.
     const variants = pricing.variants?.(selected) || {};
     if (selected === 'trophies') variants['brass-15'] = calcLabel('15-inch brass shield with laser-printed logo and name');
+    if (selected === 'packaging') variants.paan = calcLabel('Paan Box');
     let variant = form.elements.namedItem('rateType');
     if (Object.keys(variants).length || variant) {
       if (!variant) {
         const wrap = document.createElement('label');
         wrap.className = 'f full';
         const caption = document.createElement('span');
-        caption.textContent = calcLabel('Product type');
+        caption.textContent = calcLabel(selected === 'packaging' ? 'Custom Box' : 'Product type');
         variant = document.createElement('select');
         variant.name = 'rateType';
         wrap.append(caption,variant);
@@ -470,15 +512,17 @@ function createServicePlanner(pricing, extraServices = []) {
         variant.value = previous;
       }
     }
+    const paan = selected === 'packaging' && variant.value === 'paan';
+    if (selected === 'packaging') boxFields(paan);
     const values = Object.fromEntries(new FormData(form));
-    drafts.set(selected,{...values,unit,original:drafts.get(selected)?.original || {}});
+    drafts.set(selected,{...(selected === 'packaging' ? drafts.get(selected) : {}),...values,unit,original:drafts.get(selected)?.original || {}});
     const result = byId('projectResult');
     const details = byId('breakdown');
     const cost = byId('estimateCost');
     const prompt = byId('plannerHint');
     const imperial = unit === 'ft' || unit === 'in';
     const billingUnit = spec.unit ? (imperial ? 'sq ft' : 'm²') : 'unit';
-    const valid = Array.from(form.elements).every(input => input.validity.valid);
+    const valid = Array.from(form.elements).every(input => input.disabled || input.validity.valid);
     summary = '';
     result.hidden = !valid;
     prompt.hidden = valid;
@@ -515,6 +559,20 @@ function createServicePlanner(pricing, extraServices = []) {
       cost.textContent = '';
       byId('projectRateHint').hidden = true;
       byId('resultNote').textContent = label('Send your requirements for a custom quotation.|Quote ke liye apni zarooriyat bhejein.');
+      summary = lines.join('\n');
+      return;
+    }
+    if (paan) {
+      const count = Number(values.boxQty);
+      const finish = form.elements.namedItem('boxStock').selectedOptions[0].text;
+      const price = pricing.measured(selected,'unit',count,count,undefined,values);
+      byId('resultLabel').textContent = calcLabel('Boxes');
+      byId('totalValue').textContent = format(count);
+      details.textContent = finish;
+      cost.hidden = false;
+      cost.textContent = price?.display || calcLabel('Price on request');
+      byId('resultNote').textContent = calcLabel('Other quantities and sizes are quoted separately.');
+      lines.push(finish,calcLabel('Boxes') + ': ' + format(count),price?.summary || '');
       summary = lines.join('\n');
       return;
     }

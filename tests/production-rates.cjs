@@ -94,6 +94,44 @@ echo json_encode(read_quote());`));
     await p.fill('[name=per]','2');
     assert.ok((await cost.innerText()).includes('Rs '+(manual.items[0].amount*2).toLocaleString('en-PK')));
    }
+   const boxes=JSON.parse(php(String.raw`
+namespace Stateart\Desk;
+define('ABSPATH', __DIR__);
+function wp_unslash($s){return $s;}
+function sanitize_text_field($s){return trim(strip_tags($s));}
+function input($k){return $_POST[$k]??'';}
+require getenv('DESK_DOCUMENTS');
+$checks=[];
+foreach([[300,1000,28],[300,5000,20],[350,1000,38],[350,5000,28]] as [$stock,$qty,$price]){
+ $_POST=['scope'=>'Paan boxes','item_desc'=>[$stock.' GSM art card with four colour printing'.($stock===350?' with lamination spot UV embossing logo':'')],
+ 'item_unit'=>['pcs'],'item_qty'=>[(string)$qty],'item_rate'=>[(string)$price],'tax_rate'=>(string)GST_RATE,'delivery'=>'Delivery separate'];
+ $q=read_quote();
+ $checks[]=[$stock,$qty,$price,$q['price']-$q['tax'],$q['tax'],$q['price']];
+}
+echo json_encode($checks);`));
+   list=snapshot||structuredClone(published);
+   if(!snapshot)for(const [stock,qty,rate] of boxes)list.rates['packaging:paan-'+stock+'-'+qty]={unit:'unit',rate};
+   for(const prefix of ['','/urdu']){
+    await p.goto(host+prefix+'/estimator/?tab=packaging');
+    await p.waitForSelector('[data-pricing=ready]');
+    await p.fill('[name=length]','12');
+    await p.selectOption('[name=rateType]','paan');
+    assert(!await p.isVisible('#project .production-options'));
+    assert(!await p.isVisible('[name=length]'));
+    for(const [stock,qty,...expected] of boxes){
+     await p.selectOption('[name=boxStock]',String(stock));
+     await p.selectOption('[name=boxQty]',String(qty));
+     const result=await cost.innerText();
+     const amounts=(result.match(/Rs [\d,]+/g)||[]).map(x=>Number(x.slice(3).replaceAll(',','')));
+     assert.deepEqual(amounts,expected,result);
+     assert.match(result,/Delivery and extras quoted separately|ترسیل/);
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await p.selectOption('[name=rateType]','');
+    assert.equal(await p.inputValue('[name=length]'),'12');
+    assert(await p.isVisible('#project .production-options'));
+    console.log('PASS paan box: all four Desk totals, GST, delivery and standard controls',width,prefix||'en');
+   }
    list=rates;
    await p.goto(host+'/estimator/?tab=medals');
    await p.waitForSelector('[data-pricing=ready]');

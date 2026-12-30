@@ -8,6 +8,16 @@ function sanitize_text_field( $s ) { return trim( strip_tags( $s ) ); }
 function sanitize_title( $s ) { return str_replace( ' ', '-', strtolower( $s ) ); }
 function wp_die( $message ) { throw new RuntimeException( $message ); }
 
+foreach ( array( 1000, 5000 ) as $quantity ) {
+	foreach ( array( 300, 350 ) as $gsm ) {
+		$line = "$gsm gram art card with 4 color printing" . ( 350 === $gsm ? ' with lamination spot uv , embossing logo' : '' );
+		$key = "packaging:paan-$gsm-$quantity";
+		check_print( 'unit' === stateart_rate_unit( $key ), 'Box unit' );
+		check_print( $key === stateart_paan_rate_key( $line, 'Printing Paan Boxes', $quantity ), 'Box match' );
+		check_print( ! stateart_paan_rate_key( $line, 'Paan boxes', 2000 ), 'Unknown quantity' );
+		check_print( ! stateart_paan_rate_key( $line, 'General printing', $quantity ), 'Unknown product' );
+	}
+}
 $rate = (int) ( getenv( 'TEST_UNIT_PRICE' ) ?: 101 );
 $data = array( 'live' => stateart_rate_examples(), 'draft' => stateart_rate_examples() );
 $options['stateart_quote_prices'] = $data;

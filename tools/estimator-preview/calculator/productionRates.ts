@@ -16,7 +16,7 @@ const withoutSample=['smd','3d-sign-boards','packaging','exhibition-stands','exh
 // a type without one is priced on request rather than borrowing another type's rate.
 export function pickRate(rates:Record<string,Rate>|undefined,slug:string,type:string|undefined,lit:boolean){
   const own=(key:string)=>rates&&Object.hasOwn(rates,key)?rates[key]:undefined;
-  const types=Object.keys(rates??{}).filter(key=>key.startsWith(slug+':')&&!key.startsWith(slug+':custom-')&&key!=='trophies:brass-15');
+  const types=Object.keys(rates??{}).filter(key=>key.startsWith(slug+':')&&!key.startsWith(slug+':custom-')&&!key.startsWith('packaging:paan-')&&key!=='trophies:brass-15');
   if(!types.length)return {row:own(slug),request:false};
   const priced=lit&&types.some(key=>key.endsWith('-lit'));
   const row=own(slug+':'+type+(priced?'-lit':''));
@@ -103,7 +103,10 @@ export function createPricing(options:(id:string)=>Choices,locale:()=>Locale){
     const [slug,unit,quantity,,,fields,type]=args;
     const variant=fields?.rateType;
     const shield=slug==='trophies'&&variant==='brass-15';
-    const exact=variant&&(shield||Object.hasOwn(variants(slug),variant))?list.rates?.[slug+':'+variant]:undefined;
+    const paan=slug==='packaging'&&variant==='paan';
+    const stock=fields?.boxStock??'';
+    const run=paan&&[1000,5000].includes(quantity)&&['300','350'].includes(stock);
+    const exact=run?list.rates?.['packaging:paan-'+stock+'-'+quantity]:variant&&(shield||Object.hasOwn(variants(slug),variant))?list.rates?.[slug+':'+variant]:undefined;
     const customTrophy=slug==='trophies'&&!variant&&!!(fields?.finish?.trim()||fields?.engraving?.trim());
     const {row,request}=variant||customTrophy?{row:exact,request:!exact}:pickRate(demo||list.mode==='live'?list.rates:undefined,slug,
       type??(options(slug).material||firstMaterial(slug)),fields?.lighting==='1');
@@ -120,7 +123,8 @@ export function createPricing(options:(id:string)=>Choices,locale:()=>Locale){
     if(variant||slug==='trophies'){
       const subtotal=Math.round(total);
       const gst=Math.round(subtotal*16/100);
-      const amount=title+' · '+money(subtotal)+' + GST 16% '+money(gst)+' · '+t('Total','Kul','کل')+' '+money(subtotal+gst);
+      const perBox=paan?money(row.rate)+' '+t('per box','fi dabba','فی ڈبہ')+' · ':'';
+      const amount=title+' · '+perBox+money(subtotal)+' + GST 16% '+money(gst)+' · '+t('Total','Kul','کل')+' '+money(subtotal+gst);
       const detail=t('Delivery and extras quoted separately.','Delivery aur izafi kaam alag hain.','ترسیل اور اضافی کام کی قیمت الگ ہوگی۔');
       return {total:subtotal+gst,detail,title,amount,display:amount+'\n'+detail,summary:demo?'':amount+' · '+detail};
     }

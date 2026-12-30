@@ -76,6 +76,14 @@ function stateart_rate_types() {
 			$rows[ $slug . ':' . $type ] = array( 'unit' => $group[0], 'label' => $label );
 		}
 	}
+	// Paan boxes are priced per finished piece at exact order quantities.
+	foreach ( array( 300 => 'four-colour print', 350 => 'four-colour print, lamination, spot UV and embossed logo' ) as $gsm => $finish ) {
+		foreach ( array( 1000, 5000 ) as $qty ) {
+			$rows[ "packaging:paan-$gsm-$qty" ] = array(
+				'unit' => 'unit', 'label' => "Custom Box / Paan Box, $gsm GSM art card, $finish, $qty pieces",
+			);
+		}
+	}
 	return $rows + $custom;
 }
 

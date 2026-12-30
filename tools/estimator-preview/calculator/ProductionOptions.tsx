@@ -25,6 +25,7 @@ const local=(value:string,lang:Locale)=>lang==='ur-PK'?names[value]??value:value
 const stockPicker=(id:string)=>!['flex','smd','printing'].includes(id);
 const catalog=(id:string)=>card.services.find(s=>s.id===id)!;
 export function describe(id:string,choice:Choices,lang:Locale){
+  if(id==='packaging'&&document.getElementById('projectFields')?.classList.contains('paan-box'))return '';
   const s=catalog(id);
   if(!s)return '';
   const stock=stockPicker(id) && (s.materials.find(m=>m.id===choice.material)??s.materials[0]);
@@ -83,7 +84,7 @@ export function prepareSpecs(id:string,lang:Locale,choices:Choices){
     add('p',container.querySelector('.seg [aria-pressed=true]')?.textContent??'');
   }
   for(const field of container.querySelectorAll<HTMLInputElement|HTMLSelectElement>('label.f input:not([type=checkbox]),label.f select')){
-    if(!field.value || field.id==='materialChoice')continue;
+    if(field.disabled || !field.value || field.id==='materialChoice')continue;
     const label=field.closest('label')?.querySelector('span')?.textContent??field.name;
     const value=field instanceof HTMLSelectElement?field.selectedOptions[0]?.text:field.value;
     add('p',label+' · '+value);
