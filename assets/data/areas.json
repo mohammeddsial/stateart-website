@@ -245,5 +245,34 @@
       "علامہ اقبال ٹاؤن کی مصروف مارکیٹوں کی دکانوں کے لیے ہم سائن بورڈ، لائٹ باکس، بینر اور پرنٹنگ کا کام کرتے ہیں۔",
       "قیمت کے لیے دکان کے سامنے کی تصویر، ناپ اور مارکیٹ کا نام بھیجیں۔"
     ]
+  },
+  "islamabad": {
+    "name": "Islamabad",
+    "city": "Islamabad",
+    "service_title": "signage and sign boards",
+    "seo_title": "Signage and Sign Boards in Islamabad | Stateart",
+    "desc": "Request a quote for shopfront signs, illuminated displays and development signage in Islamabad from Stateart's Lahore team. See the Islamabad Golf City project.",
+    "statement": "Signage for Islamabad projects, coordinated from our Lahore office.",
+    "lead": "Stateart's Lahore team takes on signage projects in Islamabad. We can quote for shopfront letters, illuminated displays and signs for property developments. Share your site photos, dimensions and deadline so we can confirm fabrication, delivery and installation.",
+    "needs_title": "What we can quote for in Islamabad",
+    "needs": [
+      ["Shopfront signs and 3D letters", "Send the frontage width and a photo from across the road. Include whether you need the lettering lit after dark.", "3d-sign-boards"],
+      ["Illuminated displays and development signage", "Show us the position, viewing distance and available power so we can recommend a finish and lighting arrangement.", "signage"]
+    ],
+    "site_title": "What to send for an Islamabad signage quote",
+    "site": [
+      "Share the site address, a close-up and a street view, together with the approximate width and height.",
+      "Mention access restrictions, the mounting surface, available power and the target opening or installation date.",
+      "Confirm any sign requirements with the property manager or relevant authority before production."
+    ],
+    "work_title": "Featured project in Islamabad",
+    "work": [
+      ["islamabad-golf-city", "islamabad-golf-city-1.webp", "Islamabad Golf City", "Pennants and illuminated promotional displays for Islamabad Golf City."]
+    ],
+    "faq": [
+      ["Does Stateart have an office in Islamabad?", "Our office is in Gulberg-II, Lahore. We coordinate Islamabad work from Lahore and confirm the delivery and installation plan for each project."],
+      ["Can I get a quote for an illuminated sign in Islamabad?", "Yes. Send the address, sign dimensions, photos, artwork and deadline so we can confirm the scope and cost."]
+    ],
+    "ur": ["اسلام آباد میں سائن بورڈ اور سائن ایج", "اسٹیٹ آرٹ کی لاہور ٹیم اسلام آباد میں دکانوں، دفاتر اور پراپرٹی منصوبوں کے لیے سائن بورڈ کا کام کرتی ہے۔", "قیمت معلوم کرنے کے لیے سائٹ کی تصاویر، سائن کا سائز، پتہ اور مطلوبہ تاریخ بھیجیں۔"]
   }
 }

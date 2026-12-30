@@ -12,14 +12,14 @@ $sa_area = stateart_current_area();
 ?>
 <main id="main" class="journal">
 <?php if ( ! $sa_area ) : ?>
-	<?php stateart_page_hero( 'Areas', 'we serve in Lahore', 'Pick your area to see local work, what to check before you order a sign, and answers to common questions.' ); ?>
+	<?php stateart_page_hero( 'Areas', 'we serve from Lahore', 'Explore our Lahore service areas and our signage work in Islamabad.' ); ?>
 <section class="ar-index pad">
 	<?php foreach ( stateart_areas() as $sa_slug => $sa_a ) : $sa_url = stateart_page_url( 'areas/' . $sa_slug, '' ); if ( ! $sa_url ) { continue; } ?>
   <article><h2><a href="<?php echo esc_url( $sa_url ); ?>"><?php echo esc_html( $sa_a['name'] ); ?></a></h2><p><?php echo esc_html( $sa_a['statement'] ); ?></p></article>
 	<?php endforeach; ?>
 </section>
 <?php else : ?>
-	<?php stateart_page_hero( $sa_area['name'], 'sign boards and printing', $sa_area['lead'] ); ?>
+	<?php stateart_page_hero( $sa_area['name'], $sa_area['service_title'] ?? 'sign boards and printing', $sa_area['lead'] ); ?>
 <section class="ar-say pad"><p><?php echo esc_html( $sa_area['statement'] ); ?></p></section>
 <section class="cs-row pad"><h2 class="jr-h"><?php echo esc_html( $sa_area['work_title'] ); ?></h2>
   <div class="cs-body">

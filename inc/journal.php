@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Bump this to run the setup again (it only adds what is missing). */
-define( 'STATEART_JOURNAL_VER', '6' );
+define( 'STATEART_JOURNAL_VER', '7' );
 
 /** Area pages by slug, from assets/data/areas.json. */
 function stateart_areas() {
@@ -274,9 +274,12 @@ function stateart_current_area() {
 }
 
 /** Published area pages: array( name, url ). */
-function stateart_area_links( $skip = '' ) {
+function stateart_area_links( $skip = '', $lahore_only = false ) {
 	$out = array();
 	foreach ( stateart_areas() as $slug => $area ) {
+		if ( $lahore_only && ! empty( $area['city'] ) && 'Lahore' !== $area['city'] ) {
+			continue;
+		}
 		$url = $slug === $skip ? '' : stateart_page_url( 'areas/' . $slug, '' );
 		if ( $url ) {
 			$out[] = array( $area['name'], $url );
@@ -348,7 +351,7 @@ function stateart_ui_label( $label ) {
 }
 
 function stateart_areas_footer() {
-	$links = stateart_area_links();
+	$links = stateart_area_links( '', true );
 	$urdu  = stateart_page_url( 'urdu', '' );
 	if ( ! $links && ! $urdu ) {
 		return;
@@ -474,16 +477,18 @@ function stateart_journal_schema( $p ) {
 			);
 			break;
 		case 'area':
+			$area_name = isset( $p['area']['city'] ) ? $p['area']['city'] : $p['area']['name'] . ', Lahore';
+			$service_name = isset( $p['area']['service_title'] ) ? ucfirst( $p['area']['service_title'] ) : 'Sign boards and printing';
 			$crumbs[] = $item( 2, 'Areas', stateart_page_url( 'areas', $home ) );
 			$crumbs[] = $item( 3, $p['area']['name'], $p['url'] );
 			$graph[]  = array(
 				'@type'       => 'Service',
 				'@id'         => $p['url'] . '#service',
-				'name'        => 'Sign boards and printing in ' . $p['area']['name'] . ', Lahore',
+				'name'        => $service_name . ' in ' . $area_name,
 				'description' => $p['desc'],
 				'url'         => $p['url'],
 				'provider'    => $org,
-				'areaServed'  => array( '@type' => 'Place', 'name' => $p['area']['name'] . ', Lahore' ),
+				'areaServed'  => array( '@type' => 'Place', 'name' => $area_name ),
 			);
 			break;
 		case 'blog':
