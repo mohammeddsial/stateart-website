@@ -35,8 +35,19 @@ check( array( '@id' => $url . '#faq' ) === $got[0], 'Questions linked' );
 check( array_column( $got, 'name' ) === array( 'Our work', 'Steps', 'Events', 'اردو', 'Photos' ), 'One node per content section, in order' );
 check( $url . '#cards' === $got[1]['@id'] && 'https://stateart.pk/case-studies/toppy/' === $got[1]['mainEntity']['itemListElement'][1]['url'], 'Cards are a list of links' );
 check( array( 'Brief', 'Plan' ) === array_column( $got[2]['mainEntity']['itemListElement'], 'name' ) && 'Dates' === $got[2]['mainEntity']['itemListElement'][1]['description'], 'Steps' );
-$event = $got[3]['mainEntity']['itemListElement'][0]['item'];
-check( 'Event' === $event['@type'] && 'Expo & Show' === $event['name'] && '2027-01-07' === $event['startDate'] && '2027-01-09' === $event['endDate'] && 'Expo Centre Lahore' === $event['location']['name'] && ! isset( $event['organizer'] ), 'Event' );
+$entry = $got[3]['mainEntity']['itemListElement'][0];
+check( array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Expo & Show', 'url' => 'https://pakexcel.com/node/1' ) === $entry, 'Weekly listings use plain names and source links' );
+foreach ( array( '/' => 'Events', '/urdu/' => 'تقریبات' ) as $path => $title ) {
+	$home    = 'https://stateart.pk' . $path;
+	$listing = '<section class="events" id="events"><h2>' . $title . '</h2><ul>'
+		. '<li data-start="2027-01-07" data-end="2027-01-09"><h3>Expo</h3><a href="https://pakexcel.com/node/1">Source</a></li>'
+		. '<li data-start="2027-01-10" data-end="2027-01-10"><h3>Show</h3></li></ul></section>';
+	$html    = stateart_section_schema( page( array( array( '@type' => 'WebPage', '@id' => $home . '#webpage', 'url' => $home ) ), $listing ) );
+	$section = parts( $html )[0];
+	check( false === strpos( $html, '"Event"' ) && false !== strpos( $html, $listing ), $path . ' keeps the visible listing without Event schema' );
+	check( $title === $section['name'] && $home . '#events' === $section['@id'] && 2 === $section['mainEntity']['numberOfItems'], $path . ' keeps the section and list' );
+	check( array( '@type' => 'ListItem', 'position' => 2, 'name' => 'Show' ) === $section['mainEntity']['itemListElement'][1], $path . ' keeps entries without a source URL' );
+}
 check( mb_check_encoding( $got[4]['description'], 'UTF-8' ) && '…' === mb_substr( $got[4]['description'], -1 ) && mb_strlen( $got[4]['description'] ) <= STATEART_SECTION_TEXT + 1, 'Long Urdu text cut cleanly' );
 check( 'Lit sign' === $got[5]['image'][0]['caption'] && ! isset( $got[5]['description'] ), 'Photos, no script text' );
 foreach ( array( '<html><main></main></html>', page( array( array( '@type' => 'WebApplication' ) ), $main ), page( $graph, '' ), '<script type="application/ld+json">{bad</script><main><section><h2>A</h2></section></main>' ) as $plain ) {

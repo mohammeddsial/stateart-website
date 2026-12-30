@@ -46,31 +46,20 @@ function stateart_section_is( DOMElement $el, $class ) {
 	return in_array( $class, preg_split( '/\s+/', $el->getAttribute( 'class' ) ), true );
 }
 
-/** Events in the list, as printed by stateart_events_list(). Stateart is not named as organiser. */
-function stateart_section_events( DOMXPath $x, DOMElement $section ) {
+/** Keep the weekly homepage roundup as a list. Event markup belongs on individual event pages. */
+function stateart_section_event_items( DOMXPath $x, DOMElement $section ) {
 	$out = array();
 	foreach ( $x->query( './/li[@data-start and @data-end]', $section ) as $li ) {
 		$name = $x->query( './/h3', $li )->item( 0 );
 		if ( ! $name ) {
 			continue;
 		}
-		$place = $x->query( './/p', $li )->item( 0 );
-		$link  = $x->query( './/a[@href]', $li )->item( 0 );
-		$event = array(
-			'@type'     => 'Event',
-			'name'      => stateart_section_text( $x, $name ),
-			'startDate' => $li->getAttribute( 'data-start' ),
-			'endDate'   => $li->getAttribute( 'data-end' ),
-			'location'  => array(
-				'@type'   => 'Place',
-				'name'    => $place ? stateart_section_text( $x, $place ) : 'Lahore',
-				'address' => array( '@type' => 'PostalAddress', 'addressLocality' => 'Lahore', 'addressRegion' => 'Punjab', 'addressCountry' => 'PK' ),
-			),
-		);
+		$link = $x->query( './/a[@href]', $li )->item( 0 );
+		$item = array( '@type' => 'ListItem', 'position' => count( $out ) + 1, 'name' => stateart_section_text( $x, $name ) );
 		if ( $link ) {
-			$event['url'] = $link->getAttribute( 'href' );
+			$item['url'] = $link->getAttribute( 'href' );
 		}
-		$out[] = $event;
+		$out[] = $item;
 	}
 	return $out;
 }
@@ -176,11 +165,7 @@ function stateart_section_graph( array $graph, $html ) {
 			$part['@id'] = $page . '#' . $id;
 		}
 		$part['name'] = $name;
-		$events       = stateart_section_is( $section, 'events' ) ? stateart_section_events( $x, $section ) : array();
-		$items        = $events ? array() : stateart_section_items( $x, $section );
-		foreach ( $events as $n => $event ) {
-			$items[] = array( '@type' => 'ListItem', 'position' => $n + 1, 'item' => $event );
-		}
+		$items        = stateart_section_is( $section, 'events' ) ? stateart_section_event_items( $x, $section ) : stateart_section_items( $x, $section );
 		// The case study index has its own complete list.
 		if ( $items && ! ( in_array( 'ItemList', $types, true ) && stateart_section_is( $section, 'work' ) ) ) {
 			$part['mainEntity'] = array( '@type' => 'ItemList', 'name' => $name, 'numberOfItems' => count( $items ), 'itemListElement' => $items );
