@@ -67,13 +67,20 @@ function wp_unslash($s){return $s;}
 function sanitize_text_field($s){return trim(strip_tags($s));}
 function input($k){return $_POST[$k]??'';}
 require getenv('DESK_DOCUMENTS');
-$_POST=['item_desc'=>['15-inch brass shield with laser-printed logo and name'],'item_unit'=>['piece'],
+$_POST=['scope'=>'Unsaved shield check','item_desc'=>['15-inch brass shield with laser-printed logo and name'],'item_unit'=>['piece'],
 'item_qty'=>['1'],'item_rate'=>[getenv('TEST_UNIT_PRICE')?:'101'],'tax_rate'=>(string) GST_RATE,'delivery'=>'Delivery separate'];
 echo json_encode(read_quote());`));
    await p.addInitScript(data=>{if(location.search.includes('preview'))window.stateartSampleRates=data},preview);
    const cost=p.locator('#estimateCost');
-   for(const mode of ['private','preview','published']){
+   // Optional snapshot of the public quotation-rates endpoint. Never send test orders.
+   const snapshot=process.env.PUBLIC_RATE_FILE && JSON.parse(fs.readFileSync(process.env.PUBLIC_RATE_FILE,'utf8'));
+   for(const mode of ['private','preview','published',...(snapshot?['public-feed']:[])]){
     if(mode==='published')list=rates;
+    if(mode==='public-feed'){
+     assert.equal(snapshot.mode,'live');
+     assert.deepEqual(snapshot.rates['trophies:brass-15'],{unit:'unit',rate:manual.items[0].rate});
+     list=snapshot;
+    }
     await p.goto(host+'/estimator/?tab=trophies&mode='+mode);
     await p.waitForSelector('[data-pricing=ready]');
     await p.fill('[name=per]','1');
@@ -87,6 +94,7 @@ echo json_encode(read_quote());`));
     await p.fill('[name=per]','2');
     assert.ok((await cost.innerText()).includes('Rs '+(manual.items[0].amount*2).toLocaleString('en-PK')));
    }
+   list=rates;
    await p.goto(host+'/estimator/?tab=medals');
    await p.waitForSelector('[data-pricing=ready]');
    await p.fill('[name=per]','1');
