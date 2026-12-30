@@ -25,6 +25,7 @@ function stateart_trophy_service( $service ) {
 			'Include presentation cases, packing and the delivery location in your brief. Ask for these costs separately when comparing quotes.',
 		),
 		'quote_title'      => 'Get a trophy quote',
+		'quote_button'     => 'Get a Custom Trophy Quote',
 		'quote_checklist'  => array(
 			'List each award title, quantity, approximate height and preferred finish. Send your logo and the exact spelling of names you already know.',
 			'Include the ceremony date, delivery address and any presentation cases you need.',
@@ -37,8 +38,7 @@ function stateart_trophy_service( $service ) {
 		),
 		'projects_title'   => 'Trophies and awards we have made',
 		'projects'         => array(
-			array( 'oz-champions-trophy-2025', 'OZ Champions Trophy 2025', 'For the Lahore Sky cricket event at Bahria Cricket Stadium, Stateart made two team trophies and four individual awards. The set included Best Batter, Best Fielder, Most Valuable Player and Man of the Match.' ),
-			array( 'alfa-oz-sports', 'Alfa OZ Sports event presentation', 'See the stage and LED backdrop for the Alfa OZ Sports ballroom event. This project shows how the team crest appears behind the speakers and guests in presentation photographs.' ),
+			array( 'oz-champions-trophy-2025', 'OZ Champions Trophy cricket awards', 'For the Lahore Sky cricket event at Bahria Cricket Stadium, Stateart made two team trophies and four individual awards. The set included Best Batter, Best Fielder, Most Valuable Player and Man of the Match.' ),
 			array( 'uet-lahore', 'UET Lahore convocation plate', 'The university crest and ceremony date sit inside a red and gold rim. The university name follows the curve of the plate for the 32nd convocation.' ),
 			array( 'martial-arts-award', 'Unifight Award of Excellence', 'The championship details and award title share a circular plate. Contrasting lettering helps the title stand out inside the presentation case.' ),
 		),

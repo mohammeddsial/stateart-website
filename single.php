@@ -8,6 +8,7 @@
 get_header();
 the_post();
 $sa_more = get_posts( array( 'numberposts' => 3, 'post__not_in' => array( get_the_ID() ) ) );
+$is_business_card_guide = 'business-card-printing-prices-lahore' === get_post_field( 'post_name' );
 ?>
 <main id="main" class="journal">
 <article>
@@ -24,10 +25,21 @@ $sa_more = get_posts( array( 'numberposts' => 3, 'post__not_in' => array( get_th
 <li><a class="u" href="<?php echo esc_url( stateart_service_url( 'signage' ) ); ?>">Shop sign boards in Lahore</a></li>
 </ul></div></section>
 <?php endif; ?>
-<?php if ( $sa_more ) : ?>
-<section class="cs-row pad"><h2 class="jr-h">More guides</h2><div class="cs-body"><ul class="sv-list"><?php foreach ( $sa_more as $sa_p ) : ?><li><a class="u" href="<?php echo esc_url( get_permalink( $sa_p ) ); ?>"><?php echo esc_html( $sa_p->post_title ); ?></a></li><?php endforeach; ?></ul></div></section>
+<?php $business_card_case = $is_business_card_guide && stateart_case( 'getgroup' ); ?>
+<?php if ( $sa_more || $business_card_case ) : ?>
+<section class="cs-row pad">
+  <h2 class="jr-h"><?php echo esc_html( $business_card_case ? __( 'More guides and print examples', 'stateart' ) : __( 'More guides', 'stateart' ) ); ?></h2>
+  <div class="cs-body"><ul class="sv-list">
+    <?php if ( $business_card_case ) : ?>
+      <li><a class="u" href="<?php echo esc_url( stateart_case_url( 'getgroup' ) ); ?>"><?php esc_html_e( 'See the GetGroup business card concept', 'stateart' ); ?> ↗</a></li>
+    <?php endif; ?>
+    <?php foreach ( $sa_more as $sa_p ) : ?>
+      <li><a class="u" href="<?php echo esc_url( get_permalink( $sa_p ) ); ?>"><?php echo esc_html( $sa_p->post_title ); ?></a></li>
+    <?php endforeach; ?>
+  </ul></div>
+</section>
 <?php endif; ?>
-<?php stateart_cta_section(); ?>
+<?php stateart_cta_section( $is_business_card_guide ? __( 'Get a Business Card Quote', 'stateart' ) : null, $is_business_card_guide ? 'Printing' : '' ); ?>
 </main>
 <?php
 get_footer();
