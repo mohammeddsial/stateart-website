@@ -361,6 +361,9 @@ function stateart_cases() {
         if ($slug === 'islamabad-golf-city') {
             $cache[$slug]['lead']='The sponsor name sits near the wide end of each pennant. On the floor display, a black header connects two different campaign designs.';
         }
+        if ($slug === 'noor-garden') {
+            $cache[$slug]['lead'] = 'Noor Garden is a gated housing society in Gujrat, Pakistan, developed by Noor Developers. The project featured printed entry passes, a folder and illuminated signage.';
+        }
         if ($slug === 'kfc') {
             $cache[$slug]['headline'] = 'KFC Quetta drive-thru pylon sign';
             $cache[$slug]['title'] = 'drive-thru pylon sign in Quetta';
