@@ -26,6 +26,12 @@ function stateart_case_service_links( $project ) {
 			$links[ $slug ] = array( 'name' => $topic['title'], 'url' => get_permalink( $page ) );
 		}
 	}
+	if ( in_array( $project['slug'], array( 'forks-n-knives', 'kips-school', 'oz-developers-bahria-sky' ), true ) ) {
+		$area_url = stateart_page_url( 'areas/bahria-town', '' );
+		if ( $area_url ) {
+			$links['bahria-town-signage'] = array( 'name' => __( 'Signage in Bahria Town Lahore', 'stateart' ), 'url' => $area_url );
+		}
+	}
 	return $links;
 }
 

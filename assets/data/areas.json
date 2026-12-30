@@ -72,14 +72,15 @@
   "bahria-town": {
     "name": "Bahria Town",
     "seo_title": "Sign Boards in Bahria Town Lahore | Stateart",
-    "desc": "Roadside lightboxes, shop signs and campaign boards in Bahria Town Lahore. See our work for Forks n Knives, KIPS School, Miraas and Bahria Sky.",
+    "desc": "Roadside lightboxes, shop signs and property signage in Bahria Town Lahore. See projects for Forks n Knives, KIPS School and Bahria Sky.",
     "statement": "Boards that work by day and after dark.",
     "lead": "Several of our roadside projects stand in Bahria Town: restaurant lightboxes on Main Boulevard, a school sign near Clock Tower and a lit display for Bahria Sky. Wide roads mean longer viewing distances, so we plan letter size and brightness for drivers first.",
     "needs_title": "What we make for Bahria Town",
     "needs": [
-      ["Roadside lightboxes", "One offer, one picture and one number. A lit panel keeps working through the evening, when families are out.", "outdoor-advertising"],
+      ["Roadside lightboxes and outdoor advertising", "For a Main Boulevard campaign like Forks n Knives, share the panel size, viewing distance and display dates.", "outdoor-advertising"],
       ["Shop and restaurant signs", "3D letters and lit fascias for ground-floor shops, with a smaller version for the plaza's shared board.", "3d-sign-boards"],
-      ["School and campus boards", "The school name, the campus name and the admissions message, in that order of size.", "outdoor-advertising"],
+      ["School and campus signage", "For an identification sign like KIPS School near Clock Tower, start with the campus name and make directions easy to read from the road.", "signage"],
+      ["Illuminated signage for property developments", "For a roadside sign like Bahria Sky, send the intended position, artwork and power details so we can plan daytime and nighttime visibility.", "signage"],
       ["Property launches", "Scale models, stages, backdrops and site boards for developers and dealers.", "events-stages"]
     ],
     "site_title": "Before you put up a sign in Bahria Town",
@@ -89,12 +90,12 @@
       "Look at the site at night. Street lights and nearby signs change how bright your board needs to be.",
       "Keep the offer easy to change. If the price or dates will change, plan for a new printed face and keep the same box."
     ],
-    "work_title": "Our work in Bahria Town",
+    "work_title": "Bahria Town signage and outdoor advertising projects",
     "work": [
-      ["forks-n-knives", "forks-n-knives-1.webp", "Forks n Knives", "Two lightboxes on Main Boulevard that put one lunch deal in front of drivers."],
-      ["kips-school", "kips-school-1.webp", "KIPS School", "A roadside sign near Clock Tower with the campus name in black on yellow."],
-      ["miraas", "miraas-5.webp", "Miraas", "A lit seafood poster with the platter across the lower half of the panel."],
-      ["oz-developers-bahria-sky", "oz-developers-bahria-sky-1.webp", "Bahria Sky", "An illuminated roadside sign for a project by OZ Developers."]
+      ["forks-n-knives", "forks-n-knives-1.webp", "Forks n Knives Main Boulevard lightboxes", "Two illuminated panels carry the same lunch offer for drivers on Main Boulevard."],
+      ["kips-school", "kips-school-1.webp", "KIPS School Clock Tower signage", "Black lettering on a yellow roadside sign identifies the campus near Clock Tower."],
+      ["oz-developers-bahria-sky", "oz-developers-bahria-sky-1.webp", "Bahria Sky illuminated roadside sign", "The sign keeps the Bahria Sky emblem and OZ Developers logo readable after dark."],
+      ["miraas", "miraas-5.webp", "Miraas", "A lit seafood poster with the platter across the lower half of the panel."]
     ],
     "faq": [
       ["Have you worked in Bahria Town Lahore before?", "Yes. Our portfolio includes roadside work for Forks n Knives, KIPS School, Miraas and Bahria Sky by OZ Developers."],
