@@ -263,6 +263,7 @@ function stateart_wa_reply( $from, $message ) {
 		$ur ? 'اسٹیٹ آرٹ میں خوش آمدید۔ ہم آپ کی کیا مدد کر سکتے ہیں؟' : stateart_wa_welcome(),
 		array(
 			'services' => $ur ? 'ہماری سروسز' : 'Explore services',
+			'service:architectural-models' => $ur ? 'آرکیٹیکچرل ماڈلز' : 'Architectural Models',
 			'quote' => $ur ? 'کوٹیشن لیں' : 'Get a quotation',
 			'calculator' => $ur ? 'اسمارٹ ایسٹیمیٹر' : 'Smart Estimator',
 			'portfolio' => $ur ? 'پورٹ فولیو' : 'View portfolio',

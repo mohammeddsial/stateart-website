@@ -33,12 +33,20 @@ ensure($welcome['type']==='list' && $welcome['action']['button']==='Choose an op
 $message=$welcome['body']['text'];
 ensure(str_starts_with($message,'Assalam o Alaikum!') && strlen($message)<=1024);
 ensure(substr_count($message,'• ')===7 && str_contains($message,home_url('/services/')));
-ensure(array_column($welcome['action']['sections'][0]['rows'],'id')===['services','quote','calculator','portfolio','status','team','ur']);
+ensure(array_column($welcome['action']['sections'][0]['rows'],'id')===['services','service:architectural-models','quote','calculator','portfolio','status','team','ur']);
 foreach(['HELLO!','hey','MENU','start'] as $word)ensure(reply('',$word)['interactive']===$welcome);
 ensure(reply('ur')['interactive']['body']['text']==='اسٹیٹ آرٹ میں خوش آمدید۔ ہم آپ کی کیا مدد کر سکتے ہیں؟');
 ensure(reply('en')['interactive']===$welcome);
 foreach(['en','ur'] as $language){
  $main=reply($language)['interactive']['action']['sections'][0]['rows'];
+ $shortcut=menu_ids(reply('menu'))[1];
+ ensure($shortcut==='service:architectural-models');
+ ensure($main[1]['title']===($language==='ur'?'آرکیٹیکچرل ماڈلز':'Architectural Models'));
+ ensure(in_array($shortcut,menu_ids(reply('group:build')),true));
+ $actions=menu_ids(reply($shortcut));
+ ensure($actions[0]==='calculate:architectural-models' && $actions[1]==='details:architectural-models');
+ ensure(str_contains(reply($actions[1])['text']['body'],home_url(($language==='ur'?'/urdu':'').'/services/architectural-models/')));
+ ensure(menu_ids(reply('menu'))===menu_ids(reply($language)));
  ensure(in_array('calculator',array_column($main,'id'),true));
  $path=$language==='ur'?'/urdu/estimator/':'/estimator/';
  $n=0;
