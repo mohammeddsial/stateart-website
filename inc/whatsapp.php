@@ -280,33 +280,9 @@ function stateart_wa_ready() {
 }
 
 function stateart_ycloud_ready() {
-	// A configured direct sender must never fall back to the legacy account.
-	if ( defined( 'STATEART_WA_PHONE_ID' ) ) return false;
 	return defined( 'STATEART_YCLOUD_API_KEY' ) && STATEART_YCLOUD_API_KEY
 		&& defined( 'STATEART_YCLOUD_SIGNING_SECRET' ) && STATEART_YCLOUD_SIGNING_SECRET
 		&& defined( 'STATEART_YCLOUD_WABA_ID' ) && ctype_digit( (string) STATEART_YCLOUD_WABA_ID );
-}
-
-function stateart_wa_meta_number() {
-	return stateart_wa_is_test_phone() ? '15556319448' : '923286132802';
-}
-
-// Check the phone ID against Meta before sending, including manual test menus.
-function stateart_wa_meta_sender_verified() {
-	if ( stateart_ycloud_ready() || ! stateart_wa_ready() ) return false;
-	if ( stateart_wa_is_test_phone() ) return true;
-	$key = 'sa_wa_verified_' . STATEART_WA_PHONE_ID;
-	if ( stateart_wa_meta_number() === get_transient( $key ) ) return true;
-	$response = wp_remote_get( 'https://graph.facebook.com/v27.0/' . STATEART_WA_PHONE_ID . '?fields=display_phone_number', array(
-		'timeout' => 5, 'redirection' => 0,
-		'headers' => array( 'Authorization' => 'Bearer ' . STATEART_WA_TOKEN ),
-	) );
-	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) return false;
-	$phone = json_decode( wp_remote_retrieve_body( $response ), true );
-	if ( (string) STATEART_WA_PHONE_ID !== (string) ( $phone['id'] ?? '' )
-		|| stateart_wa_meta_number() !== preg_replace( '/\D/', '', $phone['display_phone_number'] ?? '' ) ) return false;
-	set_transient( $key, stateart_wa_meta_number(), HOUR_IN_SECONDS );
-	return true;
 }
 
 // Only Meta's assigned test phone ID may exchange messages with our own business phone.
@@ -316,7 +292,7 @@ function stateart_wa_is_test_phone() {
 
 function stateart_wa_allowed_contact( $number ) {
 	if ( ! is_string( $number ) || ! preg_match( '/^[1-9][0-9]{6,14}$/D', $number ) ) return false;
-	if ( ! stateart_wa_is_test_phone() ) return ( stateart_ycloud_ready() ? '923117778601' : stateart_wa_meta_number() ) !== $number;
+	if ( ! stateart_wa_is_test_phone() ) return '923117778601' !== $number;
 	if ( '15556319448' === $number ) return false;
 	// Keep the optional second tester's number out of the site and source control.
 	return '923117778601' === $number
@@ -336,7 +312,6 @@ function stateart_wa_send( $recipient, $payload ) {
 		return in_array( wp_remote_retrieve_response_code( $response ), array( 200, 201, 202 ), true )
 			&& ! empty( $body['id'] ) && ! isset( $body['error'] ) && 'failed' !== ( $body['status'] ?? '' );
 	}
-	if ( ! stateart_wa_meta_sender_verified() ) return false;
 	$response = wp_remote_post( 'https://graph.facebook.com/v27.0/' . STATEART_WA_PHONE_ID . '/messages', array(
 		'timeout' => 6, 'redirection' => 0,
 		'headers' => array( 'Authorization' => 'Bearer ' . STATEART_WA_TOKEN, 'Content-Type' => 'application/json' ),
@@ -372,7 +347,7 @@ function stateart_wa_webhook( $request ) {
 	}
 	$event = json_decode( $raw, true );
 	if ( 'whatsapp_business_account' !== ( $event['object'] ?? '' ) ) return new WP_REST_Response( null, 400 );
-	$display_phone = stateart_wa_meta_number();
+	$display_phone = stateart_wa_is_test_phone() ? '15556319448' : '923117778601';
 	foreach ( $event['entry'] ?? array() as $entry ) {
 		foreach ( $entry['changes'] ?? array() as $change ) {
 			$value = $change['value'] ?? array();
