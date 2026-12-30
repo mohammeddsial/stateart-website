@@ -362,7 +362,10 @@ function stateart_cases() {
             $cache[$slug]['lead']='The sponsor name sits near the wide end of each pennant. On the floor display, a black header connects two different campaign designs.';
         }
         if ($slug === 'kfc') {
-            $cache[$slug]['intro'] = 'We fabricated and installed a double-cabinet pylon sign for a KFC drive-thru, lit so drivers spot it from far down the road. Our crew fixed both cabinets at height with a lift and wired them on site.'.' Images marked AI mockup are visualisations based on our project photos.';
+            $cache[$slug]['headline'] = 'KFC Quetta drive-thru pylon sign';
+            $cache[$slug]['title'] = 'drive-thru pylon sign in Quetta';
+            $cache[$slug]['lead'] = 'An illuminated double-cabinet drive-thru pylon sign for KFC in Quetta.';
+            $cache[$slug]['intro'] = 'We fabricated and installed a double-cabinet pylon sign for the KFC drive-thru in Quetta. Our crew fixed both illuminated cabinets at height with a lift and wired them on site. Images marked AI mockup are visualisations based on our project photos.';
         }
         if ($slug === 'miraas') {
             $cache[$slug]['headline']='Miraas restaurant interiors, signage and festive lighting';
