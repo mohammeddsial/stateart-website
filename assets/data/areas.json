@@ -44,9 +44,13 @@
     "needs_title": "What we make for DHA shops, clinics and offices",
     "needs": [
       ["3D letters on a uniform fascia", "When every shop has the same panel height, the letter shape, finish and glow set you apart. We show front-lit and halo-lit versions on a photo of your own frontage.", "3d-sign-boards"],
+      ["Retail branding and window graphics", "Use the main sign to identify the shop and the display window to show promotions, like the separate signs and sale screen in the Hush Puppies project.", "retail-branding"],
       ["Clinic, salon and school signs", "A clear name, the service and the floor. Visitors arriving for an appointment need directions more than slogans.", "signage"],
-      ["Home and sales office branding", "Reception logos, wall graphics, project boards and scale models for property and design businesses.", "architectural-models"],
-      ["Launch print and gift sets", "Invitations, brochures, packaging and corporate gifts made to match your brand.", "corporate-gifts"]
+      ["Restaurant signage and interior fit-outs", "Plan the frontage, entrance signs and interiors together so customers can recognise the restaurant from the street and find their way inside.", "interiors-fit-outs"],
+      ["Office branding and reception signs", "Carry the same logo and colours from the reception wall to business cards and presentation folders, as shown in the GetGroup concept.", "branding"],
+      ["Sales centre scale models", "Share the site plan, preferred scale and display space so we can quote for a property model.", "architectural-models"],
+      ["Printing for openings and launches", "Order menus, invitations and brochures in sizes and finishes that suit the way customers will use them.", "printing"],
+      ["Branded gifts for launches", "Plan a branded gift set for guests or staff, with packaging that fits the items.", "corporate-gifts"]
     ],
     "site_title": "Before you put up a sign in DHA",
     "site": [
@@ -55,12 +59,12 @@
       "Keep the approved drawing. We can prepare a dimensioned drawing for your application, and the finished sign should match it.",
       "Find the power point before the ceiling closes. If the shop is still being fitted out, running the sign cable now saves opening the fascia later."
     ],
-    "work_title": "Related work from our portfolio",
-    "work_note": "We chose these for the type of work, not for their location.",
+    "work_title": "Shopfront, restaurant and office branding case studies",
+    "work_note": "Use these portfolio examples to compare options for a DHA project. They illustrate the work we offer across Lahore.",
     "work": [
-      ["khans-shack", "khans-shack-1.webp", "Khan’s Shack", "A glowing red script that stays readable above a striped shopfront."],
-      ["hush-puppies", "hush-puppies-1.webp", "Hush Puppies", "An illuminated store name above the doors, with a digital sale screen in the window."],
-      ["9d-technologies", "9d-technologies-1.webp", "9D Technologies", "A raised wall sign for an office boardroom."]
+      ["hush-puppies", "hush-puppies-1.webp", "Hush Puppies shopfront sign and sale screen", "An illuminated shop name stays visible above the doors while the window screen shows changing offers."],
+      ["toppy", "toppy-1.webp", "Toppy restaurant frontage and fit-out", "The red frontage and illuminated sign help customers find the entrance, with the same colour carried into the dining area."],
+      ["getgroup", "getgroup-1.webp", "GetGroup office branding and stationery concept", "See how the same brand identity carries across the business card, folder and reception wall."]
     ],
     "faq": [
       ["Do you work in all DHA Lahore phases?", "Yes, we take on projects across DHA Lahore. Include the phase, block and plaza name in your brief so we can plan the survey and access."],
